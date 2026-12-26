@@ -1,0 +1,227 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Upper Star Chromatic Numbers of Complementary Graphs}{Upper Star Chromatic Numbers of Complementary Graphs}
+\paperabstract{Let $U_k(G)$ be the largest number of colors in a vertex coloring of $G$ in which each closed neighborhood receives at most $k$ colors. We prove that the maximum of $\min\{U_k(G),U_k(\bar G)\}$ is $2k-1$. We also determine the maximum of $U_k(G)$ subject to $U_\ell(\bar G)>\ell$ for all $k,\ell\ge2$. In particular, for even $k$ and $\ell=k$, this maximum is $k^2-\frac{k}{2}$. These results answer two questions of Bujt\'as and Tuza. We further determine the least order from which the Nordhaus--Gaddum bound $U_k(G)+U_k(\bar G)\le |V(G)|+k$ always holds.}{upper star chromatic number, complementary graphs, system of distinct representatives, matching}
+
+\section{Introduction}
+
+All graphs considered in this paper are finite, simple and nonempty. For a positive integer $k$, a \emph{star-$[k]$-coloring} of a graph $G$ is a vertex coloring $\varphi$ such that $|\varphi(N_G[v])|\le k$ for each $v\in V(G)$. Adjacent vertices may have the same color. Equivalently, no star on $k+1$ vertices receives $k+1$ distinct colors. The maximum number of colors in such a coloring is the \emph{star-$[k]$ upper chromatic number} of $G$, denoted by $U_k(G)$.
+
+Bujt\'as and Tuza~\cite[Problems~6.3 and 6.4]{BT} asked how large $U_k(G)$ can be when $U_k(\bar G)>k$ and $k$ is even, and how large the smaller of $U_k(G)$ and $U_k(\bar G)$ can be. Bujt\'as et al.~\cite[Theorems~23 and 24]{BST} gave the upper bounds $k^2-1$ and $3k-2$, respectively. Their constructions give $k^2-\frac{k}{2}$ for the first problem and $2k-1$ for the second. They also showed that the bound $k^2-1$ for the first problem is sharp when $k$ is odd. We prove that both lower bounds are sharp.
+
+\begin{theorem}\label{thm:min}
+For each integer $k\ge1$, we have $\max_G\min\{U_k(G),U_k(\bar G)\}=2k-1$.
+\end{theorem}
+
+\begin{theorem}\label{thm:asym}
+For all integers $k,\ell\ge2$, we have
+\[
+ \max_{G:\,U_\ell(\bar G)>\ell} U_k(G)=
+ \max\left\{k\ell-\left\lceil\frac{\ell}{2}\right\rceil,\,
+ 2\left\lfloor\frac{\ell+1}{2}\right\rfloor(k-1)\right\}.
+\]
+In particular, for $\ell=k$ the maximum is $k^2-1$ if $k$ is odd and $k^2-\frac{k}{2}$ if $k$ is even.
+\end{theorem}
+
+The second question also appears as Problem~25 in~\cite{BST}. Theorem~26 of~\cite{BST} gives $U_k(G)+U_k(\bar G)\le n+k$ for graphs of order $n\ge k^2+2k-3$. The following theorem determines the exact threshold.
+
+\begin{theorem}\label{thm:ng}
+For each integer $k\ge2$, the least positive integer $n_k$ such that $U_k(G)+U_k(\bar G)\le n+k$ for every graph $G$ of order $n\ge n_k$ is
+\[
+ n_k=\begin{cases}
+ 1 & \text{if } k=2,\\
+ k^2 & \text{if } k\text{ is odd},\\
+ k(k-1)+1 & \text{if } k\ge4\text{ is even}.
+ \end{cases}
+\]
+Moreover, among graphs for which both parameters exceed $k$, the maximum of their sum is $k^2+k$ for odd $k$ and $k^2+\frac{k}{2}+1$ for even $k$.
+\end{theorem}
+
+\section{Representatives of the color classes}
+
+Fix a star-$[k]$-coloring $\varphi$ of $G$ with $a$ colors and a star-$[\ell]$-coloring $\psi$ of $\bar G$ with $b$ colors. A set of representatives of a coloring contains exactly one vertex of each color. If $A$ is a set of representatives of $\varphi$, then $\Delta(G[A])\le k-1$. We first count incidences between representatives of the two colorings.
+
+\begin{lemma}\label{lem:inc}
+Let $A$ and $B$ be sets of representatives of $\varphi$ and $\psi$, respectively. Then
+\[
+ ab+|A\cap B|\le kb+\ell a.
+\]
+Consequently, $(a-k)(b-\ell)\le k\ell-\max\{1,a+b-|V(G)|\}$.
+\end{lemma}
+
+\begin{proof}
+Each pair $(x,y)\in A\times B$ with $x\ne y$ satisfies exactly one of $x\in N_G[y]$ and $y\in N_{\bar G}[x]$. If $x=y$, both hold. Thus
+\[
+ ab+|A\cap B|
+ =\sum_{y\in B}|A\cap N_G[y]|+\sum_{x\in A}|B\cap N_{\bar G}[x]|
+ \le kb+\ell a.
+\]
+We may choose both sets to contain a prescribed vertex. Also $|A\cap B|\ge a+b-|V(G)|$, giving the second assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:min}]
+Apply Lemma~\ref{lem:inc} with $\ell=k$. If both colorings used at least $2k$ colors, then $(a-k)(b-k)\ge k^2$, a contradiction. A single vertex gives equality when $k=1$. For $k\ge2$, we recall Construction~3 of~\cite{BST}. Replace the vertices of the path $1234$ by independent sets $V_1,V_2,V_3,V_4$ of size $k-1$, joining every vertex of $V_i$ to every vertex of $V_{i+1}$ for $1\le i\le3$. Give the vertices of $V_1\cup V_4$ distinct colors and give $V_2\cup V_3$ one further color. Each closed neighborhood meets at most one end set, and hence receives at most $k$ colors. In the complement the four sets occur in the path order $3,1,4,2$, with each set now a clique. The same coloring rule in this order again gives $2k-1$ colors.
+\end{proof}
+
+Suppose that $b=\ell+1$ and let $C_1,\ldots,C_b$ be the classes of $\psi$. Every vertex misses at least one color in its closed neighborhood in $\bar G$. Equivalently, every vertex is adjacent in $G$ to all vertices of some $C_j$. If $A$ meets every $C_j$, we can choose $B\subseteq A$, and Lemma~\ref{lem:inc} gives $a\le b(k-1)$. The next lemma improves this bound by $k-1$ when $b$ is odd.
+
+\begin{lemma}\label{lem:pair}
+Let $F$ be a graph of maximum degree at most $d$ with a partition of its vertices into $m$ nonempty sets $V_1,\ldots,V_m$. Suppose that every vertex is adjacent to all vertices of at least one of the sets. Then
+\[
+ |V(F)|\le 2\left\lfloor\frac m2\right\rfloor d.
+\]
+\end{lemma}
+
+\begin{proof}
+For each vertex choose one such set. Let $m_{ij}$ be the number of vertices of $V_i$ choosing $V_j$. Put $s_i=|V_i|$, $t_i=\sum_jm_{ji}$ and $d_i=d-t_i$. Since every vertex of $V_i$ is adjacent to all $t_i$ vertices choosing $V_i$, we have $d_i\ge0$. Moreover,
+\[
+ D:=\sum_i d_i=md-|V(F)|.
+\]
+This proves the bound for even $m$. Suppose that $m$ is odd. If $m_{ij}>0$, a vertex of $V_i$ choosing $V_j$ is adjacent to all $s_j$ vertices of $V_j$ and all $t_i$ vertices choosing $V_i$. Exactly $m_{ji}$ vertices occur in both sets. Hence
+\begin{equation}\label{eq:choice}
+ s_j-m_{ji}\le d_i\qquad\text{whenever }m_{ij}>0.
+\end{equation}
+
+Form a graph on $[m]$ by joining $i$ and $j$ if both $m_{ij}$ and $m_{ji}$ are positive. Take a maximal matching, and let $P$ and $Q$ be the sets of matched and unmatched indices, respectively. Write $h=|Q|\ge1$. For each matched pair $i,j$, at most $d_i+d_j$ vertices in $V_i\cup V_j$ choose sets other than the two in this pair, by applying~\eqref{eq:choice} in both directions. Thus at most $\sum_{i\in P}d_i$ vertices from the matched sets choose unmatched sets.
+
+If some $j\in Q$ is chosen only by vertices from matched sets, then $d=d_j+t_j\le D$. Otherwise, for each $j\in Q$ choose $i\in Q$ with $m_{ij}>0$. By maximality, $m_{ji}=0$, so $s_j\le d_i$ by~\eqref{eq:choice}. Each $i$ can be chosen in this way at most $h-1$ times since $i\ne j$. Counting all vertices choosing unmatched sets gives
+\[
+ hd-\sum_{j\in Q}d_j
+ =\sum_{j\in Q}t_j
+ \le \sum_{i\in P}d_i+\sum_{j\in Q}s_j
+ \le \sum_{i\in P}d_i+(h-1)\sum_{j\in Q}d_j.
+\]
+It follows that $hd\le hD$. In either case $D\ge d$, as desired.
+\end{proof}
+
+\section{The asymmetric bound}
+
+We need one elementary counting fact. If $r$ sets among a family of finite sets each contain an element belonging to another member of the family, then the size of the union is at most the sum of the sizes minus $\lceil r/2\rceil$. Indeed, an element belonging to $p\ge2$ sets contributes $p-1\ge p/2$ to the difference, and the sum of these multiplicities is at least $r$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:asym}]
+Suppose that $U_\ell(\bar G)>\ell$. Merging two colors cannot increase the number of colors on any closed neighborhood. Thus we may take $\psi$ with exactly $\ell+1$ nonempty classes $C_1,\ldots,C_{\ell+1}$. Take $\varphi$ with $a=U_k(G)$ colors.
+
+Suppose first that some color of $\psi$ occurs in every closed neighborhood of $\bar G$. Choose a set $S$ containing one vertex from each of the other $\ell$ classes. Every vertex has a neighbor in $S$ in $G$, since it misses a color other than the specified color in $\bar G$. Thus the sets $\varphi(N_G[v])$ for $v\in S$ cover all $a$ colors, and each contains a color occurring in another such set. Indeed, $v$ has a neighbor $w\in S$, so $\varphi(v)$ belongs to both sets indexed by $v$ and $w$. The counting fact gives $a\le k\ell-\lceil\ell/2\rceil$.
+
+Now suppose that every color of $\psi$ is absent from some closed neighborhood of $\bar G$. For each $i$ put $P_i=\varphi(C_i)$. Some vertex outside $C_i$ is adjacent to all of $C_i$ in $G$, so $|P_i|\le k$. If equality holds, the color of this vertex must belong to $P_i$ and hence occurs in at least two of the sets $P_j$.
+
+If the sets $P_i$ admit a system of distinct representatives, select one vertex of each $C_i$ having its assigned color and extend these vertices to a set $A$ of representatives of $\varphi$. Each vertex of $A$ is adjacent in $G[A]$ to every vertex of some $C_j\cap A$. Lemma~\ref{lem:pair} applied to this partition of $A$ gives $a\le 2\lfloor(\ell+1)/2\rfloor(k-1)$.
+
+Otherwise, by Hall's theorem, $h\ge2$ of the sets $P_i$ have a union of size at most $h-1$. Replace them by their union. Of the remaining $p=\ell+1-h$ sets, say $f$ have size $k$. Each of these $f$ sets still shares an element with another set. Thus
+\[
+ a\le h-1+pk-(p-f)-\left\lceil\frac f2\right\rceil
+ \le h-1+pk-\left\lceil\frac p2\right\rceil
+ \le 1+(\ell-1)k-\left\lceil\frac{\ell-1}{2}\right\rceil.
+\]
+The last inequality follows since increasing $h$ by one decreases $p$ by one and $k\ge2$. This bound is at most $k\ell-\lceil\ell/2\rceil$. In particular, for $k=\ell$ even, the two cases in which every color of $\psi$ is absent from some closed neighborhood give the stronger bound $a\le k(k-1)$.
+
+For the lower bounds we adapt Constructions~1 and 2 of~\cite{BST}. Take $\ell$ vertices and partition them into pairs, except for one triple when $\ell$ is odd. On each pair put an edge and on the triple put a path. Attach $k-1$ private leaves to each of the $\ell$ vertices. Give every leaf its own color and each component of the original graph one further color. Each original vertex sees $k$ colors and each leaf sees two. The number of colors is $\ell(k-1)+\lfloor\ell/2\rfloor$. In $\bar G$, give the $\ell$ original vertices distinct colors and all leaves one further color. Every vertex has an original vertex as a neighbor in $G$, so its closed neighborhood in $\bar G$ misses that neighbor's color.
+
+When $\ell$ is even the first bound is at least the second. When $\ell$ is odd, take the disjoint union of $(\ell+1)/2$ copies of $K_{k-1,k-1}$. Assigning every vertex its own color gives a star-$[k]$-coloring, and the $\ell+1$ partite sets give a star-$[\ell]$-coloring of the complement. Indeed, each closed neighborhood in the complement misses the opposite part in its component. This proves the theorem.
+\end{proof}
+
+\section{The sum and the order threshold}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ng}]
+Let $a=U_k(G)$ and $b=U_k(\bar G)$, where $a\ge b$ by symmetry. If $b\le k$, then $a+b\le n+k$. Suppose that $b>k$ and put $x=a-k$ and $y=b-k$. By Lemma~\ref{lem:inc}, $xy\le k^2-1$. If $y=1$, Theorem~\ref{thm:asym} gives the asserted sum bound. If $y\ge2$, then $(x-2)(y-2)\ge0$, so
+\[
+ 2(x+y)\le xy+4\le k^2+3.
+\]
+This case requires $k\ge3$. For odd $k\ge3$ we have $k^2+3\le2k^2-2k$, and for even $k\ge4$ we have $k^2+3\le2k^2-3k+2$. Adding $2k$ to the resulting bound on $x+y$ gives the required sum in both cases. Equality is attained by the corresponding construction in the proof of Theorem~\ref{thm:asym} with $\ell=k$, since it gives the maximum possible $a$ and $b\ge k+1$.
+
+For odd $k$ the sum bound gives $a+b\le n+k$ for $n\ge k^2$. The disjoint union of $(k+1)/2$ copies of $K_{k-1,k-1}$ has order $k^2-1$ and attains the sum $k^2+k$. Thus $n_k=k^2$.
+
+Let $k$ be even and suppose that $a+b>n+k$. If $y=1$, then $a=n$. Hence $\Delta(G)\le k-1$, and the classes of a star-$[k]$-coloring of $\bar G$ with exactly $k+1$ colors satisfy the hypothesis of Lemma~\ref{lem:pair} in $G$. Thus $n\le k(k-1)$. If $y\ge2$, then $k\ge4$ and $a+b-n\ge k+1$. Lemma~\ref{lem:inc} gives
+\[
+ 2(x+y)\le xy+4\le k^2-k+3\le2(k-1)^2.
+\]
+Consequently $n<a+b-k=x+y+k\le k(k-1)+1$. For $k=2$ this leaves only $n\le2$, where $a+b\le2n\le n+2$.
+
+For even $k\ge4$, take the disjoint union of $k/2$ copies of $K_{k-1,k-1}$. It has order $n=k(k-1)$ and $a=n$. In the complement use the $k$ partite sets as color classes, splitting one of them into two nonempty classes. Every closed neighborhood still misses at least one of the $k+1$ colors, so $b\ge k+1$. This proves the sharpness of the threshold.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{BT} C. Bujt\'as and Z. Tuza, \href{https://doi.org/10.1007/s00022-011-0082-2}{Maximum number of colors: C-coloring and related problems}, \emph{J. Geom.} \textbf{101} (2011), 83--97.
+\bibitem{BST} C. Bujt\'as, E. Sampathkumar, Z. Tuza, C. Dominic and L. Pushpalatha, \href{https://doi.org/10.1016/j.disc.2011.04.013}{Vertex coloring without large polychromatic stars}, \emph{Discrete Math.} \textbf{312} (2012), 2102--2108.
+\end{thebibliography}
+\end{document}

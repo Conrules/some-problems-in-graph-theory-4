@@ -1,0 +1,147 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Cyclic Simple Block Designs on Twenty-Nine Points}{Cyclic Simple Block Designs on Twenty-Nine Points}
+\paperabstract{We construct the two outstanding cyclic designs with block size eight and multiplicities six and ten, and determine the full multiplicity spectrum.}{cyclic design, block design}
+
+\section{Introduction}
+
+Shen Hao and Wen Hong, \emph{Constructions of Simple Cyclic 2-designs}, Ars Combinatoria 39 (1995), 231–239.~\cite{ref1}. Their abstract and final Theorem 12 (p.239) list the two undecided cases (29,8,6) and (29,8,10) after determining remaining admissible simple 2-designs for odd prime powers $q\le 29$, up to the explicitly stated nonexistence cases. These are exact finite design-existence questions, not a universal conjecture inferred from a finite search. We positively resolve them by explicit 29-cyclic designs, stronger than merely simple designs, and independently derive the full cyclic spectrum for $v=29,\allowbreak k=8$.
+
+\section{Explicit Certificates}
+
+Work in the additive group $\frac{Z}{29}$Z. For each listed block $B$ include its 29 translates $B+t,\allowbreak t=0,\allowbreak \ldots ,\allowbreak 28$. In each row below all blocks have size eight. Let $d_{j}(B)$ count unordered pairs $\{x,\allowbreak y\}$ in $B$ whose cyclic distance $\min ((x-y)$ mod $29,(y-x)$ mod 29) is $j$. For $j=1,\allowbreak \ldots ,\allowbreak 14$, the sum of the displayed block vectors $d_{j}$ equals the requested $\lambda$. Each unordered pair in the ambient 29 vertices of cyclic distance $j$ is obtained by a unique translation of a given pair of cyclic distance $j$: the group acts regularly on its 29 such unordered pairs. Thus every unordered vertex pair occurs in exactly $\lambda$ developed blocks. Moreover, any nonempty proper subset of $Z_{29}$ has a free translation orbit since 29 is prime. The verifier below also checks that the explicitly listed base blocks have pairwise disjoint translation orbits within each design, so the designs are simple.
+
+\subsection{\texorpdfstring{$\lambda =6$}{lambda =6}}
+
+\[ \begin{array}{rl}&1\,8\,9\,10\,14\,16\,19\,22\\&0\,7\,11\,17\,20\,21\,24\,26\\&5\,6\,7\,9\,11\,16\,23\,24\end{array} \]
+
+Distance counts:
+
+\[ \begin{array}{rl}&2\,2\,2\,1\,2\,3\,2\,4\,2\,1\,2\,1\,2\,2\\&1\,1\,3\,3\,2\,2\,2\,1\,3\,3\,1\,2\,2\,2\\&3\,3\,1\,2\,2\,1\,2\,1\,1\,2\,3\,3\,2\,2\end{array} \]
+
+This yields a $2-(29,\allowbreak 8,\allowbreak 6)$ with 87 blocks and replication 24.
+
+\subsection{\texorpdfstring{$\lambda =10 ($direct independent certificate)}{lambda =10 (direct independent certificate)}}
+
+\[ \begin{array}{rl}&0\,1\,2\,4\,16\,19\,21\,22\\&0\,1\,11\,16\,20\,21\,23\,28\\&0\,2\,4\,7\,13\,15\,20\,28\\&3\,7\,9\,10\,13\,15\,19\,25\\&2\,3\,6\,9\,13\,17\,26\,27\end{array} \]
+
+Distance counts:
+
+\[ \begin{array}{rl}&3\,3\,3\,1\,1\,1\,1\,2\,2\,2\,2\,3\,1\,3\\&3\,2\,1\,1\,3\,1\,3\,2\,3\,3\,1\,3\,1\,1\\&1\,3\,2\,1\,3\,1\,2\,3\,2\,0\,3\,0\,5\,2\\&1\,2\,2\,3\,1\,5\,2\,1\,1\,3\,1\,3\,2\,1\\&2\,0\,2\,4\,2\,2\,2\,2\,2\,2\,3\,1\,1\,3\end{array} \]
+
+This yields a $2-(29,\allowbreak 8,\allowbreak 10)$ with 145 blocks and replication 40.
+
+\subsection{\texorpdfstring{$\lambda =4$ auxiliary}{lambda =4 auxiliary}}
+
+\[ \begin{array}{rl}&0\,2\,7\,14\,15\,16\,19\,25\\&4\,6\,7\,8\,12\,15\,18\,28\end{array} \]
+
+Distance counts:
+
+\[ \begin{array}{rl}&2\,2\,1\,2\,2\,2\,2\,1\,2\,2\,2\,3\,2\,3\\&2\,2\,3\,2\,2\,2\,2\,3\,2\,2\,2\,1\,2\,1\end{array} \]
+
+The two blocks give a simple 2-(29,8,4), 58 blocks and replication 16. The finite certificates use only elementary modular integer arithmetic.
+
+\section{Full Cyclic Spectrum for This Pair (29,8)}
+
+\textbf{Theorem.} Put $\Lambda =\binom{27}{6}=296010$. A simple cyclic $2-(29,\allowbreak 8,\allowbreak \lambda )$ design exists exactly for $\lambda =0,\allowbreak \Lambda$ and for even integers $4\le \lambda \le \Lambda -4$. If the convention excludes empty designs, omit $\lambda =0$. The same spectrum is true even without cyclicity.
+
+\emph{Proof.} The standard block-count identity $b=29\cdot 28 \lambda /(8\cdot 7)=29\lambda /2$ forces $\lambda$ even. Necessarily $0\le \lambda \le \Lambda$. The case $\lambda =2$ would be symmetric with 29 blocks, replication 8, and Bruck–Ryser–Chowla applies: since $v=29\equiv 1$ mod$4,$ a nontrivial integer solution to $z^{2}=6x^{2}+2y^{2}$ is necessary. Reducing mod3 forces $y,\allowbreak z$ divisible by 3; then mod9 forces $x$ divisible by 3 as well. Infinite descent rules out a nonzero solution. The same applies to $\lambda =\Lambda -2$ by taking the complementary collection of blocks among \emph{all} 8-subsets. The empty and complete collections give indices $0,\allowbreak \Lambda$.
+
+For sufficiency let $P$ be the set of all translation orbits of 8-subsets of $Z_{29}$. Its cardinality is $N=\binom{29}{8}/29=\Lambda /2=148005$. The nonzero multiplicative group acts on $P$ by $B\to a$B. Its orbits divide $P$ into families of at most 28 translation orbits. The union of the developed blocks of each complete such family is an affine-invariant simple design: the affine group is 2-transitive on the 29 coordinates, so exactly the same number of blocks contains each unordered pair. If such a family has $s$ translation orbits, it has $29s$ blocks and its $\lambda$ is $2s$ by the block-count identity.
+
+For the five blocks of the $\lambda 4$ and $\lambda 6$ certificates, check they belong to \textbf{five distinct affine orbit families}, each of which has size 28 in P. This is purely finite verification (canonical translation mask is $\min _{v\in B} \sum _{x\in B}2^{(x-v) mod 29}$; canonical affine mask is minimum of translation mask of aB over $1\le a\le 28$). These five affine masks, in order $\lambda 4$ then $\lambda 6$, are
+
+\[ \begin{array}{rl}&102731\,296263\,265295\,42637\,143511\end{array} \]
+
+and each block realizes 28 distinct translation masks as a ranges over nonzero residues. They are verified independently in verify.py. Consequently applying each of the 28 multipliers to the $\lambda 4$ two-block design gives \textbf{28 pairwise block-disjoint} $\lambda 4$ designs, and similarly 28 block-disjoint $\lambda 6$ designs, the two groups also block-disjoint, using exactly the five full affine orbit families.
+
+Use index units $\lambda /2$. Arbitrarily selecting a of the first group and $b$ of the second $(0\le a,\allowbreak b\le 28)$ realizes $2a+3b$, and in particular every integer in [2,138]. For explicit verification, even $t\le 56$ take $b=0$, odd $t\le 57$ take $b=1$; for $57\le t\le 70$ choose $b\ge \max (0,\allowbreak \lceil (t-56)/3\rceil )$ of parity $t$ with $b$ smallest such, then $b\le 6,\allowbreak a=(t-3b)/2$ is an integer in [0,28]. Symmetry replacing $a,\allowbreak b$ with $28-a,\allowbreak 28-b$ sends $t$ to $140-t$ and supplies all remaining $t\le 138$. The complete reserved five families have total size 140.
+
+Now add the other affine orbit families one at a time. A family of size $s\le 28$ contributes index units $s$ if included and 0 if omitted. If all integers $[2,\allowbreak M]$ are achievable so far, then including the new family achieves $[2+s,\allowbreak M+s]$. Since $M\ge 138$, these intervals overlap or are adjacent, so all $[2,\allowbreak M+s]$ are achievable. Iterating all remaining families (sizes $\sum  N-140$) yields $[2,\allowbreak N-2]$. Every design realized this way is simple and invariant under translations, since we only unite disjoint orbit families or disjoint reserves. Thus every even $\lambda$ from 4 to $\Lambda -4$ exists, as claimed. In particular this proof also supplies $\lambda 10$ by uniting one design from each reserved class; the direct independent certificate above is optional.
+
+For Bruck–Ryser–Chowla general theorem used solely for $\lambda 2$, see R. H. Bruck and H. J. Ryser, \emph{The nonexistence of certain finite projective planes}, Canad. J. Math. 1 (1949) 88–93; S. Chowla and H. J. Ryser, \emph{Combinatorial problems}, Canad. J. Math. 2 (1950) 93–99. This is classical literature input, not a claim of new nonexistence.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://combinatorialpress.com/article/ars/Volume%20039/volume-39-paper-25.pdf}.
+\end{thebibliography}
+\end{document}

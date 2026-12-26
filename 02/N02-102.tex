@@ -1,0 +1,151 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Shortest-Path Forwarding on Graphs of Diameter Three}{Shortest-Path Forwarding on Graphs of Diameter Three}
+\paperabstract{We prove that deciding whether a graph admits a consistent symmetric shortest-path routing with prescribed upper bound on the maximum vertex load is strongly NP-complete even for graphs of diameter three. This answers a question of Heydemann, Meyer, Sotteau and Opatrn\'y.}{forwarding index, shortest path, vertex load, routing}
+
+\section{Introduction}
+
+A routing $R$ in a connected graph $G$ selects a path $R(u,v)$ for every ordered pair of distinct vertices. It is \emph{minimal} if every selected path is shortest, \emph{symmetric} if $R(v,u)$ is the reverse of $R(u,v)$, and \emph{consistent} if each subpath from $x$ to $y$ of a selected path is $R(x,y)$. The load $\lambda_R(v)$ counts the selected paths containing $v$ as an internal vertex. Let $\xi(G,R)=\max_v\lambda_R(v)$.
+
+Heydemann et al.~\cite{ref1} proved that deciding whether there is a minimal consistent symmetric routing $R$ with $\xi(G,R)\le K$ is strongly NP-complete for graphs of diameter four and polynomial-time solvable for graphs of diameter two. They asked about graphs of diameter three. See also the survey of Xu and Xu~\cite{ref3}.
+
+\begin{theorem}
+The decision problem above is strongly NP-complete on graphs of diameter exactly three.
+\end{theorem}
+
+\section{The construction}
+
+We reduce from \emph{3-Partition}. Let $a_1,\ldots,a_{3m}$ be positive integers with $\sum_i a_i=mB$ and $\frac B4<a_i<\frac B2$. We may assume that $m\ge2$, that every $a_i\ge2$ by scaling, and that $B$ is polynomially bounded in $m$, by strong NP-completeness. The question is whether the items can be divided into $m$ sets of sum $B$ each. The strict inequalities force every such set to contain three items.
+
+Take disjoint cliques
+\[
+ X=\bigcup_{i=1}^{3m}X_i,\quad P=\{x_1,\ldots,x_{3m}\},\quad
+ Y=\{y_1,\ldots,y_m\},\quad Z=\{z_1,\ldots,z_m\},
+\]
+where the $X_i$ are pairwise disjoint and $|X_i|=a_i-1$. Add a vertex $a$. Join each $x_i$ to every vertex of $X_i$, join $P$ completely to $Y$, add $y_jz_j$ for $1\le j\le m$, and join $a$ to every vertex of $Y\cup Z$. This modifies the construction of~\cite{ref1} by adding the edges from $a$ to $Y$. The resulting graph $G$ has $mB+2m+1$ vertices.
+
+For $u\in X_i$, neither $a$ nor $z_j$ has a common neighbor with $u$. Both are at distance three from $u$ via $x_i,y_j$. All remaining pairs have distance at most two, as the paths below show. Thus $G$ has diameter three.
+
+\section{The minimum vertex load}
+
+\begin{lemma}
+Over minimal consistent symmetric routings of $G$, the minimum of $\xi(G,R)$ equals
+\[
+ 2mB+2\min_{f:[3m]\to[m]}\max_{1\le j\le m}\sum_{i:f(i)=j}a_i .
+\]
+\end{lemma}
+\begin{proof}
+Let $R$ be such a routing. For each $j$, every path from $X\cup P$ to $z_j$ uses $y_j$ internally. Indeed, $x_i$ and $z_j$ have the unique common neighbor $y_j$. A shortest path from $u\in X_i$ to $z_j$ must start with $ux_i$, since every vertex of $X$ has distance three from $z_j$. These paths and their reverses contribute $2(|X|+|P|)=2mB$ to $\lambda_R(y_j)$.
+
+For each $i$, write $R(x_i,a)=x_i y_{f(i)}a$, since $Y$ is the set of common neighbors of $x_i$ and $a$. Every shortest path from $u\in X_i$ to $a$ starts with $ux_i$ for the same reason as before. Consistency forces the remaining subpath to be $R(x_i,a)$. Counting both directions gives
+\[
+ \lambda_R(y_j)\ge2mB+2\sum_{i:f(i)=j}a_i .
+\]
+
+Conversely, fix any map $f:[3m]\to[m]$ and choose $w_i\in X_i$ for each $i$. Route adjacent pairs along their edges. For all remaining pairs use the following paths and their reverses.
+\[
+\begin{array}{ll}
+ \text{Endpoints}&\text{Path}\\\hline
+ x_i,\ u\in X_h,\ h\ne i & x_i w_i u\\
+ u\in X_i,\ y_j & u x_i y_j\\
+ x_i,\ z_j & x_i y_j z_j\\
+ x_i,\ a & x_i y_{f(i)} a\\
+ y_i,\ z_j,\ i\ne j & y_i z_i z_j\\
+ u\in X_i,\ z_j & u x_i y_j z_j\\
+ u\in X_i,\ a & u x_i y_{f(i)} a
+\end{array}
+\]
+The distances above show minimality. The two subpaths of length two of each path in the last two rows are prescribed in the preceding rows, proving consistency.
+
+The only contributions at $y_j$ are those counted in the lower bound. Each $x_i$ is internal precisely on the paths between $X_i$ and $Y\cup Z\cup\{a\}$, in both directions. Thus its load is $2(a_i-1)(2m+1)<2B(m+1)$. At $w_i$ the load is $2(|X|-|X_i|)$, from paths between $x_i$ and $X\setminus X_i$. Each $z_i$ has load $2(m-1)$ from the paths between $y_i$ and $Z\setminus\{z_i\}$. All remaining vertices have load zero. Since the largest sum assigned by $f$ is at least $B$, a vertex of $Y$ attains the maximum load, proving the lemma.
+\end{proof}
+
+\begin{proof}[Proof of the theorem]
+Take $K=2B(m+1)$. By the lemma, a routing with maximum load at most $K$ exists exactly when every sum assigned by some $f$ is at most $B$. Since the total is $mB$, all these sums must equal $B$. This is equivalent to the required partition. The construction has polynomial size under the assumed bound on $B$. Finally the selected paths form a polynomial certificate, since shortest distances, all subpaths, symmetry and vertex loads can be checked in polynomial time.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} M.-C. Heydemann, J.-C. Meyer, D. Sotteau and J. Opatrn\'y, \href{https://doi.org/10.1002/net.3230240204}{Forwarding indices of consistent routings and their complexity}, \emph{Networks} \textbf{24} (1994), 75--82.
+\bibitem{ref3} J.-M. Xu and M. Xu, \href{https://www.opuscula.agh.edu.pl/vol33/2/art/opuscula_math_3323.pdf}{The forwarding indices of graphs---a survey}, \emph{Opuscula Math.} \textbf{33} (2013), 345--372.
+\end{thebibliography}
+\end{document}

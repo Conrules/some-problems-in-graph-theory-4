@@ -1,0 +1,135 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Saturated Multiple Colorings and Optimality}{Saturated Multiple Colorings and Optimality}
+\paperabstract{We distinguish the literal universal condition from the optimal-coloring version. A sixteen-vertex example refutes the latter for every multiplicity at least two.}{multiple coloring, saturation}
+
+\section{Introduction}
+
+Original: BCC21 problem 952 (BCC21.5), attributed to Mathew Cropper; collection P.J. Cameron, Research Problems from the BCC21, Discrete Math 310 (2010) 347–354, DOI 10.1016/j.disc.2009.04.016. Independently explicit reproduction as posed by Cropper and presented by Andráss Kézdy, UofL Summer 2009 Research Workshop in Discrete Mathematics, problem 4, printed p.5, primary workshop document~\cite{ref1}. Denote by $\chi _{k}(G)$ the minimum number of colors in a $k$-fold coloring, each vertex gets $k$ distinct colors, adjacent vertices disjoint. Saturated means each used color occurs $\alpha (G)$ times. The displayed question asks whether, if every $k$-fold coloring is saturated, then $\chi _{k+1}=\chi _{k}+\chi _{1}$. The only substantive interpretation is that the $k$-fold colorings use the optimum number $\chi _{k}$: if all colorings including nonoptimal ones were included, assigning kn different private colors shows the hypothesis implies $\alpha =1$, hence complete $G$ and trivial equality. The 2009 handout omits the word optimal, so both readings are explicitly distinguished. The BCC printed full text is not recovered by web tool (publisher metadata available, PDF download page blocked); independent root web retrieval also blocked; publisher lists final issue Jan 28, 2010. The counterexample below refutes the substantive optimum-coloring interpretation even when EVERY optimal $k$-fold coloring is required saturated. Do not claim to refute the literal all-palette variant, which is vacuous outside complete graphs.
+
+\section{\texorpdfstring{A single 16-vertex counterexample for all $k\ge 2$}{A single 16-vertex counterexample for all kge 2}}
+
+Let $H$ consist of three disjoint 5-cycles with distinguished vertices $a_{1},\allowbreak a_{2},\allowbreak a_{3}$, and an additional vertex $r$ adjacent exactly to these three. Let $G$ be the complement of H. Then $H$ is triangle-free and has edges, so $\alpha (G)=2$. $G$ is connected (all vertices in distinct cycles adjacent in $G$; $r$ joins the four nondistinguished vertices of each cycle).
+
+Deleting $r$ separates $H$ into three odd components, so it has no perfect matching; maximum matching has size exactly 7, attained using $r a_{1}$ plus two edges in each cycle. Since independent classes in $G$ have size at most two, ordinary $\chi (G)=16-7=9$.
+
+Interpret an edge of $H$, possibly repeated as different colors, as a color appearing at its two endpoints in $G$. A $k$-regular nonnegative integral edge multiplicity on $H$ produces a saturated $k$-fold coloring of $G$ with $8k$ colors. No $k$-fold coloring can use fewer by counting $16k$ incidences of colors.
+
+2-regular assignment: use $r a_{1}$ twice; choose two disjoint matching edges covering the other four vertices of the first cycle and use each twice. Use each edge of the other two cycles once. All other bridge and cycle edges zero. Every vertex has weighted degree 2.
+
+3-regular assignment: use each $r a_{i}$ once; in each cycle list its edges cyclically beginning with an edge from $a_{i}$, put multiplicities (1,2,1,2,1). Then each $a_{i}$ has internal degree 2 plus bridge1, and all other degrees3; $r$ degree 3.
+
+Every $k\ge 2$ is a nonnegative integer combination of 2 and 3. Add the corresponding edge multiplicities with distinct colors. Thus $\chi _{k}(G)=8k$ for every $k\ge 2$. Moreover every optimal $k$-fold coloring is saturated automatically, since its $8k$ classes of maximum size 2 sum to $16k$ incidences. But $\chi _{k+1}=8k+8 < 8k+9 = \chi _{k}+\chi (G)$ for all $k\ge 2$. For $k=1$, saturation would imply $\chi (G)=n/\alpha (G)$ and all $\chi _{j}=j\chi$, so counterexamples necessarily require $k\ge 2$.
+
+Replace all three pentagons by any odd cycles of lengths at least 5 (not necessarily equal). The same assignments work with alternating 1,2 beginning and ending 1 for degree 3. Order $n$ even, matching deficiency exactly $2,\allowbreak \chi _{1}=\frac{n}{2}+1$ and $\chi _{k}=kn/2$ for $k\ge 2$. Joining $t$ copies of any such complement gives arbitrary deficit $t$: $\alpha$ remains 2, ordinary and $k$-fold chromatic numbers add, and all optimal $k$-fold colorings remain saturated. Thus no uniform additive bound can salvage the conjecture.
+
+\section{\texorpdfstring{Exact structural formula for every $\alpha =2$ graph}{Exact structural formula for every alpha =2 graph}}
+
+For arbitrary $G$ with $\alpha (G)=2$, let $H=G$ complement, $n=|V|$. Let $i(H-S)$ be \# singleton components, and $o(H-S)$ count odd-order components of order $\ge 3$. Define
+
+$d_{k}(H)=\max _{S\subseteq V(H)} [ k(i(H-S)-|S|) + (k$ mod $2)o(H-S) ]$.
+
+Then $\chi _{k}(G)=(kn+d_{k}(H))/2$. Saturated optimal $k$-fold colorings exist if and only if $d_{k}=0$, and in that case all optimal ones are saturated.
+
+\emph{Proof.} replace every vertex of $H$ by $k$ independent clones; each edge $H$ becomes complete bipartite. Call graph $F$. A matching in $F$ represents pair color classes in $G$, respecting $k$ per-vertex slots; each unmatched clone gives a singleton color. Conversely every color of a $k$-fold coloring has size 1 or 2, so induces exactly such a matching. Therefore $\chi _{k}=kn-\nu (F)$. Tutte–Berge gives deficiency $d(F)=\max _{T\subseteq V(F)} ($\# odd components $F-T - |T|$), maximum matching$=(kn-d(F))/2$. It is enough to consider $T$ consisting of whole clone groups. In fact restore any removed clone from a partly surviving group: if its original vertex has a surviving neighbor group, it joins precisely the connected component already containing the surviving clones (complete bipartite edges to neighbors), changes parity by 1, and reduces $|T|$ by 1, never decreasing objective; if no surviving neighbor, it creates an isolated clone, also increasing objective. Repeat until each group is all removed or all present. For whole-group deletions $S$, each singleton of $H-S$ gives $k$ singleton clones, and each nontrivial connected component lifts to a connected component whose parity is its order times $k$. Substituting into Tutte–Berge yields stated formula.
+
+In particular even $k$ saturation depends only on $i(H-S)\le |S|$ for every $S$, equivalently a perfect fractional matching in H. For odd $k$ saturation additionally requires $o(H-S)\le  k(|S|-i(H-S))$ for every S. If even saturation holds, odd saturation is exactly an elementary threshold condition: if any $S$ has $i=|S|$ and $o>0$ never saturated odd $k$; otherwise all odd $k\ge$ the maximum ceiling of $o/(|S|-i)$ over positive denominators. This is an exact classification within $\alpha =2$, not all graphs.
+
+\section{\texorpdfstring{The 16-point example is smallest among $\alpha \le 2$ under substantive optimum hypothesis}{The 16-point example is smallest among alpha le 2 under substantive optimum hypothesis}}
+
+Suppose a counterexample $G$ with $\alpha =2$ exists at some $k$ with $d_{k}=0$. The strict inequality $\chi _{k+1}<\chi _{k}+\chi _{1}$ is exactly $d_{k+1}<d_{1}$. Both deficiencies have the same parity: if $k$ even then $k+1$ odd, both $\equiv n$ mod2; if $k$ odd, $d_{k}=0$ forces $n$ even, so again both even. Hence $d_{1}\ge 2$.
+
+Choose $S$ attaining maximum $d_{1}$, and eliminate every nontrivial \emph{bipartite} odd component in $H-S$ by adding its smaller bipartition shore to S. Suppose its shores have $a<b$, with $b-a\ge 1$. Old component contributed exactly one odd component; after deletion larger shore gives $b$ singleton components and $|S|$ increases a. The objective increases by $b-a-1\ge 0$ and cannot exceed maximum $d_{1}$. This can be done repeatedly, leaving a maximizing $S$ for which every nontrivial odd component is nonbipartite. Since $H$ triangle-free, those components have order at least 5. Put $z=|S|-i(H-S),\allowbreak o=o(H-S)$; $d_{1}=o-z$.
+
+If $k$ is even, $d_{k+1}\ge o-(k+1)z$ via the same S. Since $d_{k+1}<d_{1}=o-z$, necessarily $z>0$. If $k$ odd, $d_{k}=0$ implies $o-kz\le 0$. If $z\le 0$ then $o-kz\ge o-z=d_{1}\ge 2$ contradiction. Thus again $z\ge 1$. Hence $o=z+d_{1}\ge 3$ and
+
+$n\ge |S|+i(H-S)+5o = z+2i(H-S)+5o \ge 1+15=16$.
+
+For $\alpha =1$ (complete graph), no counterexample. Thus order 16 is exact minimum among $\alpha \le 2$ graphs. No minimum claim among $\alpha \ge 3$.
+
+The computation is given in the supplementary material (Listing~1).
+
+\Needspace{21\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://dwest.web.illinois.edu/regs/09probl2.pdf#page=5}.
+\end{thebibliography}
+\end{document}

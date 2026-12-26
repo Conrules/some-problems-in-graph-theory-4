@@ -1,0 +1,117 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{A Minimum Gossip Graph Outside the Replacement Construction}{A Minimum Gossip Graph Outside the Replacement Construction}
+\paperabstract{A five-round schedule on thirty-two vertices gives a minimum gossip graph that refutes the replacement conjecture.}{gossip graph, perfect matching}
+
+\section{The Replacement Conjecture}
+
+R. Labahn and C. Pietsch, \emph{Characterizing Minimum Gossip Graphs on 16 Vertices}, Section 8, propose generating all minimum gossip graphs on \(2^k\) vertices from the cube by replacements. See~\cite{ref1}. A replacement exchanges a component of \(l\) consecutive rounds, itself a minimum gossip graph on \(2^l\) vertices, for another such schedule on those vertices, with \(2\le l<k\). This preserves information transfer across that interval and is reversible.
+
+Initially each vertex knows a different item. A call exchanges all information synchronously. In \(k\) rounds on \(2^k\) vertices every vertex must double its knowledge every round, since any deficit persists. Thus the rounds are disjoint perfect matchings and each source reaches each destination by exactly one sequence of moves or waits. There is no \(K_{2,3}\) subgraph. Three two-edge walks between the same endpoints each increase in round number in one direction, giving two increasing walks in the same direction.
+
+\section{Small Components}
+
+For \(l=2,3,4\), put \(N=2^l\) and let \(J_i\) be the permutation matrix of the matching at round \(i\). The projections \(P_i=(I+J_i)/2\) have rank \(N/2\). Their ordered product has every entry \(1/N\), hence rank one. At each multiplication after the first, the rank drop is at most \(\dim(\mathrm{im}(P_i)\cap\ker(P_{i+1}))\). On a component of length \(2s\) of the consecutive matchings, equalities along the first matching and sign reversals along the second leave one dimension for even \(s\) and zero for odd \(s\). Without a four-cycle each contribution uses at least eight vertices. The final rank would then be at least \(N/2-(l-1)\lfloor N/8\rfloor\ge2\). Thus a consecutive pair contains a four-cycle component.
+
+\section{Five-Round Witness}
+
+Here are five matchings on vertices zero through 31. The third pairs each even number with its successor. The others, in round order, are
+
+1. (0,14), (1,27), (2,12), (3,29), (4,6), (5,31), (7,25), (8,10), (9,22), (11,16), (13,15), (17,19), (18,20), (21,26), (23,24), (28,30).
+
+2. (0,8), (1,25), (2,10), (3,27), (4,12), (5,29), (6,14), (7,31), (9,16), (11,18), (13,20), (15,22), (17,24), (19,26), (21,28), (23,30).
+
+4. (0,17), (1,4), (2,7), (3,18), (5,20), (6,23), (8,13), (9,25), (10,26), (11,14), (12,28), (15,31), (16,21), (19,22), (24,29), (27,30).
+
+5. (0,12), (1,21), (2,22), (3,15), (4,19), (5,17), (6,26), (7,16), (8,30), (9,28), (10,31), (11,27), (13,24), (14,29), (18,23), (20,25).
+
+For each singleton \(R\), update \(R\) to \(R\cup M_i(R)\) in order. The sizes are 2, 4, 8, 16 and 32 for every start. The 80 distinct edges thus form a minimum gossip graph.
+
+The following finite check rules out replacements for every possible schedule. For each four-subset take its induced edges and retain sets with degree sequence \((2,2,2,2)\). There are eighteen. For each, replace either opposite edge pair by both diagonals. In every one of the 36 resulting graphs a pair of vertices has at least three common neighbors. These checks require only comparison of the listed pairs. A triangle is impossible in an optimal schedule since its latest edge would join two parties sharing the earliest information. Hence every four-cycle is included in the test.
+
+A four-cycle component of consecutive rounds could be replaced by either alternative four-cycle, contradicting the \(K_{2,3}\) obstruction. The projection argument excludes every larger permitted component as well. The graph differs from the cube, which admits such a replacement, and reversibility rules out any replacement chain from the cube.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.researchgate.net/publication/2297002_Characterizing_Minimum_Gossip_Graphs_on_16_Vertices}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,117 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Chromatic Uniqueness of Complete Tripartite Graphs with Two Consecutive Parts}{Chromatic Uniqueness of Complete Tripartite Graphs with Two Consecutive Parts}
+\paperabstract{The complete tripartite graph with part sizes $m,\allowbreak n$ and $n+1$ is determined by its chromatic polynomial whenever $2 \le  m \le  n$.}{chromatic uniqueness, complete tripartite graph}
+
+\section{Structural Reduction}
+
+G. L. Chia and C.-K. Ho, {Chromatic Equivalence Classes of Some Families of Complete Tripartite Graphs}~\cite{ref1}, Theorem 3.3, established uniqueness for fixed $m$ and sufficiently large $n$.
+
+\begin{theorem}
+The complete tripartite graph $K_{m,n,n+1}$ is chromatically unique whenever $2\le m\le n$.
+\end{theorem}
+
+Let $Y$ have the same chromatic polynomial. It has one unordered three-coloring since \(P_Y(3)=6\). The balanced case is the Turán graph and the case \(n=m+1\) is covered by the cited article. By its Theorem 2.1 and Lemma $3.1,$ a different $Y$ must arise by deleting \(e=n-m\) edges of \(K_{m+1,n,n}\) with parts $A,\allowbreak B$,C. The triangle count must drop by en. Each deleted edge meets at most $n$ triangles, and a BC edge meets fewer. Thus BC is complete and no two deletions meet a common triangle. In particular each A vertex loses neighbors on at most one side. Every vertex in $B$ or $C$ retains an A neighbor by uniqueness of the coloring.
+
+\section{Lost Rectangles}
+
+In one of the two bipartite boards with \(m+1\) rows and $n$ columns suppose that $d$ edges are lost, \(1\le d\le n-m\), at most $m$ per column. Write \(S_i\) for the deleted positions of row $i$. The number $L$ of lost rectangles sums \(f(|S_i\cup S_j|)\) over pairs, where \(f(x)=x(2n-1-x)/2\).
+
+Replace incomparable rows by their union and intersection. Column counts are unchanged. Against any third row the two union sizes retain their sum and become more separated, so concavity ensures $L$ cannot increase. The sum of squared row sizes strictly increases, so a nested family results. Its last row is empty by the column bound. For decreasing row sizes \(d_i\) the new loss is \(\sum_{i=1}^m(m+1-i)f(d_i)\). The size vector is a convex combination of vectors with $t$ equal positive entries \(d/t\), with weights \(t(d_t-d_{t+1})/d\). Hence
+
+\[  L\ge\frac d4\min_{1\le t\le m}(2m+1-t)(2n-1-d/t)>\frac{mnd}{2}.  \]
+
+Indeed the product is concave in $t$. Its endpoints are at least \(2m(n+m-1)\) and \((m+1)(2n-n/m)\), respectively, both strictly above \(2mn\).
+
+\section{Induced Four-Cycles}
+
+Put \(B_0=\binom n2\). Every deletion creates exactly \(B_0\) induced four-cycles using two vertices of the third part, since the affected A vertex has no deletion towards that part. Every new cycle is of this form. Thus, writing \(L_B,L_C\) for the losses,
+
+\[  c_4(Y)=B_0^2+2\binom{m+1}2 B_0+eB_0-L_B-L_C.  \]
+
+Subtracting \(c_4(G)=B_0\binom{n+1}2+\binom m2(B_0+\binom{n+1}2)\) gives \(mne/2-L_B-L_C<0\). This contradicts the invariance of the induced four-cycle count for these three-colorable graphs cited on page 642 of Chia and Ho. The conclusion concerns the indicated family of consecutive upper parts.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.kurims.kyoto-u.ac.jp/EMIS/journals/BMMSS/pdf/v37n3/v37n3p3.pdf}.
+\end{thebibliography}
+\end{document}

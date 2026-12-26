@@ -1,0 +1,158 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Three Restricted Coloring Problems on Cographs and Co-Bipartite Graphs}{Three Restricted Coloring Problems on Cographs and Co-Bipartite Graphs}
+\paperabstract{We show that $\mu$-coloring and $(\gamma,\mu)$-coloring are NP-complete on co-bipartite graphs, even when the complement is a disjoint union of $12$-cycles. We also prove that $(\gamma,\mu)$-coloring is NP-complete on cographs. These results answer three questions of Bonomo, Dur\'an and Marenco.}{list coloring, interval list, cograph, co-bipartite graph}
+
+\section{Introduction}
+
+For positive integer-valued functions $\gamma,\mu$ on $V(G)$, a $(\gamma,\mu)$-coloring of $G$ is a proper coloring $f$ such that $\gamma(v)\le f(v)\le\mu(v)$ for every vertex $v$. If $\gamma$ is identically one, we call $f$ a $\mu$-coloring. A graph is \emph{co-bipartite} if its complement is bipartite.
+
+Bonomo and Cecowski~\cite{ref5} showed that $\mu$-coloring is polynomial-time solvable on cographs. Bonomo, Dur\'an and Marenco~\cite{ref1,ref2} left open the complexity of $(\gamma,\mu)$-coloring on cographs and of both problems on co-bipartite graphs. For related results on list restrictions see~\cite{ref6,ref7,ref8}. We settle the three cases. All three decision problems belong to NP, since the given bounds and the edge constraints can be checked in polynomial time.
+
+\section{Co-bipartite graphs}
+
+\begin{lemma}\label{lem:deadline}
+Let $H$ be a bipartite graph with both parts of size $M$. Suppose $\mu(v)\le M$ for every vertex. Then $\overline H$ admits a $\mu$-coloring if and only if $H$ has a perfect matching $P$ such that
+\[
+ \bigl|\{uv\in P:\min\{\mu(u),\mu(v)\}\le a\}\bigr|\le a
+ \qquad(1\le a\le M).
+\]
+\end{lemma}
+\begin{proof}
+Each part induces a clique in $\overline H$ and therefore uses every color in $[M]$ exactly once. Pairing vertices of the same color gives a perfect matching in $H$. The color assigned to a matched edge $uv$ is at most its deadline $d(uv)=\min\{\mu(u),\mu(v)\}$, proving necessity. Conversely, order the matched edges by nondecreasing deadlines and give both ends of the $i$th edge color $i$. The inequality implies that the $i$th deadline is at least $i$.
+\end{proof}
+
+\begin{theorem}
+Both $\mu$-coloring and $(\gamma,\mu)$-coloring are NP-complete for complements of disjoint unions of $12$-cycles.
+\end{theorem}
+
+\begin{proof}
+Start with a $3$-SAT formula. Replace a variable with $t$ occurrences by $t$ distinct copies, one per occurrence. If $t\ge2$, add the clauses $(\neg x_i\vee x_{i+1})$ with subscripts taken modulo $t$. These implications force all copies to agree. Discard unused variables. Each resulting variable occurs at most three times, and every clause has two or three literals.
+
+Let $q$ be the number of resulting variables and $L_j$ the total number of occurrences in the first $j$ clauses, where $L_0=0$. Take one $12$-cycle for each variable to form $H$, so $M=6q$. Split each cycle into three consecutive blocks of four vertices with positions $0,1,2,3$. Assign a different block to each occurrence of the variable. The two perfect matchings of a cycle represent true and false. The first uses $01,23$ within each block, and the second uses $12$ and the edge from position $3$ to position $0$ of the next block.
+
+Give every unused vertex and every vertex in position $3$ the bound $M$. For an occurrence in clause $j$ the bounds at the remaining positions are
+\[
+\begin{array}{c|ccc}
+ &0&1&2\\\hline
+ \text{positive}&2L_j-1&2L_j-1&2L_j\\
+ \text{negative}&2L_j&2L_j-1&2L_j-1
+\end{array}
+\]
+They are at most $M$ since the total number of occurrences is at most $3q$.
+
+Fix a perfect matching of $H$ and consider the corresponding assignment. Exactly two matched edges meet positions $0,1,2$ in each block. No matched edge meets these positions in two blocks. At $a=2L_j-1$, every earlier occurrence contributes two edges to the count in Lemma~\ref{lem:deadline}. In the current clause the two vertices with bound $2L_j-1$ are paired exactly when the literal is true. Hence a true literal contributes one edge and a false literal contributes two. If $s_j$ literals in clause $j$ are true, the count is $2L_j-s_j$, which is at most $2L_j-1$ exactly when the clause is satisfied.
+
+At $a=2L_j<M$ the count is $2L_j$, and at $a=M$ it is $M$. Between consecutive deadlines the count is constant. Thus the lemma gives a coloring exactly for satisfiable formulas. The reduction is polynomial, and setting $\gamma=1$ gives the second result. The graphs constructed are regular of degree $2M-3$ and have chromatic number $M$, since a perfect matching permits pairing opposite vertices in the two cliques.
+\end{proof}
+
+The same construction can be applied directly to the original $3$-SAT formula. For a variable with $t$ occurrences, take a cycle of length $6t$ and use one block of length six per occurrence, giving positions $3,4,5$ the bound $M$. For $m$ clauses we then have $M=9m$ and $L_j=3j$. The two matchings meet the first three positions of each block in the same way, so the count at $6j-1$ is again $6j-s_j$.
+
+\section{Cographs}
+
+\begin{theorem}
+The $(\gamma,\mu)$-coloring problem is NP-complete on cographs.
+\end{theorem}
+
+\begin{proof}
+We reduce from monotone not-all-equal $3$-SAT~\cite{ref9}. Each clause contains three distinct variables, and both truth values must occur in each clause. For a formula with $n$ variables and $m$ clauses repeat the sequence of clauses $n+1$ times. To clause $j$ of this sequence assign six colors $c+1,\ldots,c+6$, where $c=6(j-1)$. For its occurrence in position $h\in\{1,2,3\}$, write $a=c+h$ and $b=c+7-h$.
+
+Form the complete join of $n$ independent sets $V_1,\ldots,V_n$ and a graph $C$. For each occurrence of variable $i$ add a vertex to $V_i$ with list $[a,b]$. In $C$ take a triangle for each clause, with its three lists equal to the three occurrence lists. Also add to $C$ two isolated vertices per clause with lists $[c+1,c+3]$ and $[c+4,c+6]$. For each two consecutive occurrences of variable $i$, with endpoint pairs $(a,b)$ and $(a',b')$ in that order, add to $V_i$ a vertex with list $[b,a']$. This is an interval since the occurrences belong to different clauses. The graph is a cograph, being obtained by disjoint unions and complete joins.
+
+For any clause the three occurrence vertices and the corresponding triangle induce a $K_6$, so all six colors must occur. The two vertices in position three have list $[c+3,c+4]$ and exhaust these two colors. The two in position two must therefore use $c+2,c+5$, leaving $c+1,c+6$ for position one. Thus each occurrence vertex receives its lower or upper endpoint and its partner in $C$ receives the other. The two isolated vertices of $C$ require the triangle to use at least one lower and one upper endpoint. Equivalently, the three occurrence vertices cannot all choose the same kind of endpoint.
+
+Every color occurs on one of these cliques, and vertices of different parts of the join cannot share colors. In the interval $[b,a']$ the only colors that can occur in $V_i$ are therefore $b$ if the earlier occurrence chooses its upper endpoint and $a'$ if the later occurrence chooses its lower endpoint. Indeed there is no intervening occurrence of $i$. The extra vertex forbids precisely a lower choice followed by an upper choice. Hence each variable changes its choice at most once.
+
+At most $n$ copies of the formula contain a change within the copy. Some copy has constant choices for each variable. Reading upper and lower choices as true and false gives a satisfying assignment. Conversely, a satisfying assignment prescribes constant choices for each variable and the opposite choices on the triangles. The two isolated vertices of each clause can take a lower and an upper color of its triangle. Each additional vertex in $V_i$ takes the earlier upper endpoint for a true variable and the later lower endpoint otherwise. This respects every list and gives a proper coloring. The graph has $O(nm)$ vertices and all list endpoints are at most $6(n+1)m$, completing the polynomial reduction.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} F. Bonomo, G. Dur\'an and J. Marenco, \href{https://staff.dc.uba.ar/fbonomo/docs/papers/BDM06.pdf}{Exploring the complexity boundary between coloring and list-coloring}, \emph{Electron. Notes Discrete Math.} \textbf{25} (2006), 41--47.
+\bibitem{ref2} F. Bonomo, G. Dur\'an and J. Marenco, \href{https://doi.org/10.1007/s10479-008-0391-5}{Exploring the complexity boundary between coloring and list-coloring}, \emph{Ann. Oper. Res.} \textbf{169} (2009), 3--16.
+\bibitem{ref5} F. Bonomo and M. Cecowski, \href{https://staff.dc.uba.ar/fbonomo/docs/papers/mp_graco8.pdf}{Between coloring and list-coloring: $\mu$-coloring}, \emph{Electron. Notes Discrete Math.} \textbf{19} (2005), 117--123.
+\bibitem{ref6} F. Bonomo, Y. Faenza and G. Oriolo, \href{https://doi.org/10.1016/j.disc.2012.03.019}{On coloring problems with local constraints}, \emph{Discrete Math.} \textbf{312} (2012).
+\bibitem{ref7} Gama, de Freitas and Souza, \href{https://mc.sbm.org.br/wp-content/uploads/sites/15/2021/06/46-P26.pdf}{Aspects of the complexity of $(\gamma,\mu)$-coloring}, \emph{Mat. Contemp.} \textbf{46}, 248--255.
+\bibitem{ref8} Gama et al., \href{https://arxiv.org/abs/2512.16807}{arXiv:2512.16807}.
+\bibitem{ref9} T. J. Schaefer, \href{https://doi.org/10.1145/800133.804350}{The complexity of satisfiability problems}, in \emph{Proceedings of STOC}, 1978, 216--226.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,156 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Optimal Product-Requirement Trees with a Fixed Number of Centers}{Optimal Product-Requirement Trees with a Fixed Number of Centers}
+\paperabstract{For every fixed $k$ we give an exact polynomial algorithm using a concave cut objective, a hyperplane arrangement and rational difference constraints.}{product requirement, tree}
+
+\section{Introduction}
+
+\begin{theorem}
+Let $k\ge1$ be fixed. Given a connected undirected graph with nonnegative rational edge lengths and vertex masses, one can find a minimum-product-requirement spanning tree among all trees with at most $k$ internal vertices, or decide that none exists, in $n^{O(k)}$ time times a polynomial in the input bit length.
+\end{theorem}
+
+A $k$-star is a spanning tree with at most $k$ internal vertices. Wu, Chao and Tang~\cite{ref1,ref2} asked whether a minimum product-requirement $k$-star can be found in polynomial time for fixed $k>2$. They solved the case $k=2$ and used scaling and rounding to approximate balanced $k$-stars in a polynomial-time approximation scheme for the unrestricted spanning tree problem.
+
+\section{Enumerate the Core, Then Assign Leaves}
+
+Write $r(v)\ge 0$ for rational vertex demand masses, $W=\sum _{v} r(v)$, and $\ell _{e}\ge 0$ for lengths. For convenience use unordered rather than ordered pair sum; multiply by two for the original ordered objective. Root a proposed core tree A on $s$ distinguished vertices $a_{1},\allowbreak \cdots ,\allowbreak a_{s},\allowbreak s\le k$. Enumerate every choice of vertex set and every labeled tree topology on it whose edges are present in G. For $s=1$ use the one-vertex core. For $n=1$ or $n=2$ handle trivial cases directly (a two-vertex tree may have no internal vertex).
+
+Each other vertex $v$ is required to be a leaf and is allowed to attach to any core vertex $a_{i}$ with $va_{i}\in E(G)$. If none exists, skip this core. Every assignment of all such outside vertices produces a genuine spanning tree with at most $k$ internal vertices. Conversely, in any nontrivial $k$-star all internal vertices form a connected subtree, and every other vertex is a leaf attached to an internal vertex; hence enumerating its core suffices. Some of our enumerated core vertices may ultimately be leaves, which is harmless because the limit is 'at most $k'$. Incomplete graph adjacency constraints are precisely the tests just described.
+
+For fixed core, put $b_{i}=r(a_{i})$, and $L_{i}=$total mass of leaves assigned to $i$, and $x_{i}=b_{i}+L_{i}$. For a rooted core edge $e$, let $I_{e}$ be the set of core indices on its descendant side; write $s_{e}(x)=\sum _{i\in I_{e}} x_{i}$. The tree cut identity gives its routing cost exactly as
+
+\displaylineitem{$F(x,\allowbreak z)= z + \sum _{e\in E(A)} \ell _{e} s_{e}(x)(W-s_{e}(x))$,}
+
+where
+
+\displaylineitem{$z=\sum _{outside v} r(v)(W-r(v)) \ell_\{v,\allowbreak a_{parent(v)}\}$.}
+
+Every leaf-edge cut has one side its own mass; every core cut has side mass $s_{e}(x)$, so these contributions account for every pair-path length.
+
+$F$ is differentiable and CONCAVE on full $R^{s+1}$, irrespective of assignment constraints: each core summand is nonnegative length times concave quadratic $q(y)=$Wy$-y^{2}$ evaluated at a linear form, and $z$ is linear. This is the crucial fact overlooked if one enumerates mass configurations individually.
+
+\section{Tangent Linearisation Suffices at a Global Minimum}
+
+Let $(x*,\allowbreak z*)$ be the vector of an optimal assignment for this fixed core. For every feasible assignment $y=(x,\allowbreak z)$, concavity yields
+
+\displaylineitem{$F(y) \le  F(x*,\allowbreak z*) + \nabla F(x*,\allowbreak z*)\cdot (y-(x*,\allowbreak z*))$.}
+
+Consequently the optimal assignment also minimizes the linear tangent functional on all feasible assignments: if another assignment had smaller linear value, its actual $F$ would be strictly smaller, a contradiction. Moreover EVERY assignment minimizing this tangent functional is itself optimal, because the right side of the inequality is then exactly $F(x*,\allowbreak z*)$.
+
+Let $g_{i}$ be the partial derivative of $F$ with respect to $x_{i}$ at the optimal vector. The partial with respect to $z$ is 1. Because the choice of each leaf contributes independently to both $x$ and $z$, minimizing the tangent functional means choosing for each positive-mass leaf $v$ an allowed facility $i$ minimizing
+
+\displaylineitem{score$(v,\allowbreak i)=g_{i} + (W-r(v)) \ell _{v,\allowbreak a_{i}}$.}
+
+This follows by dividing its total linear contribution by $r(v)>0$; the fixed $b_{i}$ terms disappear. For zero-mass leaves every allowed attachment contributes exactly zero and they may be assigned arbitrarily; they affect neither core masses nor objective.
+
+We do not know the correct $g$ vector. But possible choices of minimizing facilities are constant on chambers of the hyperplane arrangement
+
+\displaylineitem{$g_{i}-g_{j}=(W-r(v))(\ell _{v,\allowbreak a_{j}}-\ell _{v,\allowbreak a_{i}})$}
+
+for each positive-mass leaf $v$ and each distinct pair of its allowed facilities $i,\allowbreak j$. There are $H=O(n s^{2})$ such genuine hyperplanes (duplicates can be removed). Scores depend only on differences of $g$, so fix $g_{s}=0$, working in dimension $d=s-1$. Every strict chamber is full-dimensional in this quotient. In particular if $g*$ lies on some of the hyperplanes, take an arbitrarily close generic perturbation that preserves all its strict comparisons. Such a perturbation exists: finitely many proper affine hyperplanes have empty interior in $R^{d}$. The minimizing facility chosen in the perturbation for each leaf is one of its minimizing facilities at $g*$. The resulting assignment is therefore a minimizer of the original optimal tangent linearization, hence globally optimal by the preceding concavity argument. No need to separately enumerate lower-dimensional arrangement faces or arbitrary tie assignments. The $s=1$ case has dimension zero and a single forced choice where feasible.
+
+Thus it suffices to consider one vector from EVERY nonempty strict sign chamber and compute its induced feasible assignment's actual objective F. By the standard hyperplane arrangement bound, after $h$ inserted hyperplanes in $d$ dimensions there are at most $\sum _{i=0}^{d} \binom{h}{i}$ full-dimensional chambers, also for non-general-position data. This is $n^{O(k)}$ for fixed $k$. The following implementation avoids a reliance on a floating-point geometry oracle.
+
+\section{Exact Rational Enumeration of Chambers via Difference Constraints}
+
+Scale all rational hyperplane right-hand-side constants to integers with a common positive denominator $D ($e.g. their denominator product). The bit length of $D$ is polynomial in input length and number of terms: constants are products/differences of input rationals and $W$, and there are polynomially many at a fixed core. Replace variables $g_{i}$ by $y_{i}=D g_{i}$. Each strict chamber inequality is of form $y_{i}-y_{j}<C$ or $y_{i}-y_{j}>C,\allowbreak C$ integral. Orient it as $y_{a}-y_{b}<C$' with $C'$ integer, replacing a $'>$' by reversal and negation. Think of a directed edge $b\to a$ of weight $C'$.
+
+We can check strict feasibility and obtain a rational sample by replacing EVERY strict inequality by
+
+\displaylineitem{$y_{a}-y_{b} \le  C'-1/(s+1)$.}
+
+Reason: for strictly feasible inequalities, summing along a directed simple cycle gives total integer weight strictly positive, hence at least 1. Its length is $\le s$, so under perturbation its sum remains at least $1-s/(s+1)>0$. A nonsimple directed cycle decomposes into simple cycles, so no negative cycle exists in the adjusted system. Conversely a feasible adjusted system is plainly strictly feasible in the original. Standard difference-constraint feasibility by Bellman–Ford (with a super-source) therefore exactly determines feasibility, and its shortest-distance potentials yield a sample satisfying every strict inequality. One can multiply all adjusted weights by $s+1$ to use only integers; their sizes and the potential sizes are polynomial bit length. Translate the final vector to anchor $y_{s}=0$ if desired; differences unchanged. This procedure works for repeated parallel inequalities, concurrent hyperplanes and all rational degeneracies. If there are no hyperplanes, any vector works.
+
+Insert the hyperplanes one at a time. Start with the empty sign pattern. Extend each currently feasible strict pattern by each of the two new comparison signs, retaining precisely those feasible by the exact procedure above. These are all strict chambers of that partial arrangement because intersections of strict affine halfspaces are open convex sets, and every point avoiding hyperplanes has one sign pattern. Thus intermediate pattern counts are bounded by the same arrangement chamber bound, not by $2^{H}$ except where that is already smaller. At the end evaluate each pattern's sample, find each leaf's unique minimum score (zero mass arbitrary), compute exact cut cost, and keep the best tree. Duplicate hyperplanes can be deduplicated, but not required.
+
+There are at most $\sum _{j=1}^{k} \binom{n}{j} j^{j-2}$ cores (with standard trivial counts for $j=1,\allowbreak 2$). For each core $O(H)$ stages times $O(H^{s-1})$ pattern count times a polynomial exact difference-constraint routine, plus assignment evaluation, gives $n^{O(k)}$ bit-time. The method avoids pseudo-polynomial dependence on $W$, and outputs the actual tree and exact optimum.
+
+\section{Relation to the Existing PTAS}
+
+Combining the exact algorithm with the bound $\frac{k+3}{k+1}$ for balanced $k$-stars in the metric completion and the transformation back to the given graph~\cite{ref1} gives another polynomial-time approximation scheme. The exponent in our running time depends on $k$.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.csie.ntu.edu.tw/~kmchao/papers/2000_JALG_PROCT.pdf}.
+\bibitem{ref2} \url{https://www.sciencedirect.com/science/article/pii/S0166218X99002127}.
+\end{thebibliography}
+\end{document}

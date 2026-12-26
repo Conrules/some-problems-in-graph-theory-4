@@ -1,0 +1,134 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Optical Routing and Triple Packings in Optimal Chordal Rings}{Optical Routing and Triple Packings in Optimal Chordal Rings}
+\paperabstract{We give a uniform triple packing with a linear remainder and obtain the requested asymptotic comparison of the optical and forwarding indices.}{optical routing, triple packing}
+
+\section{Construction}
+
+For $D\ge 4$ write $c_{s}=\lfloor (s-2)/2\rfloor$ for $s=4$..D. Define deficiency $x=D-s$ in 0..$D-4$. For every triple of distinct integers $2\le x<y<z$ with $x+y+z=D$, make one full bin containing items $D-x,\allowbreak D-y,\allowbreak D-z$. In fact $z\le D-5$, since $x\ge 2$ and $y\ge 3$, so these are legitimate sizes. For any fixed $x$ in $[2,\allowbreak D-4]$, count its appearances in this collection, where $x$ may occupy any of the three positions. The other two deficiencies $y,\allowbreak z$ are an unordered distinct pair, which we enumerate $y<z$, both $\ge 2$ and $\sum  s=D-x$. Their number before excluding $x$ is $\lfloor (s-3)/2\rfloor$, since $y$ ranges from 2 to $\lfloor (s-1)/2\rfloor$. Neither exceeds $D-4$ because $s\le D-2$ and the smaller is at least 2. At most one such pair contains $x$. Thus the actual count is
+
+$r_{x}=\lfloor (s-3)/2\rfloor -\varepsilon _{x}$,
+
+$\varepsilon _{x}=1$ if and only if $x\le \lfloor (D-2)/2\rfloor$ and $3x\ne D$, otherwise 0,
+
+for $x$ in $[2,\allowbreak D-4]$. Therefore $0\le c_{s}-r_{x}=1_{s even}+\varepsilon _{x}\le 2$. No item pool is overused. Choose a distinct actual path type for each occurrence of its length (arbitrary order). No $x=0$ or 1 is used, contributing $c_{D}+c_{D-1}\le D$ to the leftover count. The rest contributes $\le 2$D. Hence at most $3D$ items remain, and each pair of them fits within a capacity-$2D$ bin. Pair them arbitrarily, with a possible last singleton. Running time $O(D^{2})$ in explicit item representation, including output, and all constructed three-item bins are exactly full.
+
+More precisely, for $D\ge 4 (D=4,\allowbreak 5$ verified directly), let $N=\sum _{s} c_{s}$ and $L$ be remaining item number after the full triples. Since $c_{D}+c_{D-1}=D-3$, with $c_{s}=0$ below4, and the counts of even $s$ among 4..$D-2$ and of eligible $\varepsilon _{x}$ are each $\lfloor \frac{D}{2}\rfloor -2$ apart from excluding $3x=D$,
+
+$L=2D-7-1_{3|D}$ if $D$ even,
+
+$L=2D-8-1_{3|D}$ if $D$ odd.
+
+For $D=4$ or 5 this yields $L=1$ or 2 respectively. For $D=2,\allowbreak 3$ there are no items. The number of bins used is exactly
+
+$B=(N-L)/3+\lceil \frac{L}{2}\rceil$.
+
+The output is near-optimal, but we do not claim it minimizes the exact integer bin count; Problem $1's$ full finite optimum remains open. We do obtain tight asymptotic $B=D^{2}/12+O(D)$, since $S=\sum _{s} s c_{s}=D^{3}/6+O(D^{2})$ gives lower bound $\lceil S/(2D)\rceil$. In particular $B-OPT=O(D)$.
+
+\section{Order-Sharp Necessity of Exceptions}
+
+In any packing having all but $L$ items in three-item bins, all three-item bins have total size $\le 2D$; each exceptional item has size at most D. Hence $3S-2DN\le D$L. Compute directly:
+
+\entry{$D=2m,\allowbreak N=(m-1)^{2},\allowbreak S=(m-1)((\frac{4}{3})m^{2}-\frac{m}{6}-1)$, so $3S-2DN=(m-1)(7m/2-3)$.}
+
+\entry{$D=2m+1,\allowbreak N=m(m-1),\allowbreak S=m(m-1)(8m+11)/6$, so $3S-2DN=(\frac{7}{2})m(m-1)$.}
+
+Thus $L\ge (\frac{7}{8}+o(1))$D. The $O(D)$ target in original Problem 2 is order-optimal; one cannot generally pack all but $o(D)$ items into three-item bins. Our $L=2D+O(1)$ is within constant-factor order-optimal.
+
+\section{Consequence for All-to-All Graph Route Coloring}
+
+Let $G_{D}=$Cay$(Z/(2D^{2}+2D+1),\allowbreak \{\pm 1,\allowbreak \pm (2D+1)\})$, replacing each undirected edge by two opposite arcs. $I_{A}$ is the ordered all-pairs traffic instance. Let $\pi$ be minimum maximum arc load over possible path assignments and $w$ the minimum proper wavelength count where common directed arc conflicts. The original Proposition 2 gives $\pi =D(D+1)(2D+1)/6$. Source Corollaries1 and 2 solve the two simpler subinstances separately, using $O(D^{2})$ colors. For the remaining instance, source Lemma 6 yields $2D+|S|$ colors for a bin of distinct path types $S$ and partners; original Proposition 3 applies factor 2 for the two sign sectors. Using separate palettes for bins and the other subinstances, we obtain
+
+$w(I_{A}^{3})\le 2\sum _{bins}(2D+$\#items$)=4$DB$+2N=D^{3}/3+O(D^{2})$
+
+and
+
+$\pi \le w\le D^{3}/3+O(D^{2})=\pi +O(D^{2})$.
+
+Thus $w/\pi =1+O(1/D)$, not only the original bound tending to 1.006. This answers the original asymptotic motivation but not exact equality $w=\pi$ for every $D$ (Problem 3). It does not solve Problem 4 for all symmetric graphs; indeed Kosowski 2009 already disproves the general directed all-pairs equality (hence the general all-radius assertion, since $k$ can equal diameter), DOI 10.1016/j.dam.2008.03.002 . No new claim on $Q_{4}$.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.researchgate.net/profile/Jaroslav-Opatrny/publication/220224010_All-to-All_Optical_Routing_in_Chordal_Rings_of_Degree_Four/links/02e7e520e28fde1112000000/All-to-All-Optical-Routing-in-Chordal-Rings-of-Degree-Four.pdf}.
+\bibitem{ref2} \url{https://dblp.dagstuhl.de/pid/s/DSotteau.html}.
+\end{thebibliography}
+\end{document}

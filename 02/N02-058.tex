@@ -1,0 +1,244 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Central and Bicentral Unlabeled Trees}{Central and Bicentral Unlabeled Trees}
+\paperabstract{A local limit argument shows that the counts of unlabeled free trees with a unique center and with two centers are asymptotically equal.}{unlabeled tree, center}
+
+\section{Introduction}
+
+T. R. Walsh, "A conjectured ratio of central and bicentral unlabeled $n$-vertex trees", in \emph{A Collection of Open Problems} (1989), p.4 of the publicly archived~\cite{ref1}. Let $c_{n},\allowbreak b_{n}$ count unlabeled, unrooted, finite simple trees with $n$ vertices of even and odd diameter respectively. Walsh conjectured $c_{n}/b_{n}\to 1$. There is no restriction on vertex degrees. The binary unlabeled case was proved by Broutin–Flajolet (2011/2012, Corollary 1); the general labeled case is Szekeres (1983, p.394). These are not the full question.
+
+\textbf{Theorem:} $c_{n}\sim b_{n}\sim u_{n}/2$, where $u_{n}=c_{n}+b_{n}$ is the ordinary free-tree count. In particular, if $\rho$ is the Pólya radius of convergence and $\beta$ is the positive square-root singular constant of the rooted unlabeled tree generating series, then
+
+$c_{n}\sim b_{n}\sim \beta ^{3}/(8\surd \pi ) \cdot  n^{(-\frac{5}{2})}\rho ^{(-n)}$.
+
+The proof transfers a positive compact-region integral from the labeled class; it does not need a local limit theorem for the diameter of general unlabeled free trees or endpoint estimates for their central decompositions.
+
+\section{Classical Inputs}
+
+Write $a_{n}$ for the number of rooted unlabeled trees on $n$ vertices, $a_{n,\allowbreak h}$ for those of exact height $h$ (edges$),\allowbreak T(z)=\Sigma  a_{n} z^{n}$. Otter's theorem gives
+
+$T(z)=1-\beta \sqrt{1-z/\rho }+(\beta ^{2}/3)(1-z/\rho )+O((1-z/\rho )^{(\frac{3}{2})})$,
+
+$a_{n}\sim A n^{(-\frac{3}{2})}\rho ^{(-n)},\allowbreak A=\beta /(2\surd \pi )$.
+
+The free-tree series is $U(z)=T(z)-T(z)^{2}/2+T(z^{2})/2$. Singularity analysis (or Otter's free-tree theorem) gives
+
+$u_{n}\sim B n^{(-\frac{5}{2})}\rho ^{(-n)},\allowbreak B=\beta ^{3}/(4\surd \pi )$.
+
+The constant $\beta$ equals $b\surd \rho$ in Drmota–Gittenberger's notation.
+
+For uniform rooted labeled trees, use exponential generating coefficients
+
+$a_{n}^{L}=n^{(n-1)}/n!,\allowbreak u_{n}^{L}=n^{(n-2)}/n$!.
+
+Stirling gives $a_{n}^{L}\sim A_{L} n^{(-\frac{3}{2})}e^{n}$ and $u_{n}^{L}\sim B_{L} n^{(-\frac{5}{2})}e^{n},\allowbreak A_{L}=B_{L}=1/\sqrt{2\pi }$.
+
+Let $f(x)$ be the continuous density of the limiting height of a labeled rooted tree divided by $\sqrt{n}$. Rényi–Szekeres (1967), \S 3, gives the compact-uniform local limit
+
+$P(H_{n}^{L}=h)=(f(h/\sqrt{n})+o(1))/\sqrt{n}$.
+
+Drmota–Gittenberger (2010), remark after Theorem 2, gives the same $\theta$ density for rooted Pólya trees after scaling (see direct justification in \S 5 below). With $c=\sqrt{2}/\beta$,
+
+$P(H_{n}=h)=(f(h/(c\sqrt{n}))+o(1))/(c\sqrt{n})$,
+
+uniformly for $h/\sqrt{n}$ in any compact interval of $(0,\allowbreak \infty )$. The scaling follows directly from $\beta$ in the square-root expansion; see \S 5. The density can equivalently be defined using the standard Brownian excursion maximum with the Cayley metric normalization.
+
+\section{A Compact Positive Integral}
+
+For $0<\varepsilon <\frac{1}{2}$ and $0<l<L$, put
+
+$J(\varepsilon ,\allowbreak l,\allowbreak L)=\int _{\varepsilon }^{1-\varepsilon }\int _{l}^{L} [x(1-x)]^{-2} f(y/\sqrt{x}) f(y/\sqrt{1-x})$ dy dx.
+
+For general unlabeled trees and integer $n$, count unordered pairs of rooted trees with total size $n$, equal height $h$, both sizes between $\varepsilon n$ and $(1-\varepsilon )n$ and $h$ satisfying $l c\sqrt{n}\le h\le L c\sqrt{n}$. Joining their roots gives a bicentral (odd-diameter) unrooted tree, since both sides have the same height. The central edge is uniquely recovered. Let $Q_{n}$ be the count that uses half the ordered-pair count, i.e. no positive diagonal correction:
+
+$Q_{n} = (\frac{1}{2}) \sum _{\varepsilon n\le m\le (1-\varepsilon )n} \sum _{lc\sqrt{n}\le h\le Lc\sqrt{n}} a_{m,\allowbreak h} a_{n-m,\allowbreak h}$.
+
+It is a lower bound on the actual number (the diagonal correction corresponds to two isomorphic branches). Local limit and asymptotic enumeration, uniformly over this compact region, give by Riemann sums
+
+$Q_{n} \sim  [A^{2}/(2c)] J(\varepsilon ,\allowbreak l,\allowbreak L) n^{(-\frac{5}{2})}\rho ^{(-n)}$.
+
+Where an integral is zero, use convergence of the normalized count instead of a ratio statement. Indeed, each summand after local approximation is $\rho ^{(-n)} A^{2} c^{(-2)} n^{(-4)} [x(1-x)]^{(-2)} f(y/\sqrt{x})f(y/\sqrt{1-x})$, and there are meshes $1/n$ in $x$ and $1/(c\sqrt{n})$ in $y$.
+
+Likewise for labeled trees (using EGF coefficients) the restricted bicentral count normalized by $n^{(-\frac{5}{2})}e^{n}$ tends to $(A_{L}^{2}/2)J(\varepsilon ,\allowbreak l,\allowbreak L)$. There is no diagonal correction in the labeled EGF: the two disjoint labeled branch sets are ordered twice and the quotient factor is exactly 1/2.
+
+\section{Calibration Entirely in the Labeled Model}
+
+The unrestricted nonnegative integral $J$:$=\lim _{\varepsilon \downarrow 0,\allowbreak l\downarrow 0,\allowbreak L\uparrow \infty } J(\varepsilon ,\allowbreak l,\allowbreak L)$ equals $\sqrt{2\pi }$. We explain why without exchanging any uncontrolled expansion at $x=0$ or 1.
+
+The labeled bicentral count, divided by $n$!, is asymptotic to $u_{n}^{L}/2$ by Szekeres, \emph{Distribution of labeled trees by diameter}, Combinatorial Mathematics $X$, LNM 1036 (1983), 392–397, p.394, as explicitly recalled in Broutin–Flajolet (2011), Corollary 1. Thus under a uniform labeled unrooted tree the odd-diameter event has probability$\to \frac{1}{2}$.
+
+Its diameter divided by $\sqrt{n}$ is tight and bounded away from zero in probability in the sense of iterated limits, by the Brownian CRT scaling theorem. Also its two central-edge sides, whenever it is bicentral, both have at least $\varepsilon n$ vertices with probability tending to one as $\varepsilon \downarrow 0$ after $n\to \infty$. Here is a justification for the latter statement from the usual measured CRT (Gromov–Hausdorff–Prokhorov) limit of Poisson(1) conditioned Galton–Watson trees (Cayley trees, after random ordering of children). For a fixed positive rescaled distance $r$, on the event that the diameter is $>4r$, each side contains the ball of radius $r$ about its respective diameter endpoint. On a compact metric space with a full-support probability measure, $inf_{x} \mu (B(x,\allowbreak \frac{r}{2}))>0$, by a finite $\frac{r}{4}$ cover. Under a coupling with measured GH convergence, the discrete balls of fixed radius $r$ therefore have uniformly positive mass for all large $n$ (use Hausdorff proximity of centers and the Prokhorov mass inequality). The CRT has full support, positive finite diameter a.$s$. Hence the probability that either side has mass$<\varepsilon$ tends to zero in the iterated limits $\varepsilon \downarrow 0,\allowbreak r\downarrow 0$, uniformly in the random location of the diameter endpoints. This applies to the event of odd diameter without any conditional CRT convergence requirement. The exact equality of height on the two sides is simply $h=(D-1)/2$, so $h/\sqrt{n}$ is also bounded between any sufficiently wide positive compact range with high probability.
+
+It follows that the labeled restricted counts exhaust the bicentral probability in the iterated compact exhaustion. Therefore
+
+$(A_{L}^{2}/2) J = B_{L}/2$,
+
+which gives $J=B_{L}/A_{L}^{2}=\sqrt{2\pi }$.
+
+This is a comparison with a classical labeled result, not an assumption of parity or a tail estimate in the Pólya model.
+
+\section{Both Lower Bounds Meet the Total Count}
+
+Letting compact ranges expand in \S 2,
+
+liminf $b_{n}/[n^{(-\frac{5}{2})}\rho ^{(-n)}] \ge  (A^{2}/(2c)) J = \beta ^{3}/(8\surd \pi )=\frac{B}{2}$.
+
+We prove the same lower bound for central trees using an injective construction rather than any upper bound on the unlabeled bicentral count.
+
+Fix a positive integer M. For each rooted unlabeled tree $R$ of size $k\le M$, and each unordered pair of rooted trees of common height $h>M$ and total size $n-k$ in the compact region of \S 2, connect the root of $R$ to both branch roots with two new edges. The diameter is $2h+2$, with the root of $R$ as its unique center. The height of every old branch of $R$ is $<h+1$. The two tall branches are exactly those inserted, and $R$ is uniquely recovered by removing them. Consequently there are no collisions between different choices of $k,\allowbreak R$ or unordered branch pair. The resulting count is at least $\sum _{k=1}^{M} a_{k} Q_{n-k}$, with the fixed compact region in the definition of $Q$, for all sufficiently large $n$ because $h$ grows as $\sqrt{n}$.
+
+Normalize by $n^{(-\frac{5}{2})}\rho ^{(-n)}$. The fixed-$k$ shift multiplies the asymptotic by $\rho ^{k}$. First let $n\to \infty$, then compact ranges exhaust, then $M\to \infty$. Since $T(\rho )=\Sigma  a_{k}\rho ^{k}=1$,
+
+liminf $c_{n}/[n^{(-\frac{5}{2})}\rho ^{(-n)}] \ge  (\frac{B}{2}) \sum _{k\ge 1} a_{k} \rho ^{k}=\frac{B}{2}$.
+
+Finally $c_{n}+b_{n}=u_{n}\sim B n^{(-\frac{5}{2})}\rho ^{(-n)}$; the two lower bounds force both ratios to converge to $\frac{B}{2}$. This proves the original Walsh conjecture for all unlabeled unrooted trees, not merely binary trees.
+
+\section{Compact Local Height LLT Directly from Established Analytic Estimates}
+
+For clarity we justify exactly the compact version used above even if the reader prefers not to take the remark after Drmota–Gittenberger Theorem 2 as a black box. Write $E_{h}(z)=T(z)-T_{<h}(z)$, so $[z^{n}](E_{h}-E_{h+1})=a_{n,\allowbreak h}$; $T_{<h}$ counts trees of height less than $h$. The known Pólya height recurrence is
+
+$E_{h+1}=T(1-\exp (-E_{h}-R_{h})),\allowbreak R_{h}=\sum _{j\ge 2} E_{h}(z^{j})/j$.
+
+The paper's equation (78) and Corollary 3 give, uniformly in a fixed small neighborhood of $\rho$ in $|z|\le \rho$,
+
+$E_{h} = T^{h} / ((1-T^{h})/(2(1-T)) + O(\min (\log  h,\allowbreak \log (1/(1-|T|)))))$,
+
+$R_{h}=O(q^{h}),\allowbreak q<1$.
+
+These are estimates proved in Section 7, notably Lemmas 14 and 16–19; notation here $R_{h}$ is their capital $E_{h}$ and our $E_{h}$ their lowercase $e_{h}$. Their preliminary Lemma 12 also gives $E_{h}=O(h^{(-\frac{1}{2})})$ throughout the closed disk. Away from $\rho$ in $|z|\le \rho , |T|\le 1-\eta$ by aperiodicity and positivity; the recurrence with preliminary bound and $R_{h}=O(q^{h})$ gives geometric decay uniformly for $h\ge h_{0}$ (choose factor $1-\eta /2$ in the linear term, then solve a geometric recurrence). All of these bounds hold on the interior Cauchy circle below.
+
+Take $z=\rho (1-1/n)e^{(it/n)}$ and $h/\sqrt{n}\to s>0$. In a small fixed complex neighborhood inside the disk set $\delta =1-T(z)$; the square-root expansion yields Re $\delta \ge c_{0} \surd |1-z/\rho |$ and $|\delta |$ comparable to that square root. Uniformly on compact $t,\allowbreak \sqrt{n} \delta \to \beta \sqrt{1-it},\allowbreak T^{h}\to \exp (-s\beta \sqrt{1-it})$. The denominator in (78) has order $\sqrt{n}$, with nonzero main term (positive real part of the exponent), and the logarithmic error is $o(\sqrt{n})$; hence
+
+$\sqrt{n} E_{h}(z)\to 2\beta \sqrt{1-it}/(\exp (s\beta \sqrt{1-it})-1)$.
+
+The recurrence directly gives
+
+$E_{h}-E_{h+1}=\delta  E_{h}+(\frac{T}{2})E_{h}^{2}+O(|E_{h}|^{3}+|R_{h}|)$,
+
+so
+
+$n(E_{h}-E_{h+1})\to  2\beta ^{2}(1-it) \exp (-s\beta \sqrt{1-it})/(1-\exp (-s\beta \sqrt{1-it}))^{2}$.
+
+For $h$ in any fixed positive compact multiple of $\sqrt{n}$ the same estimates dominate the Cauchy integral. In detail, for $|t|\le \eta  n$ with $\eta$ small, $\sqrt{n}$ Re $\delta \ge c_{1}\sqrt{1+|t|}$ and $|1-T^{h}|\ge 1-|T|^{h}\ge c_{2}>0$ (uniform compact $h/\sqrt{n}$). Since $1-|T|$ is comparable with $|\delta |$ there, the relative denominator remainder in (78) is $O(|\delta | \log (1/|\delta |))$, uniformly small by shrinking $\eta$. Thus $|E_{h}|\le C |\delta | |T|^{h}$ and $|T|^{h}\le C \exp (-c_{3}\sqrt{1+|t|})$. Consequently
+
+$n |E_{h}-E_{h+1}| \le  C (1+|t|) \exp (-c_{3}\sqrt{1+|t|}) + C n q^{h}$.
+
+The last term integrated over the full interval $|t|\le \eta  n$ tends to zero. Outside this near-singularity arc geometric decay gives $o(n^{-2}$) for the coefficient after multiplying by the circle radius factor. Dominated convergence in the Cauchy coefficient formula gives a continuous limiting function
+
+lim $n^{2}\rho ^{n} a_{n,\allowbreak h} =$
+
+$( e /(2\pi )) \int _{\mathbb{R} } 2\beta ^{2}(1-it) \exp (-s\beta \sqrt{1-it})/(1-\exp (-s\beta \sqrt{1-it}))^{2} \cdot  e^{(-it)}$ dt.
+
+(The factor $e$ is from $(1-1/n)^{(-n)}$; the square-root uses positive real part.) The estimates are uniform for $s$ on positive compact intervals. Dividing by $a_{n}\sim \beta /(2\surd \pi )\rho ^{(-n)}n^{(-\frac{3}{2})}$ gives a local density proportional to $\beta$, depending on $s$ only through $\beta s$.
+
+For labeled rooted trees the same formula has $\beta =\sqrt{2}$: their recurrence has $R_{h}=0$ and the analogous height estimate is the simply generated/Cayley case of the established analysis (Rényi–Szekeres 1967 \S 3 and Flajolet–Odlyzko 1982, cited by DG). Thus the two local densities satisfy exactly the scaling $c=\sqrt{2}/\beta$. The explicit series of DG's remark gives the same identity. Only this compact LLT is used; no large-deviation remainder is required.
+
+\section{Related Work}
+
+\entry{Walsh, 1989 open problems collection, primary scan p.4~\cite{ref1}.}
+
+\entry{Otter, \emph{The number of trees}, Ann. Math.49 (1948), 583–599; classical enumeration and rooted/free dissymmetry.}
+
+\entry{Rényi and Szekeres, \emph{On the height of trees}, J. Austral. Math. Soc.7 (1967),497–507, \S 3~\cite{ref2}.}
+
+\entry{Szekeres, \emph{Distribution of labeled trees by diameter}, LNM1036 (1983),392–$397,\allowbreak p394$~\cite{ref3}. Its parity conclusion is explicitly cited in next reference; the present proof does not claim it.}
+
+\entry{Broutin and Flajolet, \emph{The distribution of height and diameter in random non-plane binary trees}, Random Structures Algorithms 41 (2012), arXiv:1009.1515, Corollary 1 and page 31~\cite{ref4}. Binary unlabeled parity and general labeled precedent, not the arbitrary-degree unlabeled case.}
+
+\entry{Drmota and Gittenberger, \emph{The shape of unlabeled rooted random trees}, Eur. J. Combin.31 (2010) 2028–2063~\cite{ref5}; remark after Theorem 2, equations (4),(5),(76)–(78), Lemma 12/Cor.3, Section height estimates; public preprint~\cite{ref6}.}
+
+\entry{Aldous, \emph{The continuum random tree I, II, III}, 1991–1993. Standard measured convergence of critical conditioned GW trees with uniform vertex mass. See explicit statement in Drmota, Jin, Stufler, \emph{Graph limits of random graphs from a subset of connected $k$-trees}, \S 2~\cite{ref7}; representation of Brownian CRT and mass measure also explained at~\cite{ref8}.}
+
+\entry{Stufler (2018), arXiv:1412.6333, provides general unlabeled GH limit, not by itself a diameter parity limit; we do not use it as a replacement for a local limit.}
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://users.renyi.hu/~p_erdos/1989-40.pdf#page=4}.
+\bibitem{ref2} \href{https://doi.org/10.1017/S1446788700004432}{doi:10.1017/S1446788700004432}.
+\bibitem{ref3} \href{https://doi.org/10.1007/BFb0071532}{doi:10.1007/BFb0071532}.
+\bibitem{ref4} \href{https://arxiv.org/pdf/1009.1515\#page=31}{arXiv:1009.1515}.
+\bibitem{ref5} \href{https://doi.org/10.1016/j.ejc.2010.05.011}{doi:10.1016/j.ejc.2010.05.011}.
+\bibitem{ref6} \url{https://dmg.tuwien.ac.at/bgitten/preprints/polya.pdf}.
+\bibitem{ref7} \url{https://pmc.ncbi.nlm.nih.gov/articles/PMC6686707/}.
+\bibitem{ref8} \url{https://www.stat.berkeley.edu/~aldous/Research/research-crt.html}.
+\end{thebibliography}
+\end{document}

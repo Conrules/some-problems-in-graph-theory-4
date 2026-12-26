@@ -1,0 +1,124 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Triangle-Free Induced Subgraphs and Bar Visibility}{Triangle-Free Induced Subgraphs and Bar Visibility}
+\paperabstract{We construct nonplanar graphs with no induced triangle-free nonplanar subgraph that fail bar visibility for every allowed crossing bound.}{triangle-free subgraph, bar visibility}
+
+\section{Introduction}
+
+\begin{theorem}
+For every integer $q\ge3$, let $G_q$ be obtained from $K_{3,q}$ by adding one edge in the part of order three. Then $G_q$ is not a bar $k$-visibility graph for any nonnegative integer $k$, although every induced triangle-free subgraph of $G_q$ is planar.
+\end{theorem}
+
+Hartke, Vandenbussche and Wenger~\cite[Question~2]{ref1,ref2} asked whether every graph that is not a bar $k$-visibility graph for any $k$ must contain an induced triangle-free nonplanar subgraph. Each vertex is represented by one horizontal bar, and two vertices are adjacent if and only if there is a vertical line of sight between their bars meeting at most $k$ other closed bars. We allow equal endpoint coordinates. The proof also applies when positive width is required, by taking interiors of the intervals of overlap.
+
+\section{Graph Properties}
+
+Write $A=\{a,\allowbreak b,\allowbreak c\},\allowbreak B=\{x_{1},\allowbreak \cdots ,\allowbreak x_{q}\}$, with all cross edges, edge ab, and no other same-shore edges. Its only triangles are $\{a,\allowbreak b,\allowbreak x_{i}\}$; in particular $c$ is not in any triangle. Its clique number is 3. It is nonplanar because it contains $K_{3,\allowbreak 3}$ as a subgraph. A triangle-free induced subgraph either omits a or $b$, or contains no $B$ vertex. If it omits one of $a,\allowbreak b$, it is a subgraph of $K_{2,\allowbreak q}$, which is planar ($q$ internally disjoint two-edge paths between two poles). If it contains no $B$ vertex it has at most three vertices and is planar. Thus $G_{q}$ has no induced triangle-free nonplanar subgraph.
+
+\section{\texorpdfstring{Excluding $k=0$ and $k\ge 2$}{Excluding k=0 and kge 2}}
+
+For $k=0$, the strong visibility graph is planar: choose one unobstructed vertical line per edge, use a small perturbation or disjoint thin corridors if needed, and contract the vertex bars. This is the classical planarity property used by the source; its nonplanar $G_{q}$ therefore cannot be bar 0-visible.
+
+More generally, at any $x$-coordinate, arrange all active bars in height order. Every $k+2$ consecutive active bars form a clique since there are at most $k$ intervening bars between any pair. Consequently if $G$ has clique number $\omega$ and $k\ge \omega -1$, every line has at most $\omega$ active bars. Every pair with overlapping $x$-projections then automatically sees each other, so $G$ is exactly an interval graph. For $G_{q},\allowbreak \omega =3$ and $k\ge 2$ meet these conditions, but its vertices $\{a,\allowbreak c,\allowbreak x_{1},\allowbreak x_{2}\}$ induce $C_{4}$, impossible in an interval graph. This excludes every $k\ge 2$, not merely a finite cutoff.
+
+For the positive-width model use only $x$ away from the finitely many endpoints; the same argument then gives intersection graph of open interval interiors, also chordal.
+
+\section{\texorpdfstring{Excluding $k=1$}{Excluding k=1}}
+
+Any three consecutive active bars on one vertical line form a triangle. If four bars are active on a line, its first three and last three form two distinct triangles sharing their middle pair of vertices. Every triangle in $G_{q}$ shares exactly the fixed pair $\{a,\allowbreak b\}$; hence the middle pair must be $\{a,\allowbreak b\}$, and the first and last vertices are in B. In particular four active bars cannot include $c$. Five or more bars are impossible: the first four require positions 2,3 to be $a,\allowbreak b$, whereas positions 2..5 require positions 3,4 to be $a,\allowbreak b$ as well, which repeats a vertex. Thus any line with $\ge 4$ active bars has exactly four, excludes $c$, and has vertical sequence $B,\allowbreak a,\allowbreak b,\allowbreak B$ up to swapping $a,\allowbreak b$.
+
+Consider the closed $x$-projection $I_{c}$ of bar $c$. On any $x\in I_{c}$ at most one bar from $B$ can be active. Indeed $B$ is independent, so if two $B$ bars were active, there would have to be at least two other active bars between them (otherwise they see each other with $\le 1$ blocker). That is at least four active bars on a line containing $c$, which we just ruled out.
+
+Each $I_{x_{i}}$ intersects $I_{c}$ because each $x_{i}$ is adjacent to $c$. These nonempty intersections are pairwise disjoint, so we can order three of them left to right; call the corresponding $B$ vertices $u,\allowbreak v,\allowbreak w$. The full projection $I_{v}$ lies strictly inside $I_{c}$: if it extended to or beyond the left endpoint of $I_{c}$, its overlap with $I_{c}$ would contain that left endpoint and could not have a nonempty intersection of $u$ with $I_{c}$ strictly before it; the right endpoint argument is symmetric. Then $I_{u}$ lies entirely strictly left of $I_{v}$, and $I_{w}$ entirely strictly right, because any intersection with $I_{v}$ would also lie in $I_{c}$ and give two $B$ bars simultaneously active there; interval connectedness and the already-known order exclude the reverse ordering.
+
+Both a and $b$ are adjacent to BOTH $u$ and $w$. Hence their respective $x$-projections each intersect $I_{u}$ and $I_{w}$ and, being intervals, each contains all of $I_{v}$, lying between them. At any $x$ in $I_{v}$, therefore, four distinct bars $a,\allowbreak b,\allowbreak c,\allowbreak v$ are active. This contradicts the active-four condition, since $c$ belongs to no triangle.
+
+This proves no strong bar1 representation. In the positive-width version take interior projections, nonempty open overlaps with $I_{c}$, and choose generic $x$ in the open interval of the middle $B$ bar. Pairwise disjoint overlaps and the same strict order argument apply to their interiors. Thus the counterexample is robust to this variant as well.
+
+Combining \S \S 1–3 resolves Question 2 negatively for all $k$ simultaneously. The all-order family is indexed by arbitrary $q\ge 3$; $q=3$ is an explicit single witness.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://epubs.siam.org/doi/10.1137/050644240}.
+\bibitem{ref2} \url{https://citeseerx.ist.psu.edu/document?doi=8708e6ef832d6b0220f83dabc25f047a50d3b408&repid=rep1&type=pdf#page=11}.
+\end{thebibliography}
+\end{document}

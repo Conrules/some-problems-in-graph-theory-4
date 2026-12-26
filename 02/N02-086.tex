@@ -1,0 +1,151 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{The Coarseness of Complete Graphs}{The Coarseness of Complete Graphs}
+\paperabstract{Two finite packing certificates and a propagation argument settle the remaining orders for packing edge-disjoint nonplanar subgraphs in complete graphs.}{coarseness, complete graph}
+
+\section{The Outstanding Entries}
+
+R. K. Guy and L. W. Beineke, \emph{The coarseness of the complete graph} (1968), p. 894, give tentative values for the outstanding entries in their table. See~\cite{ref1}. Coarseness counts pairwise edge-disjoint nonplanar subgraphs. The values at orders 13, 18, 21, 24 and 27 are respectively 8, 16, 22, 29 and 37. At order \(9k+7\) for \(k\ge1\) the value is \((9k^2+13k+4)/2\). Each exceeds the suggested value by one. These were conjectural entries.
+
+\section{Bounds}
+
+Reduce each block to a subdivision of \(K_5\) or \(K_{3,3}\) by Kuratowski's theorem. If there are \(c\) blocks, \(x\) of the first kind, \(t\) subdivision vertices counted with occurrences and \(L\) unused edges, then
+
+\[ 9c+x+t+L=\binom n2. \]
+
+For \(n=3r\) each vertex has degree two modulo three. Its contributions beyond multiples of three consist of one per occurrence as a branch vertex of a clique, two per internal subdivision and the unused degree. Their sum is at least two at each vertex. Writing \(c=\binom r2+j\) gives
+
+\[ 6r\le5x+2t+2L=6r-18j+3x,\qquad x\le3r-9j. \]
+
+Thus \(j\le\lfloor r/5\rfloor\). At the other orders the simple edge bound suffices.
+
+\section{Explicit Seeds}
+
+A six-tuple denotes the two triples of a complete bipartite graph. A suffix \([s,p]\) subdivides edge number \(p\) through \(s\), with cross pairs ordered row by row starting at zero. All vertices are numbered from zero.
+
+At order 13 take the clique on 0 through 4 and the following seven blocks.
+
+(9,7,8,5,1,2)[0,0], (7,10,6,11,12,8)[1,3], (10,4,3,11,9,6)[2,0].
+
+(6,10,12,5,0,7)[3,8], (7,11,8,12,0,9)[4,0], (10,8,5,11,4,3), (6,12,5,2,9,1).
+
+At order 16 use the following thirteen blocks, subdividing edge zero through vertex 15 in each of the first three.
+
+(8,2,4,9,5,14), (10,11,0,5,8,14), (0,3,5,14,7,10), (13,12,1,2,9,15).
+
+(11,8,4,3,2,12), (7,8,11,4,6,9), (12,9,1,10,3,14), (6,13,1,5,4,0).
+
+(13,6,7,10,1,14), (3,9,12,5,0,6), (15,10,0,2,11,4), (11,8,12,7,13,1), (3,7,6,15,13,2).
+
+At order 18 give the vertices in order the six-bit masks
+
+9, 17, 33, 6, 18, 34, 12, 20, 36, 24, 40, 48, 1, 2, 1, 4, 2, 8.
+
+Each bit specifies a five-clique on the vertices carrying it. Add
+
+(1,12,14,3,8,10), (0,9,17,3,8,13), (2,10,11,3,13,16), (4,13,16,6,8,15).
+
+(1,7,14,5,13,16), (0,9,12,5,15,16), (2,10,17,4,7,15), (0,12,14,4,7,11).
+
+(1,5,11,6,15,17), (2,12,14,6,9,17).
+
+At order 25 develop the following eleven blocks under simultaneous cycling within each triple 123, 456 and so on through 22,23,24, fixing zero. Subdivide edge three of the first seed through zero before development.
+
+(21,7,24,20,8,16), (22,15,11,7,0,12), (0,11,8,6,18,2), (12,3,16,19,2,5).
+
+(17,11,20,23,9,16), (15,3,4,21,24,16), (12,9,5,21,13,6), (12,4,16,23,1,14).
+
+(10,13,6,16,7,21), (15,24,2,14,19,6), (22,7,13,2,3,24).
+
+Expanding the cross pairs and clique pairs and replacing each designated edge by its two halves gives respectively 78, 120, 150 and 300 distinct edges with no repetitions. At order 18 the unused pairs are (12,13), (14,15) and (16,17).
+
+\section{Propagation}
+
+At order \(3r\) adding three vertices and joining the new triple to each of \(r\) old triples adds \(r\) blocks. Starting at 18 this achieves the bound through order 27.
+
+For \(n\equiv1\pmod3\) glue a packing of order 19 to a packing of order \(n\) at one vertex. Use all translates of \((0,1,2,3,6,9)\) modulo 19 for the former. Its nine absolute cyclic differences are distinct. Divide both remaining sets into triples, adding a block for every pair of triples across the two sets. This increases the block count by \(19+2(n-1)=2n+17\), exactly the increase in the edge bound. Starting at 16 and 25 covers both parities of \(k\) and proves the formula.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.4153/CJM-1968-085-6}{doi:10.4153/CJM-1968-085-6}.
+\end{thebibliography}
+\end{document}

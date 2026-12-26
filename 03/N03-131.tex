@@ -1,0 +1,157 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Sharp Bounds for the Lower Chromatic Number of Interval Hypergraphs}{Sharp Bounds for the Lower Chromatic Number of Interval Hypergraphs}
+\paperabstract{We determine the maximum lower chromatic number of an interval $(T,A,B)$-hypergraph with prescribed values of $t_{\max}$, $a_{\max}$ and $\max_E\lceil |E|/b(E)\rceil$. The proof gives a recoloring that preserves the partition of each edge into color classes and shows that no gap in the chromatic spectrum occurs at or above $t_{\max}$.}{interval hypergraph, lower chromatic number, chromatic spectrum}
+
+\section{Introduction}
+
+A hypergraph $H$ is \emph{interval} if its vertices admit a linear order in which every edge is an interval. For a coloring of $V(H)$, write $d(E)$ for the number of colors on $E$ and $\mu(E)$ for the maximum number of vertices of $E$ receiving the same color. In a stably bounded hypergraph a coloring is feasible if
+\[
+ s(E)\le d(E)\le t(E)\quad\text{and}\quad a(E)\le\mu(E)\le b(E)
+\]
+for every edge $E$. The letters $S,T,A,B$ indicate the bounds prescribed, with unspecified lower and upper bounds equal to $1$ and $|E|$, respectively. We assume that $H$ has at least one edge. The least number of colors in a feasible coloring is denoted by $\chi(H)$.
+
+Bujt\'as and Tuza~\cite[Problem~5]{ref1} asked for sharp bounds on $\chi(H)$ for colorable interval $(T,A,B)$-hypergraphs and their subclasses. Put
+\[
+ t=\max_E t(E),\qquad A=\max_E a(E),\qquad r=\max_E\left\lceil\frac{|E|}{b(E)}\right\rceil .
+\]
+Since each color occurs on at most $b(E)$ vertices of $E$, every feasible coloring satisfies $r\le\max_E d(E)\le t$.
+
+\begin{theorem}\label{thm:sharp}
+For positive integers $A,t,r$ with $r\le t$, the maximum of $\chi(H)$ over all colorable interval $(T,A,B)$-hypergraphs with these parameter values is
+\[
+ \begin{cases}
+ 1,&r=1,\\
+ t,&2\le r\le t.
+ \end{cases}
+\]
+\end{theorem}
+
+\section{Preserving the color partition of each edge}
+
+\begin{lemma}\label{lem:col}
+Suppose a coloring of an interval hypergraph uses $k$ colors in all and at most $p$ colors on each edge, with equality on some edge. For every integer $\ell$ with $p\le\ell\le k$, there is a coloring using exactly $\ell$ colors that induces the same partition into color classes on every edge.
+\end{lemma}
+
+\begin{proof}
+Add a singleton edge for each isolated vertex. List the inclusion-maximal edges $E_1,\ldots,E_m$ in order of increasing left endpoint. Their right endpoints also increase, since none contains another. Thus the set $I(v)=\{i:v\in E_i\}$ is a nonempty interval for each vertex $v$.
+
+Join two vertices whenever they have the same color and lie in a common edge. Each component $C$ of the resulting graph is monochromatic. For adjacent vertices $u,v$, a maximal edge containing them gives a common index of $I(u)$ and $I(v)$. It follows by connectivity that $I(C)=\bigcup_{v\in C}I(v)$ is an interval.
+
+Let $Q$ be the intersection graph of the intervals $I(C)$. The components whose intervals contain $i$ are exactly those meeting $E_i$. Two vertices of $E_i$ with the same color are in the same component, so exactly $d(E_i)$ intervals contain $i$. Thus we can properly color $Q$ with $p$ colors by considering intervals in order of increasing left endpoint. Indeed, all previously colored neighbors of an interval contain its left endpoint, so they use at most $p-1$ colors. Since some $E_i$ has $p$ colors, all $p$ colors are used.
+
+Every proper coloring of $Q$ preserves the original partition on each $E_i$ when we assign the color of a component to its vertices. It therefore preserves the partition on every edge. Finally, $Q$ has at least $k$ vertices, as each original color occurs on some component. As long as fewer than $\ell$ colors occur, one color class of $Q$ has at least two vertices. Assigning a fresh color to one of them gives a proper coloring with one more color.
+\end{proof}
+
+\begin{corollary}
+Every colorable interval $(S,T,A,B)$-hypergraph satisfies $\chi(H)\le t$. If $k\ge t$ colors occur in a feasible coloring, then each integer between $t$ and $k$ is also attained.
+\end{corollary}
+
+\begin{proof}
+Apply Lemma~\ref{lem:col} with $p=\max_E d(E)$. All four bounds depend only on the partition of each edge, and $p\le t$.
+\end{proof}
+
+The lemma also holds when the maximal edges are the nodes of a tree in which each $I(v)$ induces a subtree. Indeed, the sets $I(C)$ are then subtrees as well. Root the tree and order these subtrees by increasing distance of their nearest node from the root. Every earlier subtree meeting a given subtree contains its nearest node, as both nearest nodes lie on the root path to a common node. Thus the same greedy argument applies.
+
+\section{Sharpness}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sharp}]
+If $r=1$, then $b(E)=|E|$ for every edge, so the one-coloring is feasible. The prescribed extrema are attained by a monochromatic edge of size $A$ and a disjoint unrestricted edge of size $t$.
+
+Suppose $2\le r\le t$. By the corollary it suffices to attain $t$. Take $t$ consecutive blocks of sizes $1,2,4,\ldots,2^{t-1}$ and require each block to be monochromatic. On the union $E_j$ of the first $j$ blocks prescribe
+\[
+ t(E_j)=j,\qquad b(E_j)=2^{j-1},\qquad a(E_j)=1\quad(1\le j\le t).
+\]
+The $j$th block alone attains the upper bound on multiplicity in $E_j$. Hence its color cannot occur earlier. Conversely, giving the blocks distinct colors satisfies every bound. As $|E_j|=2^j-1$, the maximum ratio after rounding up is $2$.
+
+For $r>2$, append a disjoint edge of size $r$ with $b=1$ and $t(E)=r$, using $r$ of the colors already present. For $A>1$, append a disjoint edge of size $A$ with $a=b=A$ and $t(E)=1$. These additions give the prescribed extrema without increasing $\chi(H)$.
+\end{proof}
+
+Taking $A=1$ proves the same formula for $(T,B)$-hypergraphs. Without an upper bound on multiplicities, one color suffices for $(T,A)$ and its subclasses. For $B$ alone, $\chi(H)=r$~\cite{ref1}. Indeed, cycling through $r$ colors in the interval order uses any color at most $\lceil |E|/r\rceil\le b(E)$ times on $E$.
+
+For $(A,B)$ there is no upper bound in terms of $A$ and $r$ alone. In the construction with $m\ge2$ blocks, replace the requirement on each block by requiring $a=2$ on every consecutive pair within it. Keep the prefix bounds on $b$ and remove all $T$ restrictions. Each block is still monochromatic, so $\chi(H)=m$ although $A=r=2$.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} C. Bujt\'as and Z. Tuza, \href{https://doi.org/10.1016/j.disc.2009.07.014}{Color-bounded hypergraphs, IV: Stable colorings of hypertrees}, \emph{Discrete Math.} \textbf{310} (2010), 1463--1474.
+\end{thebibliography}
+\end{document}

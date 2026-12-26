@@ -1,0 +1,143 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Four Complexity Thresholds for Interval Color Bounds}{Four Complexity Thresholds for Interval Color Bounds}
+\paperabstract{We establish NP-completeness in four cases of computing lower and upper chromatic parameters, even with a promise of colorability.}{interval hypergraph, coloring, NP-completeness}
+
+\section{Introduction}
+
+We give two reductions for the upper and lower chromatic number problems under the promise that a feasible coloring is supplied.
+
+Bujtás–Tuza, Color-bounded hypergraphs, VI: Structural and functional jumps in complexity, Discrete Mathematics 313 (2013), 1965–1977, DOI10.1016/j.disc.2012.09.020 (publisher~\cite{ref1}). \S 4 concluding Problem $1(ii)$ lists complexity of lower chromatic number on colorable interval $(S,\allowbreak A), (S,\allowbreak T,\allowbreak A)$; Problem 1(iii) lists upper chromatic number on colorable interval $A,(T,\allowbreak A),(S,\allowbreak T),(T,\allowbreak B),(S,\allowbreak T,\allowbreak B)$. Explicit source~\cite{ref2} lines1853–1863.
+
+Tuza, Mixed hypergraphs and beyond, Art Discrete Applied Math $1,\allowbreak P_{2}$.05 (2018/2019), Problem 1.1(2),(3),(7),(8) repeats exactly these four cells as undetermined; see~\cite{ref3} lines293–323. Original definitions: for each interval $E$ require $s(E)\le \pi (E)\le t(E)$ (number of distinct colors) and $a(E)\le \mu (E)\le b(E)$ (largest color multiplicity). Only letters in class name may carry restrictive bounds; other bounds are trivial. Input has known proper coloring when computing upper/lower chromatic number. 2010 IV Theorem 1 has NP-complete colorability of SA/TB and 2013 VI Theorem 2 lower TB NP-hard even colorable; these do NOT establish our promised-colorable lower SA or upper $T$B. Our TB reduction uses their standard 3-Partition block encoding with two new wings; SA uses graph 3-colorability and prefix-count dual anchors.
+
+\section{\texorpdfstring{Theorem 1 (Upper Chromatic Number of $T,\allowbreak B$ and $S,\allowbreak T,\allowbreak B$)}{Theorem 1 (Upper Chromatic Number of T, B and S, T, B)}}
+
+Deciding whether the upper chromatic number of a colorable interval $(T,\allowbreak B)$-hypergraph is at least a supplied $K$ is NP-complete, even when a proper coloring of the input is supplied. Therefore the same holds on $(S,\allowbreak T,\allowbreak B)$ subclass superfamily. Membership in NP uses a color partition as certificate and checks each interval's color count and multiplicity.
+
+Reduction from strongly NP-complete 3-Partition: input positive integers $w_{1},\allowbreak \cdots ,\allowbreak w_{3m}$, target $y$, total ym, $\frac{y}{4}<w_{i}<\frac{y}{2}$. Make the ordered vertex set $L,\allowbreak X,\allowbreak R$, where $X$ consists of $3m$ consecutive blocks $X_{i}$ of $w_{i}$ vertices; $L$ and $R$ each consist of $2m$ individual vertices. Each $X_{i}$ has $t=1$, forcing it monochromatic. The interval $X$ has $b=y$ (no restrictive $t$). The intervals $L\cup X$ and $X\cup R$ each have $t=3m$ (no restrictive $b$). No other constraints.
+
+This hypergraph is always colorable: give distinct colors to the $3m$ blocks, and every left/right vertex any old block color. $X$ obeys $b=y$; both enclosing intervals use$3m$ colors. In a YES 3-Partition instance, color the $X$ blocks according to the $m$ subsets of weight $y$, and give all $4m$ wing vertices private colors different from $X$ and from each other. Total colors $=5m$; both enclosing intervals have$3m$ colors.
+
+Conversely, let $x$ be the number of colors on $X$ in any proper coloring. Since $|X|= ym$ and every one of those colors has multiplicity at most $y,\allowbreak x\ge m$. The sets of colors on $L\cup X$ and $X\cup R$ intersect in at least the $x$ colors on X. Their sizes are both at most $3m$, so the total number of colors is at most $6m-x\le 5m$. Attaining$5m$ forces $x=m$, in which case each $X$ color must have exactly $y$ vertices; each $X_{i}$ is monochromatic so this is exactly a partition of the original weighted items, necessarily in triples by the promised bounds. The order is $O(ym+m)$, polynomial for strong 3-Partition, and all edges contiguous. $K=5m$, the always-feasible explicit witness can be supplied with input. This proves both cells. No assumption on the relationship of wing and $X$ colors is needed for the upper bound; the intersection inequality already handles overlap.
+
+More generally, if $x*$ is the minimum number of bins of capacity $y$ for these items, then the constructed instance has upper chromatic number exactly $6m-x*$: choose an optimal packing of $X$, each wing can use $3m-x*$ private colors (between0 and $2m$). If that number is positive, distribute all wing vertices among those private colors; if zero, use an $X$ color. The two wings can use disjoint private palettes. This gives equality and elucidates why two overlapping interval caps invert the objective.
+
+\section{\texorpdfstring{Theorem 2 (Lower Chromatic Number of $S,\allowbreak A$ and $S,\allowbreak T,\allowbreak A$)}{Theorem 2 (Lower Chromatic Number of S, A and S, T, A)}}
+
+Deciding whether the lower chromatic number of a colorable interval $(S,\allowbreak A)$-hypergraph is $\le 2$ is NP-complete, even when the input is guaranteed 3-colorable and given an explicit proper 3-coloring. Thus the lower chromatic number on these promised instances is either2 or 3, and distinguishing them is NP-hard. $(S,\allowbreak T,\allowbreak A)$ follows by taking $T$ nonrestrictive. NP membership immediate.
+
+Given any simple graph $G$ with $n\ge 1$ vertices numbered1..$n$, take $M=4n+3$. Build a linear order: $R$ block of $2M$ vertices, then two singleton vertices $U,\allowbreak V$, then $B$ block of $M$ vertices, then $n$ blocks $Y_{1},\allowbreak \cdots ,\allowbreak Y_{n}$ each of four vertices. Denote the prefix of variable vertices $Y_{1},\allowbreak \cdots ,\allowbreak Y_{i}$ by $P_{i}$. Use the following interval edges:
+
+1. $R$ and $B$ have $a=$their respective lengths, requiring monochromaticity.
+
+2. The three adjacent pairs (last$(R),\allowbreak U), (U,\allowbreak V), (V$,first$(B)$) have $s=2$.
+
+3. For every $i=1$..$n$, the interval $R,\allowbreak U,\allowbreak V,\allowbreak B,\allowbreak P_{i}$ has $a=2M+1+2i$; the interval $B,\allowbreak P_{i}$ has $a=M+2i$.
+
+4. For each graph edge ij $(i<j)$, the interval of variable vertices strictly after the first two vertices of $Y_{i}$, up through and including the first two vertices of $Y_{j}$, has length $4(j-i)$. Give it $a=2(j-i)+1$.
+
+Every edge is contiguous in the stated order; only $S$ and A restrictions used. All lower bounds fit their edge sizes.
+
+The input is always properly 3-colorable: give $R,\allowbreak B$ and every variable vertex color$0,\allowbreak U$ color$1,\allowbreak V$ color2. The adjacent pair requirements hold. The two prefix requirements hold because color0 occurs $3M+4i$ and $M+4i$ respectively; these dominate their demanded values. All graph-edge intervals monochromatic, so all a demands hold. The pair requirements exclude a one-coloring.
+
+Suppose instead it admits a $2$-coloring. Name R's color red. The three pair inequalities force $U$ blue, $V$ red, $B$ blue. In $R,\allowbreak U,\allowbreak V,\allowbreak B,\allowbreak P_{i}$ the blue count is at most $M+1+4n < 2M+1$, so the only color possibly meeting $2M+1+2i$ is red. Counting $R$ and $V$ gives at least $2i$ red vertices in $P_{i}$. In $B,\allowbreak P_{i}$, red count $\le 4n<M$, so only blue can meet $M+2i$, giving $\ge 2i$ blue vertices in $P_{i}$. Since $|P_{i}|=4i$, it contains exactly $2i$ vertices of each color. Subtracting successive prefixes yields exactly two reds (and blues) in each $Y_{i}$.
+
+Let $x_{i}\in \{0,\allowbreak 1,\allowbreak 2\}$ be the number of reds among the first two vertices in $Y_{i}$. For edge ij its interval has red count $2(j-i)+x_{j}-x_{i}$, and blue count $2(j-i)-x_{j}+x_{i}$. Thus maximum $\ge 2(j-i)+1$ if and only if $x_{i}\ne x_{j}$. The $x_{i}$ form an ordinary proper 3-coloring of $G$.
+
+Conversely given a proper 3-coloring $x_{i}\in \{0,\allowbreak 1,\allowbreak 2\}$, give $Y_{i}'s$ first two positions exactly $x_{i}$ reds and its last two exactly $2-x_{i}$ reds, filling other positions blue. Assign anchors $R,\allowbreak V$ red and $B,\allowbreak U$ blue. All four requirements hold by the same count formulas. Hence $G$ is 3-colorable if and only if the interval hypergraph is 2-colorable. The construction has $3M+2+4n=O(n)$ vertices, $O(n+|E|)$ intervals, polynomial written input. This is a many-one reduction from classical 3-COLOR.
+
+There is no conflict with the 2010 finite function $f(s,\allowbreak a)$: our lower chromatic numbers are only2 or 3 and a grows with $n$. It does not resolve the independent $f(s)$-upper-bound question.
+
+\section{Verification}
+
+The supplementary program checks the TB capacity formula for all small admissible weighted cores $m=1,\allowbreak 2$, and SA count relation on all labeled graphs $n\le 4$. The structural proof, not the finite check, supplies arbitrary-order correctness.
+
+The computation is given in the supplementary material (Listing~1).
+
+\Needspace{21\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.sciencedirect.com/science/article/pii/S0012365X12004256}.
+\bibitem{ref2} \url{https://www.researchgate.net/publication/267188982_Color-bounded_hypergraphs_VI_Structural_and_functional_jumps_in_complexity}.
+\bibitem{ref3} \url{https://www.researchgate.net/publication/334329458_Mixed_hypergraphs_and_beyond}.
+\end{thebibliography}
+\end{document}

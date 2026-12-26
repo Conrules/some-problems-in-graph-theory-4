@@ -1,0 +1,176 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{A Gap in Spanning-Tree Interpolation for Lower Irredundance}{A Gap in Spanning-Tree Interpolation for Lower Irredundance}
+\paperabstract{A unicyclic graph of order twenty-seven has three spanning trees whose lower irredundance numbers are eight, eight and ten.}{irredundance, spanning tree}
+
+\section{Introduction}
+
+We construct a connected unicyclic graph of order $27$ with three spanning trees. Their lower irredundance numbers are $8,8,10$. In particular, no spanning tree has lower irredundance number nine.
+
+J. Topp, \emph{Domination, independence and irredundance in graphs}, Dissertationes Mathematicae 342 (1995), 99 pp., \S 4.2, p.93–94, explicitly states the conjecture that lower irredundance ir is an interpolating function, with the preceding Thm 4.2.1 reducing the matter to unicyclic graphs. Official catalogue~\cite{ref1}; full author-uploaded text~\cite{ref2}.
+
+J. Topp and P. D. Vestergaard, \emph{Interpolation theorems for domination numbers of a graph}, Discrete Mathematics 191 (1998), 207–221~\cite{ref3}; \S 4 Conclusion, printed p.220, asks whether lower distance-$k$ irredundance (vertex, edge and total variants) interpolates over every (2-connected) graph.~\cite{ref4}. Their \S 2 definition is exactly private closed neighbors, minimum size of a maximal irredundant set. The 1995 ordinary form has no 2-connected restriction, explicitly reduces to unicyclic.
+
+\section{Construction and Reduction}
+
+Use vertices 0,...,26. Make triangle on roots 0,10,20. At 0 attach the rooted tree A of order 10, edge list
+
+1-0,2-1,3-1,4-0,5-4,6-5,7-6,8-5,9-8.
+
+At 10 attach a disjoint identical A, adding 10 to every endpoint. At 20 attach rooted tree $B$ of order 7, edge list
+
+21-20,22-21,23-21,24-23,25-23,26-23.
+
+Equivalently rooted-tree bracket forms $A=((()())(((())(()))))$ and $B=((()(()()())))$.
+
+Every nontriangle edge is a bridge. Thus the only spanning trees are obtained by deleting exactly one of the three triangle edges. By symmetry only two isomorphism types occur: rooted triangle-path center A, or center $B$.
+
+\section{Exact Local Tree Irredundance Criterion}
+
+Let $S\subseteq V(T)$, write $D(v)=|N[v]\cap S|$ and $P(s)=N[s]-N[S-\{s\}]$. Then irredundant if and only if $|P(s)|\ge 1$ for all $s\in S$. A vertex $p$ with $D(p)=1$ is private to exactly one selected $s$. A \textbf{critical private point} is such a $p$ with $|P(s)|=1$. For an unselected $v,\allowbreak S\cup \{v\}$ is irredundant if and only if $N[v]$ contains at least one vertex with $D=0 (a$ new private for $v$), and no old $P(s)$ is entirely contained in $N[v]$. For distinct $s,\allowbreak v$ in a tree, $N[s]\cap N[v]$ has cardinality at most two. It is $\{s,\allowbreak v\}$ when adjacent, and has at most one common neighbor otherwise. This follows from absence of triangles and 4-cycles. Consequently the condition $P(s)\subseteq N[v]$ occurs exactly when either:
+
+\entry{some critical private point lies in $N[v]$; or}
+
+\entry{$v$ itself is a private point to an adjacent $s,\allowbreak s$ itself is private, and $|P(s)|=2$ (the double condition).}
+
+This is exhaustive because any nonempty $P(s)$ has at most two elements if contained in the intersection, and in the size-two case both points are necessarily $s$ and $v$. Thus an irredundant set is maximal if and only if every unselected $v$ with a $D=0$ point in $N[v]$ has one of those two obstructions. It is essential to check $N[v]$, not only $v$ itself (the initial exploratory 8-state optimization missed this; the final computation below uses exact 11 states).
+
+\section{A dynamic program for trees}
+
+At each vertex use the following 11 types $(s,\allowbreak d,\allowbreak c,\allowbreak z,\allowbreak b)$. $s$ indicates selection; $d=\min (2,\allowbreak D),\allowbreak c=\min (3,|P(v)|)$ if selected and 0 otherwise; $z$ indicates critical private point; $b$ indicates double condition:
+
+0 (1,1,1,1,0), 1 (1,1,2,0,0), 2 (1,1,3,0,0),
+
+3 (1,2,1,0,0), 4 (1,2,2,0,0), 5 (1,2,3,0,0),
+
+6 (0,0,0,0,0), 7 (0,2,0,0,0), 8 (0,1,0,0,0),
+
+9 (0,1,0,1,0), 10 (0,1,0,0,1).
+
+An artificial no-parent type (0,3,0,0,0) contributes no data.
+
+For type $t$ at vertex $v$ aggregate child types by (number selected capped2; number with $d=1$ capped3; four flags: a selected neighbor with $c=1,$ a selected neighbor with $d=1,\allowbreak c=2,$ a critical private point, an undominated vertex). Encode in 192 slots via $q=ns+3$ np$+12$ flags. This is enough because for $d=1$ at an unselected vertex exactly one selected neighbor exists, so its $c,\allowbreak d$ are uniquely determined by the two flags. Include parent type in the same summary, then $v$ constraints:
+
+\entry{$d=\min (2,\allowbreak s+ns)$.}
+
+\entry{if selected, $c=\min (3,\allowbreak 1[d=1]+np)$.}
+
+\entry{if not selected and $d=1,\allowbreak z$ and $b$ exactly equal the first and second flags respectively.}
+
+\entry{if not selected and ($d=0$ or the fourth flag holds), require $z$ or $b$ or the third flag.}
+
+Those are precisely the local criterion above. A selected isolated-in-$S$ vertex self-private and a selected vertex with $c=1$ is critical at itself; all selected types encode this. The DP minimizes the number of selected vertices (integer cost $s$ at each vertex) by combining children with shared parent type fixed, then checking all compatibility conditions at $v$. Induction on rooted subtree proves optimality and completeness: every feasible labeling is an actual selection giving all stated quantities, and any maximal irredundant selection yields exactly these local types. Infinity represents impossible.
+
+For reproducible manual summary, the costs at the central root by type 0,...,10 after joining the two remaining triangle edges and all branches (parent absent):
+
+center A: $11,\allowbreak 11,\allowbreak 11,\allowbreak 8,\allowbreak 9,\allowbreak 11,\allowbreak \infty ,\allowbreak 10,\allowbreak 10,\allowbreak 11,\allowbreak 11$.
+
+center $B$: $11,\allowbreak 12,\allowbreak 13,\allowbreak 10,\allowbreak 13,\allowbreak \infty ,\allowbreak 11,\allowbreak 10,\allowbreak 10,\allowbreak 10,\allowbreak 11$.
+
+Thus ir(center $A)=8$, ir(center $B)=10$. The following exact implementation regenerates the table from the rooted tree itself, not from assumed profile entries.
+
+The computation is given in the supplementary material (Listing~1).
+
+\section{Direct enumeration}
+
+No tree-specific local criterion is used here. Exactly track selected-set closed-neighborhood union $U$ and multiply covered bits M. Private points for each $s$ are $N[s]$\&$(U-M)$. A candidate maximal if no outsider has $N[v]-U$ nonempty and leaves every private set nonempty. Irredundance is hereditary, so branches with a redundant chosen member can be pruned exactly. Enumerating increasing vertex sets up to known upper bound suffices to prove the lower bound independently. For target A center, a witness is $\{0,\allowbreak 5,\allowbreak 6,\allowbreak 10,\allowbreak 15,\allowbreak 16,\allowbreak 21,\allowbreak 23\}$, size 8. Center $B$ witness $\{0,\allowbreak 1,\allowbreak 5,\allowbreak 6,\allowbreak 11,\allowbreak 14,\allowbreak 16,\allowbreak 18,\allowbreak 22,\allowbreak 23\}$, size 10.
+
+The computation is given in the supplementary material (Listing~2).
+
+The supplementary material also gives the enumeration for the deletions of $(0,10)$ and $(0,20)$.
+
+(0,10) best10, nodes 2,016,822, witness mask12929123 (the labels above).
+
+(0,20) best8, nodes755,103, witness mask10585185 (the labels above).
+
+A separate parent/root implementation in $C++$ fully independently counted all minimal-size witnesses for all three trees: delete0,10: no maximal IR set at sizes $\le 9$ and 278 at size 10; delete0,20 or 10,20: none at sizes $\le 7$ and 4 at size 8.
+
+The bitset exploration through smaller random orders was not a minimum-order proof; the result uses only this explicit counterexample and exact checks.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://pldml.icm.edu.pl/pldml/element/bwmeta1.element.zamlynska-d220bf8e-049c-4cac-81bf-5d51e6340c28}.
+\bibitem{ref2} \url{https://www.researchgate.net/publication/266213067_Domination_independence_and_irredundance_in_graphs}.
+\bibitem{ref3} \href{https://doi.org/10.1016/S0012-365X(98)00108-3}{doi:10.1016/S0012-365X(98)00108-3}.
+\bibitem{ref4} \url{https://www.academia.edu/128439238/Interpolation_theorems_for_domination_numbers_of_a_graph}.
+\end{thebibliography}
+\end{document}

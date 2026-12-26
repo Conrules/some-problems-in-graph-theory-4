@@ -1,0 +1,158 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Unbounded Lower Chromatic Number under Interval Constraints}{Unbounded Lower Chromatic Number under Interval Constraints}
+\paperabstract{Even when the maximum $S$ bound is two, interval hypergraphs with $S$ and A constraints can require arbitrarily many colors.}{interval hypergraph, lower chromatic number}
+
+\section{Introduction}
+
+Csilla Bujtás and Zsolt Tuza, Color-bounded hypergraphs, IV: Stable colorings of hypertrees, Discrete Mathematics 310 (2010), 1463–1474, DOI 10.1016/j.disc.2009.07.014, \S 6 Problem $4 (p1474$;~\cite{ref1}). The problem asks whether the least number of colors of every colorable interval $(S,\allowbreak A)$-hypergraph with $s_{\max }\le s$ can be bounded by a function of $s$ independent of $a_{\max }$. Here $s(E)$ requires at least $s(E)$ distinct colors in $E$; $a(E)$ requires some monochromatic subset of $E$ of size at least $a(E)$. Each hyperedge is an ordinary interval of vertices in a common linear order. Theorem 2 gives dependence on $a_{\max }$, specifically $2^{a(a-1)/2}+s-1$, and Proposition 7 gives lower bound $2s-1$ for $a\ge s+3$. New result: no bound depending on $s$ alone exists, already at $s=2$. At $s\le 1$ the trivial all-monochromatic coloring is feasible. The later Bujtás–Tuza–Voloshin Color-bounded hypergraphs $V$ Problem 2 concerns $(S,\allowbreak T)$, not $(S,\allowbreak A)$; this proof does not resolve that different problem.
+
+For related questions on the spectrum and complexity of mixed hypergraphs, see~\cite{ref2}.
+
+\section{Weighted Block Notation}
+
+Replace a positive integer weight $w_{i}$ by exactly $w_{i}$ consecutive vertices, called primitive block $i$. Add $a=|$block| on each block of $size\ge 2$, so all its vertices must have a common color; a singleton is automatic. Add $s=2$ on every union of two consecutive primitive blocks. Thus adjacent blocks have different colors. All remaining constraints are A bounds on intervals formed by unions of entire consecutive primitive blocks. Merge repeated underlying intervals by taking maxima of their requested $s$ and a values; all unspecified bounds are nonrestrictive. This is an ordinary finite interval hypergraph (not a weighted variant). We use weights as compact notation only.
+
+Define the invariant: for every restrictive A interval spanning $\ell$ primitive blocks, its bound $a\ge \ell$. An A bound $a=1$ is nonrestrictive and excluded. The base consists of one 2-vertex block forced monochromatic. It has a unique proper partition using exactly 1 color and satisfies the invariant. We never add any nontrivial $S$ constraint except the consecutive-block inequalities.
+
+\section{The Lift}
+
+Suppose a weighted block instance in this invariant class has $N$ primitive blocks of weights $w_{1},\allowbreak \cdots ,\allowbreak w_{N}$ summing to $n$. Introduce one leading anchor block $A_{0}$ of weight $H=3n+2N+1$. Replace block $i$ by three consecutive blocks $(L_{i},\allowbreak A_{i},\allowbreak R_{i})$ of weights $(1,\allowbreak 2,\allowbreak 3w_{i}-1)$. All these weights are positive. The order is
+
+$A_{0},\allowbreak L_{1},\allowbreak A_{1},\allowbreak R_{1},\allowbreak L_{2},\allowbreak A_{2},\allowbreak R_{2},\allowbreak \cdots ,\allowbreak L_{N},\allowbreak A_{N},\allowbreak R_{N}$.
+
+Impose the usual primitive monochromatic and consecutive different-color requirements. Add:
+
+1. A-bound $3w_{i}$ on each macro interval $[L_{i},\allowbreak R_{i}]$.
+
+2. A-bound $H+2i$ on each initial interval $[A_{0},\allowbreak A_{i}]$ (ending at $A_{i}$).
+
+3. For every old restrictive A-bound a on an interval of blocks $i$..$j$, the bound $3a$ on the new interval $[L_{i},\allowbreak R_{j}]$. Old nontrivial $S$ constraints were only on consecutive blocks; these will be recovered from $R_{i},\allowbreak L_{i+1}$ adjacency.
+
+The maximum possible total number of vertices outside $A_{0}$ is $3n+2N=H-1$. Consequently any prefix satisfying bound $\ge H$ contains a monochromatic set of that size only in the color of $A_{0}$; call it $z$.
+
+For macro $i,$ A-bound $3w_{i}$ forces color$(L_{i})=$color$(R_{i})$. Indeed both are adjacent to $A_{i}$ in the block adjacency path, and the body weights $1,\allowbreak 2,\allowbreak 3w_{i}-1$ are each strictly less than $3w_{i}$ (even $w_{i}=1$). If $L_{i},\allowbreak R_{i}$ had different colors all three blocks would have distinct colors; no class attains the required bound. Denote their common color $x_{i}$, distinct from color$(A_{i})$.
+
+Induct on $i$. Suppose $A_{1},\allowbreak \cdots ,\allowbreak A_{i-1}$ all have color $z$ and $x_{1},\allowbreak \cdots ,\allowbreak x_{i-1}$ all differ from $z$. The old prefix ends immediately before $L_{i}$, and its $z$ count is $H+2(i-1)$. To satisfy the newly required $H+2i$ on prefix $[A_{0},\allowbreak A_{i}]$, among the new blocks $L_{i}$ (size 1) and $A_{i}$ (size 2) at least two further vertices must have color $z$. If $A_{i}$ did not have color $z$, the new $L_{i}$ could contribute at most one, contradiction. Hence $A_{i}$ has color $z$, and the macro's common $x_{i}\ne z$. This works for $i=1$ with no earlier macro.
+
+Now restrict any feasible new partition to $x_{i}$ colors. Adjacent $x_{i},\allowbreak x_{i+1}$ differ because $R_{i},\allowbreak L_{i+1}$ were consecutive. Each lifted old A interval spans $\ell$ full macros, contains at most $2\ell$ vertices of color $z$, and every color of an old block has multiplicity exactly three times its old weighted multiplicity therein. By the invariant $a\ge \ell$, we have $2\ell  <3a$. Thus any color satisfying $3a$ is an old $x$-color, and division by 3 proves the old A bound. Old singleton and trivial constraints are immediate. Hence the $x_{i}$ define a feasible old coloring.
+
+Conversely every feasible old coloring lifts by assigning $L_{i},\allowbreak R_{i}$ its old color and all $A_{i}$ including $A_{0}$ a single fresh color. The new adjacent requirements hold (in particular the old adjacent unequal colors ensure $R_{i},\allowbreak L_{i+1}$ inequality); every macro reaches $3w_{i}$; every prefix reaches $H+2i$; every lifted A-bound is achieved by the old witness color. Crucially this gives a bijection of UNLABELED feasible color partitions between old and new, adding EXACTLY one new class. There are no hidden extra colorings inside a primitive block. Therefore lower and upper chromatic numbers both increase by exactly one, and every chromatic frequency shifts one place. This holds even if the old instance is uncolorable.
+
+Invariant check. Every nontrivial monochromatic primitive-block bound $a=w\ge 1$ spans only one block. Each new macro bound $3w_{i}$ spans three blocks, so it is $\ge 3$. Each prefix bound $H+2i$ spans $3i$ blocks (one initial block, $i-1$ full macros, and $L_{i},\allowbreak A_{i}$); it is $\ge 3i$ because $H\ge N\ge i$. Each lifted old A bound spans $3\ell$ primitive blocks and requires $3a\ge 3\ell$. Thus the construction may be iterated indefinitely. If constraints share an interval, maxima only strengthen the inequality and the displayed lift satisfies all of them.
+
+The base has a unique partition, hence kth recursively generated instance has a unique proper partition using exactly $k$ colors, for every positive integer $k$. For $k\ge 2$ its $s_{\max }$ is exactly 2. Thus no finite bound $f(2)$ exists. This completely answers original Problem 4, not merely improving the old bound.
+
+\section{Quantitative Growth}
+
+$N_{1}=1,\allowbreak n_{1}=2$; $N_{k+1}=3N_{k}+1,\allowbreak n_{k+1}=2(3n_{k}+2N_{k})+1=6n_{k}+4N_{k}+1$. Direct solution:
+
+$N_{k}=(3^{k}-1)/2$,
+
+$5n_{k}=19\cdot 6^{k-1}-10\cdot 3^{k-1}+1$.
+
+Further $a_{\max },\allowbreak k+1=H+2N_{k}=3n_{k}+4N_{k}+1$, because the last prefix is strictly larger than all other A-bounds (lifted old bounds $\le 3n_{k}$). Thus for $k\ge 2$,
+
+$5 a_{\max },\allowbreak k=57\cdot 6^{k-2}-2$.
+
+Consequently any universal finite $f(2,\allowbreak a)$ must satisfy $f(2,\allowbreak a)\ge  \operatorname{floor}(2+\log _{6}((5a+2)/57))$ for integer $a\ge 11$, in particular $\log _{6} a-O(1)$. The exponent is not claimed optimal.
+
+\section{\texorpdfstring{Independent smaller $\chi =4$ certificate (25 vertices)}{Independent smaller chi =4 certificate (25 vertices)}}
+
+The proof above constructs $k=4$ with 767 vertices, but a compact unrelated weighted witness has nine consecutive monochromatic blocks with weights [6,5,1,2,2,1,2,2,4] (indices 0..8), consecutive different colors, and only five further A-constraints:
+
+(0,3,8), (2,4,3), (0,6,10), (5,7,3), (1,8,9), where the first two entries are inclusive block indices and the third required maximum multiplicity.
+
+[0,3] weights 6,5,1,2 and only nonadjacent equalities permitted forces $c_{0}=c_{3}$ to hit 8 (the only possible class reaching8). [2,4] weights 1,2,2 bound3 forces $c_{2}=c_{4}$. For [0,6] bound10, the class of $c_{0}=c_{3}$ already has 8; blocks2,4 forbidden to it by adjacency to 3, block1 forbidden to it by adjacency to 0, and block5 has only weight1. Other classes have weight at most 9: a class not containing $c0$ but containing block1 cannot contain2/4 and can collect at most blocks5,6 weight $\le 2$ since consecutive; a class without either $c0$ or $c1$ has total $\le 6$. Therefore $c_{6}=c_{0}$ forced. [5,7] forces $c_{5}=c_{7}$. This yields four prospective classes $A=c0=c3=c6$ (weight in $[1,\allowbreak 8]4),\allowbreak B=c1$ (weight$5),\allowbreak C=c2=c4$ (weight$3),\allowbreak D=c5=c7$ (weight3), plus $E=c8$ (weight4). Adjacencies give A distinct $B,\allowbreak C,\allowbreak D$; $C$ distinct $B,\allowbreak D$; $E$ distinct D. Only $B/D$ and $E/(A,\allowbreak B,\allowbreak C)$ remain possibly equal. To reach [1,8] bound9, necessarily $E=B$: if $E\ne B$, then $B$ can join $D$ to reach8 at most, $E$ can join A to reach8 or $C$ to reach7, and no other larger class possible. Consequently $B\ne D$ as $E\ne D$, all four $A,\allowbreak B,\allowbreak C,\allowbreak D$ distinct. Conversely canonical block colors [0,1,2,0,2,3,0,3,1] meet every bound. Thus unique $\chi 4$ on25 vertices. No minimum order claim.
+
+\section{Verification}
+
+The supplementary program enumerates the color partitions of the original blocks through $k=6$ by restricted growth strings. It also tests the correspondence between the original and enlarged instances.
+
+The computation is given in the supplementary material (Listing~1).
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.sciencedirect.com/science/article/abs/pii/S0012365X09003811}.
+\bibitem{ref2} \url{https://www.researchgate.net/publication/334329458_Mixed_hypergraphs_and_beyond}.
+\end{thebibliography}
+\end{document}

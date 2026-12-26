@@ -1,0 +1,123 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Determinants of Cycle Bases}{Determinants of Cycle Bases}
+\paperabstract{We obtain matching leading logarithmic estimates for the largest determinant at a prescribed cycle rank and for complete graphs, including bases of odd determinant.}{cycle basis, determinant}
+
+\section{Extremal Determinants}
+
+For a connected simple graph of cycle rank $r$, take $r$ rationally independent oriented simple cycles. Write $D$ for the absolute determinant on the non-tree edges of a spanning tree. Changes of tree are unimodular. Let \(D_r\) be the maximum over all graphs of rank $r$. In response to T. Kavitha et al., {Cycle bases in graphs, Open Problem 2}~\cite{ref1}, we prove
+
+\[  \sqrt{r!}/2^{r-1}\le D_r\le r^{r/2}\qquad(r\ge2).  \]
+
+The logarithm has leading term \(\frac12 r\log r\), even with the lower construction restricted to planar two-connected graphs of maximum degree four, and even if $D$ must be odd.
+
+\section{Encoding Binary Matrices}
+
+Put \(k=r-1\). Join successive vertices \(v_0,\ldots,v_k\) by two internally disjoint two-edge paths with private internal vertices and close with the edge \(v_kv_0\). The graph is planar and two-connected with \(3k+1\) vertices and \(4k+1\) edges. Orient both paths forwards in every section. Take the first paths and one edge of each second path as the tree. The cycles traversing the chain and returning by the closing edge have coordinates \((b,1)\) for every binary word $b$. Use the columns of any binary square matrix of order $k$ and append the zero word. The determinant is that of the binary matrix.
+
+The squared determinant of a uniform independent random sign matrix of order $r$ has expectation \(r!\) by the permutation expansion. Normalize its first row and column to ones by sign changes and subtract the first row from the rest. This gives a binary determinant of magnitude at least \(\sqrt{r!}/2^k\). For powers of two the Sylvester matrices yield \(r^{r/2}/2^k\). Hadamard's inequality on the non-tree coordinates gives the general upper bound.
+
+\section{Odd Determinants}
+
+After $i$ binary rows independent modulo two, take a nonzero binary linear functional vanishing on them. Choose a uniform binary row $x$ on which the functional is one. Let $U$ be the real orthogonal complement of the preceding rows, of dimension \(d=k-i\). We claim that the expected squared projection onto $U$ is at least \(d/4\).
+
+For support at least three the bits are pairwise independent. For singleton support the corresponding unit vector belongs to $U$ and its coordinate is forced to one. For support \(\{a,b\}\) put \(u_\pm=(e_a\pm e_b)/\sqrt2\). The covariance is \((I+u_-u_-^T-u_+u_+^T)/4\). Since \(u_-\in U\), its projected trace is at least \(d/4\). The squared mean adds a nonnegative term. Choose a row attaining the bound and iterate. Gram–Schmidt gives an odd determinant of magnitude at least \(\sqrt{k!}/2^k\), as required by Stirling's formula.
+
+\section{Tree-Count Refinement}
+
+Let $F$ be the fundamental cycle matrix and write the cycle columns as \(FA\). Each maximal row minor of $F$ has magnitude one if its complement is a tree and vanishes otherwise, since a non-tree complement contains a cycle. Thus Cauchy–Binet gives \(\det(A^TF^TFA)=D^2\tau(G)\), with \(\tau\) the spanning tree count. On $n$ vertices each column has squared norm at most $n$, so \(D^2\le n^r/\tau(G)\).
+
+For the complete graph take a uniform oriented Hamilton cycle $X$ and an oriented incidence matrix B. Reversal gives mean zero. An edge occurs with probability \(2/(n-1)\), disjoint edges have zero covariance by swapping the ends of one, and two edges oriented out of the same vertex have covariance \(-1/\binom{n-1}{2}\). Therefore
+
+\[  \mathbb E XX^T=\frac{2(nI-B^TB)}{(n-1)(n-2)}=\frac nr P,  \]
+
+where $P$ projects onto the cycle space, since \(BB^T=nI-J\). In orthonormal cycle coordinates $r$ independent samples have expected squared determinant \(r!(n/r)^r\), again by expansion and column independence. Some selection attains this bound. Using Cayley's tree count gives
+
+\[  \frac{r!(n/r)^r}{n^{n-2}}\le\max D^2\le\frac{n^r}{n^{n-2}}.  \]
+
+This determines the leading logarithmic order while leaving the exact maximum open.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://people.mpi-inf.mpg.de/~mehlhorn/ftp/SurveyCycleBases.pdf#page=12}.
+\end{thebibliography}
+\end{document}

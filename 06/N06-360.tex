@@ -1,0 +1,164 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Settled Combs and Anti-Combs in Inclusion Graphs}{Settled Combs and Anti-Combs in Inclusion Graphs}
+\paperabstract{Let $G(n,k,\ell)$ be the split graph on the $k$-subsets and the $\ell$-subsets of an $n$-set, where the $\ell$-subsets form a clique and cross adjacencies are given by inclusion. We prove that $G(n,k,\ell)$ contains an unsettled anti-comb if and only if $k+\ell\le n\le (k+1)\ell/k$. We also construct an unsettled comb in $G(10,3,8)$ and, for each fixed $k\ge3$, infinitely many counterexamples to the proposed sufficient condition for all combs and anti-combs to be settled.}{split graph, comb, anti-comb, transversal}
+
+\section{Introduction}
+
+Let $1\le k<\ell\le n-2$ and let $U$ be a set of order $n$. Andrade, Boros and Gurvich~\cite{ref1,ref3} considered the split graph $G(n,k,\ell)$ with clique $\binom{U}{\ell}$ and stable set $\binom{U}{k}$, in which a $k$-set $B$ and an $\ell$-set $A$ are adjacent if and only if $B\subseteq A$.
+
+A \emph{comb} of order $m\ge2$ consists of a clique $\{A_1,\ldots,A_m\}$ and a stable set $\{B_1,\ldots,B_m\}$ such that $A_iB_j$ is an edge if and only if $i=j$. For an \emph{anti-comb}, the corresponding condition is $i\ne j$. A comb or anti-comb is \emph{settled} if some vertex outside it is adjacent to all $A_i$ and to none of the $B_i$. Let $\mathcal G$ be the class of graphs in which every induced comb and anti-comb is settled.
+
+Andrade, Boros and Gurvich~\cite[Theorem~3 and Remark~3]{ref3} proved that every anti-comb in $G(n,k,\ell)$ is settled if $n>(k+1)\ell/k$, whereas an unsettled anti-comb exists if $k+\ell\le n\le(k+1)\ell/k$. They asked whether the lower bound $n\ge k+\ell$ is necessary. We answer this question in the affirmative.
+
+\begin{theorem}\label{thm:anti}
+The graph $G(n,k,\ell)$ contains an unsettled anti-comb if and only if $k+\ell\le n\le(k+1)\ell/k$.
+\end{theorem}
+
+The same authors~\cite[Remark~3]{ref3} asked about $G(10,3,8)$ and suggested that the inequalities $(k+1)\ell/k\le n\le k\ell/(k-1)$, up to additive terms of order $k$, might suffice for membership in $\mathcal G$. The following result disproves this assertion even when $k$ is fixed and the differences in both inequalities tend to infinity.
+
+\begin{theorem}
+The graph $G(10,3,8)$ contains an unsettled comb of order four. Moreover, for each $k\ge3$ and infinitely many positive integers $q$, the graph $G((2k+1)q,k,(2k-1)q)$ contains an unsettled comb.
+\end{theorem}
+
+\section{A Transversal Condition}
+
+The clique and the stable set of a comb or an anti-comb give its unique split partition. Indeed, at most one vertex of each part can move to the other part. Each vertex has both a neighbor and a nonneighbor in the other part, so a single move is impossible. If $A_i$ and $B_j$ exchange parts, then $B_j$ must be the only neighbor of $A_i$ in the original stable set, while $A_i$ must be the only nonneighbor of $B_j$ in the original clique, a contradiction. Thus in $G(n,k,\ell)$ the vertices $A_i$ and $B_i$ are $\ell$-sets and $k$-sets, respectively.
+
+For a family $\mathcal B$ of sets, denote by $\tau(\mathcal B)$ the minimum size of a set meeting every member of $\mathcal B$.
+
+\begin{lemma}\label{lem:settle}
+Let $X=\bigcap_{i=1}^m A_i$, $\mathcal B=\{B_1,\ldots,B_m\}$ and $d=n-\ell$. A comb or an anti-comb in $G(n,k,\ell)$ is unsettled if and only if $|X|<k$ and $\tau(\mathcal B)>d$.
+\end{lemma}
+
+\begin{proof}
+A vertex on the stable side settles the comb or anti-comb precisely when it is a $k$-subset of $X$. Such a set differs from every $B_i$, since each $B_i$ misses some clique adjacency. A vertex on the clique side settles it precisely when its complement is a $d$-set meeting every $B_i$. Such a vertex differs from every $A_i$, since each $A_i$ contains some $B_j$. Any transversal of size at most $d$ can be extended to one of size $d$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:anti}]
+By the results of Andrade, Boros and Gurvich~\cite{ref3}, it suffices to prove that every anti-comb is settled when $d<k$. Suppose $|X|<k$. Since $B_i\subseteq A_j$ whenever $i\ne j$, we have $B_i\subseteq X\cup(U\setminus A_i)$ and hence $|B_i\cap X|\ge k-d$ for each $i$.
+
+Delete any $k-d-1$ elements of $X$. The remaining set meets every $B_i$ and has size $|X|-k+d+1\le d$. The conclusion follows from Lemma~\ref{lem:settle}.
+\end{proof}
+
+In particular, all anti-combs in $G(8,3,6)$ and $G(10,3,8)$ are settled.
+
+\section{Unsettled Combs}
+
+Put $D_i=U\setminus A_i$. To construct a comb, it suffices to find $d$-sets $D_i$ and $k$-sets $B_i$ such that $D_i\cap B_j=\varnothing$ if and only if $i=j$. These incidences also imply that the $D_i$ are distinct and the $B_i$ are distinct.
+
+For $G(10,3,8)$, take $U=\{0,\ldots,9\}$ and $D_i=\{2i,2i+1\}$ for $0\le i\le3$. Let
+\[
+ B_0=\{3,5,7\},\quad B_1=\{1,4,6\},\quad B_2=\{0,2,6\},\quad B_3=\{0,2,4\}.
+\]
+These sets have the required incidences. Since $B_0$ is disjoint from $B_1\cup B_2\cup B_3$ and $B_1\cap B_2\cap B_3=\varnothing$, a transversal has size at least three. Also $|U\setminus\bigcup_i D_i|=2$. By Lemma~\ref{lem:settle}, the comb is unsettled.
+
+We next give the infinite family. Fix $k\ge3$ and let $r\ge4$. Start with $r$ points $a_1,\ldots,a_r$. For each pair $i<j$ introduce $k-2$ new points $p_{ij,1},\ldots,p_{ij,k-2}$ belonging only to this pair. Let $\mathcal H$ consist of the sets
+\[
+ B_{ij}=\{a_i,a_j,p_{ij,1},\ldots,p_{ij,k-2}\}\qquad(1\le i<j\le r).
+\]
+We have $\tau(\mathcal H)=r-1$. Indeed, if a transversal omits $h$ of the points $a_i$, then it contains a private point for each pair of omitted points and hence has size at least $r-h+\binom h2\ge r-1$. Conversely, all but one of the points $a_i$ form a transversal.
+
+Take $k-1$ disjoint copies of $\mathcal H$ indexed by $\mathbb Z_{k-1}$. Denote their union by $\mathcal B_0$ and use superscripts to distinguish the copies. Put
+\[
+ n_0=(k-1)\left(r+(k-2)\binom r2\right),\qquad d_0=(k-1)(r-1)-1.
+\]
+Thus $\mathcal B_0$ has $n_0$ points and $\tau(\mathcal B_0)=d_0+1$. For each $B_{ij}^a$, form $D_{ij}^a$ by taking all $a_h$ with $h\notin\{i,j\}$ in every copy and, for each $b\ne a$, adding the point $p^b_{ij,t}$ with $t\equiv a-b\pmod{k-1}$ and $1\le t\le k-2$. This gives $(k-1)(r-2)+k-2=d_0$ points. The resulting set misses $B^a_{ij}$ and meets all other members of $\mathcal B_0$. Moreover, every point belongs to some $D^a_{ij}$. For the private points this follows since $a-b$ runs through all nonzero residues as $a$ varies over the indices other than $b$.
+
+Set $q=n_0-kd_0$ and $s=2q-d_0$. For fixed $k$, the integer $q$ grows quadratically in $r$ and $d_0$ grows linearly, so we may take $r$ large enough that $s\ge0$. Add $s$ disjoint $k$-sets on new points to $\mathcal B_0$, obtaining $\mathcal B$. Extend each old $D$ by one point of each new $k$-set, choosing these points so that $k$ distinct old sets $D$ together cover all new points. For each new member $B$, take as its corresponding $D$ a minimum transversal of $\mathcal B_0$ together with one point from each new member other than $B$.
+
+All sets $D$ now have size $d=d_0+s=2q$, and each misses precisely the member of $\mathcal B$ corresponding to it. Their union contains all $n=n_0+ks=(2k+1)q$ points. Since $\tau(\mathcal B)=d_0+1+s=d+1$, Lemma~\ref{lem:settle} gives an unsettled comb for $\ell=n-d=(2k-1)q$.
+
+Finally,
+\[
+ n-\frac{k+1}{k}\ell=\frac qk,\qquad \frac{k}{k-1}\ell-n=\frac{q}{k-1}.
+\]
+Both differences tend to infinity with $r$, while every anti-comb is settled by Theorem~\ref{thm:anti}.
+
+\Needspace{21\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} D. V. Andrade, E. Boros and V. Gurvich, On graphs whose maximal cliques and stable sets intersect, RRR 17-2006, Remark~3. \url{https://archive.dimacs.rutgers.edu/TechnicalReports/TechReports/2006/2006-16.pdf}.
+\bibitem{ref2} D. V. Andrade, E. Boros and V. Gurvich, On graphs whose maximal cliques and stable sets intersect. \url{https://paperzz.com/doc/7305886/on-graphs-whose-maximal-cliques-and-stable-sets-intersect}.
+\bibitem{ref3} \href{https://doi.org/10.1007/978-3-319-94830-0_2}{doi:10.1007/978-3-319-94830-0\_2}.
+\bibitem{ref4} \url{https://publications.hse.ru/pubs/share/direct/359307079.pdf#page=30}.
+\end{thebibliography}
+\end{document}

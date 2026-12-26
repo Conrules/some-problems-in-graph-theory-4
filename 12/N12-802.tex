@@ -1,0 +1,124 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{The Girth-Four Boundary of a Caterpillar Thickness Conjecture}{The Girth-Four Boundary of a Caterpillar Thickness Conjecture}
+\paperabstract{Complete balanced bipartite graphs disprove the stated bound at girth four. We determine the minimum number of connected caterpillars in an edge partition of any complete bipartite graph.}{caterpillar thickness, girth}
+
+\section{The Girth Condition}
+
+Qi Liu and Douglas B. West, {Tree-thickness and caterpillar-thickness under girth constraints}~\cite{ref1}, Electronic Journal of Combinatorics \textbf{15} (2008), R93, pose a caterpillar bound in the abstract and introduction. On its literal reading a two-connected graph of girth $g$ and order \(n\ge\max(6,g^2/2)\) should admit an edge decomposition into at most \(\lfloor n/g\rfloor\) caterpillars.
+
+Take \(K_{m,m}\) with \(m\ge4\). It is two-connected of girth four, with \(2m\ge8\) vertices. Every tree has at most \(2m-1\) edges. Thus even a tree decomposition in the sense of an edge partition needs at least
+
+\[  \left\lceil\frac{m^2}{2m-1}\right\rceil=\lfloor m/2\rfloor+1>\lfloor n/4\rfloor  \]
+
+parts. This refutes the unrestricted conjectural wording at girth four. The authors’ Theorem 7 for outerplanar graphs is unaffected. The argument gives no obstruction for girth at least five.
+
+\section{Connected Caterpillars in a Complete Bipartite Graph}
+
+For \(1\le a\le b\) both the tree and caterpillar minima are \(p=\lceil ab/(a+b-1)\rceil\). Edge counting gives the lower bound. For the upper bound we use the main construction from A. Gyárfás and D. B. West, {Multitrack interval graphs}~\cite{ref2}, Theorem 1, which concerns caterpillar forests. We supply the boundary cases with connected parts.
+
+For \(b\ge2p\) label the sides by \(a_0,\ldots,a_{a-1}\) and residues modulo $b$. Set \(x_i=\lfloor ib/p\rfloor\), extending periodically by \(x_{i+p}=x_i+b\). For each of $p$ starts take the path
+
+\[  a_0,x_i,a_1,x_i+1,\ldots,x_i+a-2,a_{a-1}.  \]
+
+The gaps are at least two, so no edge repeats. Put \(d=a-p\), so \(db\le p(a-1)\). For a residue $c$ take the last start \(x_j\le c\). If \(d>0\), then \(c-x_{j-d+1}\le\lceil db/p\rceil-1\le a-2\). Thus $c$ occurs on at least $d$ paths. If it occurs on $s$, assign its remaining \(a-2s\le p-s\) edges to different paths missing $c$. All attach as leaves to the indicated spines.
+
+\section{Short Sides}
+
+The case \(a=1\) is a star. If \(b<2p\), even $b$ with \(b\ge a+1\) is excluded by \(2ab\le b(a+b-1)\). Odd $b$ with \(b\ge a+3\) is excluded by \(2ab\le(b-1)(a+b-1)\). The following cases remain.
+
+\entry{For \(a=b=2k\), pair cyclic matchings of offsets \(2j,2j+1\) for \(0\le j<k\). Each pair forms a Hamilton cycle. Cut its edge from the fixed left vertex $v$ to the right vertex \(b_j\) of label \(2j\). The paths and the star of cut edges give \(k+1\) parts.}
+
+\entry{Add a right vertex $y$ to get \(2k,2k+1\). Attach one edge from $y$ to each path at distinct old left vertices other than $v$. The remaining edges with the cut star make a double star on the spine vy.}
+
+\entry{For \(2k+1,2k+1\) also add a left vertex $x$. Attach \(xb_j\) to path $j$. The residual tree now has spine \(x,y,v\), with the unused right vertices joined to $x$ and the cut edges incident with $v$.}
+
+\entry{For \(2k+1,2k+3\) add right vertices $u,\allowbreak w$ to the preceding construction. Attach both to $x$ on the residual tree. Index old left vertices by 0 through \(2k-1\), with $v$ at zero. Reserve the edges from $u$ to indices 1 through $k$ and from $w$ to $k$ through \(2k-1\). Each new vertex has $k$ other edges to old left vertices, which attach one per old path. The reserved edges form one caterpillar through their unique common neighbor of index $k$.}
+
+The last case uses \(k+2\) parts and the others use \(k+1\), as the ceiling requires.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.37236/817}{doi:10.37236/817}.
+\bibitem{ref2} \url{https://www.renyi.hu/~gyarfas/Cikkek/73_GyarfasWest_MultirackIntervalGraphs.pdf}.
+\end{thebibliography}
+\end{document}

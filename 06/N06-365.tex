@@ -1,0 +1,126 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Many Cycles in Highly Connected Graphs of Bounded Degree}{Many Cycles in Highly Connected Graphs of Bounded Degree}
+\paperabstract{For fixed maximum degree, every 3-connected graph has at least a stretched exponential number of cycles. This disproves the proposed polynomial minimum.}{vertex connectivity, cycle}
+
+\section{Introduction}
+
+M. Knor, \emph{On the number of cycles in $k$-connected graphs}~\cite{ref1}, p. 321 (1994), conjectured that for fixed \(2<k<\delta<\Delta\) the minimum number of simple cycles among \(k\)-connected graphs of order \(n\) with degrees between those bounds has order \(n^k\). In fact every 3-connected graph of maximum degree at most \(D\) has at least
+
+\[ 2^{c_D n^{\varepsilon_D}},\qquad \varepsilon_D=\tfrac14\log_{6D^2}2, \]
+
+cycles for sufficiently large \(n\). We use the long-cycle and ladder approach of {Aldred and Thomassen}~\cite{ref2} with bounded degree in place of cubic regularity.
+
+\section{Packing Paths Off a Cycle}
+
+Suppose a cycle \(C\) has length \(\ell\ge200(D+1)m^4\) for an integer \(m\ge2\). Delete its edges and put \(A=V(C)\). Every component meeting \(A\) contains at least two of its vertices. Otherwise the unique vertex there would have a neighbor off the cycle by minimum degree and would separate that component from the rest of \(C\).
+
+By {Gallai’s path theorem}~\cite{ref3}, if the maximum packing of vertex-disjoint paths between distinct members of \(A\) internally avoiding \(A\) has size \(\nu\), some set \(X\) of at most \(2\nu\) vertices meets every such path. Each component left after removing \(X\) meets \(A\) in at most one point and, if it does, must have an edge to \(X\). Thus \(\ell\le(D+1)|X|\) and \(\nu\ge100m^4\). Call the packed paths chords.
+
+Partition the endpoints around \(C\) as evenly as possible into \(m\) consecutive blocks. If each block contains an entire chord pair, independently substitute that chord for the corresponding arc or leave the arc unchanged. This gives \(2^m\) distinct cycles. Otherwise the at least \(200m^3\) endpoints in some block all have partners on the complementary arc. List their partners in the order induced by the block and rank them along the complementary arc, continuing in the same cyclic direction. Since \((m+2)16m^2<200m^3\), the monotone subsequence theorem gives either \(m+3\) increasing partners or \(16m^2+1\) decreasing partners.
+
+In the increasing case write \(a_i,b_i\) for corresponding endpoints along the two arcs, \(1\le i\le t\), both in increasing order. From \(a_1\) advance along the two arcs, switching on any odd subset of the internal chords. This reaches \(b_t\). Closing by the remaining end arc gives \(2^{t-3}\ge2^m\) distinct simple cycles.
+
+\section{The Nested Case}
+
+In the decreasing case index the rails in opposite cyclic directions. The end arcs now join \(a_1,b_1\) and \(a_t,b_t\), and chord \(P_i\) joins \(a_i,b_i\). Let \(H\) be this subdivided ladder including both end arcs. Give each rung coordinate \(i\), intervening rail interiors coordinate \(i+1/2\), and end arcs the corresponding extreme coordinate. A bridge is an extra edge with both ends in \(H\), or an exterior component with its incident edges to \(H\). Any two distinct attachments of a bridge admit a connecting path internally disjoint from \(H\).
+
+Put \(R=m+4\). If a bridge has attachments at distance at least \(R\) in coordinate, at least \(m+2\) full rungs lie strictly between. From each attachment enter a fixed rail, using a partial rung or end arc when necessary. Connect through the intervening rungs in increasing order, switching on any subset of the required parity. Closing with the bridge path gives at least \(2^{m+1}\) cycles. Hence suppose every bridge has span less than \(R\).
+
+Choose centers \(i=R+1+(2R+2)j\) for \(0\le j<m\). Their closed windows of radius \(R\) are disjoint, the last ending at \(2m^2+10m-1<t\). Deleting the two ends of the central rung separates \(H\) into its left and right pieces and possibly the rung interior. The ambient graph remains connected. Consequently a bridge joins the left piece to the right piece or to the rung interior. Indeed a path leaving the left piece must first reach one of these two pieces through a bridge. The chosen bridge has all attachments strictly inside this window by the span bound. Its connecting path \(Q\) has private interior, since bridges obtained for different windows are distinct.
+
+We now have two disjoint routes across the window besides the default choice of the two rails. If both attachments lie on one rail, replace the intervening segment by \(Q\) and leave the other rail unchanged. If either attachment is internal to a rung, extend it along that rung to the rail of the other endpoint. For two internal attachments choose the same rail for both extensions. Their coordinates differ, so these extensions are disjoint and avoid the opposite rail. This again gives a bypass. Finally if the attachments lie on opposite rails, the first lies strictly left of the center and the second strictly right. Follow the first rail to \(Q\), then continue on the opposite rail. Use the central rung to switch the second route in the reverse direction. The two routes are disjoint by the strict inequalities.
+
+Choosing either the default pair or the alternative pair independently in each window leaves two disjoint paths from the left end to the right end. Joining their endpoints by the two end arcs always makes a single cycle. Each choice is detected by a private non-ladder edge, proving the lower bound \(2^m\).
+
+\section{From Circumference to Order}
+
+Jackson and Wormald’s 1993 circumference bound, also recorded in {Chen, Gao, Yu and Zang}~\cite{ref4}, supplies a cycle of length at least \(n^{\log_{6D^2}2}/2\). Taking \(m=\lfloor(\ell/(200(D+1)))^{1/4}\rfloor\) proves the assertion. The conjectured bounded-degree classes are nonempty for all large orders, as shown by powers of cycles with even degree between the two bounds.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.iam.fmph.uniba.sk/amuc/_vol-63/_no_2/_knor/knor.pdf#page=7}.
+\bibitem{ref2} \href{https://doi.org/10.1006/j.jctb.1997.1771}{doi:10.1006/j.jctb.1997.1771}.
+\bibitem{ref3} \url{https://homepages.cwi.nl/~lex/files/mader_gallai_tutteb.pdf#page=2}.
+\bibitem{ref4} \url{https://hub.hku.hk/bitstream/10722/44905/1/122126.pdf#page=1}.
+\end{thebibliography}
+\end{document}

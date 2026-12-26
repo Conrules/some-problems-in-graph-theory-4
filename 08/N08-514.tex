@@ -1,0 +1,308 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Degree Constraints and the Edge-Forwarding Index}{Degree Constraints and the Edge-Forwarding Index}
+\paperabstract{We determine the remaining values for orders $n$ at least $4p+1$ and degree bound $n-2p$. A parity obstruction forces load six in one exceptional family, while three upper boundary orders admit load four.}{edge-forwarding index, degree sequence}
+
+\section{Introduction}
+
+We determine the edge-forwarding index for all the remaining orders in the range $n\ge4p+1$ with degree bound $n-2p$.
+
+\section{Related Results}
+
+Bouabdallah and Sotteau, On the edge forwarding index problem for small graphs, Networks 23 (1993), 249–255, sought the minimum of the edge-forwarding index over graphs with given order and maximum degree bound. Xu Min, Xu Jun-Ming and Hou Xinmin, On edge-forwarding index of graphs with degree restriction, Journal of University of Science and Technology of China (2005), solved the branch $\Delta =n-2p$ for $n\ge 4p+1$ except a precise interval. Abstract author page~\cite{ref1} and bibliographic~\cite{ref2}. The later exact published status is Xu–Xu, The forwarding indices of graphs – a survey, Opuscula Math. 33(2) (2013),345–372, Theorem $4.12 p358$~\cite{ref3} and arXiv preprint~\cite{ref4} (Thm4.10 there).
+
+Theorem 4.12 states the known cases:
+
+3 if $n\ge 10p-2$ or $n=10p-4$;
+
+4 if $6p+1\le n<10p-4$ or $n=10p-3$;
+
+6 if $4p+1\le n\le 4p+\lceil (2p-1)/3\rceil -2$.
+
+For $p\ge 2$, the missing integers in their specified domain $n\ge 4p+1$ are therefore $\max (4p+1,\allowbreak 4p+\lceil (2p-1)/3\rceil -1)\le n\le 6p$. The $p=1$ case is separately known in the original 1993 work ($n=5,\allowbreak 7$ gives4; $n\ge 6$ and $n\ne 7$ gives3), as explicitly reported on 2013 survey $p357$.
+
+All routings are ordered, one simple path per ordered pair of different vertices; maximum edge load counts both directions. We minimize over connected graphs of order $n$, maximum degree at most $\Delta$.
+
+\section{Main Result}
+
+\begin{theorem}
+Let $p\ge2$, $n\ge4p+1$ and $c(p)=\lceil\frac{14p-4}{3}\rceil$. Then
+\[
+\pi_{n-2p,n}=\begin{cases}
+6&\text{if } n<c(p)\text{ or }(p,n)=(3k,14k-1)\text{ for some }k\ge1,\\
+5&\text{if } c(p)\le n\le6p-3\text{ and }(p,n)\ne(3k,14k-1)\text{ for all }k\ge1,\\
+4&\text{if } 6p-2\le n<10p-4\text{ or }n=10p-3,\\
+3&\text{if } n=10p-4\text{ or }n\ge10p-2 .
+\end{cases}
+\]
+\end{theorem}
+
+\section{Universal Lower Bound and the Exceptional Parity Obstruction}
+
+Let $G$ have $n$ vertices and $e$ edges. Adjacent ordered endpoints consume at least 1 edge, nonadjacent at least 2; hence total load $\ge 2n(n-1)-2e$. If maximum degree $\le \Delta$, max edge load is at least $\lceil 4(n-1)/\Delta \rceil -2$. For $\Delta =n-2p$ this ceiling equals 5 throughout $c(p)\le n\le 6p-3 (p\ge 2)$, and equals4 throughout $6p-2\le n\le 6$p.
+
+At $n=14k-1,\allowbreak p=3k,\allowbreak \Delta =8k-1$, both $n$ and $\Delta$ are odd, and $7\Delta -4(n-1)=1$. Suppose an ordered routing of max $load\le 5$ existed. Define total degree deficit $D=n\Delta -2e$, an odd positive integer, and total capacity slack $S=\sum _{f\in E}(5-$load$(f)),$ a nonnegative integer. The length bound implies
+
+$S\le 7e-2n(n-1)=(n-7D)/2$.
+
+For every vertex $v$, the sum of its incident edge loads equals $2(n-1)+2h_{v}$, where $h_{v}$ is the number of routes containing $v$ internally: every route ending or starting at $v$ uses one incident edge and every route containing $v$ internally uses exactly two. This is even. Thus the incident slack at a vertex of odd degree is odd and at least 1. Since $\Delta$ is odd, every even-degree vertex consumes at least one unit of deficit, so at least $n-D$ vertices have odd degree. Summing incident slack gives $2S\ge n-$D. Combining implies $n-D\le n-7D$, contradiction $D>0$. This is a pure parity argument, valid for any routing, including non-shortest and non-bidirectional routing. Therefore $\pi \ge 6$. The old 1993 Bouabdallah–Sotteau upper at smaller allowed degree $\Delta -1=n-2p-1$ gives $\pi \le 6$, since $n=14k-1$ lies in $4p+1\le n\le 4p+\lceil 2p/3\rceil$, as quoted in 2013 Theorem $4.10 p357$. Hence equality6. No finite computation is required.
+
+\section{Constructions for the remaining boundary cases}
+
+By monotonicity in allowed maximum degree, $\pi _{n-2p,\allowbreak n}\le \pi _{n-2p-1,\allowbreak n}$. 2004 Xu–Hou–Xu gives upper5 for $n\ge 4p+2\lceil \frac{p}{3}\rceil +1$ through $6p$, and our independently closed explicit 2013 Conj4.11 gives $n=14k+6$ for $p=3k+1$. Thus below the upper-four boundary only the following need new upper5:
+
+• $p=3k$: $n=14k$ (the $n=14k-1$ exception above has value6)
+
+• $p=3k+1$: $n=14k+4,\allowbreak 14k+5$
+
+• $p=3k+2$: $n=14k+8,\allowbreak 14k+9,\allowbreak 14k+10$.
+
+We use the following constructions.
+
+1. Appendix A — explicit circulant signed-multiset local pair repairs provide upper5 in all even-order families, including finite small certificates, with arbitrary $k$ formulas; direct physical load verification $k\le 25$, abstract multiplicities $k\le 600$.
+
+2. Appendix $B$ — disjoint routed-quadruple extension provides upper5 at $n14k+5$ and $n14k+9$; all parameter residues via explicit modular packing, finite 702 quadruples and $n9$ small graph; actual full route verification $k\le 35$ and packing $k\le 360$.
+
+3. companion paper $M08-515$ — independent all-parameter proof of Conj4.11 used as an upper5 in the monotonicity step.
+
+The earlier even-order report's construction at $p=2,\allowbreak n=10$ supplies merely upper5, and is superseded by the exact upper4 below. Do not interpret its earlier lower-bound sentence as applying at $n\ge 6p-2$.
+
+\subsection{\texorpdfstring{$N=6p-2$: saturated tripartite construction with one hub}{N=6p-2: saturated tripartite construction with one hub}}
+
+Write $m=2p-1$ odd, $n=3m+1$. Three shores $A=\{A_{i}\},\allowbreak B=\{B_{i}\},\allowbreak C=\{C_{i}\},\allowbreak i\in Z_{m}$, plus $w$. Start complete tripartite $K_{m,\allowbreak m,\allowbreak m}$, delete matching edges $A_{i} B_{i}$, add edges $wA_{i},\allowbreak wB_{i}$ for every $i$. The graph is $2m$-regular, hence $\Delta =4p-2=n-2$p. Route each adjacent ordered pair directly.
+
+Special nonedges:
+
+$A_{i}\to B_{i}$ via $w$; $B_{i}\to A_{i}$ via $C_{i}$;
+
+$w\to C_{i}$ via $A_{i}$; $C_{i}\to w$ via $B_{i}$.
+
+Each of $wA_{i},\allowbreak wB_{i},\allowbreak A{_{iC}}_{i},\allowbreak B{_{iC}}_{i}$ gets exactly two extra edge uses, saturated load4. All remaining nonadjacent pairs lie within a single shore. For distinct $i,\allowbreak j$, route from $A_{i}$ to $A_{j}$ via $B_{2i-j}$; similarly $B\to B$ via $C_{2i-j}$ and $C\to C$ via $A_{2i-j}$ (indices mod $m$). Since $m$ odd, 2 is invertible, and $2i-j$ differs from both $i$ and $j$. This avoids deleted/saturated diagonal edges. For any off-diagonal edge from one shore's vertex $i$ to next shore's vertex $t$, there is exactly one route starting at $i$ and one route ending at $i$ with intermediate $t$: solving $2i-j=t$ gives unique $j$, and solving $2j-i=t$ gives unique $j$. Each is distinct from $i$. Thus every such edge gets exactly 2 extra uses. All edges have load exactly 4.
+
+\subsection{\texorpdfstring{$N=6p-1$}{N=6p-1}}
+
+Apply the routed-quadruple extension lemma from companion 2 to the above base graph; the same proof preserves max $load\le 4$ because old loads are unchanged, matching edges load2, star edges $load\le 4$. Need $p$ disjoint quads. For every disjoint index block $[4h,\allowbreak 4h+1,\allowbreak 4h+2,\allowbreak 4h+3]$ inside $[0,\allowbreak m-1]$, take endpoints $4h+1,\allowbreak 4h+2$ in each of $A,\allowbreak B,\allowbreak C$ and intermediates $4h,\allowbreak 4h+3$ in the next cyclic shore. Each is a routed quadruple because $f(4h+1,\allowbreak 4h+2)=4h,\allowbreak f(4h+2,\allowbreak 4h+1)=4h+3$. The three quads in each block and all blocks are vertex-disjoint. There are $3 \lfloor \frac{m}{4}\rfloor \ge p=(m+1)/2$ for every odd $m\ge 9$ and also $m=5$. For $m=7 (p=4)$, use the explicit four quads (numeric labels $A_{i}=i,\allowbreak B_{i}=m+i,\allowbreak C_{i}=2m+i$):
+
+[0,1,13,9], [2,3,8,11], [7,10,18,20], [14,16,5,4].
+
+They are disjoint, and their intermediates exactly satisfy the affine rule. For $m=3 (p=2,\allowbreak n=11)$, an explicit 11-point graph and full nonadjacent ordered route certificate are included in the verifier below; max degree 7, max load4.
+
+\subsection{\texorpdfstring{$N=6p$}{N=6p}}
+
+Use complete tripartite $G=K_{2p,\allowbreak 2p,\allowbreak 2p}$, degree $4p=n-2$p. Route adjacent ordered directly. In each shore, take a proper edge coloring of $K_{2p}$ with $2p-1$ colors (round-robin perfect matching decomposition, ordinary elementary parity construction). For every unordered pair of endpoints in that shore, route both directions via the vertex of the next cyclic shore corresponding to its color. Such paths are simple, and each edge between two shores has at most two extra uses because each color appears at most once incident to a vertex in the first shore. All edges $load\le 4$. This matches the lower bound.
+
+\subsection{Checking the three families}
+
+The supplementary program verifies all three upper-bound families by actually constructing paths and counting edge loads and degrees $p=2$..65, checks saturation for $n=6p-2$, validates explicit $n11$ and $m7$, and arithmetically checks parity identity for $k\le 1000$. The two companion verification files independently cover all other new upper5 cases, not a substitute for proof.
+
+The computation is given in the supplementary material (Listing~1).
+
+\section{Reduction to Four Even-Order Boundary Families}
+
+Known lower bound $\pi \ge \lceil 4(n-1)/(n-2p)\rceil -2$. For $n\ge \lceil (14p-4)/3\rceil ,\allowbreak n\le 6p-3$, its RHS is 5 (assume $n\ge 4p+1$, excludes $p=1,\allowbreak n=4$). By monotonicity in the maximum degree, $\pi _{n-2p,\allowbreak n}\le \pi _{n-2p-1,\allowbreak n}$. The latter equals 5 for $n\ge 4p+2\lceil \frac{p}{3}\rceil +1$ through $6p$ by 2004, and for $p=3k+1$ starts one earlier $n=14k+6$ by our companion proof. Thus the even-order cases still missing are exactly
+
+• $p=3k,\allowbreak n=14k (k\ge 1)$
+
+• $p=3k+1,\allowbreak n=14k+4 (k\ge 1)$
+
+• $p=3k+2,\allowbreak n=14k+8$ or $14k+10 (k\ge 0)$.
+
+Odd $n=14k-1,\allowbreak 14k+5,\allowbreak 14k+9$ are not claimed here (the first corresponding to $p=3k$, the next $p=3k+1$, the third $p=3k+2$).
+
+\section{Routing Certificate}
+
+Let $m=\frac{n}{2},\allowbreak s=p-1,\allowbreak L=m-$p. Use ordinary circulant jump magnitudes $S=\{p,\allowbreak \ldots ,\allowbreak m-1\}$ of size $L$ (in one branch swap $p$ with $p-3$). No antipodal jump is allowed. Thus degree $2L=n-2$p. Missing magnitudes initially $\{1,\allowbreak \ldots ,\allowbreak p-1,\allowbreak m\}$. A pair of offsets $x,\allowbreak y$ means actual allowed magnitudes $a=s+x,\allowbreak b=s+y$. Its target $d$ is either $y-x$ or $n-2s-x-y$ (modular sum) or, at the antipodal target only, $m-2s=x+y$. Supply two pairs for each missing $d<m$, one for $d=m$, total $2p-1$ pairs. Each permitted magnitude has at most 3 occurrences. For target $d<m$ choose first template as signed two steps to $+d$ and second negated to $-d$, using differences or sums as indicated. For antipode $m$ only one template translated for all $n$ sources covers exactly one ordered pair per source. Translation of an ordinary step over all sources covers each physical edge of that magnitude exactly once; direct adjacent paths contribute 2. Consequently every load $\le 5$. Every distinct pair is connected by one of the resulting paths, so connectivity is automatic. Capacity and target proofs below are algebraic; all cases also independently verified.
+
+\section{Three Families of Pairs}
+
+Let $P_{j}(k)$ denote the published partition for differences 1..$3k+j$, each twice, with maximum endpoint multiplicity3, in the 2004 Theorem 1 Case $j+1$ for $j=0,\allowbreak 1,\allowbreak 2$. $P_{0}(k)$ uses labels 1..$4k$ with multiplicity3 each; $P_{1}(k)$ uses labels1..$4k+2$ with two singletons unused: odd $k$ unused$4k+1,\allowbreak 4k+2$; even $k$ unused$(k+2)/2,(7k+4)/2$. $P_{2}(k)$ uses labels1..$4k+3$ with one singleton unused: odd $k$ unused $k+1$, even $k$ unused $k+2$. Their exact affine lists are printed in standalone verifier below, directly transcribed from published Case1/2/3. In the construction below start $P=P_{2}(k-1),\allowbreak P_{0}(k),\allowbreak P_{1}(k)$ for $p\equiv 0,\allowbreak 1,\allowbreak 2$ respectively, giving two copies each of all required ordinary differences before repairs. Delete explicit indexed old pairs $R$, then insert explicit Q. Unless a target is written, target is $y-x$. All remaining original pairs have usual difference target.
+
+\subsection{\texorpdfstring{$P=3k,\allowbreak n=14k,\allowbreak k even\ge 2$}{P=3k, n=14k, k evenge 2}}
+
+$L=4k$. Old $P_{2}(k-1)$ (odd index) has unused $k$; additionally three new slots of L. Remove $[\frac{k}{2},(k+4)/2]$ (old small even left, $i=\frac{k}{2}$, diff2). Insert same pair with target $m=7k$ (actual sum), and $[L,\allowbreak L]$ target2 by wrap sum. Leaves $k$ and one $L$ unused. This is valid $k\ge 2$.
+
+\subsection{\texorpdfstring{$P=3k,\allowbreak n=14k,\allowbreak k odd\ge 3$}{P=3k, n=14k, k oddge 3}}
+
+Old $P_{2}(k-1)$ even-index singleton unused $k+1$; three slots of $L=4k$. Remove $R=[3k,\allowbreak 4k-1], [1,\allowbreak k], [2k-1,\allowbreak 3k+1]$. These are small even right $i=1$, small even left $i=1$, odd right $i=k-1$. Insert $Q=[1,\allowbreak k+1$;$m], [k,\allowbreak 2k-1$;$k-1], [3k+1,\allowbreak 4k$;$k-1], [3k,\allowbreak 4k$;$k+2]$. Last target wraps, first is antipodal sum. $R$ differences $k-1,\allowbreak k-1,\allowbreak k+2$; $Q$ preserves plus $m$. Endpoint net change $+1$ at $k+1, +2$ at $4k, -1$ at $4k-1$. Fits available slots. $k1$ explicit below.
+
+\subsection{\texorpdfstring{$P=3k+1,\allowbreak n=14k+4,\allowbreak k even\ge 2$}{P=3k+1, n=14k+4, k evenge 2}}
+
+$L=4k+1$. $P_{0}(k)$ uses all lower slots. Remove exceptional $[\frac{k}{2},(k+4)/2]$ diff2, insert same pair as target $m=7k+2$ and [$L,\allowbreak L$;2] via wrap sum. Two new $L$ slots used, one unused.
+
+\subsection{\texorpdfstring{$P=3k+1,\allowbreak n=14k+4,\allowbreak k odd\ge 5$}{P=3k+1, n=14k+4, k oddge 5}}
+
+Remove $R=[(3k-3)/2,(7k+5)/2], [(k+3)/2,(5k+1)/2], [2k-1,\allowbreak 3k+1], [k,\allowbreak 2k+2], [2,\allowbreak k-1]$. Membership: old even right $i=(k-3)/2$; odd left $i=(k+3)/2$; odd right $i=k$; odd left $i=k$; small even left $i=2$. All distinct for $k\ge 5$. $R$ differences $2k+4,\allowbreak 2k-1,\allowbreak k+2,\allowbreak k+2,\allowbreak k-3$. Insert $Q=[2,\allowbreak k$;$m], [(k+3)/2,(3k-3)/2$;$k-3], [2k-1,\allowbreak 4k+1$;$2k+4], [2k+2,\allowbreak 4k+1$;$2k-1], [(5k+1)/2,(7k+5)/2$;$k+2], [3k+1,\allowbreak 4k+1$;$k+2]$. First target antipodal sum, third and sixth wrap, others difference. Uses three extra $L$ slots and frees one $k-1$ slot. Other endpoint counts unchanged. $k1,\allowbreak 3$ explicit below.
+
+\subsection{\texorpdfstring{$P=3k+2,\allowbreak n=14k+8,\allowbreak k odd\ge 3$}{P=3k+2, n=14k+8, k oddge 3}}
+
+$L=4k+2$. Old $P_{1}(k)$ leaves one slot at $4k+1$ and $4k+2$. Remove $R=[(k-1)/2,(5k+5)/2], [(3k-1)/2,(7k+3)/2], [(5k+1)/2,(5k+7)/2], [(k+1)/2,(k+5)/2], [(k+3)/2,(7k+5)/2]$. Membership respectively odd left $i=(k-1)/2$, even right $i=(k-1)/2$, odd right $i=(3k-1)/2$, small even left $i=(k-1)/2$, exceptional. Targets $2k+3,\allowbreak 2k+2,\allowbreak 3,\allowbreak 2,\allowbreak 3k+1$. Insert $Q=[(k-1)/2,(k+5)/2$;$m], [(5k+1)/2,(5k+5)/2$;$2], [4k+1,\allowbreak 4k+2$;$3], [(3k-1)/2,(7k+5)/2$;$2k+3], [(k+3)/2,(5k+7)/2$;$2k+2], [(k+1)/2,(7k+3)/2$;$3k+1]$. First antipodal sum, third wraps. Other target differences exact. Endpoint net change $+1$ at each old unused high slot. All ordinary edges load5; $k1$ explicit.
+
+\subsection{\texorpdfstring{$P=3k+2,\allowbreak n=14k+8,\allowbreak k even\ge 4$}{P=3k+2, n=14k+8, k evenge 4}}
+
+This saturated family requires changing the jump set: remove $p$ and insert $p-3$, corresponding to offset1 removed, $-2$ inserted. Target $3k-1$ is consequently removed and $3k+2$ inserted. Old $P_{1}(k)$ singleton slots $(k+2)/2,(7k+4)/2$. Remove $R=[1,\allowbreak 3k+2], [2,\allowbreak 3k+1], [k+2,\allowbreak 4k+1], [1,\allowbreak 3k+1], [1,\allowbreak k+1], [k,\allowbreak 2k+3], [k-1,\allowbreak 2k+3], [k+1,\allowbreak 2k+2]$. These are odd left $i1,\allowbreak i2$, odd right $i2$, even left $i1$, small even left $i1$, odd left $i=k$, even left $i=k-1$, odd left $i=k+1$, respectively; distinct for $k\ge 4$. Their targets are $3k+1,\allowbreak 3k-1,\allowbreak 3k-1,\allowbreak 3k,\allowbreak k,\allowbreak k+3,\allowbreak k+4,\allowbreak k+1$. Insert $Q=[2,\allowbreak k$;$m], [k+1,\allowbreak 4k+1$;$3k], [(k+2)/2,(7k+4)/2$;$3k+1], [2k+3,\allowbreak 3k+1$;$3k+2]$ twice,[$-2,\allowbreak k+2$;$k+4], [2k+2,\allowbreak 3k+2$;$k], [-2,\allowbreak k+1$;$k+3], [-2,\allowbreak k-1$;$k+1]$. First antipodal sum, repeated pair wrap sum, all remaining differences. Net endpoint change $-3$ at $1,+3$ at$-2,+1$ at each old singleton. Therefore every permitted jump occurs exactly 3, both copies of removed target absent, both new targets present. $k0,\allowbreak 2$ explicit.
+
+\subsection{\texorpdfstring{$P=3k+2,\allowbreak n=14k+10$}{P=3k+2, n=14k+10}}
+
+$L=4k+3$. Old $P_{1}(k)$ has two unused slots plus three new $L$ slots. For even $k\ge 2$, remove $[\frac{k}{2},(k+4)/2]$ small even left $i=\frac{k}{2}$, diff2. Insert [$(k+2)/2,(k+4)/2$;$m]$ (uses an old singleton, frees $\frac{k}{2}$), and [$L,\allowbreak L$;2] via wrap. For odd $k\ge 1$, remove $[(k+1)/2,(k+5)/2]$ small even left $i=(k-1)/2$, which is not present if $k=1$? $k=1$ small even-left family empty, but the exceptional pair [2,6] etc not [1,3]. In fact use explicit $k1$ check below or alternate pair if needed. For odd $k\ge 3$ insert same pair as $m$ and [$L,\allowbreak L$;2] via wrap. Endpoint net fits. $k0$ explicit.
+
+IMPORTANT $k1$ odd in VII: the formula uses $[(k+1)/2,(k+5)/2]=[1,\allowbreak 3]$ for $k1$, which is present in $P_{1}(1)$ as \textbf{second-family even left $i=1$}, so valid. For $k\ge 3$ it is small even-left $i=(k-1)/2$. Thus all $k\ge 1$ odd covered.
+
+\section{Small Cases}
+
+See dictionary in verifier. Every list is [$a,\allowbreak b$,target]. For $p2,\allowbreak n10 S$ includes unused4 (permitted graph remains degree 6). For $p2,\allowbreak n8$ and $p8,\allowbreak n36 S$ differs from contiguous but determined exactly by actual magnitudes in table. Direct verifier checks $S$ cardinality and all target counts.
+
+\subsection{Checking the even orders}
+
+The supplementary program checks all pair and target counts for the even bands up to $k=600$, and constructs all ordered routes and checks every edge load for $k\le25$.
+
+The computation is given in the supplementary material (Listing~2).
+
+\section{One-Point Extension Lemma}
+
+Suppose a graph $G$ on $n$ vertices has maximum degree $\le n-2p$, and a shortest-path all-ordered-pairs routing with max physical edge load $\le 5$ in which adjacent vertices are routed directly. Suppose there exist $p$ \textbf{vertex-disjoint ordered quadruples} $(x,\allowbreak y,\allowbreak a,\allowbreak b)$ of distinct old vertices such that xy is a nonedge and the two routed paths $x\to y$ and $y\to x$ use intermediates a and $b$ respectively. Then there is a graph on $N=n+1$ vertices of maximum degree $\le N-2p$, still admitting an all-ordered-pairs routing with load $\le 5$.
+
+\emph{Proof.} choose $p-1$ of these quadruples, let $B$ contain their endpoint pairs ($2p-2$ points), and add the $p-1$ previously missing edges xy to G. In each reroute $x\to y$ and $y\to x$ directly (new edge load2), freeing one use on all four old edges xa,$ya,\allowbreak xb$,yb. For the last quad $(x,\allowbreak y,\allowbreak u,\allowbreak b)$ include $u$, its first intermediate, in $B$; now $|B|=2p-1$. Introduce $v$ adjacent precisely to $A=V(G)$ minus $B$, so $d(v)=n-2p+1$. Every old vertex receives at most one new incident edge: endpoint pairs gain matching edges, A gains $v,\allowbreak u$ gains none. Thus maximum degree $\le N-2$p.
+
+For each matched pair $(x,\allowbreak y)$ with mids $(a,\allowbreak b)$, route $v\to x$ via $a,\allowbreak x\to v$ via $b,\allowbreak v\to y$ via $b,\allowbreak y\to v$ via a; every freed old slot used exactly once, star edges va,vb each used twice extra. For last quad reroute old $x\to y$ via $v$ (both $x,\allowbreak y$ in A), freeing one use of xu,yu. Route $v\to u$ via $x,\allowbreak u\to v$ via $y$; star edges vx,vy each used twice extra. All other old routes unchanged; all $v\leftrightarrow A$ directly. All quadruple vertices disjoint, so all old edges retain prior load or less, every star edge direct load2 plus at most 2 extra, all newly added matching edges load2. All paths are simple with length $\le 2$. This proves the lemma.
+
+\section{Obtaining Disjoint Quadruples in the Even Base Graphs}
+
+The companion even-order construction provides $G$ on $Z_{n}$ with $n=14k+4 (r=1)$ or $n=14k+8 (r=2),\allowbreak p=3k+r$, max degree $n-2p$, all paths of length $\le 2$ and direct adjacent paths. For any missing positive magnitude $d<\frac{n}{2}$, the two pairs of actual magnitudes assigned target $d$ give two allowed intermediate positions $a,\allowbreak b$ relative to pair endpoints $0,\allowbreak d$. If a magnitude pair is $(x,\allowbreak y)$ with $y-x=d$, possible midpoints relative to $\{0,\allowbreak d\}$ are $-x$ mod $n$ and $y$. For $\sum  x+y=d$, possible mids $x,\allowbreak y$; for $\sum  x+y=n-d$, mids $-x,-y$ mod $n$. The available choices are identical for the two opposite directions, even though their actual routes may differ. Choose one midpoint from each of the two target pairs; the choice is fixed under translation. Then the quadruple pattern $V=\{0,\allowbreak d,\allowbreak a,\allowbreak b\}$ may be translated by any $t\in Z_{n}$, and the four vertices preserve both routed paths.
+
+If several $d$ are used in the finite certificates below, all quadruples for a given $d$ use the same two template orientations. This is tested explicitly. The following seven symbolic families suffice apart from the listed small certificates. Let $m=\frac{n}{2}$. All $a,\allowbreak b$ below are residues mod $n$, and a notation $n-x$ means the residue $-x$. In each symbolic family, exact pair membership follows by the companion old-pair families and repair tables. The companion repair does not delete the indicated pair instances, except where the midpoint comes explicitly from an inserted $Q$ pair.
+
+\subsection{\texorpdfstring{Even $k$: four residue families}{Even k: four residue families}}
+
+$n$ divisible by 4. Use $T=\{4i$:$0\le i<p\}$. These $p$ translates have all four vertices disjoint because $0,\allowbreak d,\allowbreak a,\allowbreak b$ have four distinct residues mod4.
+
+• $r=1,\allowbreak k\equiv 0$ mod$4,\allowbreak k\ge 4$:
+
+$d=3k-3,\allowbreak a=n-(3k+2),\allowbreak b=7k-1$. Actual magnitude pairs come from $P_{0}(k)$ odd left and odd right both $i=2$ (difference $3k-3$).
+
+• $r=1,\allowbreak k\equiv 2$ mod$4,\allowbreak k\ge 6$:
+
+$d=3k-4,\allowbreak a=n-(4k+3),\allowbreak b=n-(3k+3)$. $P_{0}(k)$ even right $i=2$ and even left $i=3$.
+
+• $r=2,\allowbreak k\equiv 0$ mod$4,\allowbreak k\ge 8$:
+
+$d=3k-7,\allowbreak a=n-(3k+6),\allowbreak b=7k-1$. $P_{1}(k)$ odd left and right both $i=5$ (these are not deleted by the companion repair for $k\ge 8$).
+
+• $r=2,\allowbreak k\equiv 2$ mod$4,\allowbreak k\ge 6$:
+
+$d=k+4,\allowbreak a=n-(5k+1),\allowbreak b=n-(3k-1)$. $P_{1}(k)$ even right $i=k-1$ and inserted companion $Q$ offset pair [$-2,\allowbreak k+2$;$k+4]$.
+
+The two midpoint roles can be swapped when needed to match the order of magnitude pairs as stored, since the two directed demands are interchangeable at graph level: choose which pair is used for positive and negative displacements. The verifier instead identifies the exact ordered orientation automatically.
+
+\subsection{\texorpdfstring{Odd $k\equiv 1$ mod$4,\allowbreak k\ge 5$: two families}{Odd kequiv 1 mod4, kge 5: two families}}
+
+$n\equiv 2$ mod4. Both endpoints even, both mids odd. Use the same $T=\{4i$:$0\le i<p\}$. In $r=1$ choose $d=2k,\allowbreak a=n-(7k-1)/2,\allowbreak b=n-(9k+1)/2$; actual magnitude pairs are old $P_{0}(k)$ even left $i=(k-1)/2$ and even right $i=(k+1)/2$. In $r=2$ choose $d=2,\allowbreak a=n-(13k+5)/2,\allowbreak b=n-(11k+3)/2$; first pair is the old $P_{1}(k)$ small even right $i=(k-1)/2$, second inserted $Q$ pair [$(5k+1)/2,(5k+5)/2$;2]. In both cases midpoint difference $|a-b|=k+1 (\equiv 2$ mod4), while $d\equiv 2$ mod4. Endpoints and mids of opposite parity can never coincide across even translates. For the two same-parity role pairs, the ordinary absolute differences are $d$ and $k+1$, both $\equiv 2$ mod4 and both $<n-4(p-1)$. Thus they cannot be multiples of 4, and their cyclic complementary differences $n-d$ or $n-(k+1)$ are strictly beyond the maximum translate difference $4(p-1)$. No collision occurs.
+
+\subsection{\texorpdfstring{Odd $k\equiv 3$ mod$4,\allowbreak k\ge 7$}{Odd kequiv 3 mod4, kge 7}}
+
+Choose even translates $2U$ for an independent set $U$ in a suitable 2-distance graph on $Z_{m}$. Endpoints even, mids odd. For $r=1$ choose $d=2k-2,\allowbreak a=n-(7k+1)/2,\allowbreak b=n-(9k+3)/2 (P_{0}(k)$ even left $i=(k+1)/2$, even right $i=(k+3)/2$). Then $h=|a-b|=k+1$. For $r=2$ choose $d=4,\allowbreak a=n-(13k+3)/2,\allowbreak b=n-(7k+1)/2 (P_{1}(k)$ small even right and small even left both $i=(k-3)/2$; neither is removed by repair); $h=3k+1$. All mids odd, endpoints even. Disjointness of all translations $2U$ is equivalent to no two $U$ points differing by $\pm \frac{d}{2}$ or $\pm \frac{h}{2}$ modulo $m$. Multiplication by 14 is bijective on $Z_{m} (m$ odd, $m\equiv 2$ or 4 mod7). Under this multiplier the forbidden differences become $\{\pm 18,\allowbreak \pm 5\}$ for $r=1,\allowbreak \{\pm 28,\allowbreak \pm 5\}$ for $r=2$. Indeed $14(k-1)=2m-18$ and $7(k+1)=m+5$ when $r=1$; $14\cdot 2=28$ and $7(3k+1)=3m-5$ when $r=2$.
+
+Set $A=18$ or $28,\allowbreak P=A+5 (23$ or 33). For integers $z$ in $[0,\allowbreak m-A-1]$, take those whose residue mod $P$ belongs to $\{(10i)$ mod $P$: $i=0,\allowbreak \ldots ,(P-3)/2\}$. This is an independent set of the cycle on $Z_{P}$ generated by $\pm 5 (\gcd (5,\allowbreak P)=1)$, since chosen indices in that cycle are $0,\allowbreak 2,\allowbreak \ldots ,\allowbreak P-3$. Hence no difference $\pm 5$ or $\pm A$ modulo $P$, and no positive difference 5 or A as integers. Since all $z$ lie in an interval of length $m-A$, no wraparound forbidden difference $m-5$ or $m-A$ occurs either. Cardinality at least $((P-1)/2) \lfloor (m-A)/P\rfloor$. This is $\ge p$ for $r=1$ when $k\ge 57$, and for $r=2$ when $k\ge 76$, by the floor lower bound $x-1$. Apply inverse multiplier14 modulo $m$ to any $p$ such points $z$ to obtain U. This proves arbitrary $k$ in each residue class beyond these thresholds. For smaller $k$, the same rule sometimes already succeeds; remaining finite exceptions are explicitly certified.
+
+\section{Finite Certificates}
+
+The deterministic symbolic rule covers all $k\ge 1$ except the following 19 exceptional $k$ (the below-threshold residue checks are exact):
+
+$r=1$: $k=1,\allowbreak 2,\allowbreak 3,\allowbreak 7,\allowbreak 11,\allowbreak 15,\allowbreak 19,\allowbreak 23$.
+
+$r=2$: $k=1,\allowbreak 2,\allowbreak 3,\allowbreak 4,\allowbreak 7,\allowbreak 11,\allowbreak 15,\allowbreak 19,\allowbreak 23,\allowbreak 27,\allowbreak 31$.
+
+For each exception the verifier below includes an explicit list of $p$ quadruples encoded as [target $d$, first midpoint a, second midpoint $b$, translate $t]$. These may mix several missing magnitudes, but the template orientation for each chosen $d$ is consistent. A total of 702 explicit quads supplied. Their validity is purely finite and directly testable without search. $r=2,\allowbreak k=0 (p=2,\allowbreak N=9)$ is a separate 9-point graph with exact edge list (22 edges) and intermediates for each of 14 nonedges, directly checked. This is necessary because no quadruple-packing extension certificate was found for the 8-point base.
+
+\subsection{Checking the extensions}
+
+The supplementary program includes all companion even-order constructions (not dependent on another file), checks membership of every quad's two midpoint choices in the assigned pair templates and disjointness, then constructs the full extended graph and all actual ordered routes for $k\le 35$. Actual $V8$ verification PASS: $n9$ and both parameter families $k\le 360$ symbolic/finite certificate validation, full physical path/edge/degree check $k\le 35$. Mathematical extension and modular packing cover arbitrary $k$ independently of computational cutoff.
+
+The computation is given in the supplementary material (Listing~3).
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://ustc.academia.edu/XinminHou}.
+\bibitem{ref2} \url{https://portal.mardi4nfdi.de/wiki/On_edge-forwarding_index_of_graphs_with_degree_restriction}.
+\bibitem{ref3} \url{https://www.opuscula.agh.edu.pl/vol33/2/art/opuscula_math_3323.pdf#page=14}.
+\bibitem{ref4} \href{https://arxiv.org/abs/1204.2604}{arXiv:1204.2604}.
+\end{thebibliography}
+\end{document}

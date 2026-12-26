@@ -1,0 +1,140 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Acyclic Partitions of Subcubic Graphs}{Acyclic Partitions of Subcubic Graphs}
+\paperabstract{The complete bipartite graph with two parts of size three refutes the universal partition assertion. Every connected nonregular subcubic graph admits the prescribed partition.}{acyclic partition, subcubic graph}
+
+\section{Introduction}
+
+\begin{theorem}
+The graph $K_{3,3}$ admits no acyclic $(D_0,D_1,D_1)$-partition. On the other hand, every connected subcubic graph that is not cubic admits such a partition.
+\end{theorem}
+
+\section{Related Work}
+
+P. Boiron, E. Sopena, L. Vignal, \emph{Acyclic improper colorings of graphs with bounded degree}, DIMACS Series in Discrete Mathematics and Theoretical Computer Science 49 (1997), 1–10.~\cite{ref1}, \S 5/pp6–7 conclusion (web extraction lines985–1007), explicitly says they do not know whether every (or almost every) graph with maximum degree three has an acyclic $(D_{0},\allowbreak D_{0},\allowbreak D_{1}), (D_{0},\allowbreak D_{1},\allowbreak D_{1}), (D_{1},\allowbreak D_{2})$, or $(T_{1},\allowbreak D_{1})$ coloring. $D_{i}$ means maximum degree $\le i,\allowbreak T_{1}$ forest; acyclic means every subgraph of edges with endpoint colors $i,\allowbreak j$ distinct is a forest. The previously studied $D_{0},\allowbreak D_{0},\allowbreak D_{1}/T_{1},\allowbreak D_{1}/D_{2},\allowbreak D_{2}$ are different original questions.
+
+Addario-Berry, Esperet, Kang, McDiarmid and Pinlou~\cite[Lemma~5(a)]{ref2} extended a coloring at a vertex of degree two when each of the three color classes has maximum degree at most one. Here one class must be independent, which imposes a further restriction on the extension.
+
+\section{\texorpdfstring{$K_{3},\allowbreak 3$ Impossibility}{K 3, 3 Impossibility}}
+
+Let A independent, $B,\allowbreak C$ each induce degree $\le 1$. If A uses any vertex, A lies entirely in one shore. If $\ge 2$ vertices in A, the opposite shore has 3 vertices in colors $B,\allowbreak C$, hence two share minor color; those and two A vertices give alternating $C_{4}$. If $|A|=1$, the two remaining vertices in that shore either share a minor color, in which case no opposite vertex can have that color (it would have two same-color neighbors); the remaining opposite shore monochrom creates a $K_{2},\allowbreak 3$ alternating subgraph, or they have distinct $B,\allowbreak C$, in which case each minor color can occur at most once in the opposite shore due to the corresponding same-color degree $\le 1$, insufficient for three vertices. If A empty, a minor color present on both shores can have at most one vertex in each, leaving the other color $\ge 2$ per shore illegal; hence each minor color is confined to one shore, yielding the alternating $K_{3},\allowbreak 3$. Contradiction. Universal assertion negative. A disconnected union containing $K_{3},\allowbreak 3$ stays impossible; this doesn'$t$ refute asymptotic random probability.
+
+\section{Low-Degree Extension Theorem}
+
+Given any legitimate acyclic coloring of $G-v$ in colors $A=0$ (independent$),\allowbreak B=1,\allowbreak C=2$ (degree $\le 1$), if $\operatorname{deg}_{G}(v)\le 2$ and $G$ is subcubic then it can be extended after recoloring within distance at most two of $v$.
+
+Degree0/1: use a color distinct from any neighbor. Degree2 neighbors $u,\allowbreak w$ with different colors: use third color; each cross-pair appears at most once incident with $v$, no cycle. Suppose both neighbors have color a. Coloring $v$ with either of its other two colors preserves defects, and only obstruction is a new alternating cycle. If at least one works, done. Thus both candidates dangerous, meaning there are alternating $a-b$ and $a-c$ paths from $u$ to $w$ in the presently colored graph. By maxdegree3, each $u,\allowbreak w$ has exactly one neighbor of color $b$ and one of color $c$ (besides uncolored $v$). Let $x$ be the $b$-neighbor of $u$ and $y$ the $c$-neighbor. Both dangerous neighbors have at least two a-neighbors, because they lie internally on their respective alternating paths. The two neighbors are distinct.
+
+\subsection{\texorpdfstring{Case $a=A$}{Case a=A}}
+
+Here $b,\allowbreak c$ are $B$,C. If $x$ or $y$ has no same-color neighbor, recolor $u$ to that neighbor's color; $u$ has just one same and one differently colored neighbor in $G-v$, so no alternating cycle appears. Then $u,\allowbreak w$ have distinct colors, extend $v$ with third. Otherwise $x$ has exactly one $B$ mate and another A neighbor besides $u,\allowbreak y$ has exactly one $C$ mate and another A neighbor besides $u$. Using Addario-Berry et al.'$s$ symmetric Lemma $5(a)$ idea, recolor $x C$ and $u B$ simultaneously. $x$ now has neighbors $u B$, its former $B$ mate $B$, and another A, hence no same $C$ and only one A; $u B$ has $x,\allowbreak y C$ and no same B. All other vertices' defect/nonindependence counts remain valid. Any new AB cycle would involve $u$ or $x$, but $u$ has zero A neighbors and $x$ leaves B. Any new AC cycle would involve $x$ (only one A neighbor) or $u$ leaving A. Any new BC cycle involves $u$ or $x$, and the only way through $u$ uses both $x$ and $y$; $y$ has one $B$ neighbor $(u)$, one A neighbor, its $C$ mate, and hence cannot lie on a BC cycle. Any new BC cycle through $x$ uses $u$ and its former $B$ mate, hence likewise impossible. Now color $v$ with remaining $C$ as $u$ and $w$ distinct. This proof keeps A independent.
+
+\subsection{\texorpdfstring{Case $a=B (C$ Symmetric)}{Case a=B (C Symmetric)}}
+
+Set $b=A,\allowbreak c=C$, so $x=A,\allowbreak y=$C. If $y$ has no $C$ mate, recolor $u$ to $C$ (then has $x A,\allowbreak y C$, no cycle), and $v$ to A (neighbors $u C,\allowbreak w B$), done. If $y$ saturated, it has three neighbors $u B,\allowbreak z B,\allowbreak t C$, with $z$ arising from dangerous $B-C$ path. $x$ has neighbors $u B,\allowbreak z' B$, and optionally one further vertex $s$ of color $B$ or $C$ (it cannot have A neighbor). Degree of $x$ may be2 or 3. $x$ and $y$ nonadjacent, as y's saturated neighbor list excludes A. $z,\allowbreak z',\allowbreak t,\allowbreak s$ may coincide with each other or $w$ whenever colors and simplicity permit. Thus only the six mutable edges from $u,\allowbreak x,\allowbreak y$ plus edge $v-w$ and optional edge $x-s$ matter. Use exact interface computation below to recolor $u,\allowbreak x,\allowbreak y,\allowbreak v$ with $w$ and all external vertices fixed. It has no unclosed case.
+
+For each identification of same-color boundary slots $w,\allowbreak z,\allowbreak t,\allowbreak z',\allowbreak s$ with repeated neighbors forbidden, fixed colors and residual external same-color degrees $\frac{0}{1} (A=0)$, compute all possible boundary connectivity partitions in each of the three pairwise cross-color exterior forests. Each boundary vertex in a nontrivial component for a color pair must have at least one exterior incident edge of that pair. Different pairs and external mono edges disjoint, hence external mono-degree plus number of pair partitions where the vertex belongs to a nonsingleton block $\le 3-$localIncidentCount. This necessary condition is a safe overapproximation to actual external graphs. Exterior forest components of each pair can be replaced by abstract spanning trees on their boundary attachments, and when joining local pair edges an already connected pair is precisely the criterion for a new cycle. Just as in the BSV planar interface proof, this captures every actual outside graph: exterior interiors are disjoint from mutable vertices, and adding a forest component joining $k$ terminals induces exactly $k-1$ connectivity joins. Fixed exterior monochromatic counts and local neighbor changes give exact defect test.
+
+The enumerator first checks the old partial assignment $u B,\allowbreak x A,\allowbreak y C,\allowbreak v$ uncolored and the given exterior partitions (old validity and both dangerous connectivity $u,\allowbreak w$ in $A-B$ and $B-C$). For every surviving state, it tries all 81 assignments to four mutable vertices $u,\allowbreak x,\allowbreak y,\allowbreak v$, checking full local edges including $v-u,\allowbreak v-w$ and defect counts/cycle joins. The implementation enumerates 25 possible colored local incidence types, 726 valid abstract outside states, all have a valid extension. Thus the finite proof covers every possible exterior unbounded graph, no finite-order conjecture assumed. Five assignments chosen by first-hit ordering, encoded $u,\allowbreak x,\allowbreak y,\allowbreak v$, have counts 1002:2, 1200:14, 2000:589, 2010:15, 2100:106. No external vertex changes.
+
+Any connected subcubic noncubic graph is 2-degenerate: a subgraph with minimum degree 3 would consist entirely of vertices having all 3 original neighbors in it, hence separate 3-regular component, impossible by connectedness and presence of lower-degree vertex. Therefore reverse a degeneracy removal sequence, use the extension lemma repeatedly. Even stronger, arbitrary valid coloring of a graph after deleting a degree $\le 2$ vertex can be extended, not only existence. This closes all noncubic components. Cubic connected graphs except $K_{3},\allowbreak 3$ still require proof, as does $D_{1},\allowbreak D_{2}$.
+
+\section{Verification}
+
+
+
+The computation is given in the supplementary material (Listing~1).
+
+The verification covers all $726$ assignments in $25$ classes.
+
+\section{Experiments, Explicitly Not Proof}
+
+Independent random configuration-model cubic graphs with 0–2 randomly removed edges, each even $n=8,\allowbreak 10,\allowbreak \cdots ,\allowbreak 32$, each removal count 300, 11700 graphs total; exact backtracking found each a $D_{0},\allowbreak D_{1},\allowbreak D_{1}$ and $D_{1},\allowbreak D_{2}$ acyclic coloring. This supports the possibility that $K_{3},\allowbreak 3$ is the unique connected exception in the former question and none in the latter but does not refute any unknown infinite family. $K_{3},\allowbreak 3-e$ has 36 valid $D_{0},\allowbreak D_{1},\allowbreak D_{1}$ colorings; ports may both A, same $B/C$ with degrees0/1, or $A-B/A-C$ with cross path; no direct previous ring argument works. Single subdivision of $K_{3},\allowbreak 3$ edge has 72 valid colorings (terminal of every color possible). Further cubics work ongoing.
+
+$K_{3},\allowbreak 3$ refutes universal every, but not the connected finite-exception or random-asymptotic interpretation.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.labri.fr/perso/sopena/pmwiki/uploads/Publications/bsv97.pdf}.
+\bibitem{ref2} \url{https://www.math.ru.nl/~rkang/acycim.pdf}.
+\end{thebibliography}
+\end{document}

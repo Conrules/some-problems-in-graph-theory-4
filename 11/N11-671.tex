@@ -1,0 +1,159 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Probabilistic Coloring of Paths and Cycles}{Probabilistic Coloring of Paths and Cycles}
+\paperabstract{We give an exact polynomial algorithm for arbitrary rational vertex probabilities by combining convex hulls and comparing candidate costs exactly.}{probabilistic coloring, path, cycle}
+
+\section{Introduction}
+
+Della Croce, Escoffier, Murat and Paschos~\cite{ref1} asked for the complexity of probabilistic coloring on paths and cycles when vertices have distinct probabilities. Bourgeois et al.~\cite{ref2} gave polynomial-time algorithms for paths with a fixed number of distinct probabilities and for paths and cycles with equal probabilities. They left the case of arbitrary distinct probabilities open.
+
+The objective for a proper coloring with independent classes $S_{i}$ is
+
+\[   E(C)=\sum_i \left(1-\prod_{v\in S_i}(1-p_v)\right),  \]
+
+the expected number of nonempty classes under independent vertex survival. This is not minimum-entropy coloring or independently recolored random subgraphs.
+
+\begin{theorem}
+For any graph whose connected components are paths or cycles, the probabilistic coloring problem with rational vertex survival probabilities can be solved in polynomial time.
+\end{theorem}
+
+\section{Three Colors Suffice}
+
+In any graph of maximum degree at most 2 an optimal coloring uses at most three classes. Given any coloring with more than three nonempty classes, sort classes by nondecreasing products $P_{i}=\prod (1-p_{v})$. Fix the last class A and move each of its vertices to some of the first three classes $B$ with no neighbor there; at most two choices are forbidden. With $q=1-p_{v}>0$, the change in total products is
+
+\[    P_A/q+qP_B-P_A-P_B=(1-q)(P_A/q-P_B)\ge0.  \]
+
+During this evacuation, $P_{A}$ never decreases and all receiving products never increase, so $P_{B}\le P_{A}$ remains true. If $q=0$, previous $P_{A}=P_{B}=0$, the receiving product stays zero and the source product can only increase. Thus total objective never increases. Eliminate A, sort again and repeat. Empty classes contribute zero, so exactly three labeled classes, some possibly empty, may be used without changing the optimum. This also handles $p_{v}=0,\allowbreak 1$.
+
+\section{Rational Log-Weight Encoding}
+
+Write $q_{v}=1-p_{v}$. Let $D$ be the product of the denominators of all reduced input probabilities (use denominator 1 if integer). Then each actual objective is an integer multiple of 1/D. Distinct objective values therefore differ by at least $1/D$.
+
+Choose a power of two $Q>100 n D (n\ge 1)$. Replace each zero $q_{v}$ by $1/Q$, retaining all positive $q_{v}$. For a class containing a replaced zero the product error is at most $1/Q$, and for other classes zero. In total at most $3/Q$.
+
+Let $w_{v}$ be minus the natural logarithm of the modified $q_{v}$. Compute nonnegative integer weights $W_{v}$ with $|W_{v}/Q-w_{v}|\le 2/$Q. This is possible in time polynomial in input bit size. Explicit elementary implementation: scale a positive rational $q$ by $2^{t}$ until $\frac{1}{2}\le 2^{t} q\le 1$. For $r=2^{t} q$ use
+
+\[   -\log r=2\sum_{j\ge0}\frac{z^{2j+1}}{2j+1},\qquad z=(1-r)/(1+r)\in[0,1/3],  \]
+
+and similarly log 2 at $z=\frac{1}{3}$. A tail after $m$ terms is at most $(\frac{9}{4})\cdot 3^{-(2m+1)}$. Thus a polynomial number of rational terms bounds the error in $t$ log $2-\log  r$ below $1/Q$; rounding $Q$ times this lower approximation down introduces at most $1/Q$ extra error. The integer bit lengths and rational series denominators are polynomial in input size.
+
+For a fixed-point implementation, let $\ell(x)$ be the bit length of a positive integer $x$. Put $m=\ell(Q)+\ell(t+1)+2$ and $R=16m(t+1)Q$. For $z=a/b$ in lowest terms, compute
+\[
+ u_0=\left\lfloor\frac{Ra}{b}\right\rfloor,\qquad
+ u_{j+1}=\left\lfloor\frac{u_j a^2}{b^2}\right\rfloor
+\]
+and sum the terms $\lfloor 2u_j/(2j+1)\rfloor$. Since $z^2\le\frac19$, the error in $u_j$ relative to the value $Rz^{2j+1}$ is at most $\sum_{i=0}^j9^{-i}<\frac98$. Thus each rounded term has absolute error less than four. Combining $t$ copies of $\log 2$ with $\log r$ gives a total error less than $4m(t+1)/R=1/(4Q)$, and the series tail contributes less than $1/(4Q)$. Dividing by $R/Q$ and rounding down adds less than $1/Q$. Hence the required error is less than $2/Q$, and the integers used have polynomial bit length.
+
+For any three-coloring with $S_{i}$ now denoting total approximate integer weights, the approximate objective is
+
+\[   E'(C)=3-e^{-S_1/Q}-e^{-S_2/Q}-e^{-S_3/Q}.  \]
+
+Since $\exp (-x)$ is 1-Lipschitz on $x\ge 0, |E(C)-E'(C)|\le (2n+3)/Q<1/(4D)$.
+
+We need not evaluate a transcendental objective at all. Instead find a finite polynomial-size set of candidate colorings containing an optimizer of $E'$, then compare their true rational objective values exactly. Any optimizer of $E'$ must optimize $E$: otherwise its true gap is at least $1/D$ while the two approximation errors total $<1/(2D)$. In fact this argument also ensures that keeping just one coloring per projected weight vector is safe even if true objectives differ before rounding.
+
+\section{Polygon Dynamic Program}
+
+For a path interval I of vertices, let $W(I)=\sum  W_{v}$. Its possible proper three-colorings are represented by points $(S_{1},\allowbreak S_{2})$ in the integer plane; the third coordinate is $W(I)-S_{1}-S_{2}$. For each prescribed pair of endpoint colors $(a,\allowbreak b)$, keep the convex hull $P_{I}(a,\allowbreak b)$ of feasible points, together with one concrete coloring witness for each hull vertex. An empty set is allowed; a one-vertex interval has one singleton point for $a=b$, otherwise empty.
+
+Split I into two nonempty pieces of lengths differing by at most one. The join is across a single path edge. For fixed outer endpoint colors $a,\allowbreak d$,
+
+\[   P_I(a,d)=\operatorname{conv}\bigcup_{b\ne c}\bigl(P_{I_L}(a,b)+P_{I_R}(c,d)\bigr).  \]
+
+Here plus is Minkowski sum. The identity follows because a coloring of the interval is exactly a concatenation of two valid colorings with $b\ne c$, and convex hull commutes with Minkowski sum. Construct the polygons simply by generating sums of every pair of retained child vertices, keeping their concatenated coloring witness, then taking the integer-coordinate convex hull of the union.
+
+In two dimensions a Minkowski sum of nonempty convex polygons has no more vertices than the sum of the child vertex counts. This holds also for points and line segments; for full-dimensional polygons traverse the sorted cyclic lists of edge directions, or equivalently a supporting direction can change its maximizing vertex only at a child edge-normal direction. The convex hull of a union of polytopes has vertices from their vertex sets. For $M(n)$ the maximum number of vertices of one endpoint state on a length-$n$ path, every state's union has at most six contributions, so $M(n)\le 12 M(\lceil \frac{n}{2}\rceil )$ using a monotone envelope, with $M(1)=1$. Thus $M(n)\le 12^{\lceil \log 2 n\rceil }=O(n^{\log 2 12})$. Even naive pairwise sums, exact determinant hull tests, and explicit storage of entire witnesses are polynomial.
+
+For a whole path retain the union of the nine endpoint polygons; for a cycle of length at least 3 retain only endpoint colors $a\ne d$, to satisfy the closing edge. For a disjoint union of paths/cycles, take the convex hull across endpoint alternatives of each component, and then Minkowski-sum their polygons; the number of vertices is at most the sum over components, hence polynomial.
+
+Finally, for any whole graph's projected polygon, the function
+
+\[    e^{-x/Q}+e^{-y/Q}+e^{-(W-x-y)/Q}  \]
+
+is convex on the plane. It attains a maximum at some vertex (if a point is a convex combination of vertices, its value does not exceed their maximum). Each such vertex is an attainable coloring with a retained witness. The procedure of section 2 returns an exact true optimizer by evaluating the rational $E$ of these witness colorings and choosing the best. All binary arithmetic uses polynomial input bit lengths. This proves a genuine deterministic exact polynomial-time algorithm rather than a numerical approximation or pseudopolynomial algorithm.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.lamsade.dauphine.fr/CahiersLAMSADE/CahiersLamsade218.pdf#page=19}.
+\bibitem{ref2} \url{https://www.academia.edu/14215996/Probabilistic_graph_coloring_in_bipartite_and_split_graphs}.
+\end{thebibliography}
+\end{document}

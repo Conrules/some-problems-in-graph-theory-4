@@ -1,0 +1,129 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{The Complexity of Minimum Integral Cycle Bases}{The Complexity of Minimum Integral Cycle Bases}
+\paperabstract{We prove NP-completeness of deciding whether an integral cycle basis of weight at most a given bound exists, even for the minimum possible unweighted threshold.}{integral cycle basis, NP-completeness}
+
+\section{The Decision Problem}
+
+Open Problem 1 in T. Kavitha et al., {Cycle bases in graphs}~\cite{ref1} (2009), asks separately about integral and totally unimodular bases. We consider the first problem. Fix a reference orientation of a simple connected graph. An integral cycle basis is a basis of its integer circulation group consisting of signed simple cycles. Its size is \(\nu=|E|-|V|+1\).
+
+\begin{theorem}
+Deciding whether there is such a basis of total length \(3\nu\) is NP-complete, even with unit edge lengths.
+\end{theorem}
+
+\section{Column Selection Problem}
+
+Start with positive integers \(w_i\) and target \(T\ge0\) in a binary SUBSET SUM instance. Let $L$ be the highest bit index. In coordinates \(e_0,\ldots,e_n,f_1,\ldots,f_L\), put \(f_0=e_0\) and \(F(w)=\sum_{\ell:\mathrm{bit}_{\ell}(w)=1} f_\ell\). Use columns
+
+\[  f_\ell-2f_{\ell-1}\ (1\le\ell\le L),\qquad e_i,\quad e_i+4F(w_i)\ (1\le i\le n),\qquad \sum_i e_i+e_0+4F(T).  \]
+
+Entries have magnitude at most five. Write \(R=n+1+L\). Any selection of $R$ columns of odd determinant must take every auxiliary column, by the rows \(f_\ell\) modulo two. These columns pivot with coefficient one, leaving \(f_\ell=2^\ell e_0\) in the quotient. Taking both choices at index $i$ gives a difference divisible by four, so a unimodular selection takes one per index and the last column. Subtracting the selected choices from that column leaves \(1+4(T-\sum_{i\in I}w_i)\) in row zero, where I records the second choices. Its absolute value is one exactly for a solution.
+
+\section{Realization by Triangles}
+
+Form a bouquet $X$ of $R$ three-edge circles with no faces. For each nonzero column make a closed walk in $X$ by traversing each circle with its specified signed multiplicity. Denote successive vertices by \(x_0,\ldots,x_{\ell}=x_0\). For this column only, introduce distinct vertices \(y_i\) indexed cyclically modulo \(\ell\) and an apex $z$. Attach the faces
+
+\[  [x_i,x_{i+1},y_{i+1}],\quad [x_i,y_{i+1},y_i],\quad [y_i,y_{i+1},z].  \]
+
+These form a triangulated disk with boundary identified along the walk. Each \(y_i\) meets distinct base vertices \(x_i,x_{i-1}\). Even repeated visits along the walk therefore identify no private edge or face. The sum of oriented boundaries is precisely the column in $X$.
+
+Take the barycentric subdivision of the resulting complex and let $G$ be its one-skeleton. Three pairwise comparable nonempty faces form a chain, so the graph triangles are exactly the subdivided faces. Write \(X'\) for the subdivided bouquet. Every simplex off the base lifts uniquely to one disk, by taking the largest face in its chain. Each private edge separates two faces with opposite induced orientations and the internal dual of each disk is connected. The construction has size linear in the matrix dimensions and total absolute column weight.
+
+\section{Eliminating One Disk at a Time}
+
+For disk $j$ let \(p_j,e_j,h_j\) count private vertices, private edges and faces. Euler's identity before identifying the boundary gives \(e_j-p_j=h_j-1\), since the boundary counts cancel. Hence \(\nu=R+\sum_j(h_j-1)\). Let \(U_j\) be the integer flows on private edges satisfying conservation at private vertices. These equations have full row rank since every private vertex has a path to the base. Projection gives an exact sequence
+
+\[  0\longrightarrow Z(X')\longrightarrow Z(G)\longrightarrow\bigoplus_j U_j\longrightarrow0,  \]
+
+where $Z$ denotes integer circulations. Indeed the imbalance left at the base sums to zero and is corrected integrally on a spanning tree of the base.
+
+Omit any one face of a disk. The remaining face boundaries project to an integral basis of its \(U_j\). Root a dual spanning tree at the omitted face. Restriction to the edges dual to parent links gives a triangular matrix with diagonal entries of magnitude one in parent-first order. This proves independence in rank \(h_j-1\), and solving in these coordinates gives integer coefficients for every integral flow.
+
+A triangle basis must thus select at least \(h_j-1\) faces in each disk. Exactly $R$ disks are selected in full. In each full disk replace its extra boundary by the sum of all boundaries, a unimodular operation giving the original column on \(X'\). By exactness the selected triangles form an integral basis precisely if the $R$ columns are unimodular. Conversely choose all faces on such $R$ disks and omit one arbitrary face elsewhere.
+
+Every simple cycle has length at least three, so the threshold forces exactly this selection. A certificate lists the triangles. Its determinant on the non-tree edges of any spanning tree can be tested for absolute value one by polynomial-time integer elimination. The same verification works for simple cycles with nonnegative rational edge weights and a prescribed total budget. The complexity of minimum totally unimodular bases is left separate.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.1016/j.cosrev.2009.08.001}{doi:10.1016/j.cosrev.2009.08.001}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,135 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Positive Polynomials in Directed Adjacency Matrices}{Positive Polynomials in Directed Adjacency Matrices}
+\paperabstract{We characterize constant row sums of a matrix polynomial with positive coefficients by a single power determined by the greatest common divisor of the exponents.}{adjacency matrix, digraph, matrix polynomial}
+
+\section{Introduction}
+
+Sys\l o~\cite[Sections~2 and~3]{ref1} asked which directed adjacency matrices $A$ satisfy $(A^k+\cdots+A)\mathbf 1=r\mathbf 1$. Here $\mathbf 1$ is the all-ones vector. We answer the question for arbitrary nonnegative square matrices and a more general class of polynomials.
+
+\section{Constant Row Sums}
+
+\begin{theorem}
+Let $A$ be a nonnegative square matrix, $L$ a finite nonempty set of positive integers and $p(x)=a_0+\sum_{\ell\in L}a_\ell x^\ell$, where $a_\ell>0$ for all $\ell\in L$. Put $g=\gcd(L)$. For $r>a_0$, let $c$ be the unique positive solution of $a_0+\sum_{\ell\in L}a_\ell c^{\ell/g}=r$. Then
+\[ p(A)\mathbf1=r\mathbf1\quad\Longleftrightarrow\quad A^g\mathbf1=c\mathbf1. \]
+For $r=a_0$ the equation is equivalent to $A^{\min L}=0$, and for $r<a_0$ it has no solution.
+\end{theorem}
+
+In particular, when $L=\{1,\dots,k\}$, the digraphs in question are exactly the digraphs of constant outdegree.
+
+\subsection{Spectral-Free Proof}
+
+Remove constant term and set $P=(p(A)-a_{0} I)/(r-a_{0})$. $P$ is stochastic. Every row of A nonzero, else corresponding row sums of positive powers vanish. $x=A^{g} 1$ satisfies $P x=x$ by commutation. For any finite stochastic matrix, a real harmonic vector is constant on each sink strongly connected component: a maximizer's outneighbors also have maximum, then strong connectivity propagates. If all sink components have the same constant, all entries equal it: an unequal maximum or minimum would propagate to a sink along directed paths.
+
+The support digraph of $P$ has an arc $u\to v$ whenever there is a support-A walk from $u$ to $v$ of any length in L. Every sink SCC of $P$ lies in some sink SCC $C$ of A: from any vertex in that $P$-component, take an A-walk reaching a sink $C$ (possible finiteness), then extend within $C$ so total length is a multiple of one fixed $l\in L$ (possible nonzero outdegree); divide into segments length $l$ giving $P$-reachability to C. Thus the starting $P$-SCC intersects $C$ and is entirely in $C$ since no A or $P$ walks leave $C$.
+
+Inside $C$, irreducible support-A digraph with period $h=\gcd$ (lengths of closed walks), the cyclic $h$-class partition exists and directed $u-v$ walks have one congruence class of lengths modulo $h$, containing all sufficiently large lengths in it. For completeness choose a base point, define residues of walks from base; two chosen lengths differ by multiple $h$ by appending same return path. Closed walk lengths at each point have gcd $h$ (conjugate any closed walk using paths each direction, subtract roundtrip length), choose finite subcollection with gcd $h$; its nonnegative combinations contain every sufficiently large multiple $h$ by numerical semigroup. Concatenating to any fixed $u-v$ walk gives eventual lengths. Numerical semigroup fact: after dividing by gcd, finitely generated positive integers with gcd1 have every sufficiently large integer: residues modulo first generator form full residue group (finite submonoid hence subgroup), choose one nonnegative representative of each residue, and add multiples of first generator.
+
+Similarly additive semigroup of $L$ contains every sufficiently large multiple $g$. Therefore $P$-reachability in $C$ between $u,\allowbreak v$ if and only if their cyclic residues agree mod $d=\gcd (h,\allowbreak g)$: necessary since each segment length multiple $g$; sufficient by Chinese remainder selecting arbitrarily large common length multiple $g$ and equal to prescribed residue mod $h$, and dividing such a walk into lengths L. Thus sink $P$ components in $C$ are exactly unions of $h$-residue classes corresponding to one residue mod $d$. Every A-walk of length $g$ from a vertex of such a $P$-component stays in it.
+
+It follows $x$ is constant $c_{D}$ on each sink $P$ component $D$ and $A^{mg}1=c_{D}^{m}$ there by induction ($A^{g}$ has row $\sum  c_{D}$ and maps no outside). Applying $p(A)1$ condition on $D$ gives $a_{0}+\sum _{l} a_{l} c_{D}^{l/g}=r$, whose positive solution is unique. Hence $c_{D}=c$ on all recurrent components; harmonic max-min principle yields $x=c1$ on whole graph, proving necessary. Sufficiency induction on powers of $A^{g}$ immediate. Case $r=a0$: all nonnegative matrices $A^{l}$ have zero row sum, so smallest A power zero; converse obvious.
+
+\subsection{Alternate One-Paragraph Matrix Proof}
+
+Let $\alpha >0$ solve $p(\alpha )=r$; apply the row norm and stochastic property to $p(A)-a_{0} I$ (entrywise nonnegative, constant row $\sum  r-a_{0}$), so its spectral radius is $r-a_{0}$ and the Perron root $\rho (A)$ obeys $p(\rho (A))-a_{0}\le r-a_{0}$, i.e. $\rho (A)\le \alpha$. For $B=A^{g}$ and $c=\alpha ^{g}$, define $q(t)=a0+\sum _{l} a_{l} t^{l/g}$. $q(t)-q(c)=(t-c)Q(t)$. For $|z|\le c,\allowbreak q(z)=q(c)$ implies $|z|=c$ and all $z^{l/g}$ positive real with same argument as $c^{l/g}$; their exponent gcd1 forces $z=c$. $Q(c)=q'(c)>0$. Thus $Q$ has no root in spectrum$(B),\allowbreak Q(B)$ invertible; identity $Q(B)(B-$cI$)1=0$ yields theorem. This is less self-contained than first proof but shows relation to existing standard PF methods.
+
+\subsection{Undirected Power Case, No Spectral Tools}
+
+$A^{k}1=r1,\allowbreak r>0$. Put $B=A^{2}$. Then $B^{k}1=r^{2}1$ and $Q=B^{k}/r^{2}$ stochastic. $y=B_{1} Q$-harmonic. $B$ has positive diagonal and symmetric support, so $B^{k}$ has same connected components as $B$ (loop padding). On each, $y$ constant by max principle, and $B^{k}$ forces that constant $r^{2/k}$, same all components. Hence $A^{2}1=c1$. Now $d=A1$ is harmonic with respect to $B/c$, so degrees constant on each connected component of support$(B)$, precisely even-walk equivalence classes in $G$: one per nonbipartite connected $G$ component, two shores per bipartite. Thus regular or semiregular basis for even $k$. For odd $k=2m+1,\allowbreak A^{k}1=c^{m} A1=r1$ yields fully regular. This is a direct nonspectral proof of the old theorem, not its original discovery.
+
+\section{The two remaining directed equations}
+
+For $(A^{2}-A)1=s1$ choose nonnegative integer outdegree counts $n_{d}$. A vertex in degree class $d$ needs exactly $d$ distinct outneighbors with degree-$\sum  d+s$. Choices independent across rows of a simple digraph (digons allowed, loops excluded). Hence existence if and only if for every $d$ with $n_{d}>0$ there are integers $z_{j}$ satisfying $0\le z_{j}\le n_{j}-[j=d],\allowbreak \Sigma  z_{j}=d,\allowbreak \Sigma  jz_{j}=d+s$. For loops allowed remove subtraction. Each feasible list is obtainable via bounded two-dimensional subset-sum DP over number and sum (sum $\le  n(n-1)$). Thus polynomial exact degree-sequence test, arbitrary parameters, and all solutions generated by choosing for each vertex a feasible multiset and arbitrary actual targets of those degrees. For $s<0$ impossible: minimum outdegree zero forces $s=0$ or positive min gives $d$-neighbors all at least 1 and $s\ge 0$. For $s>0$ no sinks, and every vertex with an in-neighbor has degree $\le s+1$: predecessor u's target degree-$\sum  d(u)+s\ge d(v)+d(u)-1$. So only sources may have larger degree; all outneighbors non-sources, choose degrees in 1..$s+1$ with total excess over1 exactly $s$. This gives a finite-degree core characterization and source attachment. For $s=0$ with no sinks all non-sources degree 1; with sinks, general criterion still exact. Do not claim ordinary undirected version solved by this row-independence (would require symmetric constraints).
+
+For $(A^{k})1=r1,\allowbreak r=0$ if and only if support has no directed $k$-walk (DAG longest path $<k$; any directed cycle provides arbitrary lengths). For $r>0$ no sinks and every v's walk counts $w_{i}(v)$ for $i=0$..$k$ satisfy $1=w_{0}\le w_{1}\le \cdots \le w_{k}=r$, by extending each walk at least one step. Thus profiles $(1,\allowbreak w1,\allowbreak \cdots ,\allowbreak w_{k-1},\allowbreak r)$ belong to finite bounded alphabet for fixed $r,\allowbreak k$. Give each profile $p$ a multiplicity $N_{p}$; rows for each vertex of type $p$ choose a multiset of exactly $p_{1}$ targets (for $k=1$ simply all outdegrees $r$), with counts $z_{q}\le N_{q}-[q=p]$, satisfying $\sum _{q} z_{q} q_{i}=p_{i+1}$ for $0\le i\le k-1$. Each vertex independently selects actual distinct targets to realize these counts. Necessity from walk recursion; sufficiency by induction on $i$ from walk count 1. Thus exact constructive classification via finite integer type profiles, including all reducible digraphs; no claim short intrinsic recognition for unrestricted $k,\allowbreak r$. For fixed $k,\allowbreak r$, number of types and all possible target count vectors finite, so enumerate multiplicities at $n$ and feasible types in polynomial $n$ with exponent depending on $k,\allowbreak r$, or enumerate support/count truncations to $\le r+1$ for eventual order existence. A fixed profile histogram's realizability tests each type independently.
+
+\section{Verification}
+
+All 0–1 matrices (loops allowed) $n=1$..4, all 63 nonempty positive polynomial supports $L\subseteq \{1,\allowbreak \cdots ,\allowbreak 6\}$ with coefficients1. 4,162,158 tests; 118147 positive constant-row cases, 8836 zero cases, all gcd/zero equivalence PASS.
+
+The computation is given in the supplementary material (Listing~1).
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://dml.cz/bitstream/handle/10338.dmlcz/106220/CommentatMathUnivCarol_024-1983-2_2.pdf}.
+\end{thebibliography}
+\end{document}

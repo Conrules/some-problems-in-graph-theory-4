@@ -1,0 +1,154 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Rectangular Hubs in Hypergraph Gossiping}{Rectangular Hubs in Hypergraph Gossiping}
+\paperabstract{An infinite family disproves the necessity of a square hub. We give a rectangular-hub characterization when the excess parameter is smaller than the call size.}{gossiping, hypergraph}
+
+\section{Introduction}
+
+A. L. Liestman and D. Richards, “Toward optimal gossiping schemes with conference calls,” Discrete Applied Mathematics 7 (1984), 183–189, DOI 10.1016/0166-218X(84)90065-9. Full primary article text:~\cite{ref1}. Earlier version SFU Technical Report 82-7 (1982), listed~\cite{ref2}. See p. 184 definitions, pp. 186–187 Lemma 5 and hub/subgraph definition, p. 188 conjecture following Theorem 5. The task is full-duplex simultaneous conference gossip: one permitted hyperedge consists of exactly $k$ people, and a call lets all $k$ learn the union of their information. A calling sequence may reuse a permissible hyperedge. For $n=mk+p(k-1),\allowbreak 2\le m\le k$, integer $p\ge 0$ (nontrivial case), their cited exact unrestricted minimum is $f(n,\allowbreak k)=2(m+p)$. The conjecture asserts that every $k$-uniform hypergraph admitting this optimum has a spanning subhypergraph belonging to their specially defined class. Such a subgraph consists of a hub of $2m$ edges, split into $m$ pairwise disjoint vertical and $m$ pairwise disjoint horizontal edges, with every vertical meeting every horizontal, and two more groups $A,\allowbreak B$ of $p$ edges. Every vertex outside the vertical edges is in A, and every edge-containing component of A meets a vertical edge. Analogously $B$ covers all vertices outside horizontal edges; a component of $B$ may instead contain an edge meeting every vertical edge. We only need the necessary A conditions. The counterexample works even allowing edge reuse between $A/B$ or within either, hence is independent of the paper's implicit set/multiset convention.
+
+\section{Theorem}
+
+\begin{theorem}
+For every $2\le m\le k-2$ and $p=2$, the conjectured necessary condition fails. In particular the smallest parameters in this family are $k=4,\allowbreak m=2,\allowbreak n=14$.
+\end{theorem}
+
+Set $r=m+1$. Create r×r pairwise disjoint nonempty cells $C_{ij} (0\le i,\allowbreak j<r)$. Off-diagonal cells contain 1 point; diagonal cells contain $k-r+1=k-m\ge 2$ points. Thus each row $U_{i}=$union$_{j} C_{ij}$ and each column $V_{j}=$union$_{i} C_{ij}$ is a $k$-set; each family partitions the same set $X$ of rk points. Every $U_{i}$ intersects every $V_{j}$. Add $k-2$ new points $Z$ disjoint from $X$ and define $L=Z\cup \{a,\allowbreak b\}$ with two distinct points $a,\allowbreak b$ of $C_{00}$. Our allowed network has hyperedges all $r$ rows, $r$ columns, and L. It is connected and $k$-uniform. $n=rk+k-2=mk+2(k-1)$.
+
+The sequence $L,\allowbreak U_{0},\allowbreak \cdots ,\allowbreak U_{(r-1)},\allowbreak V_{0},\allowbreak \cdots ,\allowbreak V_{(r-1)},\allowbreak L$ completes gossip. The first $L$ sends all $Z$ information into row 0. Each row call aggregates its row and row 0 also aggregates Z. Every column meets every row, so each column call learns all $n$ items and disseminates them to all its members. Every person in $X$ now knows everything. The last $L$ informs all Z. The length is $2r+2=2(m+2)$, precisely Lemma 5. Independently, no sequence of at most $2m+3$ calls can complete: to learn $n$ items, the causal union of calls supporting the first fully informed person's knowledge must be connected, and a connected union of $t k$-sets has at most $1+t(k-1)$ points. Here $\lceil (n-1)/(k-1)\rceil =m+3$. Thus the first successful-full call occurs at time $\ge m+3$, leaving at most $m+1$ calls including itself. These cover at most $(m+1)k<n$ persons, so cannot make everyone fully informed.
+
+Suppose the forbidden spanning $H$ exists. No hub edge is $L$: its only distinct intersecting allowed edges are $U_{0},\allowbreak V_{0}$, which intersect each other, hence it cannot meet $m\ge 2$ pairwise disjoint opposite hub edges. Since every row intersects every column, any family of $m$ pairwise disjoint allowed hub edges is entirely rows or entirely columns. The two families must have opposite types. Interchanging row and column names if necessary, take verticals to be $m$ rows. Exactly one row $U_{i}$ is omitted. Group A must cover $Z$, whose only incident edge is $L$, so $L\in A$. The vertices of $U_{i}$ outside $L$ must be covered by the at most one other edge of A. This set meets at least two columns: if $i\ne 0$, all $r$ columns; if $i=0$, all $r-1=m\ge 2$ nonzero columns. Therefore no column covers it, and no other row covers it. The other edge necessarily is $U_{i}$. If $i=0$ then $L$ and $U_{0}$ form a component of A disjoint from all chosen vertical rows. If $i\ne 0$ then the component $U_{i}$ is disjoint from $L$ and from all chosen vertical rows. Either contradicts the component condition for A. This proves the required subgraph does not exist. No $B$ condition was used.
+
+Variant with distinct calls throughout: if $k\ge m+3$, the cell $C_{00}$ contains $\ge 3$ points. Replace final $L$ by $L'=Z$ plus a different pair of points in that same cell. Every allowed edge meeting $L$ or $L'$ is among $U_{0},\allowbreak V_{0},\allowbreak L,\allowbreak L$', which are pairwise intersecting. Thus neither $L$ nor $L'$ can occur in a hub. A contains at least one of $L,\allowbreak L$' to cover Z. If both, then no omitted row's points outside $C_{00}$ are covered. If exactly one, the other edge must be the omitted row, and the same disconnected-component contradiction applies. The full call sequence uses each distinct allowed edge exactly once, so the counterexample also holds for a distinct-call-only interpretation in those parameters.
+
+\section{An example with fourteen participants}
+
+$U0=\{0,\allowbreak 1,\allowbreak 2,\allowbreak 3\},\allowbreak U1=\{4,\allowbreak 5,\allowbreak 6,\allowbreak 7\},\allowbreak U2=\{8,\allowbreak 9,\allowbreak 10,\allowbreak 11\}$.
+
+$V0=\{0,\allowbreak 1,\allowbreak 4,\allowbreak 8\},\allowbreak V1=\{2,\allowbreak 5,\allowbreak 6,\allowbreak 9\},\allowbreak V2=\{3,\allowbreak 7,\allowbreak 10,\allowbreak 11\}$.
+
+$L=\{0,\allowbreak 1,\allowbreak 12,\allowbreak 13\}$. Sequence $L,\allowbreak U0,\allowbreak U1,\allowbreak U2,\allowbreak V0,\allowbreak V1,\allowbreak V2,\allowbreak L$.
+
+\subsection{The fourteen-person example}
+
+The program uses actual knowledge bitsets and independently enumerates every possible ordered hub pair, then every candidate pair of A edges, allowing repetitions. It checks coverage and the connected-component attachment condition (more permissive than partition with $B$ because $B$ not tested). Actual verification $k=4$..$12,\allowbreak m=2$..$k-2$: 45 examples, 3330 ordered hub choices, zero surviving A candidates. First $k4,\allowbreak m2,\allowbreak n14$ has 18 ordered hubs and seven distinct permissible calls; last $k12,\allowbreak m10,\allowbreak n142$ has 242 hubs. All pass. This finite test is a check of the structural theorem, not its proof.
+
+The computation is given in the supplementary material (Listing~1).
+
+\section{The rectangular construction}
+
+DOI 10.1016/0166-218X(84)90065-9, pp. 186–188, conjectured fixed m×m hub plus $p$ gathering and $p$ distributing calls for $n=mk+p(k-1),\allowbreak 2\le m\le k$. Counterexample in companion proves false for $p=2,\allowbreak 2\le m\le k-2$. Here is a correct complete characterization under $p<k$, allowing any repeated permitted calls as separate occurrences (the actual original gossip process permits repeats).
+
+Let $q=m+$p. A permissible $k$-uniform hypergraph on $n$ persons admits an optimum sequence of $2q$ calls if and only if it has two collections of pairwise disjoint edges, vertical $U_{1},\allowbreak \cdots ,\allowbreak U_{r}$ and horizontal $V_{1},\allowbreak \cdots ,\allowbreak V_{s}$, with $r,\allowbreak s\ge m$ and every $U_{i}$ intersecting every $V_{j}$, plus collections (call occurrences) A of $q-r$ and $B$ of $q-s$ edges. Each vertex outside union $U$ is in an A edge, and every edge-containing component of A meets union U. Likewise every vertex outside union $V$ is in a $B$ edge, and every edge-containing component of $B$ meets union V. The two hub families necessarily have no edge in common, since $r,\allowbreak s\ge 2$ and each edge is disjoint from other members of its own family. For simplicity $B$ can have the stronger no-exception attachment condition here. Repeated call occurrences across A and $B$ are permitted and counted. If a hyperedge is repeated within a collection this condition still makes sense.
+
+Necessity. Let $C_{1},\allowbreak \cdots ,\allowbreak C_{(2q)}$ be an optimal complete sequence. Each half covers every person. Otherwise an absent person in the first half must disseminate its own item through $\le q$ remaining calls. But a sequence disseminating one item to $n$ people takes $\ge \lceil (n-1)/(k-1)\rceil =q+1$ calls: each effective call has an informed participant and informs at most $k-1$ new participants. If absent in the second half, apply the same argument to the reverse sequence (temporal reachability reverses, complete pairwise gossip is invariant under reversal). Thus each half has total qk$-n=p$ repeated participant incidences, regardless whether counted forward or backward. Since $p<k$, every first-half call has a previously uncalled person within that half, and every second-half call has a person not participating any later call within that half.
+
+Call an edge occurrence in the first half maximal if it intersects no later occurrence in that half, and in the second half minimal if it intersects no earlier occurrence of that half. Take all maximal calls $U_{1},\allowbreak \cdots ,\allowbreak U_{r}$ and all minimal calls $V_{1},\allowbreak \cdots ,\allowbreak V_{s}$. Each family pairwise disjoint. A nonmaximal first-half call contributes $\ge 1$ participant incidence which is not a final incidence within that half. There are $p$ such incidences in total. Therefore $r\ge q-p=m$. Dually $s\ge m$. For any maximal $U_{i}$ choose a first-participating source $x$ in it; immediately after $U_{i}$ its information is known only there, and because no later first-half edge touches $U_{i}$, at the midpoint precisely $U_{i}$ contains x's information. For any minimal $V_{j}$ choose a last-participating target $y$ within the second half. Running the second half backwards starting with the item belonging to $y$, the symmetric argument shows that at the midpoint precisely $V_{j}$ contains y's item in that reverse process. In the original forward process these are exactly the vertices whose midpoint knowledge can reach $y$ by the end (temporal path reversal). Since x's information reaches $y$ in complete gossip, $U_{i}\cap V_{j}$ is nonempty. Every nonmaximal first-half edge has a directed chain of later intersecting edges terminating at some maximal $U_{i}$; thus every edge-containing component left after removing all maximal calls attaches to union $U$ (follow the chain to its first maximal call). The other $q-r$ calls cover all vertices outside union $U$ because the whole first half covers all. Dually $B$ works.
+
+Sufficiency. For each connected component of A, order its calls so information can propagate into at least one attached vertical edge. For example, build a spanning tree of its edge-intersection graph with a root adjacent to union $U$, call edges deepest first; every member's original information ends at a vertex of union U. Members already on a vertical retain their information. Next call all $r$ vertical edges, aggregating all gathered information within each. Then call all $s$ horizontal edges: because each meets every vertical edge, every horizontal participant learns every item. Finally reverse-style distribute along a rooted spanning tree of every $B$ component from its attachment to a horizontal edge. All $n$ persons are covered. Total length $(q-r)+r+s+(q-s)=2q$, which equals original optimum Lemma 5.
+
+The bounds $m\le r,\allowbreak s\le k$ follow automatically (one edge of either side intersects disjoint opposite edges, at most $k$). For all $p<k$ this corrects the original condition without an unspecified graph-list enumeration.
+
+\section{\texorpdfstring{Small $p$ Fixed-Hub Clarification (Permissive Call-Occurrence Semantics)}{Small p Fixed-Hub Clarification (Permissive Call-Occurrence Semantics)}}
+
+For $p=0$ the two halves are disjoint partitions of all $n$, so $r=s=m$. For $p=1$, each half has one repeated incidence and hence at least one nonmaximal/nonminimal occurrence, so $r,\allowbreak s\le q-1=m$ and again $r=s=m$.
+
+For $p=2$, at least one repeated incidence implies $r,\allowbreak s\le m+1$. If either $r$ or $s$ equals $m$, choose that family as verticals (reverse whole schedule if necessary). Take any $m$ opposite hub edges as horizontals. The omitted opposite roots, if any, meet every vertical and can serve as the paper's allowed extra $B$ roots. Every original $B$ component attaches to some original opposite root, hence each enlarged $B$ component attaches to a chosen horizontal or contains an omitted perpendicular root. So the original condition is met.
+
+If both $r=s=m+1$, then $m=k$ is impossible by $r\le k$. If $m=k-1$, we have $r=s=k$. Every row and column has $k$ vertices and intersects every opposite disjoint edge, so each intersection consists of exactly one point and both hub families partition a common $k^{2}$-point set X. There is one first-half and one second-half extra call, denoted $L$,R. Both contain all $Z=V\setminus X, |Z|=k-2$, and two distinct grid points. In particular at least one of the two dimensions (rows or columns) has one extra call whose two grid points lie in different roots of that dimension. Orient that family as the proposed verticals and choose the extra call, say $L$, which meets two distinct vertical roots. Omit one of these two roots and choose the other $m$ roots as the fixed vertical family. Group A consists of $L$ plus the omitted root. It covers $Z$ and all points of the omitted root, and is connected and meets the other vertical root. Take any $m$ opposite roots as horizontals. Group $B$ consists of the other extra call $R$ and the omitted opposite root. This covers $Z$ and all points outside chosen horizontal roots. $R$ meets at least one opposite root; if it meets a chosen root it attaches directly, and otherwise meets the omitted opposite root, which is perpendicular to every chosen vertical. The omitted opposite root qualifies under the paper's $B$ exception. This gives original $p=2$ condition (interpreting repeated permitted calls as distinct occurrences, as customary for calling schemes).
+
+Thus under the actual calling-sequence semantics, the fixed m×m necessity holds throughout $p\le 1$, and $p=2$ holds at $m\ge k-1$ but fails for all $m\le k-2$ (companion). We do not assert a classification of $p\ge k$, nor a positive statement under a stricter forbidding repeated edge occurrences that the original calling model did not impose.
+
+\subsection{The rectangular construction}
+
+The following Python verifier explicitly runs a randomly permuted valid rectangular hub with attachments in each half, and tests the construction extracted from the actual order. It uses Python sets, not graph/LP dependencies. It also samples random optimal sequences by mutation of valid ones and only verifies ones that complete. The exact proof does not rely on the finite verification. (A JS construction verification for the counterexamples is in the companion.)
+
+Correction: the executable below is JavaScript, not Python as the introductory line incorrectly says. It uses actual BigInt knowledge masks, extracts maximal/minimal temporal calls, tests every crossing and independently checks attachment/coverage. Actual output \{total:3725, nonSquare:45, small:$1280\}$; all passed including 45 rectangular counterexamples where the extracted hub is larger than original $m$, and $1280 p\le 1$ valid sequences. No theorem inferred from finite sampling.
+
+The computation is given in the supplementary material (Listing~2).
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.sciencedirect.com/science/article/pii/0166218X84900659}.
+\bibitem{ref2} \url{https://www.cs.sfu.ca/research/publications/techreports/}.
+\end{thebibliography}
+\end{document}

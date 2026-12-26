@@ -1,0 +1,120 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Packing Non-Outerplanar Subgraphs of Planar Graphs}{Packing Non-Outerplanar Subgraphs of Planar Graphs}
+\paperabstract{We disprove the proposed bound, compute the parameter for double suspensions and determine the maximum at each order for planar graphs.}{graph packing, outerplanarity}
+
+\section{Correction of Theorem 2.1}
+
+Paul C. Kainen, \emph{Outerplanar Coarseness of Planar Graphs}, Missouri Journal of Mathematical Sciences 28 (2016), 97–98, Theorem 2.1, assigns \(\lfloor r/3\rfloor\) to the double suspension \(G=C_r\vee 2K_1\). See~\cite{ref1} and the author text at~\cite{ref2}. The outerplanar coarseness counts edge-disjoint non-outerplanar subgraphs. The proposed upper bound does not follow from restricting the blocks to subdivisions of \(K_{2,3}\). Such blocks can also use rim edges and share rim vertices.
+
+For example, let \(r=5\), with poles \(a,b\) and rim vertices zero through four. Use the complete bipartite blocks with parts \(\{0,2\},\{1,a,b\}\) and \(\{a,b\},\{1,3,4\}\). These are edge-disjoint. The theorem predicts one block. We prove the correct value is \(\lfloor 4r/9\rfloor\) for all \(r\ge3\).
+
+\section{The Double Suspension}
+
+Put \(w=\lfloor r/3\rfloor\). Use \(w\) disjoint consecutive rim triples, taking each pair of ends as the two centers of a complete bipartite block with leaves the middle and the two poles. Among the \(r-2w\) rim vertices retaining both spokes make further triples, each with the poles as centers. This gives \(w+\lfloor(r-2w)/3\rfloor=\lfloor4r/9\rfloor\) blocks.
+
+Shrink each block in a packing of size \(k\) to a subdivision of \(K_4\) or \(K_{2,3}\) by the forbidden subdivision criterion. Each has minimum degree two. A block needs a pole, and one using just one pole must use the whole rim because a path with a universal vertex is outerplanar. It consumes at least two spokes. All other blocks then need three complete two-edge paths between the poles. Hence \(k\le1+\lfloor(r-2)/3\rfloor\le\lfloor4r/9\rfloor\) for \(r\ge3\), by residues modulo three.
+
+Otherwise both poles occur in each block. If \(b_j\) poles have degree three in block \(j\), its spoke count is \(4+b_j\). Give each rim vertex weight one for an occurrence of degree three and half for an occurrence of degree two. Since its total degree is four, its weight is at most one. A subdivided \(K_{2,3}\) uses at least three rim vertices, of which \(2-b_j\) are branch vertices. A subdivided \(K_4\) has \(4-b_j\) rim branch vertices. Each type contributes at least \((5-b_j)/2\). Therefore
+
+\[ 2r\ge\sum_j(4+b_j),\qquad 2r\ge\sum_j(5-b_j), \]
+
+which gives \(9k\le4r\).
+
+\section{The Planar Maximum}
+
+Kainen also conjectured extremality for this graph. On ten vertices its value is three. In an octahedron, choose one class of a face two-coloring and add a new vertex adjacent to the corners in each chosen face. Four edge-disjoint copies of \(K_4\) result. This refutes the outerplanar coarseness part of the conjecture. The crossing-number question is separate.
+
+For \(n\ge4\) the maximum is \(\lfloor(n-2)/2\rfloor\) except at 6, 8 and 12 where it is respectively 1, 2 and 4. The bound follows from the six edges required per block and Euler's inequality. Repeat the face construction on any even-degree triangulation of order \(m\). Its dual is bipartite since each facial walk of the dual is even. The \(m-2\) chosen faces partition the edges, yielding \(m-2\) blocks on \(2m-2\) vertices. Even \(m\ge6\) are supplied by double suspensions. For odd \(m\ge9\), glue an octahedron into a triangular face of the even example of order \(m-3\), identifying boundaries. Shared degrees are sums minus two. This settles order ten and all even orders from fourteen. Adding an isolated vertex settles the succeeding odd orders. For orders four and five use one clique. For seven identify two four-cliques at a vertex. For nine attach one four-clique along each edge of a central triangle. For thirteen attach a four-clique at one vertex of the ten-vertex construction.
+
+\section{Finite Exceptions}
+
+Equality at an exceptional order would partition a spherical triangulation into unsubdivided six-edge blocks. The accompanying triangulation enumeration uses the following exhaustive test. Starting from the tetrahedron, split every vertex at every pair of distinct neighbors in cyclic order. Transfer one sector to a new vertex, adding the edge between the two copies and both triangles on this edge with the chosen neighbors. This reverses contracting an edge with just two common neighbors. Such an edge always exists above order four. Without separating triangles any edge works. Otherwise take a triangular separating disc with the fewest positive number of interior vertices. An edge incident with an interior vertex cannot have a third common neighbor, which would give a smaller separating disc.
+
+Identify maps by the least complete rotation code over directed root edges and both orientations, numbering vertices at first discovery in cyclic order starting from each parent. The counts from order four through twelve are 1, 1, 2, 5, 14, 50, 233, 1249 and 7595. For each exceptional map list all cliques on four vertices and every choice of three common neighbors of two centers. Select an uncovered edge and branch on each listed block containing it and disjoint from already chosen edges. The enumeration in all\_triangulations.cpp reports no exact cover at any exceptional order. Adding isolated vertices to the examples of orders four, seven and ten gives the corresponding lower bounds.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.35834/mjms/1474295359}{doi:10.35834/mjms/1474295359}.
+\bibitem{ref2} \url{https://www.researchgate.net/publication/309118090_Outerplanar_Coarseness_of_Planar_Graphs}.
+\end{thebibliography}
+\end{document}

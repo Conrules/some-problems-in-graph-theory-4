@@ -1,0 +1,173 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Directed Domination in Maximal Outerplanar Graphs}{Directed Domination in Maximal Outerplanar Graphs}
+\paperabstract{We show that every maximal outerplanar graph on $n$ vertices has an orientation with directed domination number $\lceil n/2\rceil$, attaining the upper bound of Caro and Henning. Given a triangulation of the outer polygon, such an orientation can be constructed in linear time.}{outerplanar graph, orientation, directed domination}
+
+\section{Introduction}
+
+For an orientation $D$ of a graph $G$, a set $S\subseteq V(G)$ is a directed dominating set if every vertex outside $S$ receives an arc from $S$. Let $\gamma(D)$ be the minimum size of such a set and let $\Gamma_d(G)=\max_D\gamma(D)$. Caro and Henning~\cite[Problem~1]{ref1} asked for bounds on the minimum $\operatorname{mop}(n)$ of $\Gamma_d(G)$ over maximal outerplanar graphs of order $n$. They proved that $\frac{n}{3}\le\operatorname{mop}(n)\le\lceil\frac{n}{2}\rceil$. We determine $\Gamma_d(G)$ for each such graph.
+
+\begin{theorem}\label{main}
+For every maximal outerplanar graph $G$ of order $n\ge3$, we have $\Gamma_d(G)=\lceil\frac{n}{2}\rceil$. In particular, $\operatorname{mop}(n)=\lceil\frac{n}{2}\rceil$.
+\end{theorem}
+
+The outer cycle contains a matching of size $\lfloor\frac{n}{2}\rfloor$. In every orientation the tails of the matching edges together with the unmatched vertices form a directed dominating set of size $\lceil\frac{n}{2}\rceil$~\cite{ref1}. For the lower bound we construct an orientation recursively.
+
+\section{Domination in a rooted polygon}
+
+View $G$ as a triangulated polygon with a distinguished boundary edge $ab$. The triangle $abc$ incident with $ab$ determines two smaller polygons rooted at $ac$ and $cb$, where a single edge is allowed. The two polygons meet only at $c$, and no edge joins their disjoint parts except $ab$.
+
+Consider a polygon $H$ rooted at $ab$, with every edge except $ab$ oriented. Call the $m=|V(H)|-2$ vertices other than $a,b$ internal. Assign to each endpoint a state in $\{0,1,2\}$. State $1$ means the endpoint is selected. In states $0$ and $2$ it is unselected, and only in state $2$ do we require it to receive an arc from a selected internal vertex.
+
+For states $(x,y)$ of $(a,b)$, let $f_{xy}$ be the minimum number of selected internal vertices such that every unselected internal vertex receives an arc from a selected vertex and both endpoint requirements are met. Selected endpoints can send arcs but are not counted. Set $f_{xy}=+\infty$ if the requirements are impossible and put $P_{xy}=2f_{xy}-m$. We call $P$ the profile of the orientation.
+
+Suppose the two smaller polygons have profiles $L,R$. Encode the directions of $ac,cb$ by $d=d_0+2d_1$, where $d_0,d_1\in\{0,1\}$, $d_0=1$ exactly when $a\to c$, and $d_1=1$ exactly when $c\to b$. Let $s=1$ if $c$ is selected and $s=0$ otherwise. We determine the states $(x',u)$ of $(a,c)$ on the left and $(v,y')$ of $(c,b)$ on the right as follows.
+
+If $x=2$, $s=1$ and $c\to a$, put $x'=0$, since $c$ already dominates $a$. Otherwise put $x'=x$. Similarly, put $y'=0$ if $y=2$, $s=1$ and $c\to b$, and $y'=y$ otherwise. No internal vertex of one smaller polygon can dominate the other polygon's outer endpoint.
+
+For $s=1$ take $(u,v)=(1,1)$. For $s=0$ take $(u,v)=(0,0)$ if $c$ receives an arc from a selected endpoint of $ab$. Otherwise take either $(2,0)$ or $(0,2)$, since at least one of the two smaller polygons must supply an arc into $c$. These alternatives also allow both to do so.
+
+Consequently, for the fixed choice of $d$,
+\[
+ P_{xy}=\min\{L_{x'u}+R_{vy'}+2s-1\},
+\]
+where the minimum is over $s$ and the allowed states above. Indeed, every admissible selection restricts to such a pair of selections, and any such pair combines to satisfy the requirements. The term $2s-1$ accounts for the additional internal vertex $c$. Write $F_d(L,R)$ for the vector given by this formula.
+
+The same formula gives a lower bound on $P$ if we replace $L,R$ by coordinatewise lower bounds. We allow $-\infty$ as a vacuous bound and $+\infty$ to indicate an impossible choice. If either summand is $+\infty$, that choice is impossible even if the other is $-\infty$. Otherwise a summand $-\infty$ gives the bound $-\infty$. With these conventions the formula is monotone in both arguments.
+
+\section{Simultaneous lower bounds}
+
+For even $m$ put $T_0(k)=E_k$ and for odd $m$ put $T_1(k)=O_k$, where the columns below specify the endpoint states.
+\[
+\begin{array}{c|rrrrrrrrr}
+ &00&01&02&10&11&12&20&21&22\\\hline
+ E_0&0&-\infty&+\infty&-\infty&-\infty&+\infty&+\infty&+\infty&+\infty\\
+ E_1&0&-\infty&+\infty&0&-\infty&+\infty&2&-\infty&+\infty\\
+ E_2&0&0&2&-\infty&-\infty&-\infty&+\infty&+\infty&+\infty\\
+ E_3&0&0&2&0&0&0&2&2&2\\
+ E_4&0&0&2&0&0&2&2&0&2\\\hline
+ O_0&1&-1&1&1&-1&1&1&1&3\\
+ O_1&1&-\infty&+\infty&-\infty&-\infty&+\infty&+\infty&+\infty&+\infty\\
+ O_2&1&-\infty&+\infty&1&-\infty&+\infty&1&-\infty&+\infty\\
+ O_3&1&1&1&-1&-1&1&1&1&3\\
+ O_4&1&1&1&-\infty&-\infty&-\infty&+\infty&+\infty&+\infty\\
+ O_5&1&1&1&1&1&1&1&1&1
+\end{array}
+\]
+
+\begin{lemma}
+For each listed $T_h(k)$ and every rooted polygon with $m\equiv h\pmod2$, there is an orientation of all its edges except the root edge whose profile satisfies $P\ge T_h(k)$ coordinatewise.
+\end{lemma}
+
+\begin{proof}
+We induct on $m$. For $m=0$ the profile is $(0,0,+\infty,0,0,+\infty,+\infty,+\infty,+\infty)$, which dominates every $E_k$.
+
+Let $i,j$ be the parities of the numbers of internal vertices in the two smaller polygons. Thus $h\equiv i+j+1\pmod2$. In column $k$ the entry $(p,q,d)$ gives the two bounds $T_i(p),T_j(q)$ to use and the directions of $ac,cb$.
+\[
+\begin{array}{c|cccccc}
+ (i,j)\backslash k&0&1&2&3&4&5\\\hline
+ (0,0)&(4,4,0)&(2,1,1)&(4,1,0)&(3,3,3)&(2,3,3)&(4,3,2)\\
+ (0,1)&(2,2,1)&(3,2,0)&(2,0,3)&(3,3,1)&(4,0,2)&-\\
+ (1,0)&(4,1,1)&(0,1,1)&(4,3,1)&(3,3,2)&(0,4,1)&-\\
+ (1,1)&(0,0,3)&(4,2,1)&(0,2,0)&(3,3,0)&(4,3,1)&(0,5,0)
+\end{array}
+\]
+Substitution in the formula of the previous section gives $F_d(T_i(p),T_j(q))\ge T_h(k)$ for each displayed triple. For example, at $(i,j)=(0,0)$ and $k=0$, both bounds are $E_4$ and both arcs are directed along $b\to c\to a$. For state $22$ the two choices with $s=0$ give $2+2-1=3$, and $s=1$ gives $0+2+1=3$, as required by $O_0$.
+
+By induction we can choose the two orientations independently, since they share no oriented edge. Monotonicity now gives the required nine bounds for the same orientation.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Here $m=n-2$. Orient the final edge $ab$ and let $u,v$ indicate whether $a,b$ are selected. For each selected endpoint take state $1$. For an unselected endpoint take state $0$ if the other endpoint is selected and sends it an arc, and state $2$ otherwise. Writing $x,y$ for these states, we have
+\[
+ 2\gamma(D)-n=\min_{u,v\in\{0,1\}}\{P_{xy}+2u+2v-2\}.
+\]
+If $n$ is even, use the lemma with $E_3$ and orient $b\to a$. The four lower bounds in the order $00,01,10,11$ of $(u,v)$ are $0,0,0,2$. If $n$ is odd, use $O_0$ and orient $a\to b$. The four lower bounds are all $1$. This proves the lower bound in both cases.
+\end{proof}
+
+Given the decomposition of the triangulated polygon, first compute the parities from the leaves to the root. Starting with the required bound at the root, read the second table in the reverse traversal to choose the two smaller bounds and orient the two new edges at each triangle. Every edge other than the root edge is oriented once. Since there are $n-2$ triangles, this takes linear time and space.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} Y. Caro and M. A. Henning, \href{https://doi.org/10.1016/j.dam.2011.12.027}{Directed domination in oriented graphs}, \emph{Discrete Appl. Math.} \textbf{160} (2012), \href{https://arxiv.org/abs/1010.2464}{arXiv:1010.2464}.
+\end{thebibliography}
+\end{document}

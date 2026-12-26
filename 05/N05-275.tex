@@ -1,0 +1,177 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Perfect Edge Coverings and Induced Edge Partitions}{Perfect Edge Coverings and Induced Edge Partitions}
+\paperabstract{We give a logarithmic lower bound up to a log-log factor for almost all graphs and quadratic separation examples for perfect covering parameters.}{edge cover, edge partition}
+
+\section{Introduction}
+
+Tuza~\cite[Section~4]{ref1} introduced eight parameters for perfect subgraph covers and decompositions. In Problem~4.4 he asked for a lower bound of order $\frac{\log n}{\log\log n}$ for almost all graphs. In Problem~4.5 he asked how large the differences and ratios between the corresponding covering and decomposition parameters can be. See also~\cite{ref2}. We answer the first question and give bounds for the second.
+
+\section{Definitions}
+
+A family of perfect subgraphs covers every vertex and edge of $G$. $f_{i}(G)$ is minimum number of pieces and $g_{i}(G)$ their minimum sum of vertex counts (each optimized separately).
+
+1. Pieces perfect, may omit available edges, may overlap on edges.
+
+2. As 1 but edge-disjoint.
+
+3. Pieces induced perfect, may overlap on edges.
+
+4. Pieces induced perfect and edge-disjoint.
+
+Let $f_{i}(n),\allowbreak g_{i}(n)$ denote maxima over $n$-vertex graphs. Vertex-only pieces are permitted for isolated vertices.
+
+\section{Problem 4.4: almost all graphs}
+
+For any cover by $t$ perfect subgraphs $H_{i}$, extend each to a spanning graph with isolated extra vertices, preserving perfection. Each $H_{i}$ has a proper coloring with at most $\omega (G)$ colors (its clique number $\le  \omega (G)$). Assign each vertex the tuple of its $t$ colors. Every edge is separated in some coordinate, hence this is a proper coloring of $G$ and
+
+$\chi (G) \le  \omega (G)^{t}$.
+
+Thus $f_{1}(G)\ge \log (\chi (G))/\log (\omega (G))$ whenever $\omega (G)\ge 2$.
+
+In $G(n,\allowbreak \frac{1}{2})$, let $L=\lceil 3 \log _{2} n\rceil$. By a union bound, probability of a clique or independent set of size $L$ is at most $2 \binom{n}{L} 2^{-\binom{L}{2}}=o(1)$. Consequently almost surely $\alpha ,\allowbreak \omega  \le  L$, and $\chi \ge n/$L. This gives
+
+$f_{1}(G) \ge  \log (n/L)/\log  L = (1-o(1)) \log  n/$log $\log  n$.
+
+All logs in this ratio may use natural logarithms. This proves 4.4, with asymptotic lower leading constant at least 1, not a matching upper bound for the random graph. The result also follows with a slightly weaker positive constant by amplifying the source's positive-probability estimate via independent induced blocks, because $f_{1}$ is monotone under taking induced subgraphs.
+
+\section{Complete Growth Orders of the Eight Worst-Case Functions}
+
+$f_{1}(n),\allowbreak f_{2}(n)=\Theta (\log  n) [$already Asari et al.].
+
+$g_{1}(n),\allowbreak g_{2}(n)=\Theta (n \log  n)$.
+
+$f_{3}(n)=\Theta (n^{2}/\log ^{2} n),\allowbreak g_{3}(n)=\Theta (n^{2}/\log  n)$.
+
+$f_{4}(n),\allowbreak g_{4}(n)=\Theta (n^{2})$.
+
+We include self-contained proofs and a quantitative new comparison witness below. These are asymptotic orders, not exact finite values or sharp constants.
+
+$(i)$ Binary-label every vertex (or every proper color of $G$) and assign each edge to the first bit on which its endpoints differ. The pieces are spanning bipartite graphs, hence perfect, and edge-disjoint. This gives $f_{2}\le \lceil \log _{2} n\rceil $ (use 1 for edgeless) and $g_{2}\le n \lceil \log _{2} n\rceil$. For a triangle-free $G$, every perfect subgraph is bipartite, since its clique number $\le 2$. Given any bipartite cover, pick one shore independently and uniformly in each piece, and retain a vertex if its shore is picked in all pieces containing it. The retained set is independent in $G$, because an edge is covered by some piece and its endpoints cannot both be retained. If vertex $v$ lies in $k_{v}$ pieces, then $\alpha (G)\ge \sum _{v} 2^{-k_{v}}\ge n 2^{-\sum _{v} k_{v}/n}$ by Jensen. Consequently $g_{1}(G)\ge n \log _{2}(n/\alpha (G))$; similarly $f_{1}\ge \log _{2} \chi (G)\ge \log _{2}(n/\alpha (G))$. Known triangle-free graphs with $\alpha =O(\sqrt{n \log  n})$ give the stated orders. For order only, even elementary random alteration ($p=N^{-\frac{2}{3}}$, delete one vertex for each of fewer than $\frac{N}{2}$ triangles and pad isolated vertices) gives $\alpha =O(N^{\frac{2}{3}} \log  N)$, enough by restricting to a graph of order $\ge \frac{N}{2}$.
+
+$(ii)$ For $f_{3}/g_{3}$ upper bounds, greedily partition $V$ into homogeneous sets (cliques or independent sets) using $R(r,\allowbreak r)\le 4^{r-1}$. While at least $\sqrt{n}$ vertices remain, select a homogeneous set of size $\lfloor (\log _{2} n)/4\rfloor$ or larger; then finish with singleton parts. The number $t$ of parts is $O(n/\log  n)$. For every pair of distinct parts take their induced union. It is perfect: bipartite when both independent, co-bipartite when both cliques (weak perfect graph theorem, or matching/cover duality), split when one of each (color clique distinctly and independent vertices with a color of a nonneighbor, with at most one extra color if needed). Those properties also hold on every induced subgraph. For $t\ge 2$ this covers every vertex and edge, has at most $\binom{t}{2}$ pieces with sum sizes $(t-1)n$. The case $t=1$ is perfect already.
+
+For the lower bounds, a random graph $G(n,\allowbreak \frac{1}{2})$ has no perfect induced subgraph of order larger than $C \log  n$ with probability tending to one, for an absolute C. Here is an elementary proof that does not need perfect graph speed results: on an $s$-set greedily pack five-subsets sharing at most one vertex per pair. Each picked subset forbids at most $10 \binom{s-2}{3}$ candidates, so at least $\binom{s}{5}/(10 \binom{s-2}{3})=s(s-1)/200$ are picked. Their internal edge variables are independent, each induces $C_{5}$ with probability $\frac{12}{2^{10}}$. A perfect graph has no induced $C_{5}$. Thus the probability a fixed $s$-set is perfect is at most $(1-\frac{12}{1024})^{s(s-1)/200}$. For $s=\lceil C \log  n\rceil$ with $C$ large enough a union bound over $\binom{n}{s}$ sets tends to zero. Whp $e(G)\ge n^{2}/8$, so every induced-perfect edge cover has at least $e(G)/\binom{s}{2}$ pieces and total vertex count at least $2e(G)/(s-1)$. This proves the two orders. It gives lower bounds for almost all graphs too.
+
+\section{\texorpdfstring{Quadratic induced-partition gap: sharp order for 4.5 at $k=3$}{Quadratic induced-partition gap: sharp order for 4.5 at k=3}}
+
+Let $G=C_{5}[K_{m}]$ be the clique substitution of a five-cycle: five disjoint size-$m$ cliques $V_{i}$ indexed mod5; complete joins for adjacent indices, anticomplete otherwise. It contains an induced $C_{5}$. Every induced perfect piece therefore misses at least one whole part. The graph minus one part is a clique substitution of a path; it is chordal (any induced cycle of length $\ge 4$ could use at most one vertex from each twin clique, and the underlying path has no cycle), hence perfect. Delete each of two nonadjacent parts in turn: these two perfect induced subgraphs cover all edges, because the two removed parts have no edges between them. Thus $f_{3}(G)=2$ and $n\le g_{3}(G)\le 8m$ for $n=5m$.
+
+For any induced perfect edge partition, for each piece let $a_{0},\allowbreak \cdots ,\allowbreak a_{4}$ count chosen vertices in the five parts. At least one $a_{i}=0$. It contains exactly $\sum _{i} \binom{a_{i}}{2}$ within-part edges, and exactly $\sum _{i} a_{i} a_{i+1}$ cross-part edges. The four remaining consecutive indices lie on $P_{4}$, so
+
+$\sum _{i} a_{i} a_{i+1} \le  (\frac{5}{6}) \sum _{i} a_{i}^{2}$.
+
+For an entirely rational proof of this inequality, use weights (2,3,3,2) on the four positions of $P_{4}$. For each edge ij, $2a_{i} a_{j}\le (w_{j}/w_{i})a_{i}^{2}+(w_{i}/w_{j})a_{j}^{2}$. The sum of ratios at each position is at most 5/3; sum over the edges. Zeros are allowed in the other four positions.
+
+Write $W$ for sum of vertex counts over all pieces and $T$ for number of pieces. Because the cover is edge-disjoint, the summed within-part edge count is exactly $5m(m-1)/2$; the summed cross-part count exactly $5m^{2}$. Summing the rational inequality yields
+
+$5m^{2} \le  (\frac{5}{6})[5m(m-1)+W]$, hence $W\ge m^{2}+5m$.
+
+Also $|V(P)|^{2}\le 4 \sum _{i} a_{i}^{2}$ by Cauchy since at most four nonempty parts. Summation and Cauchy once more give
+
+$W^{2} \le  T \sum _{P} |V(P)|^{2} \le  4T[5m(m-1)+W]$.
+
+Therefore $T\ge W^{2}/[4(5m(m-1)+W)]\ge m^{2}/24$: the function $W^{2}/(A+W)$ increases for $W>0,\allowbreak A\ge 0$, and $W\ge m^{2}$. In particular
+
+$g_{4}(G)\ge m^{2}+5m,\allowbreak f_{4}(G)\ge m^{2}/24$.
+
+(The spectral constant $\cos (pi/5)$ gives a somewhat stronger numerical bound; rational constants suffice.)
+
+General upper bounds $f_{4}\le |E|+$isolates, $g_{4}\le 2|E|+$isolates via individual edge pieces plus isolated vertices. This proves quadratic orders for both. It proves the following exact order answers to the $k=3$ portion of Problem 4.5:
+
+$\max _{G} [f_{4}(G)-f_{3}(G)] = \Theta (n^{2})$,
+
+$\max _{G} f_{4}(G)/f_{3}(G) = \Theta (n^{2})$,
+
+$\max _{G} [g_{4}(G)-g_{3}(G)] = \Theta (n^{2})$,
+
+$\max _{G} g_{4}(G)/g_{3}(G) = \Theta (n)$.
+
+Upper bounds follow from $f_{3}\ge 1,\allowbreak g_{3}\ge n$, and individual-edge decomposition. The witness gives matching lower orders. Arbitrary $n$ follows by using $\lfloor \frac{n}{5}\rfloor$ per clique and adding $\le 4$ isolated vertices; they can be included in existing perfect pieces without creating edges, and restricting induced covers back to the witness preserves all requirements. Thus even $f_{3}=2$ can coexist with quadratic induced edge-partition number. This is independent of the open $k=1$ comparison between unrestricted perfect covers and edge partitions.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://lematematiche.dmi.unict.it/index.php/lematematiche/article/download/668/636/}.
+\bibitem{ref2} \href{https://doi.org/10.1007/BF01789465}{doi:10.1007/BF01789465}.
+\bibitem{ref3} \url{https://dwest.web.illinois.edu/pubs/perfthic.pdf}.
+\end{thebibliography}
+\end{document}

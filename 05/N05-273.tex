@@ -1,0 +1,141 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Defective Chromatic Spectra at Arbitrarily High Girth}{Defective Chromatic Spectra at Arbitrarily High Girth}
+\paperabstract{We construct connected graphs of large girth with prescribed ordinary and defective chromatic numbers and obtain an interval of attainable ordinary chromatic numbers.}{defective coloring, girth}
+
+\section{Introduction}
+
+\entry{T. Ekim and J. Gimbel, \emph{Some defective parameters in graphs}, Graphs and Combinatorics 29 (2013), 213–224~\cite{ref1}.}
+
+\entry{J. Gimbel, \emph{Some of My Favorite Coloring Problems for Graphs and Digraphs}, 2016, pp95–108~\cite{ref2}. \S $7.6 p103$ states they proved, for each positive $j$ and $k,$ a triangle-free graph with $k$-defective chromatic number $j$ and ordinary chromatic number $\lceil c k/\log  k\rceil j$ for absolute positive $c$, then explicitly remarks they do not have a similar result for graphs of larger girth but expect it. Interpret $k\ge 2$ for log denominator. Text accessible~\cite{ref3} lines1340–1346. The original $k$-defective chromatic number $\chi _{k}$ is minimum number of parts each inducing maxdegree $\le k$.}
+
+\entry{J. Gimbel and J. Nešetřil, \emph{Partitions of graphs into cographs}, Discrete Mathematics 310 (2010), 3437–3445~\cite{ref4}, Theorem $3 p3441$–3442 (read via~\cite{ref5} lines35–43) uses sparse random multipartite graph to get ordinary/cograph chromatic number equal at arbitrarily high girth. Their construction is the special independent-within-group version of our approach; acknowledge methodology. Theorem 4 uses a different hypergraph construction for cograph-vs-ordinary factor2. This does not itself prove the exact fixed-defect spectrum with arbitrary internal bounded-degree templates.}
+
+\section{The Defective Chromatic Spectrum}
+
+For integers $k\ge 0,\allowbreak g\ge 3$ let
+
+$M(k,\allowbreak g)=$max$\{\chi (H)$: $H$ nonempty finite simple, $\Delta (H)\le k,\allowbreak \operatorname{girth}(H)\ge g\}$,
+
+forests given infinite girth. The maximum exists and is attained because values are positive integers $\le k+1$ and the family includes $K_{1}$. Every integer $q\in [1,\allowbreak M(k,\allowbreak g)]$ is attained by such an $H$, since deleting vertices from a maximizer to $K_{1}$ changes $\chi$ by at most one each time; one may take a component of chromatic number $q$ to get connected $H$.
+
+\textbf{Theorem.} For every $j\ge 1,\allowbreak k\ge 0,\allowbreak g\ge 3$, the set of ordinary chromatic numbers of connected high-girth graphs $G$ with $\chi _{k}(G)=j$ is exactly all integers $j,\allowbreak j+1,\allowbreak \cdots ,\allowbreak j M(k,\allowbreak g)$.
+
+Upper and lower restrictions: $\chi (G)\ge \chi _{k}(G)=j$. A $k$-defective partition into $j$ parts involves high-girth induced subgraphs with $\Delta \le k$, each ordinary chromatic $\le M$; disjoint palettes give $\chi (G)\le j$ M. To realize any value $Q$ in the interval, choose $q_{1},\allowbreak \cdots ,\allowbreak q_{j}\in [1,\allowbreak M]$ totaling $Q$ and high-girth bounded-degree connected nonempty $H_{i}$ with $\chi (H_{i})=q_{i}$. The stronger lemma below realizes $\chi _{0}(G)=\sum _{i} \chi _{0}(H_{i})=Q$ and $\chi _{k}(G)=\sum _{i} \chi _{k}(H_{i})=j$.
+
+\section{Sparse Spectral Join Lemma}
+
+For any finite nonempty graphs $H_{1},\allowbreak \cdots ,\allowbreak H_{j}$ of girth $\ge g$ and fixed integer $K\ge 0$, there exists finite graph $G$ of girth $\ge g$ such that for every integer $d\in [0,\allowbreak K]$
+
+$\chi _{d}(G)=\sum _{i} \chi _{d}(H_{i})$.
+
+It has $j$ designated disjoint vertex groups, each inducing a disjoint union of induced subgraphs of $H_{i}$. This is a statement for all these defects simultaneously.
+
+\emph{Proof.} For large $n$ put $n$ disjoint copies of $H_{i}$ inside group $V_{i}$. Let $h_{i}=|H_{i}|$ and $N_{i}=n h_{i}$. Independently add each edge between distinct groups with probability $p_{n}=n^{-1+\varepsilon },\allowbreak \varepsilon =1/(2g)$. Let $B=\sum _{i} |H_{i}|,$ a bound on the sum of chromatic numbers for any $d\le K$. Choose $\delta =1/(8(B+1)),\allowbreak s=\lceil \delta  n\rceil$.
+
+Claim with probability $1-o(1)$ every pair of subsets $A\subset V_{i},\allowbreak D\subset V_{l},\allowbreak i\ne l, |A|=|D|=s$ has strictly more than $K s$ cross edges. For fixed pair, binomial mean $\mu =s^{2} p_{n}=\Omega (n^{1+\varepsilon })$ dominates $K s=O(n)$. For sufficiently large $n$, probability $\le K s$ is $\le \exp (-\mu /8)$ by standard binomial Chernoff lower-tail (threshold $\le \mu /2$). Number of possible pairs $\le j^{2} 2^{Bn}$, so union bound tends zero. In particular after any vertex deletion the same property holds for surviving subsets. A color class with induced maximum degree $\le K$ cannot have $\ge s$ points in both distinct groups, because taking $s$ points on each side would yield $>K s$ edges, impossible by degree sum on one side.
+
+Claim expected number of cycles of length$<g$ is $o(n)$. No short cycle can be wholly within internal edges (each internal component is $H_{i}$). Consider a cyclic pattern of length $\ell <g$ with $r\ge 1$ cross edges, $r\le \ell$. Break at every cross edge; each of $r$ resulting internal walks (possibly length 0) stays within a fixed copy, with $O(n)$ choices of initial vertex/copy and $O(1)$ choices to traverse the bounded-length walk because templates are fixed. There are $O(n^{r})$ possible labeled simple cycles of this pattern. Each contains $r$ distinct cross edges independently present with probability $p_{n}^{r}$. Summing finitely many patterns gives $O(n^{\varepsilon (g-1)})=o(n)$. By Markov there is a realization satisfying both claims and containing $o(n)$ short cycles. Delete one vertex from each short cycle (can choose independently then remove their union), so final girth $\ge g$ and each group retains $n-o(n)$ completely intact copies. The large-subset property still holds.
+
+For a coloring with defect $d\le K$, call a color frequent in group $i$ if and only if used at least $s$ times there. No color is frequent in two distinct groups. If group $i$ has fewer than $\chi _{d}(H_{i})$ frequent colors, every intact copy $H_{i}$ must contain at least one vertex colored with an infrequent color, since otherwise its palette would have fewer than $\chi _{d}(H_{i})$ colors at defect $\le d$. Thus at least $n-o(n)$ vertices of $V_{i}$ use infrequent colors. In a coloring using fewer than $\sum _{i} \chi _{d}(H_{i})\le B$ colors, all infrequent colors together occupy $<B s \le \frac{n}{8}+O(B)$ vertices in group $i$, contradiction. Consequently every group uses at least $\chi _{d}(H_{i})$ frequent colors and they are disjoint across groups, proving lower bound $\chi _{d}(G)\ge \sum _{i} \chi _{d}(H_{i})$. Upper holds by copying optimal defect-$d$ colorings of $H_{i}$ with disjoint palettes per group; deletion inside copies does not increase defect. This proves lemma simultaneously (same graph for all $d\le K$).
+
+Apply to chosen $H_{i}$ with $\Delta \le k$ and $K=k$ to realize exact spectrum. To ensure connected output for this application: if $j=1$, use connected chosen $H_{1}$ itself. If $j\ge 2$, every group nonempty. Components of $G$ can be connected by edges each crossing two designated groups, added only between distinct components so no new cycles. To see possible, choose two vertices from distinct groups. If they belong to different components, join them first; if already same, their component contains both groups. Now any other component has a vertex with a group different from at least one of those two vertices; connect by a bridge. Every new edge crosses groups, so the $k$-defective $j$-color partition and all ordinary disjoint group palette upper bounds remain valid. Lower bounds monotone under adding edges. (For general simultaneous lemma, this argument similarly preserves each per-group coloring; $j=1$ may use $H_{1}$, connectedness for a whole multidefect spectrum not asserted unless that $H_{1}$ is connected.)
+
+\section{Explicit Answer to the Larger-Girth Extension, and Asymptotic Constant 1/2 Lower}
+
+We show a self-contained large-girth maximum-degree lower bound $M(k,\allowbreak g)\ge (\frac{1}{2}-o_{k}(1)) k/\ln  k$ for all fixed $g$, in fact any finite $g$ as $n$ grows sufficiently for fixed $k,\allowbreak g$. Use uniform configuration pairing of $k$ stubs at each of $n$ vertices (kn even). For a fixed $s$-set $S$, event no edge internal to $S$ (including loops) is tested by pairing its ks stubs successively. At step $i=0,\allowbreak \cdots ,\allowbreak ks-1$, conditional on earlier pairings all going outside, outside available stubs $k(n-s)-i$, total potential partner count kn$-2i-1$. The success probability is $1-(ks-i-1)/(kn-2i-1)\le \exp (-(ks-i-1)/(kn))$. Multiply to get $\le \exp (-ks^{2}/(2n)+s/(2n))$. Thus for $s=\lceil a n\rceil ,\allowbreak a\in (0,\allowbreak \frac{1}{2})$, the expected number of independent $s$-sets is $\le\exp[n a \ln (e/a)-(\frac{k}{2})a^{2} n+O_{k}(1)]$. For $a=(2+\eta )\ln  k/k$ with any fixed $\eta >0$ and sufficiently large $k$, the exponent coefficient negative because $\ln (e/a)\le 1+\ln  k$ and $k \frac{a}{2}=(1+\eta /2)\ln  k$. Hence whp no such independent set. The expected number of loops, pairs of parallel edges and cycles of length$<g$ is $O_{k,\allowbreak g}(1)$: count cycles of length $\ell$ using $O(n^{\ell}  k^{2\ell }$) choices of vertices/stubs and probability $O((kn)^{-\ell}$) that their specified pairings occur (fixed $k,\allowbreak g$), similarly $\ell =1,\allowbreak 2$. Remove one vertex in every short cycle/loop/multiedge; by Markov only $o(n)$ removals needed and remaining graph simple, girth $\ge g,\allowbreak \Delta \le k$. Independent sets in remaining graph independent in original pairing. Hence $\chi \ge  (1-o_{n}(1))/a$, yielding $M\ge  k/[(2+\eta )\ln  k]$ in real inequality after taking $n$ sufficiently large and letting limit $n\to \infty $ (integer $M$ finite). As $\eta$ arbitrary, asymptotic claim.
+
+An absolute explicit $c=\frac{1}{64}$ works for all $k\ge 2$: if $a=16 \ln  k/k\ge \frac{1}{2}$, then $k/(64 \ln  k)\le \frac{1}{2}$, so $M\ge 1$ enough. Otherwise take $a=16 \ln  k/k<\frac{1}{2}$, giving $k \frac{a}{2}=8 \ln  k>1+\ln  k$ for $k\ge 2$, same configuration proof yields $M\ge 1/a\ge k/(64 \ln  k)$. Therefore $\lceil c k/\ln  k\rceil \le M$. Choosing $q_{i}=\lceil c k/\ln  k\rceil$ in exact theorem yields $\chi _{k}(G)=j$ and $\chi (G)=j\cdot \lceil c k/\ln  k\rceil$, connected high-girth for arbitrary $g$. This is the unnumbered Gimbel larger-girth question (log base immaterial by changing $c$). For $k=0,\allowbreak 1$ exact theorem applies separately ($M=1,\allowbreak 2$ respectively), no ill-defined log claim.
+
+\section{Optional Sharpening}
+
+The random method permits all finite simultaneous defect levels, not just 0 and $k$. No claim of computing $M$ exactly for all $k,\allowbreak g$. For $g\ge 4$: $M(0,\allowbreak g)=1,\allowbreak M(1,\allowbreak g)=2,\allowbreak M(2,\allowbreak g)=3$ and $M(3,\allowbreak g)=3$ (Brooks + odd cycles of length $\ge g$); exact spectrum gives $[j,\allowbreak j], [j,\allowbreak 2j], [j,\allowbreak 3j], [j,\allowbreak 3j]$ respectively.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.1007/s00373-011-1111-5}{doi:10.1007/s00373-011-1111-5}.
+\bibitem{ref2} \href{https://doi.org/10.1007/978-3-319-31940-7_7}{doi:10.1007/978-3-319-31940-7\_7}.
+\bibitem{ref3} \url{https://pdfcoffee.com/graph-theory-13-pdf-free.html}.
+\bibitem{ref4} \href{https://doi.org/10.1016/j.disc.2010.07.011}{doi:10.1016/j.disc.2010.07.011}.
+\bibitem{ref5} \url{https://www.academia.edu/77320894/Partitions_of_graphs_into_cographs}.
+\end{thebibliography}
+\end{document}

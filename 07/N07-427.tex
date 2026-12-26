@@ -1,0 +1,141 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Separating Threshold Partitions from Threshold Covers}{Separating Threshold Partitions from Threshold Covers}
+\paperabstract{Connected split graphs with threshold cover number two can have arbitrarily large threshold partition number.}{threshold cover, split graph}
+
+\section{Introduction}
+
+The ratio of the threshold partition number to the threshold covering number is unbounded even on connected split graphs of threshold covering number two.
+
+Erd\H os, Ordman and Zalcstein~\cite{ref1} asked whether $\operatorname{tp}(G)/\operatorname{tc}(G)$ can exceed $\frac32$, and how large it can be. Their example achieves $\frac32$. See also Ordman~\cite{ref2} and Mahadev and Peled~\cite{ref3}.
+
+A threshold graph is one with no induced $P_{4},\allowbreak C_{4}$ or $2K_{2}$, equivalently a graph formed by adjoining isolated or universal vertices. Let $\operatorname{tc}(G)$ be the minimum number of threshold subgraphs whose edge union is $E(G)$; let $\operatorname{tp}(G)$ be the analogous minimum when the subgraphs are edge-disjoint. Subgraphs need not be induced, and can be treated as spanning by adding isolated vertices. These are the paper's definitions. The covering invariant was motivated by synchronization resources and aggregation of integer programming inequalities.
+
+\begin{theorem}
+For each integer $k\ge 2$, there exists an explicit connected split graph $G_{k}$ on $3k$ vertices with
+
+\[ \operatorname{tc}(G_k)=2,\qquad\operatorname{tp}(G_k)\ge\left\lceil\frac{\sqrt{8k+1}-1}{2}\right\rceil. \]
+\end{theorem}
+
+Consequently sup $\operatorname{tp}(G)/\operatorname{tc}(G)=+$infinity, even with tc and connectivity fixed as above. In particular $k=7$ suffices for ratio at least 2. In fact $\operatorname{tp}(G_{k})\le \min (k,\allowbreak 2 \lceil \sqrt{k}\rceil )$. The order $\Theta (\sqrt{k})$ is therefore sharp for this explicit family (not necessarily for all graphs of covering number two).
+
+\section{Proof}
+
+Let $C=\{c_{1},\allowbreak \cdots ,\allowbreak c_{k}\}$ be a clique and $X=\{x_{1},\allowbreak \cdots ,\allowbreak x_{k}\},\allowbreak Y=\{y_{1},\allowbreak \cdots ,\allowbreak y_{k}\}$ together form an independent set. Add exactly the edges $c_{i} x_{j}$ when $i\le j$ and $c_{i} y_{j}$ when $i\ge j$. This graph is connected since each $x_{j},\allowbreak y_{j}$ has a neighbor in $C$.
+
+The graph on the full clique $C$ and only the $X$-edges is threshold: the $X$-neighborhoods in $C$ are nested by inclusion. More directly, an isolated/universal creation order is $x_{k},\allowbreak c_{k},\allowbreak x_{k-1},\allowbreak c_{k-1},\allowbreak \cdots ,\allowbreak x_{1},\allowbreak c_{1}$: Each $x$ is isolated at insertion and each $c$ universal; $x_{j}$ sees all later $c_{i}$ with $i\le j$. Add $Y$ as isolates. The analogous reversed-index construction gives a threshold graph with precisely $C$ clique edges and $Y$-edges. They cover $G_{k}$. But $G_{k}$ is not threshold: $c_{1},\allowbreak x_{1},\allowbreak c_{2},\allowbreak y_{2}$ induce $P_{4} x_{1}-c_{1}-c_{2}-y_{2}$. Thus $tc=2$.
+
+Suppose $E(G_{k})$ is partitioned into $p$ threshold subgraphs $T_{1},\allowbreak \cdots ,\allowbreak T_{p}$. Write $a_{i}$ for the index containing the edge $c_{i} x_{i}$ and $b_{i}$ for the index containing $c_{i} y_{i}$.
+
+Two elementary constraints:
+
+1. For $i<j,\allowbreak a_{i} \ne  b_{j}$. Indeed $c_{i} x_{i}$ and $c_{j} y_{j}$ have no cross edges available except $c_{i} c_{j}$, so their four endpoints in any subgraph containing both induce either $2K_{2}$ or $P_{4}$, both forbidden.
+
+2. For $i\ne j$, if $a_{i}=a_{j}=h$, then $T_{h}$ must contain $c_{i} c_{j}$. Otherwise its induced subgraph on $c_{i},\allowbreak x_{i},\allowbreak c_{j},\allowbreak x_{j}$ has two disjoint edges in a bipartite graph on four vertices (with the two pairs $c_{i} c_{j}$ and $x_{i} x_{j}$ absent), hence is a $2K_{2},\allowbreak P_{4}$, or $C_{4}$, all forbidden. The same argument says if $b_{i}=b_{j}=h$ then $T_{h}$ contains $c_{i} c_{j}$.
+
+Now the unordered multisets $\{a_{i},\allowbreak b_{i}\}$, allowing $a_{i}=b_{i}$, are all distinct. For $i<j$, equality would imply either $a_{i}=b_{j}$ (forbidden by 1) or $a_{i}=a_{j}$ and $b_{i}=b_{j}$. In the latter case $a_{i}$ and $b_{i}$ must be distinct by 1; constraint 2 would force $c_{i} c_{j}$ to belong to two distinct parts, contrary to edge-disjointness. Thus $k\le p(p+1)/2$, proving the lower bound.
+
+\section{Matching Order Upper Bound on This Family}
+
+Let $r=\lceil \sqrt{k}\rceil$; first build $G_{r^{2}}$ and identify $c_{i}$ with grid coordinates $(a,\allowbreak b)\in [r]^{2}$, ordered row-major. Partition all edges into $2r$ threshold graphs, one $R_{a}$ for each row and one $S_{b}$ for each column.
+
+\entry{Put every clique edge within a row in $R_{a}$ and every clique edge within a column in $S_{b}$.}
+
+\entry{For $a<a$' and $b<b$', put the clique edge $(a,\allowbreak b)(a',\allowbreak b')$ in $R_{a}$.}
+
+\entry{For $a<a$' and $b>b$', put the clique edge $(a,\allowbreak b)(a',\allowbreak b')$ in $S_{b'}$.}
+
+\entry{Put each $c_{i} x_{j}$ in $R_{a}$ for the row a of $c_{i}$, and each $c_{i} y_{j}$ in $S_{b}$ for the column $b$ of $c_{i}$.}
+
+All edges have precisely one assigned class. In $R_{a}$ the row vertices form a clique; every outside vertex has a neighborhood in that row which is either empty, the whole row, or a prefix in column order. Specifically, an outside clique vertex $(a',\allowbreak b')$ has a neighborhood precisely the columns $<b$' if $a'>a$, and empty otherwise; $x_{j}$ has a prefix by the row-major ordering. Thus outside vertices are independent and their neighborhoods are nested, so $R_{a}$ is threshold. Likewise in $S_{b}$, the column vertices form a clique; an outside clique vertex $(a',\allowbreak b')$ with $b'>b$ has a neighborhood precisely the rows $>a$' and otherwise empty. Each $y_{j}$ has a suffix in row order. Thus $S_{b}$ is threshold. Restrict to the first $k$ grid positions and the corresponding $x_{i},\allowbreak y_{i}$; threshold graphs are hereditary, and the restrictions partition $G_{k}$. This proves the $O(\sqrt{k})$ upper bound, matching the order of the injection lower bound. The exact finite formula for $\operatorname{tp}(G_{k})$ is not needed for the original unrestricted ratio question.
+
+\section{Connectivity Strengthening}
+
+If desired, arbitrarily large connectivity can be imposed while preserving both tc,tp: join an arbitrary universal clique to $G_{k}$. Restricting a partition or cover to $G_{k}$ gives the lower direction, and in the upper direction assign all new edges to a single existing threshold part, adding the universal vertices there sequentially. This operation was already observed in the 1987 paper, Lemma 2. Our novelty claim is the unbounded ratio at $tc=2$.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.renyi.hu/~p_erdos/1987-03.pdf}.
+\bibitem{ref2} \url{https://users.renyi.hu/~p_erdos/1989-40.pdf}.
+\bibitem{ref3} \url{https://www.sciencedirect.com/science/chapter/bookseries/abs/pii/S0167506006800087}.
+\end{thebibliography}
+\end{document}

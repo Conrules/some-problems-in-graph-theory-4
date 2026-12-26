@@ -1,0 +1,131 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Deterministic Constructions for the Reduction Number}{Deterministic Constructions for the Reduction Number}
+\paperabstract{We construct graphs of every sufficiently large order with reduction number within $O(\sqrt{n \log  n})$ of half the order. A subsequence attains error $O(\sqrt{n})$.}{reduction number, deterministic algorithm}
+
+\section{Reduction Number}
+
+For a finite simple graph $G$ let $r(G)$ be the largest $m$ up to its size such that distinct spanning subgraphs obtained by deleting at most $m$ edges are nonisomorphic. L. D. Andersen, Z. Tuza and P. D. Vestergaard, {Largest non-unique subgraphs}~\cite{ref1}, Remark 2, ask for a direct construction with \(r(G)=n/2-o(n)\).
+
+\begin{theorem}
+There is a deterministic polynomial-time construction of a graph $G$ of order $n$ with $r(G)=\frac n2+O(\sqrt{n\log n})$ for all sufficiently large $n$. For infinitely many $n$ the error is $O(\sqrt n)$.
+\end{theorem}
+
+\section{Rigid Set of Anchors}
+
+For large even $d$ consider the binary space $W$ of even subsets of $d+1$ coordinates, with symmetric difference as addition. Split the coordinates into 20 marked ones and \(h=d-19\) ordinary ones. On these two parts take spiders $F$ and $H$ with arm lengths \(1,2,16\) and \(1,2,h-4\) respectively. Both are rigid. Let \(S_0\) be all coordinate pairs and \(S_1\) all unions of an $F$-edge and an $H$-edge. Set \(S=S_0\cup S_1\), of size \(a=\binom{d+1}{2}+19(d-20)\).
+
+\begin{lemma}
+If an affine bijection \(A(x)=Lx+b\) satisfies \(|S\setminus A(S)|\le2\), it is the identity.
+\end{lemma}
+
+For \(c(v)=|S\cap(S+v)|\), replacing each factor by its affine image changes the overlap by at most eight, so \(|c(v)-c(Lv)|\le8\). A weight-two vector has overlap at least $2d-2$ from pairs alone. For any other nonzero vector the pair contribution is at most six. If supported on marked coordinates, cross contributions vanish, and the contribution from two members of \(S_1\) is at most \(2(h-1)\). Indeed two disjoint $F$-edges on four prescribed vertices have at most one pairing in a tree. For vectors involving ordinary coordinates, cross terms require weight at most six and the $H$-edge must meet the support. Their total is at most \(2\cdot3\cdot6\cdot19\). Two members of \(S_1\) require weight at most eight, contributing at most \(3\cdot8\cdot19\). These bounds separate weight two for large $d$.
+
+Thus $L$ permutes pairs. Two distinct pairs intersect exactly when their sum is a pair. The largest pairwise intersecting families are stars, hence $L$ acts by a coordinate permutation as the pairs span $W$. A nonzero $b$ would leave at most \(2d-2+|S_1|\) translated pairs inside $S$, impossible. Finally pairs occurring in members of \(S_1\) have multiplicities $h-1$ for $F$-edges, 19 for $H$-edges, at most nine for mixed pairs and zero otherwise. The permutation changes each count by at most two. It therefore preserves both trees and fixes every coordinate.
+
+\section{The Graph and its Robustness}
+
+Identify $W$ linearly with the dual of \(V=\mathbb F_2^d\). Set \(N=2^d\), \(Q(x)=\sum_i x_{2i-1}x_{2i}\), and let $B$ be its nondegenerate alternating polarization. Choose a subset $U$ of $V$ of size $p$ comparable to $N$ so that each nonzero linear form and each $Q$ plus a linear form takes value one on \(p/2\pm e\) points, with \(e=o(p)\). Join core points $x,\allowbreak y$ when \(B(x,y)=1\), and anchor \(s\in S\) to core $x$ when \(Q(x)+s(x)=1\). Anchors are independent.
+
+For a permutation \(\pi\) let $D$ count unordered adjacency disagreements. We prove \(D\ge p-2e-4\) for every nonidentity permutation. Distinct adjacency rows differ on at least \(p/2-e\) core positions by balance. For $k$ moved vertices this gives \(D\ge k(p/2-e-k)\) by counting only fixed core positions. This suffices for \(2\le k\le p/10\), by concavity in $k$.
+
+Suppose otherwise that $D$ is smaller and \(k>p/10\). The total row error is \(2D<2p\), so at most $\frac{p}{8}$ rows have more than sixteen errors. At least \(7p/8-a\) good core points have core images. By balance they span V. Choose a basis \(u_1,\ldots,u_d\) among them. On a set $K$ of at least \(p-a-16d\) core points with core images we have \(B(u_i,x)=B(\pi u_i,\pi x)\) for all $i$. The images of the basis are independent, since a dependence would put $K$ in a hyperplane. Hence a linear bijection $T$ agrees with \(\pi\) on $K$.
+
+$T$ preserves B. Otherwise the difference bilinear form is nonzero and its left kernel lies in a hyperplane. At least \(p/2-e-a-16d\) points of $K$ would each disagree with at least this many points of $K$, contradicting \(2D<2p\). Thus \(\ell(x)=Q(Tx)+Q(x)\) is linear. Put \(A(s)=s\circ T+\ell\). Every anchor $s$ sent to a core point, or to an anchor $t$ with \(s\ne A(t)\), disagrees with at least \(p/2-e-a-16d\) points of K. These errors are disjoint over anchors, so at most two anchors fail. The lemma forces A and hence $T$ to be the identity. Then only \(2a+16d=o(p)\) points can move, a contradiction.
+
+An isomorphism between two subgraphs formed by at most $m$ edge deletions gives \(D\le2m\). Consequently \(r(G)\ge\lfloor(p-2e-5)/2\rfloor\).
+
+\section{Choosing the Core Deterministically}
+
+For \(U=V\), nonzero linear signs sum to zero and the sign of $Q$ plus any linear form sums to \(\pm\sqrt N\). Squaring this last sum and writing \(y=x+z\) leaves only $z=0$ by orthogonality of B. Thus on this subsequence one may take \(e=\sqrt N/2\).
+
+For arbitrary large $n$ choose the least even $d$ with \(N\ge n\), so \(N<4n\), and put \(p=n-a\). Sample $p$ points without replacement. For each of the fewer than $2N$ sign functions $f$ above let $X$ be its sample sum with mean \(\mu=p\sum_V f/N\). Conditional expectations after successive draws have increments bounded by two, since each increment equals the new sign minus the previous remaining mean, multiplied by \((N-p)/(N-i)\) at draw $i$. Azuma's inequality and tail integration give
+
+\[   \mathbb E|X-\mu|^{2j}\le2(8p)^j j!,\qquad j=\lceil\log_2(4N)\rceil .  \]
+
+At each draw choose the point minimizing the conditional expectation of the sum over $f$ of \((NX-N\mu)^{2j}\). For each $f$ the remaining count of positive signs is hypergeometric, so binomial sums give these expectations exactly with polynomial bit cost. The sum never exceeds its initial expectation. Taking the \(2j\)-th root gives deviation \(O(\sqrt{p\log N})\) for every function. Since \(|\mu|\le p/\sqrt N\), the required balance follows at the same order. The anchor overhead is \(O(d^2)\), completing both estimates.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://webdoc.sub.gwdg.de/ebook/serien/e/reports_Aalborg_Univ/R-2004-33.pdf#page=14}.
+\end{thebibliography}
+\end{document}

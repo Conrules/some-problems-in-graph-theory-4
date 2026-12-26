@@ -1,0 +1,142 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Nonsingular Blocks and Mixed Laplacian Eigenvectors}{Nonsingular Blocks and Mixed Laplacian Eigenvectors}
+\paperabstract{We extend the one-cycle structure theorem to one nonsingular block. A five-vertex graph shows why the extension fails for multiple nonsingular blocks.}{Laplacian matrix, eigenvector}
+
+\section{Introduction}
+
+Yi-Zheng Fan, On eigenvectors of mixed graphs with exactly one nonsingular cycle, Czechoslovak Mathematical Journal 57 (2007), 1215–1222~\cite{ref1} or~\cite{ref2}. Final paragraph $p1222$ explicitly asks whether Theorem 2.6 extends to exactly one nonsingular block with at least two nonsingular cycles, and to two or more nonsingular blocks; if not asks for replacement structure. Theorem 2.6 (pp1220–21) gives unique nonsingular block $B_{0}$ with nonzero values; every other block entirely positive, entirely negative, or entirely zero; along an outward path through cut points, values increase/decrease/stay zero according to the initial sign. It is in a switched coordinate system with singular blocks all-oriented (Thm2.7).
+
+Tan–Fan, On edge singularity and eigenvectors of mixed graphs, Acta Math. Sin. 24 (2008), 139–146, DOI 10.1007/s10114-007-1000-2, Theorem 2.7, proves the same structure in the larger but still restricted case of edge singularity/frustration index $\varepsilon _{s}=1$ (one unoriented edge after switching); this can allow many nonsingular cycles but does not allow arbitrary single nonsingular block, e.g. all-unoriented $K_{4}$ frustration index2. Later ordinary signless Laplacian bipartite-branch sign/zero lemma is known (e.g. Fan–Tan, arXiv:1309.1632 Lemma 2.1, citing prior 2012 branch work; signless tree strict monotonicity likewise known). Do not claim the ordinary signless branch lemma is new.
+
+\section{Conventions}
+
+A finite connected simple mixed graph has unoriented or oriented edges; its Laplacian is degree matrix + positive off-diagonal for an unoriented edge, $-$ for an oriented edge (direction itself immaterial). Equivalently signed graph with edge sign $\sigma =-1$ for unoriented and $+1$ for oriented, $L=D-A_{\sigma }$. Quadratic form $x^{T} L x=\sum _{uv} (x_{u}-\sigma _{uv} x_{v})^{2}$. A block/cycle is singular if and only if its signed graph is balanced (every cycle has positive sign product), since the quadratic form vanishes exactly when $x_{u}=\sigma _{uv} x_{v}$ along all edges, which on a connected graph gives a nonzero solution if and only if all cycles positive. Therefore $L$ is positive definite whenever the connected graph has a nonsingular block. Switching by diagonal signatures changes $L$ by congruence/orthogonal similarity and transforms eigenvectors accordingly. By switching all balanced blocks simultaneously to all-oriented (Fan Thm2.7, or simply root the block-cut tree and extend the $\pm 1$ gauge of each balanced block from its unique parent cut vertex), the desired sign statements are in these coordinates.
+
+\section{A Local Lemma for Mixed Graphs}
+
+\begin{lemma}
+Let $C$ be a nonempty connected component of $G-v$ such that all edges in $C$ and from $C$ to $v$ are oriented (positive sign). Assume $G$ has at least one nonsingular block, and let $\lambda =\lambda _{\min }(L)>0,\allowbreak x$ any eigenvector at $\lambda$. Then either $x(v)=0$ and $x$ identically zero throughout $C$, or every $w\in C$ satisfies $x(w)x(v)>0$ and $|x(w)|>|x(v)|$.
+\end{lemma}
+
+\emph{Proof.} Let $M=L[C,\allowbreak C]$ be the principal matrix (diagonal retains full graph degree), and $b$ be the nonzero column vector of edges from $v$ into $C$ (indicator, or positive weights). Thus $M1=b$ and $M$ is a symmetric irreducible $Z$-matrix. Its smallest eigenvalue $\mu$ has a strictly positive eigenvector $y$: apply Perron–Frobenius to sI$-M$ for sufficiently large positive $s$; this matrix nonnegative irreducible, and its largest eigenvalue corresponds to $\mu$. Variationally $\lambda \le \mu$ by zero extension of $y$. Equality would imply that the zero extension is a least eigenvector of $L$ (attains its minimum Rayleigh quotient), impossible because the $v$-coordinate of $L$ times this extension is $-b^{T} y<0$, whereas $\lambda$ times its $v$-coordinate is zero. Hence $\lambda <\mu$.
+
+The symmetric positive definite irreducible $Z$-matrix $M-\lambda I$ has entrywise strictly positive inverse. For explicit proof choose $s$ large enough that $K=$sI$-(M-\lambda I)$ is nonnegative and irreducible and every eigenvalue of $K$ lies in [$0,\allowbreak s$); then $(M-\lambda I)^{-1}=s^{-1}\sum _{j\ge 0}(K/s)^{j}$, and connectivity implies each entry of some power positive. Eigenvector equation gives
+
+$x_{C}=x(v)(M-\lambda I)^{-1}b$
+
+\displaylineitem{$=x(v)[1+\lambda (M-\lambda I)^{-1}1]$.}
+
+Every factor in brackets is strictly greater than 1, which proves all claims. The identity also gives exact amplitude transfer, no numerical approximation.
+
+If edge weights are arbitrary positive reals and signed Laplacian uses weighted degrees, same proof. If edges carry unit complex gains (gain in reverse direction conjugate), and branch plus root is balanced (all gain cycle products 1), choose a diagonal unitary gauge making every branch edge gain $+1$, fixing the root phase. Hermitian Rayleigh and Perron arguments unchanged, eigenvector $x$ may be complex, and all interior values are $x(v)$ times strictly positive real factors $>1$ (same phase and increasing modulus), or all zero. This provides a natural stronger unit-gain version of the branch lemma.
+
+\section{The First Question: YES for exactly one nonsingular block, arbitrary cycle structure}
+
+Let $B_{0}$ be the unique nonsingular block. Switch every singular block as above. Every connected component $C$ outside $B_{0}$ is joined to $B_{0}$ at exactly one cut vertex $v$ by the block-cut tree property. Its edges and attachments lie only in singular blocks. Apply local lemma. If $x$ vanishes on $B_{0}$, then it vanishes everywhere, contradiction; thus $B_{0}$ has nonzero-valued vertices. Every other block belongs to one branch and, including its root cut vertex, is wholly positive, wholly negative, or wholly zero. Along any path starting in $B_{0}$ and crossing successive new blocks without reentering previous ones (in particular the path in Theorem 2.6, whose inclusion of at most two cut vertices per block ensures successive outward movement), apply local lemma at each intervening cut vertex $w$ to the component beyond it. All cutpoint values strictly increase if the $B_{0}$ start value positive, strictly decrease if negative, or are zero if start zero. In the last case every vertex of the path is zero. This is exactly desired structure, with no restriction on number of nonsingular cycles or edge singularity. For any simple path, the block-cut sequence cannot backtrack through a cut vertex (would repeat it), and terminal cut vertex has the earlier one in distinct component, so all successive applications valid.
+
+\section{The Second Question: NO, minimal order 5}
+
+Take $r\ge 2$ triangles meeting only at common vertex $z$, all edges unoriented. Each triangle is nonsingular. With variables $z,\allowbreak a_{i},\allowbreak b_{i} (i=1,\allowbreak \cdots ,\allowbreak r$ for two leaf vertices of each triangle$),\allowbreak Q=L=D+A$, and exact identity
+
+$x^{T}(Q-I)x = \sum _{i=1}^{r} (a_{i}+b_{i}+z)^{2} +(r-1)z^{2}$.
+
+Therefore $Q-I$ is positive semidefinite, and its nullspace consists exactly of $z=0,\allowbreak a_{i}=-b_{i}$ arbitrary. Thus least eigenvalue 1, multiplicity $r$. Take all $a_{i}=1,\allowbreak b_{i}=-1$. Every block contains nonzero values and mixed signs (central zero). Even after any switching, each block contains zero and nonzero values, so cannot be wholly positive, wholly negative, or wholly zero. No nonsingular block $B_{0}$ has all other blocks of the required type. $r=2$ yields 5 vertices, minimal possible since each nonsingular block requires at least 3 vertices, and distinct blocks share at most one. This disproves extension to $\ge 2$ nonsingular blocks and arbitrarily many blocks simultaneously.
+
+\subsection{General Replacement on an Arbitrary Number of Nonsingular Blocks}
+
+Take the minimal subtree of the block-cut tree containing all nonsingular block-nodes, and let $H$ be the union of all blocks corresponding to its block-nodes (also include their vertices). All branches outside $H$ consist only of singular blocks and each attaches at just one cut vertex. Thus after switching singular blocks positive, each branch inherits the sign (or phase for balanced unit gains) of its root with strict outward modulus increase at successive articulation points; a zero root gives identically zero branch. At least one vertex in $H$ is nonzero. The same local lemma works for every articulation-defined branch consisting wholly of singular blocks, not merely those disjoint from H. No global uniform sign/magnitude assertion across the nonsingular core or connecting singular blocks is claimed.
+
+Explicit exact reduction to this core: order the Laplacian as
+
+$L = [[A,\allowbreak B],[B^{T},\allowbreak D]]$,
+
+where A is its principal core matrix, $D$ block diagonal of external connected components $C$, and $B$ has one supported row per component (at its root). Set $\theta =\lambda _{\min }(D)$ if nonempty, else $+\infty$. By local lemma proof $\lambda <\theta$. For all real $t<\theta$ define $S(t)=A-$tI$-B(D-$tI$)^{-1}B^{T}$. The external terms alter only the diagonal of A, since each component attaches to one root. Block Gaussian congruence gives $L-$tI congruent to $\operatorname{diag}(S(t),\allowbreak D-$tI), hence smallest eigenvalue $\lambda$ is the unique $t\in (0,\allowbreak \theta )$ with $\lambda _{\min } S(t)=0$. Indeed $S(0)$ positive definite, $S(\lambda )$ positive semidefinite singular, and $S'(t)=-I-B(D-$tI$)^{-2}B^{T}$ strictly negative definite, so $\lambda _{\min } S(t)$ strictly decreasing. All least eigenvectors are precisely $x_{H}\in$ ker $S(\lambda ),\allowbreak x_{out}=-(D-\lambda I)^{-1}B^{T} x_{H}$. If no outside components, reduce to $A-t$I. This provides an exact smaller nonlinear spectral system plus positive explicit branch amplitudes for arbitrary mixed graphs. The same holds Hermitian unit gain case with conjugate transposes. This is not a claimed simple sign law inside $H$; windmill family rules one out.
+
+The computation is given in the supplementary material (Listing~1).
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://dml.cz/bitstream/handle/10338.dmlcz/128234/CzechMathJ_57-2007-4_8.pdf}.
+\bibitem{ref2} \url{https://cmjpapers.math.cas.cz/full/57/4/cmj57_4_8.pdf}.
+\end{thebibliography}
+\end{document}

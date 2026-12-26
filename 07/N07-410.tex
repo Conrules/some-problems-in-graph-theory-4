@@ -1,0 +1,147 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Highly Connected Cospectral and Percospectral Graphs}{Highly Connected Cospectral and Percospectral Graphs}
+\paperabstract{For every integer $k\ge2$ we construct nonisomorphic $k$-connected graphs sharing both characteristic and permanental polynomials on $k+7$ vertices.}{cospectral graph, connectivity}
+
+\section{Introduction}
+
+Borowiecki~\cite{ref1} asked whether for every positive integer $k$ there exist two nonisomorphic $k$-connected graphs with the same characteristic and permanental polynomials. He observed that this holds for $k=1,2$. We answer his question in the affirmative.
+
+\begin{theorem}
+For every integer $k\ge2$ there exist two nonisomorphic graphs of order $k+7$ and vertex connectivity $k$ with the same polynomials $\det(xI-A+yJ)$ and $\operatorname{per}(xI-A+yJ)$, where $A$ is the adjacency matrix and $J$ is the all-ones matrix. Both equalities hold after joining each graph to any fixed graph.
+\end{theorem}
+
+\section{Two Extensions of an Eight-Cycle}
+
+Start with the cycle $C_{8}$ with vertices 0,...,7 in cyclic order. Add a vertex a and attach it to $S=\{0,\allowbreak 1,\allowbreak 3,\allowbreak 4\}$ in graph $H_{S}$, and to $T=\{0,\allowbreak 1,\allowbreak 2,\allowbreak 5\}$ in graph $H_{T}$. Both graphs have 9 vertices, 12 edges, degree sequence (4,3,3,3,3,2,2,2,2). Both are 2-connected: deleting a leaves the cycle, and deleting any cycle vertex leaves a connected path plus a vertex adjacent to at least three vertices of that path. Both have a degree-2 vertex, so connectivity equals 2.
+
+The unique degree-4 vertex is a, hence any isomorphism restricts to a dihedral symmetry of the cycle taking $S$ to T. Such a symmetry is impossible. In $H_{S}$ the degree-2 vertices include 5,6,7 and vertex 6 has two degree-2 neighbors; in $H_{T}$ no degree-2 vertex has two degree-2 neighbors.
+
+However, the sets $S,\allowbreak T$ have exactly the same unordered pair multiset by circular distance:
+
+distances 1,2,3,4 have multiplicities 2,1,2,1, respectively, on both sets. This can be checked directly from their six pairs. The distinct subsets therefore have the same ordered-pair count for each orbit of the dihedral group on ordered pairs of vertices, including the eight diagonal possibilities restricted to four selected vertices.
+
+\section{The Determinant and the Permanent}
+
+Let $W$ be any graph disjoint from $C_8$ and $a$, possibly empty. Put $B_0=C_8\vee W$ and $B=xI-A(B_0)+yJ$. Each symmetry of $C_8$ fixing $W$ pointwise preserves $B$. For $U\in\{S,T\}$, the corresponding matrix of $H_U\vee W$ is
+
+\[ M_U=\begin{pmatrix} B&u_U\\u_U^T&x+y \end{pmatrix}, \]
+
+where $(u_U)_i=y-\mathbf{1}_{i\in U}$ for $i\in V(C_8)$ and $(u_U)_i=y-1$ for $i\in V(W)$.
+
+For a symmetric bordered matrix over a commutative ring,
+
+\[ \det M_U=(x+y)\det B-u_U^T\operatorname{adj}(B)u_U. \]
+
+Likewise, expand the permanent first along the last row then along the last column. If the last row uses the last column one gets $(x+y)$ $\operatorname{per}B$; otherwise its chosen column is $j$ and the last column is used by some row $i$. The remaining bijection lies in the matrix $B$ with row $i$ and column $j$ removed. Writing $B(i,j)$ for this submatrix, we obtain
+
+\[ \operatorname{per} M_U=(x+y)\operatorname{per} B+\sum_{i,j}(u_U)_i(u_U)_j\operatorname{per} B(i,j). \]
+
+The adjugate and the matrix of these single-row/single-column permanent minors are each invariant under simultaneous dihedral permutations. In particular a coefficient indexed by two cycle vertices depends only on circular distance, including distance zero; a coefficient indexed by a cycle vertex and a fixed $W$ vertex is constant over the cycle; and $W$-only coefficients do not depend on the attachment pattern.
+
+Expand each of the two quadratic expressions after writing the cycle part of $u_{S}$ as $y\mathbf1-\mathbf1_S$. The constant and linear terms agree for $S,\allowbreak T$ by invariance and $|S|=|T|$. The quadratic terms involving two selected cycle vertices agree because $S,\allowbreak T$ have the same distance-pair counts, including the same number of diagonal terms; cross terms with $W$ agree by the size equality. Hence $\det M_S=\det M_T$ and $\operatorname{per} M_S=\operatorname{per} M_T$.
+
+In particular, taking $y=0$ gives the equalities of the characteristic and permanental polynomials of $H_S\vee W$ and $H_T\vee W$.
+
+\section{Arbitrarily High Connectivity and Nonisomorphism}
+
+For $s\ge 0$ set $X_{s}=H_{S}\vee K_{s}$ and $Y_{s}=H_{T}\vee K_{s}$. Every newly added clique vertex is universal, whereas no original vertex is universal (its degree in the base was at most $4<8$). Consequently an isomorphism would restrict to the original graphs, impossible. To disconnect either joined graph one must first remove every one of the $s$ universal vertices and then disconnect the corresponding 2-connected base. Therefore the vertex connectivity is exactly $s+2$; one may also exhibit a cut of that size by removing the $s$ universal vertices and both neighbors of a degree-2 base vertex. For $k\ge 2$ use $s=k-2$, giving two nonisomorphic graphs on $9+s=k+7$ vertices, simultaneously cospectral and per-cospectral. The case $k=1$ is automatic from the connected base graphs. Thus the 1985 question is settled affirmatively for all $k$.
+
+\section{A General Identity for Joins}
+
+For an $n\times n$ matrix $M$ write $S_{r}(M)$ for the sum of the permanents of all square submatrices obtained by deleting $r$ rows and $r$ columns (sets may differ). Expansion by the chosen entries $y$ of the all-ones rank-one perturbation gives
+
+\[ \operatorname{per}(M+yJ)=\sum_{r=0}^{n}r!y^r S_r(M). \]
+
+Let $M=xI-A(G)$ and $N=xI-A(W)$. A permutation contributing to the permanent of the join matrix uses the same number $r$ of entries of each off-diagonal block. The product of these entries is $1$, and there are $r!$ ways to match the chosen rows and columns in each block. Hence
+
+\[ \operatorname{per}\begin{pmatrix} M&-J\\-J^T&N\end{pmatrix}=\sum_{r=0}^{\min\{|V(G)|,|V(W)|\}}(r!)^2 S_r(M)S_r(N). \]
+
+Taking the Schur complement over the field of rational functions in $x$ gives
+\[ \det\begin{pmatrix} M&-J\\-J^T&N\end{pmatrix}=\det M\det N-(\mathbf1^T\operatorname{adj}(M)\mathbf1)(\mathbf1^T\operatorname{adj}(N)\mathbf1). \]
+Since $\mathbf1^T\operatorname{adj}(M)\mathbf1$ is the coefficient of $y$ in $\det(M+yJ)$, the two bivariate polynomials of $G$ determine the characteristic and permanental polynomials of $G\vee W$ for each $W$.
+
+\Needspace{21\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://emis.de/ft/23047#page=3}.
+\end{thebibliography}
+\end{document}

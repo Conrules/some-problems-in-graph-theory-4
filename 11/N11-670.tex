@@ -1,0 +1,167 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Superlinear Greedy Improvement in Integrated Coloring}{Superlinear Greedy Improvement in Integrated Coloring}
+\paperabstract{We construct legal maximum-gain runs of the unweighted flip rule with a superlinear number of moves. The counterexample concerns the worst choice among ties.}{integrated coloring, greedy algorithm}
+
+\section{Introduction}
+
+R. Cowen, Problem 5 (BCC19.5), \emph{Problems from the Nineteenth British Combinatorial Conference}, p.4, 2003~\cite{ref1}. The problem concerns an arbitrary starting two-coloring and repeatedly flipping a vertex of maximum positive excess of same-colored over differently colored neighbors. The conjecture is that this greedy algorithm terminates in $O(n)$ flips.
+
+Under the usual worst-case interpretation of the unspecified tie-breaking, this conjecture is false: there exist arbitrarily large \textbf{simple unweighted graphs} and legal maximum-gain trajectories of length $\Omega (n \sqrt{\log  n})$. Every selected vertex in these trajectories has gain exactly 1, the maximum over the whole graph. The construction permits the tie rule to depend on the state or history; it does not claim every possible tie rule is slow, or disprove the possible existence of a specifically chosen fast tie rule.
+
+\section{Signed Intermediate System}
+
+Represent colors by spins $\pm 1$. In an unweighted graph the gain from flipping spin $x_{v}$ is $x_{v}$ times the sum of its neighbors' spins. We initially allow signed couplings $w=\pm 1$ and integer biases $b_{v}$. In that intermediate model define gain $g_{v}=x_{v}(b_{v}+\sum _{u} w_{uv}x_{u})$.
+
+Choose integer $k$, sufficiently large, and $N=2^{k}$. There are $k$ driver vertices $d_{1},\allowbreak \cdots ,\allowbreak d_{k}$ initially spin $+1$ and one sensor $z_{w}$ for each $w=(w_{1},\allowbreak \cdots ,\allowbreak w_{k})\in \{\pm 1\}^{k}$, initially spin $-1$. The sensor-to-driver coupling is $w_{j}$. Sensors have no mutual edges. A sensor has fixed bias
+
+$b_{w}=1-\sum _{j} w_{j}$,
+
+so its initial field is 1. Add driver chain edges $d{_{jd}}_{j+1}$ with coupling $-1$. Write $c_{j}$ for the degree of $d_{j}$ in this chain, and give driver $j$ bias
+
+$b_{j}=c_{j}-1$ if $j>1$; $b_{1}=c_{1}+1$.
+
+All biases have absolute value at most $k+1$.
+
+Our trajectory consists of $k$ phases, phase $t$ flipping driver $d_{t}$, followed by all sensors made unstable by that flip, then continuing to the next phase. After the first $t$ drivers and their ensuing sensors have flipped, the driver spins $x_{j}$ are $-1$ for $j\le t, +1$ for $j>t$. A sensor field is
+
+$H_{w}(t)=1-2\sum _{j\le t}w_{j}$;
+
+this is odd and nonzero. Its stable spin after the phase is $y_{w}(t)=-$sgn $H_{w}(t)$.
+
+Transition $t$ flips exactly the active sensors with $H_{w}(t-1)=w_{t}=\pm 1$. Each has gain $+1$ immediately after the driver flip; every other sensor has negative gain. Each active sensor's flip changes its spin from $-w_{t}$ to $+w_{t}$, restoring its stable spin, and has no effect on any other sensor. The number of active sensors is
+
+$A_{t}=(\frac{N}{2})\cdot$Pr$(R_{t-1}\in \{0,\allowbreak 1\})$,
+
+where $R_{m}$ is the sum of $m$ independent fair signs. Indeed parity fixes which of 0 and 1 can occur, and exactly half the rows with that prefix sum have the required next sign.
+
+\section{Driver Gains at Stable Phase Boundaries}
+
+Define $C_{j}(t)=\sum _{w} w_{j} y_{w}(t)$. For $j>t,\allowbreak y$ depends only on the prefix, and cancellation over $w_{j}$ gives $C_{j}(t)=0$. For $j\le t$, pair rows by the other $t-1$ prefix signs; $y_{w}(t)=+1$ if and only if their sum plus $w_{j}$ is at least 1. Therefore $C_{j}(t)=N\cdot$Pr$(R_{t-1}\in \{0,\allowbreak 1\})$, the (unique by parity) central binomial atom. This atom is maximal among at most $t$ possible sums, hence $C_{j}(t)\ge N/t\ge N/k$.
+
+Before phase $t$, driver $t$ has positive gain $+1$. At $t=1$ this follows from $b_{1}=c_{1}+1$ and chain field $-c_{1}$. At $t>1$ exactly one chain neighbor (its predecessor) has flipped; its chain field is $2-c_{t}$, giving $b_{t}+2-c_{t}=1$. Every still later driver has gain $-1$ (chain field $-c_{j}$, zero sensor correlation). Every earlier driver has negative gain: its spin is $-1$, sensor correlation is at least $N/k$, and the bias-plus-chain-field absolute value is bounded by 4. After driver $t$ flips, its own gain is $-1$, next driver $t+1$ has gain $+1$, later drivers remain $-1$, earlier drivers remain strongly negative. As sensors active in phase $t$ flip, $C_{t}$ increases by $+2$ each time, so driver t's gain can only decrease. The chain and biases do not change during sensor processing.
+
+\section{Ordering Active Sensors, with All Selected Gains Maximal}
+
+For $t<k$, pair active rows having the same prefix through coordinate $t$ and complementary remaining suffix. This pairing is fixed-point-free and preserves activity. Order the two rows in each pair so that the first has $w_{t} w_{t+1}=-1$. The flip of sensor $w$ changes the field of driver $j$ by $2w_{t} w_{j}$. Thus within a pair the effect on every future driver's gain cancels; each such gain fluctuates by at most 2, and on next driver $t+1$ the first change is $-2$, the second $+2$. Consequently the next driver's gain never exceeds $+1$, and more distant drivers never exceed $+1$ (start from $-1$).
+
+For each already flipped driver $j<t$, the sensor correlation changes by increments $\pm 4$ per complete pair. Its endpoints $C_{j}(t-1),\allowbreak C_{j}(t)$ are both at least $N/k$. We show there is an ordering of the pairs keeping all these correlations large throughout. Let $M$ be their number and fix $j$. Under a uniformly random permutation of the $M$ pairs, the sum of the first $r$ increments (each a fixed number in $[-4,\allowbreak 4]$) has expectation $r/M$ times the total increment, so the expected partial correlation is between the two endpoints. To bound deviations, expose the first $r$ entries. The Doob martingale of the partial sum has increment bounded by 8 in absolute value: after $\ell$ entries, its conditional expectation equals their sum plus $(r-\ell )$ times the mean of the remaining entries; exposing one entry changes this by $(M-r)/(M-\ell )$ times the difference of the exposed entry and the prior remaining mean (with the terminal deterministic case $r=M$ immediate). That multiplier is at most one in the relevant range. Azuma gives
+
+Pr(|partial sum$-$expectation$|\ge N/(2k)$)
+
+$\le  2 \exp (-N^{2}/(512 k^{2} r))$
+
+$\le  2 \exp (-N/(512 k^{2}))$.
+
+Union over fewer than kN choices of $j,\allowbreak r$ is less than 1 for sufficiently large $k$. Hence an ordering exists with every completed-pair correlation $\ge N/(2k)$, and within a pair there is a possible drop of at most 2 after the first sensor. This maintains each past driver strongly negative, even after allowing the bounded chain and bias terms.
+
+For $t=k$, no future driver exists and the same random-permutation argument applies to single sensors (increments $\pm 2$, still bounded by 4). Thus every chosen logical flip has gain $+1$, and every other vertex has gain at most $+1$. After the final phase all vertices are stable. This produces a legal steepest ascent trajectory in the signed intermediate system.
+
+\section{Conversion to a Simple Unweighted Graph, Preserving the Greedy Order}
+
+The conjecture is unweighted, so the conversion is essential. For each logical vertex $v$ create two vertices $v^{+},\allowbreak v^{-}$, initially spins $x_{v},-x_{v}$. No edge joins the pair. Replace a positive coupling uv by the two edges $u^{+}v^{+},\allowbreak u^{-}v^{-}$; replace a negative coupling by $u^{+}v^{-},\allowbreak u^{-}v^{+}$. At complementary states these edges give each physical copy the same gain as its logical counterpart, ignoring biases.
+
+Create two disjoint anchor sets of $L=2(N+k)+1$ vertices each, one all spin $+1$ and one all spin $-1$. Join every opposite anchor pair (complete bipartite graph). A logical bias $b_{v}$ is implemented by joining $v^{+}$ to $|b_{v}|$ anchors of spin $\operatorname{sgn}(b_{v})$ and $v^{-}$ to $|b_{v}|$ anchors of opposite spin; if $b_{v}=0$ join none. These edges produce equal gains $b_{v} x_{v}$ at both physical copies. Since each anchor has at most $2(N+k)$ external neighbors, its gain is always at most $-L+2(N+k)=-1$, regardless of changing logical vertices. Thus anchors remain fixed. There are no duplicate edges, no loops, and every physical edge is unweighted. The graph has $n=2(N+k)+2L=6(N+k)+2$ vertices.
+
+Execute every logical flip by consecutive flips of its two physical copies (positive copy then negative). At a complementary state both copies have gain equal to the logical gain. Flipping one copy cannot change the other's gain because the copies are nonadjacent. We must also ensure no third vertex obtains gain $>1$ in the middle of these two flips.
+
+\entry{At a driver pair flip, every sensor started stable with integer odd field, hence gain $\le -1$. Each sensor copy is adjacent to exactly one of the driver copies, so the half-flip changes its gain by exactly $\pm 2$ and never raises it past $+1$. The only other nonanchor neighbors are chain driver copies, one of each adjacent logical driver. The next driver begins at $-1$ and can rise by 2 once; earlier drivers are strongly negative. The flipped copy's gain becomes $-1$, the other remains $+1$.}
+
+\entry{During a sensor flip, the other sensor copy is unaffected and remains $+1$, and other sensors are unaffected, since no sensor-to-sensor edges exist. The two physical copies of each driver receive the logical field change one at a time, in either order depending on the sign of their connecting coupling. Thus future driver gains, separately for each copy, obey the same $\pm 2$ paired cancellation; the next driver's first sensor contribution is negative and restoration never exceeds $+1$. Driver $t$, just flipped, receives only nonpositive gain changes as active sensor spins move to $w_{t}$, so stays negative. Each past driver copy at completed sensor-pair boundaries has correlation $\ge N/(2k)$. At substeps within one pair, its correlation differs from the completed boundary by at most 4 (at most two increments of magnitude 2); the gain still remains negative for sufficiently large $k$. Anchors remain negative as shown above.}
+
+This fully checks the intermediate half-steps. We have therefore produced a trajectory in an ordinary simple unweighted graph, each physical flip having gain exactly $+1$ and no vertex of gain $>1$.
+
+\section{Superlinear Length}
+
+The central atom of $R_{t-1}$ has size $\Omega (1/\sqrt{t})$. For example an elementary Chebyshev bound puts at least 3/4 of the mass within $2 \sqrt{t-1}$ of the mean, an interval containing $O(\sqrt{t})$ parity-compatible values; the central atom, being maximal, has at least a constant times $1/\sqrt{t}$. Therefore
+
+$2 \sum _{t=1}^{k} A_{t} \ge  c N \sum _{t=1}^{k} t^{(-\frac{1}{2})} = \Omega (N \sqrt{k})$.
+
+These are physical sensor flips alone. Since $n=6(N+k)+2$ and $N=2^{k}$, the full trajectory requires $\Omega (n \sqrt{\log  n})$ flips along an infinite family. This contradicts a universal worst-case $O(n)$ bound for the specified maximum-gain greedy procedure. Every trajectory strictly increases ordinary cut size by one at each step; there is no use of weighted gains or zero-gain moves.
+
+The proof is constructive in the existence sense: for each phase one may sample pair orders until the explicit inequalities hold, or exhaustively search; the probabilistic proof ensures existence for all sufficiently large $k$. A bad deterministic adaptive tie rule can fix those orders in advance for this family. The original conjecture does not prescribe a special tie-breaking rule.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://webspace.maths.qmul.ac.uk/p.j.cameron/bcc/bccp19.pdf#page=4}.
+\end{thebibliography}
+\end{document}

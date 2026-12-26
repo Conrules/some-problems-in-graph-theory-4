@@ -1,0 +1,138 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Nontraceable Detour Self-Centred Graphs}{Nontraceable Detour Self-Centred Graphs}
+\paperabstract{We construct cubic graphs with constant detour eccentricity and unbounded deficiency from Hamilton path length. The examples contradict Theorem 4.4 of Linda and Sunitha.}{detour distance, traceability}
+
+\section{Introduction}
+
+The detour distance \(D(u,v)\) is the maximum length in edges of a simple path joining \(u\) and \(v\). Thus the detour eccentricity \(e_D(v)=\max_u D(v,u)\) is the length of a longest simple path starting at \(v\). A connected graph is detour self-centred if all of its vertices have the same detour eccentricity.
+
+G. Chartrand and P. Zhang, \emph{Distance in graphs — taking the long view}~\cite{ref1}, AKCE International Journal of Graphs and Combinatorics 1 (2004), 1–13, Conjecture 2.8, proposed that this common value must be \(n-1\) in a graph of order \(n\). Linda $J$. $P$. and M. S. Sunitha, \emph{Interior vertices and boundary vertices using geodesic and detour distances}~\cite{ref2}, The Mathematics Student 92 (2023), 167–181, state in Remark 4.3 that their Theorem 4.4 proves the conjecture. On page 174, their argument rules out two disjoint longest paths and proceeds to use a vertex common to every longest path. Pairwise intersection alone does not imply a common vertex.
+
+We disprove Theorem 4.4 and the conjecture by constructing a connected cubic graph on 36 vertices with \(e_D(v)=33\) for every \(v\). For every \(k\ge3\) we also obtain a connected cubic graph on \(18k\) vertices with common detour eccentricity \(16k+1\). The deficit from \(n-1\) therefore grows without bound.
+
+\section{Fragment of the Petersen Graph}
+
+Use labels \(0,\ldots,4\) for the outer cycle of the Petersen graph and \(5,\ldots,9\) for the inner cycle, with inner edges of difference two modulo five and spokes joining \(i\) to \(i+5\). Delete vertex 0 and denote the remaining fragment by \(F\). The three vertices \(1,4,5\), each of degree two, will be called ports.
+
+No Hamilton path of \(F\) joins two distinct ports, since restoring 0 would give a Hamilton cycle of the Petersen graph. To see why this is impossible, the complement of the cycle within the edge set would be a perfect matching. Its number of spokes is odd. Five spokes leave two disjoint five-cycles. Three would require the two remaining indices to be adjacent on both cycles, which is impossible. With one spoke, rotate the labels to make it \(05\). The other matching edges must then be \(12,34,79,68\), leaving the five-cycle \(0,1,6,9,4,0\) in the complement. Each case contradicts Hamiltonicity.
+
+Every nonport starts a spanning path ending at some port. The following vertex sequences give all six witnesses.
+
+\[  \begin{array}{c} 2,1,6,8,3,4,9,7,5\\ 3,2,1,6,8,5,7,9,4\\ 6,1,2,3,8,5,7,9,4\\ 7,2,1,6,9,4,3,8,5\\ 8,3,4,9,6,1,2,7,5\\ 9,4,3,2,7,5,8,6,1 \end{array}  \]
+
+All three ports occur as final vertices, so any port can start a spanning path by reversal. For each pair of ports the next three rows give paths covering all vertices except the third port.
+
+\[  \begin{array}{c} 4,3,2,7,9,6,8,5\\ 1,2,3,8,6,9,7,5\\ 1,2,7,9,6,8,3,4 \end{array}  \]
+
+Each row can be checked from the defining edges of \(F\).
+
+\section{Path Bound and its Attainment}
+
+Let \(B\) be a connected simple cubic graph of order \(t\). Replace each vertex \(i\) by a copy \(F_i\), assigning its three ports bijectively to the neighbors of \(i\). Replace each base edge \(ij\) by the edge between the corresponding ports. The graph \(G\) is connected and cubic of order \(9t\).
+
+Any simple path in \(G\) has at most two fragments containing an endpoint. Each visited fragment containing neither endpoint uses a positive even number of the three external edges, hence exactly two. Its visited vertices form a single interval between distinct ports, and at least one vertex is missed. The unvisited fragments also miss at least one vertex. Thus a path contains at most \(9t-(t-2)=8t+2\) vertices and has length at most \(8t+1\).
+
+We require the following two conditions for every ordered edge \(ij\) of \(B\).
+
+1. A Hamilton path of \(B\) begins with \(i,j\).
+
+2. A simple cycle beginning with \(i,j\) and a nontrivial simple path beginning at \(i\) meet only at \(i\) and together cover \(B\).
+
+Given a nonport \(x\in F_i\), take a spanning path from \(x\) to some port and let \(j\) be the neighbor assigned to that port. Follow the Hamilton path of the first condition, using eight vertices in each internal fragment between the two required ports. In the final fragment take a spanning path from the entering port. This visits \(9+8(t-2)+9=8t+2\) vertices.
+
+Given a port \(x\in F_i\) assigned to \(j\), start at \(x\) and immediately cross to \(F_j\). Follow the cycle of the second condition until returning to \(F_i\). The returning edge and the first edge of the path leaving \(i\) use the two ports other than \(x\). Join these ports inside \(F_i\) by the eight-vertex path omitting exactly \(x\), and then follow the remaining base path. As before, use eight vertices at each intermediate fragment and all nine at the last fragment. The two visits to \(F_i\) are disjoint and together use all nine vertices. The total is again \(8t+2\). Hence \(e_D(x)=8t+1\) for every vertex.
+
+\section{Two Choices of the Base}
+
+In \(K_4\) the first condition holds by taking the other two vertices in either order. For the second, take a triangle containing \(ij\) and the edge from \(i\) to the remaining vertex. With \(t=4\) we obtain the stated 36-vertex counterexample.
+
+For \(k\ge3\), let \(B=C_k\square K_2\), viewed as two rows of \(k\) vertices with a rung in every column. Removing the same horizontal edge in both rows gives two spanning row paths. Joining their ends by the two corresponding rungs gives a Hamilton cycle. By choosing the removed edge, one can retain any prescribed horizontal edge or include any specified rung. Traversing that cycle from \(i\) through \(j\) and omitting the closing edge proves the first condition.
+
+For the second condition, if \(ij\) is horizontal, traverse its full row as the cycle, then use the rung at \(i\) and visit the opposite row in order. If \(ij\) is a rung, take the square formed by its column and the next one, beginning with \(ij\). Leave \(i\) by its other horizontal edge and visit the remaining \(k-2\) columns in reverse cyclic order. In each column cross the rung before moving horizontally to the next column. This includes \(k=3\), when only one column remains. The two conditions hold, so \(t=2k\) gives order \(18k\), eccentricity \(16k+1\), and deficit \(2k-2\).
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.tandfonline.com/doi/pdf/10.1080/09728600.2004.12088775#page=5}.
+\bibitem{ref2} \url{https://www.indianmathsoc.org/ms/mathstudent-part-1-2023.pdf#page=180}.
+\end{thebibliography}
+\end{document}

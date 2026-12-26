@@ -1,0 +1,137 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Two Weighted Induced-Subgraph Problems without Long Induced Paths}{Two Weighted Induced-Subgraph Problems without Long Induced Paths}
+\paperabstract{For fixed $d$ and $t$, maximum-weight independent set and maximum-weight $d$-regular induced subgraph are polynomially equivalent on graphs with no induced path on $t$ vertices.}{weighted induced subgraph, induced path}
+
+\section{Introduction}
+
+Brandst\"adt, Lozin and Mosca~\cite[Theorem~3]{ref1} reduced the maximum-weight $d$-regular induced subgraph problem to the maximum-weight independent set problem (MWIS) on $P_t$-free graphs, for fixed $d$ and $t$. They asked whether the two problems are polynomially equivalent on this class~\cite[Section~7]{ref2}. We answer their question by proving the reverse reduction.
+
+All graphs are finite, simple and undirected. For MWIS we may assume that all vertex weights are positive rationals by deleting the vertices of nonpositive weight. Write $R_d(G)$ for the maximum total weight of a vertex set inducing a $d$-regular graph. We allow the empty set and disconnected induced subgraphs. The objective may include both vertex and edge weights. For $d=0$ this is precisely MWIS.
+
+\begin{theorem}
+For all fixed integers $d\ge0$ and $t\ge1$, MWIS and the maximum-weight $d$-regular induced subgraph problem are polynomially equivalent on $P_t$-free graphs.
+\end{theorem}
+
+For $t\le2$ the graphs are edgeless, so both problems are polynomial-time solvable. Assume henceforth that $t\ge3$. The reductions preserve approximation ratios for nonnegative weights. We also consider finite families of forbidden induced linear forests with no component of order two.
+
+\section{The Clique Substitution}
+
+For any finite graph $G$ and integer $d\ge 0$, form its lexicographic blowup $B_{d}(G)=G[K_{d+1}]$: replace each original vertex $v$ by a clique $C_{v}$ of $d+1$ true-twin vertices; two distinct cliques are completely joined exactly when their original vertices are adjacent. Give each clone in $C_{v}$ vertex weight $w(v)$, edge weights zero. Let $\alpha _{w}(G)$ denote the MWIS optimum. Then
+
+\[  R_d(B_d(G))=(d+1)\alpha_w(G). \]
+
+\emph{Proof.} If $S$ is independent in $G$, taking every clone in $C_{v}$ for all $v\in S$ induces a union of disjoint $(d+1)$-cliques, a $d$-regular induced subgraph of weight $(d+1)w(S)$. Thus $\ge$.
+
+Conversely let $U$ be any $d$-regular induced vertex set of $B_{d}(G)$, of total weight W. Its induced graph has maximum degree $d$, so greedily color it properly with $d+1$ colors in any vertex order. One color class $J$ has weight at least $W/(d+1)$. Since each clone clique is a clique and adjacent original vertices have complete cross joins, projecting $J$ to original vertices is injective and yields an independent set I in $G$ of exactly the same weight. Consequently $\alpha _{w}(G)\ge W/(d+1)$. Taking $U$ optimal proves the identity. This also recovers an optimal independent set from an optimum returned by the $d$-regular optimization oracle in polynomial time; the same extraction transfers any approximation guarantee (for nonnegative weights).
+
+The reduction is within the $P_{t}$-free input class for every $t\ge 3$: any two clones in one clique are adjacent true twins, even under induced restriction. No $P_{t}$ for $t\ge 3$ has adjacent true twins. Thus an induced $P_{t}$ in $B_{d}(G)$ would choose at most one clone per original vertex and project isomorphically to an induced $P_{t}$ of $G$. (In $P_{3}$ the twin endpoints are nonadjacent false twins; no problem.) If $d=1$, the gadget consists of two clones and the same proof uses ordinary 2-coloring of a $1$-regular graph (induced matching); no separate assumption. For $d$ fixed the blowup is linear in $n$, quadratic edge bound, weights unchanged.
+
+If the target formulation insists on positive rather than zero edge weights, let $\varepsilon >0$ rational with $\varepsilon  \frac{d}{2}<\min _{v} w(v)$ for $d\ge 1$, e.g. $\varepsilon =\min  w/d$. Assign every edge weight $\varepsilon$ and replace a clone point weight $w(v)$ by $w(v)-\varepsilon \frac{d}{2}>0$. Every feasible $d$-regular induced subgraph has sum of degrees $d|U|=2|E(U)|$, so its total (point+edge) weight is exactly sum of the original clone weights $w(v)$. The same objective identity follows; recover via heaviest color class measured with original $w$. For $d=0$ no selected edges and no adjustment needed. Thus the equivalence does not depend on whether zero or strictly positive edge weights are permitted.
+
+\section{Related Work}
+
+For completeness, we give the reduction of Brandst\"adt, Lozin and Mosca~\cite[Theorem~3]{ref1}. Fix $d,\allowbreak t$. A connected induced $d$-regular subgraph in a $P_{t}$-free graph has diameter $\le t-2$, since shortest paths are induced; with maximum degree $d$ its order is bounded by a constant $f(d,\allowbreak t)$, e.g. $1+d\cdot \sum _{j=0}^{t-3}(\max (1,\allowbreak d-1))^{j}$ for $t\ge 3,\allowbreak d\ge 1$, and 1 when $d=0$. List all vertex sets of size at most $f(d,t)$ inducing connected $d$-regular subgraphs. Form a conflict graph $X$ on these sets: adjacent if and only if they intersect or there is an original edge between them. Assign each set its total vertex and edge weight; delete nonpositive candidates if desired. An independent set in $X$ is exactly a family of pairwise disjoint anticomplete connected $d$-regular components. Their union is $d$-regular and total weight additive, so optimum and approximation transfer.
+
+\textbf{Path-lifting lemma.} $X$ is $P_{t}$-free whenever $G$ is $P_{t}$-free. More precisely any induced path $A_{1},\allowbreak \cdots ,\allowbreak A_{s} (s\ge 2)$ in $X$ lifts to an induced path of at least $s$ vertices within their union in G. Because every $A_{i}$ is connected and $d$-regular, two distinct such sets cannot contain each other properly: if $A\subset B$, every vertex of A already has its full $d$ neighbors inside A; no edge can join A to $B-A$, contradicting connectedness of B. Thus choose $x\in A_{1}\setminus A_{2}$ and $y\in A_{s}\setminus A_{s-1}$; for $s=2$ the proof also applies. The union is connected, since consecutive components intersect or are joined by an edge. For each vertex $u$ in this union put $h(u)=$max $\{i$:$u\in A_{i}\}$. Because nonconsecutive $A_{i}$ are disjoint and anticomplete, every graph edge pq in the union has $|h(p)-h(q)|\le 1$ (take the two memberships giving their maximum indices). Also $h(x)=1$ and $h(y)=s$, since $x$ is not in $A_{2}$ or any nonconsecutive $A_{i}$, and $y$ lies in $A_{s}$. Any $x$-to-$y$ path has at least $s-1$ edges. A shortest path in the induced union is chordless there and in G. Hence induced $P_{s}$ occurs as a subpath, as claimed. This elementary argument handles odd and even $s$ uniformly and overlapping components without a concatenation step.
+
+For fixed $d,t$, the number of candidates and the bit lengths of their weights are polynomial in the input size. Thus this construction gives a polynomial-time reduction. Together with the clique substitution it proves the theorem.
+
+\section{Additional Generalization to Linear Forests}
+
+Let $F$ be a fixed linear forest (all components paths) without $P_{2}$ components. Include singletons if desired. An $F$-free graph is $P_{T}$-free for some fixed $T$: place all components of $F$ as separated blocks of a path and omit a vertex in each gap. Hence the same finite bound on connected $d$-regular component size applies.
+
+Forward: if $X$ contains $F$ as an induced subgraph, for each path component apply the path-lifting lemma to obtain an induced path of the required order; a singleton can be represented by any vertex of its set. Different components of X's induced $F$ are anticomplete, so all their associated sets are disjoint and mutually anticomplete in $G$; the selected paths form an induced F. Thus $X$ is $F$-free.
+
+Reverse: $F$ has no adjacent true twins, because every path component has order $1 or\ge 3$. An induced $F$ in a clique blowup therefore projects isomorphically into the original graph, just as above. Both reductions preserve this class. The same holds for any fixed nonempty finite family of such linear forests (use one to supply a fixed diameter bound, and preservation for each). We do not extend this assertion to arbitrary forests with $P_{2}$ components, where clique blowups may introduce the forbidden two-vertex component from one original vertex.
+
+Thus within these classes, for each fixed $d$ the weighted regular induced optimization problem, the maximum weight induced matching $(d=1)$, and MWIS all have the same polynomial-time solvability. The construction also gives approximation-preserving reductions for all nonnegative weights, using the exact objective correspondence and deterministic color-class projection.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://wrap.warwick.ac.uk/id/eprint/189842/1/1-s2.0-S0304397525000416-main.pdf}.
+\bibitem{ref2} \url{https://www.sciencedirect.com/science/article/pii/S0304397525000416}.
+\bibitem{ref3} \href{https://arxiv.org/abs/2111.13476}{arXiv:2111.13476}.
+\bibitem{ref4} \url{https://www.sciencedirect.com/science/article/pii/S0012365X25000664}.
+\bibitem{ref5} \url{https://www.hmoser.info/regular-subgraphs-JDA08.pdf#page=3}.
+\end{thebibliography}
+\end{document}

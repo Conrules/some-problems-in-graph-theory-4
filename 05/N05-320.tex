@@ -1,0 +1,246 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Unbounded Exchanges for Simple Uniform Hypergraphs}{Unbounded Exchanges for Simple Uniform Hypergraphs}
+\paperabstract{For each uniformity at least three, degree sequences with precisely two realizations force exchanges of arbitrarily large support. Hence no finite exchange basis suffices.}{uniform hypergraph, edge exchange}
+
+\section{Introduction}
+
+\begin{theorem}
+For every fixed $k\ge 3$ and every integer $n\ge 3$ there is a simple $k$-uniform hypergraph degree sequence, on a fixed labeled ground set of $3n+k-3$ vertices, that has exactly two realizations. The two realizations differ by exactly $n$ deleted and $n$ added edges, and the unique nontrivial degree-preserving exchange touches \textbf{every ground-set vertex}. A version with additional vertices gives exactly two labeled realizations which are \textbf{nonisomorphic}.
+\end{theorem}
+
+Consequently:
+
+1. For $k\ge 3$ there is no bound depending only on $k$ on the number of vertices or edges affected by permitted local exchanges that would connect every simple $k$-uniform degree-sequence fiber.
+
+2. For $k\ge 3$, the smallest cardinality of a collection of exchange types connecting all simple $k$-uniform fibers is exactly countably infinite (aleph$_{0}$), answering Problem 3.3 of Behrens et al. (2013).
+
+3. In particular the negative answers to REGS 2011 Problem $2 (k\ge 4)$ and REGS 2012 Question 1 (whether $k$-switches suffice) hold. The $k=2$ case is the classical 2-switch theorem.
+
+4. The same construction on just the three parts, restricting the possible edges to be transversal, shows unbounded necessary exchange sizes for binary 3-way tables with fixed one-dimensional marginals, not for unrestricted nonnegative integer tables.
+
+\section{Introduction}
+
+S. Behrens, C. Erbes, M. Ferrara, S. Hartke, B. Reiniger, H. Spinoza, C. Tomlinson, “New Results on Degree Sequences of Uniform Hypergraphs”, Electronic Journal of Combinatorics $20(4) (2013),\allowbreak P_{14}$~\cite{ref1}, \S 3.1 formally defines an edge exchange $\varepsilon (F_{1},\allowbreak F_{2})$ with $F_{1},\allowbreak F_{2}$ on the same finite vertex set $S$ and equal degrees at each vertex of S. It acts via the same isomorphism of a subset of the host; no new vertices are created. The graph $G(S_{k}(pi),\allowbreak Q)$ of simple realizations has edges given by allowed exchanges $Q$.
+
+Their \S 3.2, Proposition 3.2, gives examples where no $i$-switch with $i<k$ works, using weight-zero row and column edges of a k×k matrix. Problem 3.3 explicitly asks for the minimum cardinality of $Q$ connecting every simple degree fiber, and whether a finite collection or all $k$-switches suffice. The earlier Gabelman 1961 example only disproves two-switch connectivity for $k=3$. Kocay–Li (2007) and Behrens et al. Theorem 3.1 show connectivity by elementary switches for \textbf{multihypergraphs}, permitting repeated edges; our obstruction concerns \textbf{simple} hypergraphs, as required.
+
+Related explicit questions:
+
+\entry{REGS “Hypergraphic Sequences” (2011), Problem 2~\cite{ref2} : asks whether a function $f(k)$ suffices to bound the vertex support of universal local operations for $k\ge 4$.}
+
+\entry{Ferrara–Reiniger, REGS “Vertex Degrees in Uniform Hypergraphs” (2012), Question 1~\cite{ref3} : asks if $k$-switches suffice.}
+
+\entry{January 2026 research proposal “Irreducible transformations on the space of $t$-uniform hypergraph realizations of degree sequences”~\cite{ref4} : considers minimal transformation rules and explicit obstructions for 3-uniform simple realizations.}
+
+\entry{The 2024 paper “Constructing and sampling partite, 3-uniform hypergraphs with given degree sequence”~\cite{ref5}, distinguishes restricted tripartite degree-sequence classes with irreducibility and the general case. Our tripartite construction does not assert obstruction for regular or third-almost-regular restricted classes.}
+
+\section{\texorpdfstring{A Cyclic Zero-Weight Family of $k$-Sets}{A Cyclic Zero-Weight Family of k-Sets}}
+
+Take three disjoint sets
+
+\displaylineitem{$A=\{a_{i}\},\allowbreak B=\{b_{i}\},\allowbreak C=\{c_{i}\},\allowbreak i$ in $Z/$nZ,}
+
+and $k-3$ additional vertices $h_{4},\allowbreak \cdots ,\allowbreak h_{k}$, each of its own type. Let $u_{i}=3^{i}$ for indices $i=0,\allowbreak \cdots ,\allowbreak n-1$, extending indices cyclically. Define the low weights
+
+\displaylineitem{$l(a_{i})=-u_{i}-u_{i+1},\allowbreak l(b_{i})=u_{i},\allowbreak l(c_{i})=u_{i+1}$,}
+
+\displaylineitem{$l(h_{j})=0$.}
+
+For the 3-partite restricted problem $k=3$ these low weights suffice. For the unrestricted simple $k$-uniform problem, attach high-place tags to ensure that every zero-weight $k$-set contains exactly one of each type.
+
+Number the types $A,\allowbreak B,\allowbreak C,\allowbreak h_{4},\allowbreak \cdots ,\allowbreak h_{k}$ by $1,\allowbreak \cdots ,\allowbreak k$ in that order. Set $T_{j}=(k+1)^{j},\allowbreak S=\sum _{j} T_{j},\allowbreak M=3^{n+1}$. Define the integer weight of a vertex of type $j$ as
+
+\displaylineitem{$w(v)=M(k T_{j}-S)+l(v)$.}
+
+For a $k$-set $e$ with type counts $m_{j}$ its high-weight sum is Mk$(\sum _{j} m_{j} T_{j}-S)$. Each $m_{j}$ lies in $[0,\allowbreak k]$, and the representation in base $k+1$ is unique, so the high sum is zero exactly when all $m_{j}=1$. If the high sum is nonzero, its absolute value is at least Mk, whereas the absolute low-weight sum is at most $2k\cdot 3^{n-1}<$Mk. Thus a zero-weight $k$-set must select exactly one A vertex, one $B$ vertex, one $C$ vertex, and all the fixed auxiliary vertices $h_{j}$.
+
+The remaining zero-sum constraint on $(a_{i},\allowbreak b_{j},\allowbreak c_{l})$ is
+
+\displaylineitem{$u_{j}+u_{l+1}=u_{i}+u_{i+1}$.}
+
+Because powers of three have distinct two-term unordered multisets as sums (base-three digits never carry), the only possibilities are $j=i,\allowbreak l=i$, or $j=i+1,\allowbreak l=i-1$ (indices modulo $n$).
+
+Therefore the zero-weight family is exactly the disjoint union $Z_{0}\cup Z_{1}$ of two $n$-edge collections:
+
+\displaylineitem{$Z_{0}=\{ \{a_{i},\allowbreak b_{i},\allowbreak c_{i}\}\cup \{h_{4},\allowbreak \cdots ,\allowbreak h_{k}\}$: $i$ in $Z/$nZ \},}
+
+\displaylineitem{$Z_{1}=\{ \{a_{i},\allowbreak b_{i+1},\allowbreak c_{i-1}\}\cup \{h_{4},\allowbreak \cdots ,\allowbreak h_{k}\}$: $i$ in $Z/$nZ \}.}
+
+Both have degree one on $A\cup B\cup C$ and degree $n$ at each $h_{j}$. All core vertices have pairwise distinct integer weights: tags strictly separate the types; within A the sums of consecutive distinct powers of three differ for $n\ge 3$, and within $B$ and $C$ the powers differ.
+
+\section{The Exposed Face Has Exactly Two Simple Realizations}
+
+Let $P=\{e$: $|e|=k$ and $w(e)>0\}$, where $w(e)=\sum _{v in e}w(v)$. Set $H_{0}=P\cup Z_{0},\allowbreak H_{1}=P\cup Z_{1}$. Both have the same degree vector $D$ on the fixed ground set.
+
+For any simple $k$-uniform $H$ with exactly these assigned degrees,
+
+\displaylineitem{$\sum _{e in H}w(e)=\sum _{v} w(v)d_{H}(v)=\sum _{v} w(v)D(v)=\sum _{e in P}w(e)$.}
+
+The right side is the maximum possible total weight of any simple $k$-uniform hypergraph on the ground set: each positive $k$-set is included once, and every negative $k$-set is excluded. Strict positivity/negativity implies that every realization of $D$ must contain all edges in $P$ and contain no negative-weight $k$-set. Thus only zero-weight choices remain.
+
+Residual degree one at $a_{i}$ forces exactly one of its edge in $Z_{0}$ or $Z_{1}$. Let $x_{i}=1$ if the $Z_{1}$ choice is made, 0 otherwise. Residual degree one at $b_{j}$ gives
+
+\displaylineitem{$(1-x_{j})+x_{j-1}=1$,}
+
+hence $x_{j-1}=x_{j}$ for every $j$. Therefore all choices coincide, and the only possible zero-edge families are $Z_{0}$ and $Z_{1}$, both valid. This proves that the whole labeled fiber consists exactly of $H_{0},\allowbreak H_{1}$.
+
+Their symmetric difference consists precisely of the $n+n$ zero edges. Every core vertex is incident to this difference; exchanging the two hypergraphs changes $n$ edges on each side and uses all $3n+k-3$ vertices. No nontrivial operation on a proper subset of vertices, nor any exchange of fewer than $n$ edges, is possible from either realization while maintaining simplicity and the assigned degree vector. Traversing intermediate realizations cannot help because there are only two. As $n$ can exceed any fixed constant, no bounded-support or bounded-volume $Q$ can be universal.
+
+Every finite list of finite exchange types has bounded support; thus no finite $Q$ works for fixed $k\ge 3$. Conversely all finite simple equal-degree exchange types form a countable collection (up to isomorphism), and any two fixed-ground-set realizations can be transformed by a single exchange of their symmetric differences. Consequently the minimum cardinality in the precise 2013 Problem 3.3 is aleph$_{0}$. The claim concerns exchange types as defined there, each with a fixed finite supporting vertex set, not syntactically parameterized families that may describe infinitely many types by one formula.
+
+\section{Nonisomorphic Strengthening; No Loophole from Relabeling}
+
+If realizations are considered only up to isomorphism, one must ensure $H_{0}$ and $H_{1}$ are not isomorphic. The following optional augmentation does so while preserving the exact two-point labeled fiber.
+
+Order the original $3n+k-3$ core vertices by their distinct weights. For every adjacent pair of core weights $w_{i}<w_{i+1}$, add a fresh group of $k-1$ distinct new vertices. Give them baseline weights summing to $-(w_{i}+w_{i+1})/2$ (one midpoint weight, all others zero suffices), and add the same small positive rational $\varepsilon =1/(10k)$ to every new vertex weight.
+
+For any $k$-set containing a new vertex, the baseline sum is a multiple of 1/2 because the core weights are integers; its perturbation is in (0,1/10], so it cannot have total zero. Thus the only zero-weight $k$-sets in the expanded ground set are still $Z_{0}$ and $Z_{1}$, and the argument of Section 3 with the expanded $P$ proves exactly two labeled realizations.
+
+The positive-edge degrees on the core are strictly increasing in core weight: for successive vertices $u,\allowbreak v$ in the order, replacing $u$ by $v$ injects positive $k$-sets containing $u$ but not $v$ into positive $k$-sets containing $v$ but not $u$. The fresh group $S$ of $k-1$ vertices for this pair satisfies
+
+\displaylineitem{$-w(v) < w(S) < -w(u)$,}
+
+because the original weights differ by at least one and the perturbation is $<\frac{1}{10}$. Therefore $S\cup \{v\}$ is positive but $S\cup \{u\}$ is negative, making the injection strictly nonsurjective. All common incident edges cancel. The residual degree on a core vertex is 1 in the first three types and $n$ in later single-vertex types $h_{j}$; because the high tags place all $h_{j}$ after $A,\allowbreak B,\allowbreak C$, these residual degrees are nondecreasing in the core weight order. Hence the full degrees of distinct core vertices are distinct.
+
+Suppose $\varphi$ were an isomorphism $H_{0}\to H_{1}$. It must preserve the assigned degree vector $D$, since both labeled hypergraphs have degree $D$ at each label. It therefore permutes the entire two-element labeled fiber. In particular it preserves its intersection $P$ and its symmetric difference $Z_{0}\cup Z_{1}$. The support of that difference is exactly the core, so $\varphi$ maps the core to itself. Distinct degrees on the core force $\varphi$ to fix every core vertex, leaving $Z_{0}$ unchanged rather than mapping it to $Z_{1}$, contradiction.
+
+Thus the two realizations are nonisomorphic. The expanded ground set is still finite and no allowed fixed-support exchange can connect them. This also covers an interpretation permitting free relabeling within degree classes.
+
+\section{Codegree Analogue (Known-Theorem Consequences, with Independent Self-Contained Proof)}
+
+The same REGS 2012 page Question 2 asks about switches preserving the $(k-1)$-codegree function, proposes the cross-polytope switch, and asks whether it is smallest and whether it connects every realization. These concrete subquestions admit the following answers. The minimum-volume/support part is classical: Hwang, “On the structure of $(v,\allowbreak k,\allowbreak t)$ trades” (1986)~\cite{ref6}; for $k=3$, the non-universality already follows from Drápal–Kepka (1989) and Cavenagh (2003) logarithmic lower bounds for cyclic Latin trades. See~\cite{ref7} and~\cite{ref8}. We provide independent short proofs and a uniform general-$k$ explanation, not a new independent solved-problem count.
+
+\subsection{Minimum Switch and Equality}
+
+A nonempty trade consists of disjoint red and blue $k$-uniform edge families, with equal incidences at each $(k-1)$-set. It also preserves incidences at every smaller vertex subset: count extensions from a fixed $j$-set to a $(k-1)$-set, each containing $k$-edge contributing $k-j$ times.
+
+Let foundation/support $S$ be the set of vertices appearing in the red or blue edges (equal by the vertex-degree equality). If $|S|<2k$, fix one red edge $e$ and consider the polynomial in a $k$-set's indicator variables
+
+\displaylineitem{$\prod _{u in S\setminus e}(1-x_{u})$.}
+
+Its degree $|S|-k$ is at most $k-1$. By the preserved lower incidences, its sums over red and blue edges are equal. But on the $k$-sets of $S$ the polynomial equals one only on $e$, and zero on all other $k$-sets. This contradiction gives $|S|\ge 2k$.
+
+Induct on $k$ for the minimum volume |red$|=|$blue|. Base $k=1$ is immediate. At any vertex $v$ of the support, the two links form a nonempty $(k-1)$-uniform trade preserving $(k-2)$-codegrees. By induction the red degree of $v$ is at least $2^{k-2}$. Summing over at least $2k$ support vertices gives $k|$red$|\ge 2k\cdot 2^{k-2}$, so |red$|\ge 2^{k-1}$. Equality forces $|S|=2k$ and each vertex link to be a minimum-volume trade on $2k-2$ support vertices. Hence each vertex $v$ omits exactly one other support vertex from its link: $v$ has exactly one vertex with which it never occurs in a trade edge. This non-cooccurrence is symmetric, so it partitions the $2k$ vertices into $k$ disjoint pairs. Every red or blue $k$-edge is a transversal of these $k$ pairs; since exactly $2^{k}$ distinct transversals exist and |red$\cup$ blue$|=2^{k}$, all are used. Preserving $(k-1)$-codegrees forces two transversals differing in one coordinate to have opposite colors, uniquely the parity coloring up to interchange. This is exactly the cross-polytope trade. Thus the proposed move is indeed smallest and unique at minimum volume.
+
+\subsection{\texorpdfstring{No bounded codegree exchanges for $k\ge 3 ($self-contained rank argument)}{No bounded codegree exchanges for kge 3 (self-contained rank argument)}}
+
+Take $k$ disjoint parts $V_{1},\allowbreak \cdots ,\allowbreak V_{k}$, each indexed by $Z_{p}$ for an odd prime p. Let $H_{0}$ contain the transversal $k$-tuples whose sum of indices is zero modulo p. $H_{1}$ with sum one has the same $(k-1)$-codegree function: every transversal $(k-1)$-set with one missing part has exactly one extension, and all nontransversal $(k-1)$-sets have zero extensions. Any realization of this prescribed function must be transversal, since the pair codegree of vertices in the same part is zero and pair codegrees are preserved for $k\ge 3$.
+
+Suppose there is a nontrivial codegree-preserving exchange from $H_{0}$. Let $R$ be the integer incidence matrix with one row for each red edge removed from $H_{0}$ and one column per vertex of its support. Let $u$ be the incidence row of any blue edge inserted (originally absent). The modular index vector $l$ on the support satisfies $Rl=0$ over $F_{p}$ but ul $\ne 0$. Hence adding $u$ strictly increases rank over $F_{p}$. Let $B$ be number of support vertices and $m$ be the trade volume. All nonzero square minors of [$R$;$u]$ (and of $R$) of order $j$ are integers of absolute value at most $k^{\frac{j}{2}}$, by Hadamard's inequality since each row has Euclidean norm at most $\sqrt{k}$. Here $j\le \min (B,\allowbreak m+1)$. If
+
+\displaylineitem{$p > k^{\min (B,\allowbreak m+1)/2}$,}
+
+all nonzero minors remain nonzero modulo $p$, so the ranks over $Q$ and over $F_{p}$ agree for both matrices. It follows that $u$ is not in the rational row span of R. Thus there exists a rational vector $w$ on the support with $Rw=0$ but uw $\ne 0$.
+
+Now codegree preservation implies equality of total squared weight sums:
+
+\displaylineitem{$\sum _{red e}(\sum _{v in e} w_{v})^{2}$}
+
+\displaylineitem{$= \sum _{blue e}(\sum _{v in e} w_{v})^{2}$,}
+
+because the expansion depends only on vertex degrees and pair codegrees. The left side is zero; the right side is positive due to $u$, contradiction. Therefore every such exchange has $\min (B,\allowbreak m+1)\ge 2 \log _{k}$ p. In particular volume $m\ge 2\log _{k} p-1$ and support $B\ge 2\log _{k}$ p. Since primes are unbounded, no bounded-size universal codegree exchange exists for any fixed $k\ge 3$, and the cross-polytope switch alone does not connect every codegree fiber.
+
+For $k=3$ this is a weaker numerical lower bound than the classical Latin trade lower bound (roughly $e \log  p$), cited above. A stronger general-$k$ bound also follows from the classical result by slicing: fixing any one coordinate value gives a $(k-2)$-codegree trade on $k-1$ remaining parts. Each nonempty such slice is nontrivial and there must be at least two active values in each part (otherwise the $(k-1)$-set on the other parts can only use the one active value and cannot change). Iterating gives a volume lower bound $2^{k-3}$ times the classical Latin trade lower bound.
+
+\subsection{Nonisomorphic Alternative for the Codegree Fiber}
+
+$H_{1}$ above is isomorphic to $H_{0}$, but the labeled codegree question already distinguishes them. If nonisomorphic alternatives are required, choose a Latin square $L$ of order $p\ge 5$ containing an intercalate. Construct its first two rows as identity and a permutation swapping the first two symbols and deranging the remaining $p-2$ symbols (e.g. cyclic rotation). This is a Latin rectangle and extends to a Latin square by repeatedly finding a perfect matching between columns and unused symbols for the next row (the available bipartite graph is regular and Hall's theorem applies).
+
+Use the $k$-ary transversal family
+
+\displaylineitem{$x_{k} = L(x_{1},\allowbreak x_{2}) + x_{3} + \cdots  + x_{k-1} $ (mod $p$).}
+
+It has the same $(k-1)$-codegree function as $H_{0}$. With the middle coordinates held fixed, parts $1,\allowbreak 2,\allowbreak k$ contain an intercalate. Every slice of $H_{0}$ obtained by holding all but three distinct parts fixed is a three-variable odd-prime additive table, which has no intercalate: the alternating equations of a $2\times 2$ pattern would force twice a nonzero difference to vanish. The pair codegree zero relation on distinct vertices identifies the part classes (all distinct-part pairs occur), so this slice property is invariant under isomorphism. Hence this realization is nonisomorphic to $H_{0}$. Taking $p$ large enough blocks every prescribed bounded move already at $H_{0}$.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.combinatorics.org/ojs/index.php/eljc/article/download/v20i4p14/pdf/}.
+\bibitem{ref2} \url{https://www.dwest.web.illinois.edu/regs/hypergraphic.html}.
+\bibitem{ref3} \url{https://www.dwest.web.illinois.edu/regs/hypdeg.html}.
+\bibitem{ref4} \url{https://renyi.hu/~miklosi/2026SpringRES/2026SpringRES.pdf}.
+\bibitem{ref5} \url{https://pmc.ncbi.nlm.nih.gov/articles/PMC11095770/}.
+\bibitem{ref6} \url{https://www.sciencedirect.com/science/article/pii/037837588690131X}.
+\bibitem{ref7} \url{https://cmuc.karlin.mff.cuni.cz/pdf/cmuc0602/caven.pdf}.
+\bibitem{ref8} \url{https://researchcommons.waikato.ac.nz/server/api/core/bitstreams/37913de1-27b8-4407-878a-f9761413a8d9/content}.
+\end{thebibliography}
+\end{document}

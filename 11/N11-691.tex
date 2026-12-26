@@ -1,0 +1,120 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{The Memory Cost of Depth-First Traversal}{The Memory Cost of Depth-First Traversal}
+\paperabstract{We show that the worst approximation ratio on $n$ vertices differs from the base-two logarithm of $n$ by a bounded additive term, for prescribed and freely chosen roots.}{depth-first search, memory complexity}
+
+\section{Introduction}
+
+Aspvall, Proskurowski and Telle~\cite{ref1} asked for bounds on the worst-case ratio of the memory used by depth-first traversal to the minimum memory over all bottom-up traversals. We use the convention in~\cite{ref1,ref2} that each vertex contributes its weight from the first traversal of an incident edge through the last, including both endpoints of this time interval.
+
+Let $R(n)$ be the supremum, over all $n$-vertex trees with positive integral weights, of optimal depth-first traversal peak memory divided by optimal unrestricted bottom-up traversal peak. Both may optimize their root. For $n\ge 2$,
+
+\textbf{$R(n)=\log _{2}(n)+O(1)$, hence $R(n)/\log _{2}(n)\to 1$.}
+
+The same sharp leading asymptotic holds if the root is prescribed and the supremum includes arbitrary prescribed roots. In particular, the DFS algorithm has no constant worst-case approximation ratio. This answers the stated asymptotic bounding question; it does not compute the exact finite-$n$ ratio.
+
+\section{Reverse Traversal and Living Vertices}
+
+Reverse a bottom-up order; this is a top-down order with every parent edge before all child edges. All alive intervals reverse, so peak is identical. DFS orders reverse to DFS orders (reverse child ordering). Before each top-down edge $u\to v$, the living set at this edge is all introduced vertices having an unprocessed child edge, together with new vertex $v$. In particular the parent $u$ counts even on its last child edge.
+
+\section{Upper Bound}
+
+Root the tree arbitrarily (or retain the prescribed root) and choose a DFS order processing the child with largest rooted subtree last at every vertex. Consider an edge expansion $u\to v$. At this step, the only introduced vertices with pending child edges lie on the root-to-$u$ path. Every such vertex a that is a proper ancestor of $u$ must have at least one child subtree still unstarted, so the child $c$ of a containing $u$ is not the last child. Since the last child has maximum subtree size, $|T_{c}|\le  (|T_{a}|-1)/2 < |T_{a}|/2$.
+
+If there are $q$ proper active ancestors, these strict halvings along nested subtrees imply $1\le |T_{u}|<\frac{n}{2^{q}}$ for $q>0$, and hence $q\le \lfloor \log _{2} n\rfloor$. There are at most $q+2$ living vertices at the edge (proper active ancestors, $u,\allowbreak v$). Let $W$ be the largest vertex weight. Every vertex appears on at least one edge, so even the unrestricted optimum is at least W. The chosen DFS peak is at most $(\lfloor \log _{2} n\rfloor +2)W$, thus the same upper bound holds for the ratio of optimal DFS to optimal unrestricted (either root convention). Largest-child-last can be constructed in linear time, though optimal DFS itself is already known from the 1998 paper.
+
+\section{\texorpdfstring{Lower Bound for All Sufficiently Large $n$ and Free Root}{Lower Bound for All Sufficiently Large n and Free Root}}
+
+Start with the full binary tree of height $h$ (root-to-leaf distance $h$); call its vertices heavy. Subdivide each edge once, producing a light vertex. There are $N_{h}=2^{(h+2)}-3$ vertices. Choose largest $h$ with $N_{h}\le n$. If $n>N_{h}$, append a path of $n-N_{h}$ new light vertices to the original root. All heavy vertices have weight $M=n^{2}$ and all light vertices weight 1. The original root is a valid choice for the unrestricted traversal.
+
+An unrestricted top-down plan starts by completely processing the appended light path (if any) while the heavy original root remains active. Its peak during this operation is $\le M+2$. At each heavy nonleaf vertex, process both edges to its two child light vertices immediately. This releases that heavy vertex. Then process the two descendant subtrees one after the other, each by the same rule: introduce its heavy root from the already-present light parent, immediately introduce its two light children, then recurse. At every step at most one heavy vertex is alive, since each previous heavy ancestor was released before the next heavy is introduced. At most one parked sibling light vertex exists per fully descended heavy ancestor, plus at most two light vertices at the current introduction/expansion step. Thus peak $\le M+h+2$. The appended path completed earlier contributes none.
+
+For ANY chosen root of a DFS, one of the original root's two principal binary branches does not contain that chosen root. In this branch the original downward edge orientation is unchanged, and the branch has a full binary heavy subtree of height $h-1$. Follow the first child at each heavy internal vertex within this untouched subtree. In a DFS each such heavy vertex must remain alive while descending that first child's whole subtree, because its second child edge has not yet been processed. At the edge introducing the terminal heavy leaf there are $h$ heavy vertices alive ($h-1$ ancestors in the untouched subtree and the newly introduced leaf). This establishes a peak $\ge hM$ for every possible root and DFS choice.
+
+Hence $R(n)\ge hM$$/(M+h+2)=h-o(1)$. Since $n<N_{(h+1)}=2^{(h+3)}-3,\allowbreak h>\log _{2}(n+3)-3$. Together with the upper bound, $\log _{2} n-3-o(1)\le R(n)\le \lfloor \log _{2} n\rfloor +2$. If the root is prescribed, use the original root in both traversals, and the free-root lower bound remains valid (in fact following the first branch from that root gives $h+1$ heavy vertices alive). Therefore both asymptotic coefficients equal one.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.cs.uoregon.edu/Reports/TR-1998-005.pdf}.
+\bibitem{ref2} \url{https://d-nb.info/1367261015/34#page=19}.
+\end{thebibliography}
+\end{document}

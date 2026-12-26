@@ -1,0 +1,177 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Sharp Asymptotics for the Adichromatic Number of a Random Digraph}{Sharp Asymptotics for the Adichromatic Number of a Random Digraph}
+\paperabstract{At fixed density we determine the leading constants for the adichromatic number and its vertex arboricity counterpart.}{random digraph, adichromatic number}
+
+\section{Introduction}
+
+S. Felsner, W. Hochstättler, K. Knauer, R. Steiner, Complete Acyclic Colorings, Electron. J. Combin. 27(2) (2020), \#$P_{2}$.40~\cite{ref1}. First public arXiv 1905.08670 (21 May2019)~\cite{ref2}. Primary author final manuscript 13 May2020~\cite{ref3}; Section $4.2 p15$ gives the earlier lower bound on a-vertex arboricity of $G(n,\allowbreak p)$ of order $n/\log  n$ (Proposition 8 in manuscript, numbered Proposition 30 in journal pagination). Its conclusion on $p16$ (journal printed $p19$) explicitly asks about the behavior of adichromatic number in random digraphs.
+
+A complete acyclic coloring partitions the vertices of $D$ into nonempty induced acyclic subdigraphs, and every pair of color classes has a directed cycle in its union. The maximum class count is adi$(D)$. The undirected version replaces acyclic subdigraph by induced forest and requires a (simple undirected) cycle on every pairwise union: ava$(G)$. These are not diachromatic number or usual dichromatic number.
+
+\section{Result, Models and Rates}
+
+Let $D_{n}$ be a loopless random digraph on $n$ labeled vertices. Independently for each unordered vertex pair, sample the same law on the four patterns (no arc, one of either directed arcs, both arcs), invariant under interchanging vertices. Write $q$ in (0,1) for the probability that a particular directed arc of the pair is absent, and $a=-\ln  q$. This includes independent-arcs $D(n,\allowbreak p)$ with $q=1-p$, uniform tournaments with $q=\frac{1}{2}$, and random orientations of $G(n,\allowbreak p)$ where $q=1-\frac{p}{2}$. In the undirected model $G(n,\allowbreak p)$, set $q=1-p,\allowbreak a=-\ln  q$. Write $Z_{n}$ for adi$(D_{n})$ or ava$(G(n,\allowbreak p))$, as applicable.
+
+\begin{theorem}
+For every fixed $q$ in (0,1), set $B=\sqrt{\ln  n/a}$. There exist constants $C,\allowbreak c$ depending only on the fixed pair law (respectively $p$) such that with probability tending to one,
+
+\[ \frac{n}{B+C\ln B}\le Z_n\le\frac{n}{B-c(\ln B)/B}. \]
+\end{theorem}
+
+In particular, $Z_{n}=(1+o(1))n \sqrt{a/\ln  n}$ with high probability. This answers the fixed-density random-digraph question for both standard models and gives the same sharp first term for the authors' companion random a-vertex-arboricity model. It also gives sharp expected value to relative $o(1)$, since upper-tail estimate below is far smaller than $B/n,\allowbreak Z\le n$, and lower-tail probability$=o(1)$. The constants/second-order terms are not claimed to be sharp.
+
+\section{Deterministic Partial Coloring Extension}
+
+Suppose a collection of pairwise-disjoint subsets of $V$ are individually legal (acyclic / forest) and each pair's union is illegal. Process every remaining vertex $v$. If some existing class remains legal upon inserting $v$, do so. Every previous illegal union still contains its old cycle. Otherwise add singleton $\{v\}$ as a new class; by definition its union with every existing class is illegal. This preserves legality and completeness of existing classes and never decreases their count. Also, from any disjoint collection of legal sets, one can discard at most the number of unordered bad pairs (legal unions) to obtain a partial complete coloring; greedily accepting a class if and only if it is incompatible with every earlier accepted class discards at most one class charged to each initial bad pair. These arguments use the hereditary property of acyclicity, not connectivity or graph perfection.
+
+\section{Upper: a simple absence-event union bound}
+
+For any fixed vertex partition into $r$ classes, assume all classes are legal. For each pair of classes $X,\allowbreak Y$ choose deterministic order $X$ before Y. In directed graph, if all $|X||Y|$ arcs going backwards ($Y$ to $X$) are absent, then $D[X\cup Y]$ is acyclic (take a topo order of $X$ followed by one of $Y$). In undirected graph, absence of every cross edge makes two forests' union a forest. Thus completeness forces the complement of this event. For different unordered pairs of classes these events depend on disjoint unordered vertex pairs and are mutually independent, regardless of correlations within one unordered pair's two arc statuses. We need not condition on legality of individual classes.
+
+Set $\delta =c0 \ln  B/B,\allowbreak t=B-\delta$, with $c0$ sufficiently large for fixed a, e.g. $c0=20(1+1/a)$. If $r\ge n/(B-2\delta )$, since at most $n/t$ classes can have size $>t$, at least $n\delta /((B-2\delta )(B-\delta )) \ge n\delta /B^{2}$ classes have $size\le t$. Call that number $h$. For each of their unordered pairs, absence probability at least $q^{t^{2}} = n^{-1}B^{2ac0} \exp (-a\delta ^{2}) \ge  n^{-1} B^{2ac0-1}$ for large $n$. For a fixed partition, probability that it is complete and legal is at most
+
+$\exp (-\binom{h}{2} q^{t^{2}})$
+
+$\le  \exp (-\Omega (n B^{2ac0-7}(\ln  B)^{2}))$.
+
+There are at most $n^{n}$ partitions (map each vertex to any of $n$ labels). As 2ac$0-7 > 2$ and $\ln  n=a B^{2}$, union bound tends to zero extremely fast. Thus $Z\le n/(B-2\delta )$ whp. Integrality of $t$ (or $r$) is irrelevant: "$\le t$" means integer sets of size bounded by the real threshold. The probability of an exception is $\exp (-\omega (n \ln  n))$. This proves upper with $c=2c0$.
+
+\section{Elementary Random Independent-Set Packing Lemma}
+
+Let $k\to \infty ,\allowbreak m=\lceil \exp (ak/2) k^{8}\rceil ,\allowbreak M=\lceil m/k\rceil ,\allowbreak q=e^{-a}$. For random $H=G(m,\allowbreak 1-q)$, with probability $1-\exp (-\Omega (m^{2}/k^{7}))$ every $M$-element subset contains an independent $k$-set. In particular greedily remove disjoint independent $k$-sets until $<M$ vertices remain. The greedy choices can be deterministic functions of the edges of this $H$.
+
+\emph{Proof.} Fix $M$-subset, $X=$\#independent $k$-sets. Mean $\mu =\binom{M}{k} q^{\binom{k}{2}}$. In the Janson lower-tail inequality for the increasing events "all their internal nonedges are present" (view in independent complement Bernoulli trials), only intersecting sets of $size\ge 2$ are dependent. Normalize $\Delta$, the sum over dependent distinct unordered/ordered pairs (factor2 immaterial), obtaining
+
+$\Delta /\mu ^{2} \le  \sum _{j=2}^{k-1} P(|A\cap A'|=j) q^{-\binom{j}{2}}$
+
+$\le  \sum _{j=2}^{k-1} (k^{2}/(M-k))^{j} \exp (a j(j-1)/2)$.
+
+The probability bound follows by union over $\binom{k}{j}$ possible $j$-subsets of A contained in random A', each probability $\le (k/(M-k))^{j}$. Also $1/\mu \le (k/(M-k))^{k} \exp (a k(k-1)/2)$ is bounded by the same expression for $j=k$. The logarithm $j \ln (k^{2}/(M-k))+$aj$(j-1)/2$ is convex on $[2,\allowbreak k]$, hence every summand including $j=k$ is at most the larger endpoint value. For large $k,\allowbreak M-k\ge (\frac{1}{2})e^{ak/2} k^{7}$. At $j=2$ this gives $O(k^{4}/M^{2})$; at $j=k$ the logarithm is $\le  -5k \ln  k + O_{a}(k)$, smaller than $\ln (k^{4}/M^{2})=-ak-10\ln  k+O(1)$. Therefore $(\mu +\Delta )/\mu ^{2}=O(k^{5}/M^{2})$. Janson yields Pr$(X=0)\le \exp (-\Omega (M^{2}/k^{5}))$. This form follows, e.g., directly from standard Janson inequality $P(X=0)\le\exp[-\mu ^{2}/(2(\mu +\Delta ))]$ (up to convention-independent factor2). Union over $\le 2^{m}$ subsets gives $\exp (m$ ln $2-\Omega (m^{2}/k^{7}))\le \exp (-\Omega (m^{2}/k^{7})$). Since $m$ grows exponentially in $k$, the asserted bound holds. No numeric asymptotic fit is used.
+
+\section{Lower: independent batching avoids cross-exposure}
+
+Take $k=\lceil B+C_{0} \ln  B\rceil$ with sufficiently large constant $C_{0}$ (chosen below). Partition the $n$ vertices into deterministic disjoint batches of exactly $m=\lceil e^{ak/2}k^{8}\rceil$ vertices, omitting the last $<m$ vertices. Since $k=\Theta$ (sqrt $\ln  n),\allowbreak m=n^{o(1)}$. Within each batch define an auxiliary graph $H$: in undirected case use original graph; in directed case, order vertices by their labels and place auxiliary edge on each unordered pair on which a backward arc (larger $\to$ smaller) exists. By independence and exchangeable arc marginals this is exactly $G(m,\allowbreak 1-q)$. An independent $H$-set is a legal class (indeed directed acyclic in the label order, or an independent undirected set).
+
+Apply the packing lemma to every full batch: the probability of any failure is at most $n \exp (-\Omega (m^{2}/k^{7}))=o(1)$, because $m$ is $\exp (\Theta$ (sqrt $\ln  n)$) and $m^{2}/k^{7}\gg \ln  n$. In each perform the packing, choosing it solely from internal edge data (not any cross-batch arcs/edges). Obtain disjoint legal $k$-sets covering at least $n-m-(n/m)M \ge  n-n/k-o(n/k)$ vertices. Their number $N\ge n/k-(1+o(1)) n/k^{2}$.
+
+\subsection{Cross-Batch Bad Pairs}
+
+Condition on all within-batch data. For any two selected sets $A,\allowbreak C$ from different batches in directed model, if their induced union is acyclic there is a topo order of $2k$ vertices. For each fixed order, all $k^{2}$ cross backward arcs must be absent; since their unordered pairs are independent of the conditioning and each other, probability $q^{k^{2}}$. Union over $(2k)$! orders gives $\le \exp (-ak^{2}+O(k \ln  k))$.
+
+For undirected case, legal union forest implies $\le 2k-1$ cross edges. The probability of this binomial lower tail is at most
+
+$q^{k^{2}} \sum _{j\le 2k-1} \binom{k^{2}}{j} ((1-q)/q)^{j}$
+
+$\le  \exp (-ak^{2}+O_{a}(k \ln  k))$.
+
+Consequently the total expected \#cross-batch bad pairs is $\le (n/k)^{2} \exp (-ak^{2}+O_{a}(k \ln  k))$. This bound holds also on outcomes where not all packings succeed, if we simply use whatever groups were found.
+
+\subsection{Within-Batch Bad Pairs}
+
+Their selection is adaptive inside batches, so we explicitly bound \emph{all subsets} that could possibly be bad. If two disjoint selected $k$-sets have a legal union, that union is a legal $2k$-set. For any fixed $2k$-subset, probability of legality is $\le (2k)! q^{\binom{2k}{2}}$ in directed case by the union over topo orders. In undirected case, forest has $\le 2k-1$ edges, and the binomial lower tail over $\binom{2k}{2}$ unordered pairs gives $\le \exp (-a \binom{2k}{2}+O_{a}(k \ln  k))$. There are at most $(n/m)m^{2k}$ choices of same-batch ordered pairs of disjoint $k$-subsets (overcounts safely). Thus probability that any such pair has a legal union is at most
+
+$(n/m) m^{2k} \exp (-a \binom{2k}{2}+O_{a}(k \ln  k))$
+
+$\le  \exp (\ln  n-ak^{2}+O_{a}(k \ln  k))$,
+
+where $\ln  m=ak/2+8\ln  k+o(1),\allowbreak \binom{2k}{2}=2k^{2}-k$.
+
+\subsection{Choosing Constants and Completion}
+
+For fixed a all terms denoted $O_{a}(k \ln  k)$ have finite coefficients: e.g. for sufficiently large $k$, directed log factorial $\le 3k \ln  k$, undirected sparse binomial tail $\le 6k \ln  k$ (since ratio $(1-q)/q$ constant), batching contributes $\le 17k \ln  k$. Adding the a $k$ term is $\le k \ln  k$ for sufficiently large $k$. Hence $30k \ln  k$ uniformly bounds all errors for sufficiently large $k$ (threshold can depend on a). For $C_{0}=100(1+1/a),\allowbreak ak^{2}-\ln  n\ge 2a B C_{0} \ln  B$, while $k \ln  k=(1+o(1))B$ ln B. Thus $\ln  n-ak^{2}+30k \ln  k\to -\infty$ at rate at least $-\Omega (B \ln  B)$. This makes within-batch bad-union probability $o(1)$ and expected cross-batch bad-pair count $o(n/k^{2})$. By Markov, whp at most $n/k^{2}$ cross-batch bad pairs remain. Discard at most one class per bad pair (or greedily keep compatible groups), losing at most $n/k^{2}$ classes. The retained count is $\ge n/k-(2+o(1))n/k^{2}\ge n/(k+3)$, since $k\to \infty$. Apply deterministic partial-coloring extension of Section 1 to omitted vertices. Therefore $Z\ge n/(B+C \ln  B)$ for sufficiently large $C> C_{0}$, as required.
+
+This proves sharp first-order asymptotic without any assumptions about within-batch conditional selection; cross-batch exposure is genuinely independent. Exhaustive search inside each $m$-batch for $k$-set is polynomial in $n$ asymptotically: $m^{k}=n^{\frac{1}{2}+o(1)}$, at most $n/k$ successful search rounds. Pair/extension checking by topological sort or union-find is polynomial, so this is also a high-probability constructive coloring algorithm. If any packing search fails, use whatever classes have been found and complete by merging/removal/extension; correctness of resulting coloring is deterministic, only promised size is high probability.
+
+\section{Verification}
+
+The entire asymptotic proof is above; the program checks the deterministic partial-coloring selection and extension lemmas on every undirected labeled graph through $n5$ and every digraph (antiparallel permitted) through $n4$, for each prefix of a deterministic valid 1/2-vertex class packing. It checks every final class, partition coverage, pairwise cycle obstruction by independent topological order / union-find. It does not simulate convergence.
+
+The computation is given in the supplementary material (Listing~1).
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.37236/8752}{doi:10.37236/8752}.
+\bibitem{ref2} \href{https://arxiv.org/abs/1905.08670}{arXiv:1905.08670}.
+\bibitem{ref3} \url{https://pageperso.lis-lab.fr/~kolja.knauer/Adi_Avabis.pdf}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,181 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Realizing Graphs as Steiner Medians}{Realizing Graphs as Steiner Medians}
+\paperabstract{Every nonempty graph occurs as a Steiner median. A single host suffices simultaneously for all orders from two to any prescribed finite bound.}{Steiner distance, median}
+
+\section{Introduction}
+
+For a set $S\subseteq V(G)$, let $d_G(S)$ be the minimum number of edges in a connected subgraph of $G$ containing $S$. The Steiner $k$-median $M_k(G)$ is the graph induced by the vertices $v$ minimizing $\sum_{|S|=k,\,v\in S}d_G(S)$. Mao~\cite[Section~5.2]{ref1} asked whether every graph can be realized as a Steiner $k$-median for $k\ge3$. We give a construction that works simultaneously for any prescribed finite range of $k$.
+
+\begin{theorem}
+For every nonempty finite simple graph $H$ and every integer $K\ge2$, there exists a finite connected simple graph $G$ such that $M_k(G)\cong H$ for every $2\le k\le K$.
+\end{theorem}
+
+\section{Construction of the Host Graph}
+
+\subsection{Host in the Complement}
+
+Write $n=|V(H)|\ge 1,\allowbreak A=\overline H$, with its $n$ vertices called core. Choose a large integer $M\ge n$ and $D=M^{3}$. In a graph $F$ keep A induced. To each core vertex $v$ attach $M-d_{A}(v)$ private vertices $x$ (one edge vx per $x$). For each $x$ build a private clique $Q_{x}$ of order $d_{x}$, containing $x$ and $d_{x}-1$ new vertices, with no further edges to $F$; $d_{x}\ge D$ will be specified. Thus $d_{F}(v)=M,\allowbreak d_{F}(x)=d_{x}$, and every other vertex of $Q_{x}$ has degree $d_{x}-1$. Include also a further disjoint clique $K_{D}$ in F. Define $G=\overline F$. It is connected since $F$ has at least two components, and $G[V(H)]=H$.
+
+Every $k$-set $S$ either induces a connected subgraph $G[S]$, giving Steiner distance $k-1$, or it is entirely within one $F$-component: if it met two $F$-components, all cross edges in $G$ make $G[S]$ connected. In the latter disconnected case use any vertex from another $F$-component as a common $G$-neighbor, yielding a star on $k+1$ vertices, so $d_{G}(S)=k$ exactly ($k-1$ edges would use only $k$ vertices and connect $G[S]$, impossible).
+
+Hence the Steiner $k$-distance of $v$ equals $(k-1) \binom{|V(G)|-1}{k-1}+B_{k}(v)$, where $B_{k}(v)$ counts $k$-sets $S$ containing $v$ with $G[S]$ disconnected. The first term is vertex-independent. For $k=2,\allowbreak B_{2}(v)=d_{F}(v)$. Consequently the median condition for $k=2$ already holds if $D-1>M$.
+
+\subsection{\texorpdfstring{Exact Core Counting for $k\ge 3$}{Exact Core Counting for kge 3}}
+
+Every disconnected $G[S]$ corresponds to a complete bipartite cut inside $F[S]$, with nonempty shores (take a component of $G[S]$ and all others), so $F[S]$ is connected. Suppose $S$ meets the core and auxiliary vertices. Connectivity forces $S$ to contain some private bridge vx of $F$, and this bridge lies in every spanning connected subgraph of $F[S]$. A complete bipartite cut with both shores at least 2 has no bridges, since every cut edge lies on a four-cycle, impossible. Thus one shore is a singleton, so $F[S]$ has a universal vertex in S. It is unique: any spanning star centered at a universal vertex must include the bridge vx, forcing its center to be $v$ or $x$; both $v,\allowbreak x$ universal in a $k$-set for $k\ge 3$ would create a triangle containing the bridge, impossible. This also handles a set meeting several private cliques or disconnected core components (then the connectivity restriction still holds).
+
+For each core $v$ define $c_{k}(v)$ by counting solely within A:
+
+$c_{k}(v) =$ \# $k$-sets of the core containing $v$ for which $H[S]$ disconnected
+
+minus the number of occurrences of a universal vertex of $A[S]$ in such $k$-sets (equivalently all $k$-sets containing $v$, since universal in $A[S]$ implies disconnected $H[S]$).
+
+This coefficient is independent of $M,\allowbreak D$ and may be negative. Its absolute value is at most $k \binom{n-1}{k-1}$, where binomial is zero if $k>n$. Counting all universal occurrences in $F[S]$, with $S$ containing $v$, gives exactly
+
+$B_{k}(v)=\binom{M}{k-1}+d_{A}(v) \binom{M-1}{k-2}$
+
+\entry{$\sum _{x attached to v} \binom{d_{x}-1}{k-2}+c_{k}(v)$.                 (1)}
+
+The universal vertex is either $v,$ a core neighbor $u$ of $v$ (degree $M$), or a private neighbor $x$ of $v$. The bridge argument eliminates double counting or missed sets containing aux; correction $c_{k}$ adjusts exactly the all-core sets.
+
+Every auxiliary vertex $w$ lies in an $F$-clique of order at least $D$, including those in the extra disjoint clique. Taking any $k-1$ further vertices of this clique yields an independent $G[S]$, hence
+
+$B_{k}(w)\ge \binom{D-1}{k-1}$.                                               (2)
+
+We will make all core values equal and smaller than (2).
+
+\subsection{Mixed Finite-Difference Adjustment Gadget}
+
+For $m\ge 1$, define $P_{r}(t)=\binom{t-1}{r},\allowbreak r\ge 0$. Given positive integers $h_{1},\allowbreak \cdots ,\allowbreak h_{m}$, polynomial finite differences give
+
+$\sum _{U subset [m]} (-1)^{m-|U|} P_{r}(D+\sum _{i in U}h_{i})$
+
+$= 0$ if $r<m$;
+
+$=$ product$_{i} h_{i}$ if $r=m$;
+
+$= \sum _{0\le z_{i}<h_{i}} \binom{D-1+\sum _{i} z_{i}}{r-m}$ if $r>m$.
+
+This follows by iterating the telescoping Pascal identity $P_{r}(t+h)-P_{r}(t)=\sum _{z=0}^{h-1} \binom{t-1+z}{r-1}$, with the obvious $r=0$ case. Partition the $2^{m}$ subset terms by sign; each side has $2^{m-1}$ terms, with repeated values allowed. Create a block of $2^{m-1}$ private neighbors and choose whether their degrees are the positive list or negative list of $D+\sum  h_{i}$. Changing from minus to plus therefore adds product $h_{i}$ to the contribution to (1) for $k=m+2$, while preserving all smaller $k (\le m+1)$. Each degree is $\ge D$.
+
+To realize a difference exactly $2^{j}$, take $h_{i}$ powers of two with nonnegative exponents whose sum is $j$, distributing the exponents as equally as possible (maximum exponent $\lceil j/m\rceil$). This gives the $j$-th binary adjustment block. A list of blocks $j=0,\allowbreak \cdots ,\allowbreak J-1$ allows adding any integer between 0 and $2^{J}-1$ to the all-minus choice. Allocations replace a fixed number of ordinary degree-$D$ slots per core, so the shift from introducing all-minus blocks is vertex-independent in (1) for any $k$.
+
+\subsection{Finite Simultaneous Equalization Algorithm and Termination}
+
+Initially all $M-d_{A}(v)$ private clique degrees equal D. Fix K. For $m=1,\allowbreak 2,\allowbreak \cdots ,\allowbreak K-2$ in that order:
+
+\entry{Evaluate current $B_{m+2}(v)$ from (1). Set $T=\max _{v} B_{m+2}(v),\allowbreak t=\min _{v} B_{m+2}(v),\allowbreak \Delta =T-t$.}
+
+\entry{If $\Delta =0$ skip. Otherwise let $J$ be its bit-length (so $2^{J}>\Delta$), and reserve $J*2^{m-1}$ previously untouched degree-$D$ private slots at each $v$.}
+
+\entry{Replace these slots by the $J$ binary adjustment blocks at levels $j=0,\allowbreak \cdots ,\allowbreak J-1$. The shared introduction of all-minus blocks shifts every $B_{m+2}(v)$ by the same number. At each $v$ choose plus/minus according to the binary expansion of $T-B_{m+2}(v)$, where $B$ is the pre-replacement value. This makes every core $B_{m+2}$ equal after replacement.}
+
+\entry{For earlier $r<m$, replacing ordinary slots by the all-minus gadget shifts every $B_{r+2}$ by a uniform amount and choice of sign has zero contribution difference. Therefore equality at all earlier $k$ is preserved.}
+
+It remains to prove we can choose $M$ so that slots suffice and all core values are strictly below (2). Work with $n,\allowbreak K$ fixed, $M$ tending to infinity, $D=M^{3}$. For any $r=1,\allowbreak \cdots ,\allowbreak K-2$, initial differences among $B_{r+2}$ are $O_{n,\allowbreak K}(D^{r})$, because the common $\binom{M}{r+1}$ cancels and differences are
+
+$(d_{A}(v)-d_{A}(w))(\binom{M-1}{r}-\binom{D-1}{r})+c_{r+2}(v)-c_{r+2}(w)$.
+
+Inductively suppose before $m$ stage all remaining differences at each level $r\ge m$ are $O_{n,\allowbreak K}(D^{r})$. Then $\Delta =O(D^{m}),\allowbreak J=O_{n,\allowbreak K}(\ln  D)$. Every binary block's steps $h_{i}$ are $O_{n,\allowbreak K}(D)$ by balancing exponents, since $2^{j}\le \Delta$. For a later $r>m$, its plus-minus difference by the mixed finite-difference identity is bounded by
+
+$2^{j} * O_{n,\allowbreak K}(D^{r-m})$.
+
+Summation over all blocks of stage $m$, using $\sum _{j<J}2^{j}<2^{J}\le 2 \Delta$, bounds any change of difference between two core vertices by $O(D^{r})$. The all-minus shift was common, so the induction continues. Across finitely many stages, total allocated private slots per core $O_{n,\allowbreak K}(\ln  D)=O_{n,\allowbreak K}(\ln  M)$, less than $M-(n-1)$ for sufficiently large M. All specified $d_{x}$ are $O_{n,\allowbreak K}(D)$, regardless of stage. For each fixed $k\ge 3, (1)$ then bounds core values by $O_{n,\allowbreak K}(M^{k-1}+M D^{k-2})=O_{n,\allowbreak K}(M D^{k-2})$, while all auxiliary vertices have $B_{k}(w)\ge \binom{D-1}{k-1}=\Omega _{K}(D^{k-1})$. Since $D/M=M^{2}$ tends to infinity, all required strict inequalities hold for sufficiently large M. For $k2$ use $d_{F}$ directly.
+
+This argument also gives a finite deterministic graph constructor without asymptotic oracle: try larger $M$ by doubling from $n+1$, compute exact $c_{k}(v)$, check slot availability at each stage and verify the explicit inequality in (2) after all stages. Stop when successful. Termination was just proved. For $K=2$ no binary block is needed. Because every minimum $B_{k}$ vertex is exactly a core vertex and induced core of $G$ is $H$, the simultaneous theorem follows. It is valid for $n<K$ as well, since core corrections are zero when $k>n$ and the host's large cliques ensure $|V(G)|\ge K$.
+
+\section{Verification}
+
+NodeJS BigInt exact arithmetic. Independent brute force of the bridge-based core count formula in 162 small expanded graphs, plus 300 fixed-$k$ compressed construction verifications (all labeled core graphs up to $n4,\allowbreak k3$..6), all PASS. This code tests the formula and slot/degree inequality and does not replace the arbitrary-order proof:
+
+The computation is given in the supplementary material (Listing~1).
+
+Simultaneous $K_{7}$ verification for every 75 labeled core graph on 1..4 points also PASS. This checks every previous-degree equalization after each subsequent stage as well as all final auxiliary lower bounds and the lower polynomial degree zero-difference identity:
+
+The computation is given in the supplementary material (Listing~2).
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://arxiv.org/pdf/1708.05779}{arXiv:1708.05779}.
+\end{thebibliography}
+\end{document}

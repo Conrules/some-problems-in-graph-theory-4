@@ -1,0 +1,113 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Single-Conflict Coloring of Complete Bipartite Graphs with Four Vertices on One Side}{Single-Conflict Coloring of Complete Bipartite Graphs with Four Vertices on One Side}
+\paperabstract{We determine the parameter for every size of the other side. The first order on that side requiring four colors is seventeen.}{single-conflict coloring, complete bipartite graph}
+
+\section{The Threshold}
+
+K. Eriksson, \emph{Single conflict coloring, adaptable choosability and separation choosability} (2025), Remark 6.15, asks whether nineteen vertices suffice with room to spare. See~\cite{ref1}. Each edge forbids one ordered pair of endpoint colors. The parameter is the least palette size guaranteeing a coloring for every such assignment.
+
+For \(K_{4,n}\) the values are two at \(n=1\), three for \(2\le n\le16\), four for \(17\le n\le255\), and five thereafter.
+
+\section{Three Colors}
+
+A right vertex has four edge labels \(a_i\) on the left and \(b_i\) on the right. A left assignment \(x\) blocks this vertex precisely if \(\{b_i:x_i=a_i\}\) contains all three colors. Thus the right labels must have multiplicities \(2,1,1\). The two singleton positions force two coordinates of \(x\). At least one further coordinate must agree among the remaining two, leaving exactly five assignments. As \(16\cdot5<81\), sixteen right vertices cannot block everything.
+
+For seventeen vertices use the following pairs of words, with coordinates in order from zero to three.
+
+0210/0012, 2020/0120, 0211/0012, 2010/1020, 2220/0012, 1110/1020.
+
+0212/0012, 1001/1002, 0222/0012, 0221/0012, 0200/0120, 0000/0120.
+
+1120/0120, 2102/1002, 2101/1002, 1002/1002, 0100/0120.
+
+For each row fix the singleton coordinates and list the five choices just described. Encoding \(x\) by \(\sum_i3^ix_i\) gives every integer from zero through eighty once, with a second occurrence of 16, 17, 20 and 23. Hence no three-coloring works.
+
+\section{Other Palettes}
+
+The star at \(n=1\) needs two colors and is greedily colorable. For \(n\ge2\) the subgraph \(K_{2,4}\) rules out two colors by assigning a right vertex to each possible left word and taking its right labels distinct. Similarly four colors allow a right vertex to block at most one of \(4^4\) words, and all can be blocked at order 256 on the right. Five always suffice by coloring the four left vertices first.
+
+\Needspace{21\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://liu.diva-portal.org/smash/get/diva2:1973265/FULLTEXT01.pdf#page=61}.
+\end{thebibliography}
+\end{document}

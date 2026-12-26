@@ -1,0 +1,106 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Polyunsaturated Partially Ordered Sets and Their Dual Parameters}{Polyunsaturated Partially Ordered Sets and Their Dual Parameters}
+\paperabstract{Examples on twelve and ten elements separate saturation properties and refute the proposed tree structure for Hasse diagrams.}{partially ordered set, saturation}
+
+\section{Two Questions of West}
+
+West asks in {Section 4.2 of his 1985 survey}~\cite{ref1} whether clique polyunsaturation forces a completely saturated coloring. In {Poly-unsaturated posets}~\cite{ref2}, page 114, he asks whether every maximum $k$-family splits into antichains with the prescribed successive sizes. One connected example answers both questions negatively.
+
+\section{Construction}
+
+Take the four-clique path $H$ of sizes 1,2,2,1 with parts $A,\allowbreak B,\allowbreak C,\allowbreak D$ and complete adjacency between consecutive parts. Add a double star $Q$ with adjacent centers $p,\allowbreak q$ and two leaves at each. Join A to $q$ by a bridge. The intervals for $p,\allowbreak q$ are \([0,4],[3,8]\), their respective leaves are points 1,2 and 5,6, and A through $D$ use \([7,9],[9,10],[10,11],[11,12]\). The graph is also a comparability graph. Order $B$ and $C$ internally, direct cross edges from A and $C$ towards $B$ and $D$, direct $Q$ from sources to sinks with $q$ a sink and direct the bridge towards $q$. The orientation is transitive, as no directed two-step path uses the bridge and successive adjacent parts are completely joined.
+
+Write \(\alpha_t\) for the largest union of $t$ independent sets. Its values at 1,2,3 are 6,10,11. Indeed $H$ contributes 2,4,5 by its consecutive clique constraints. $Q$ contributes 4,6,6. One may permute colors across the bridge for \(t\ge2\), and the four leaves avoid $q$. The Greene–Kleitman theorem gives clique partitions saturated at consecutive indices in this comparability graph.
+
+\section{The Gap and the Opposite Partition}
+
+The clique number is four, so only indices 1 and 3 need separation. If a partition attains \(\sum_R\min(3,|R|)=11\), split any bridge block into singletons at unchanged cost. Each component must attain its own bound. In $H$ only the four-clique BC can save one unit, leaving two singleton blocks. Thus without the bridge block at least seven blocks are needed. With it, reaching six would require four blocks in $Q$ after splitting, with $q$ a singleton. Two disjoint edges in the double star necessarily cover both centers, ruling this out.
+
+Every maximum two-family contains all of Q. An independent class of size six must use four vertices of $Q$, necessarily its leaves. The adjacent centers cannot share the other class. Thus no maximum two-family splits into classes of sizes 6 and 4. By Greene’s conjugacy theorem a completely saturated coloring would have decreasing class sizes \(\alpha_t-\alpha_{t-1}\). Its two largest classes would give exactly that impossible split.
+
+\Needspace{21\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.dwest.web.illinois.edu/pubs/graphord.pdf#page=14}.
+\bibitem{ref2} \url{https://www.dwest.web.illinois.edu/pubs/polyuns.pdf}.
+\end{thebibliography}
+\end{document}

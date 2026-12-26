@@ -1,0 +1,189 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Double Periodicity for Arc-Kayles on Three-Ray Stars}{Double Periodicity for Arc-Kayles on Three-Ray Stars}
+\paperabstract{We refute the proposed starting threshold and establish the corrected least uniform threshold for a two-variable period of thirty-four.}{Arc-Kayles, combinatorial game, spider}
+
+\section{Introduction}
+
+M. Huggan and B. Stevens, "Polynomial time graph families for Arc Kayles", INTEGERS 16 (2016), \#$A86$~\cite{ref1}, \S 5, Conjecture $1 p10$, Table $2 p11$ and residue lookup Table $3 p12$ (the conjecture text calls it Table 5). They study generalized stars $S_{f,\allowbreak g,\allowbreak n}$, rays counted in vertices \textbf{including} their shared center. Thus $f=2$ is a single exterior leaf, and the other two rays have $g-1$ and $n-1$ exterior vertices.
+
+Their conjecture specifies eventual period 34 in both $g$ and $n,\allowbreak a 34\times 34$ residue table, per-residue "quasi-pre-period" thresholds read from the first permanently bold occurrence in Table 2, and a final pre-period threshold for $n$. The literal assertion is for $g$ strictly larger than its quasi-pre-period, and $n$ strictly larger than the corresponding Table 2 final pre-period.
+
+\textbf{We find that the literal conjecture is false, but its intended ultimate-periodic table is correct, and supply an exact arbitrary-order correction.}
+
+1. Counterexample: $g=171$ (residue $1),\allowbreak n=396$ (residue 22). The Table 2 quasi-pre-period for residue 1 is 137 (bold begins at $s=136,\allowbreak t=1$), and final pre-period is 388. Both strict conditions hold: $171>137,\allowbreak 396>388$. Table 3 row1 column22 says 21. Exact Sprague–Grundy computation yields \textbf{14}, not 21. This is not merely an inclusive-boundary exception.
+
+2. Let $a=g-1,\allowbreak b=n-1$ be exterior lengths. The coordinate identity $f(a+34,\allowbreak b)=f(a,\allowbreak b)$ holds for \textbf{all $a\ge 460$ and all $b\ge 0$}, and symmetrically in $b$. The uniform onset 460 is least: at $a=459,\allowbreak b=196$ there is a mismatch: $f(459,\allowbreak 196)=39$ vs $f(493,\allowbreak 196)=38$. Therefore every possible $f(a,\allowbreak b)$ equals an explicit finite representative with both coordinates in $\{0,\allowbreak \cdots ,\allowbreak 493\}$. The representative table is evaluated by exact recursion and yields constant-time lookup for arbitrarily long rays once loaded.
+
+3. All 1156 cells of the published $34\times 34$ ultimate lookup table agree exactly with the proved periodic values. In particular, the table is valid for $g,\allowbreak n\ge 461$. The corrected, exact minimal per-residue strict rectangular stabilization thresholds are below; these cover the intended form of Conjecture 1 without the erroneous transitory onsets.
+
+4. The most general Arc-Kayles complexity question raised by Schaefer 1978 was answered PSPACE-complete by Bonnet 2026 (arXiv:2609.23777).
+
+\section{Exact Recurrence}
+
+Arc-Kayles is a normal-play impartial game: select an edge and remove its two endpoints (equivalently forbid all later incident edges). Sprague–Grundy value is mex of option values, with disjoint components combined by bitwise XOR. Let $p(j)$ be the value on a path of $j$ vertices, $p(0)=p(1)=0$. For $j\ge 2$,
+
+\displaylineitem{$p(j) =$ mex $\{ p(i)$ xor $p(j-i-2)$ : $0\le i\le j-2 \}$.}
+
+For spider $f(a,\allowbreak b)$ with exterior arm lengths $1,\allowbreak a,\allowbreak b$ and shared center, its complete move set is:
+
+\entry{Select the fixed leaf's edge through the center: option $p(a)$ xor $p(b)$.}
+
+\entry{If $a\ge 1$, select center to first vertex of arm a: $p(a-1)$ xor $p(b)$ (isolated old leaf contributes 0); symmetrically if $b\ge 1$: $p(a)$ xor $p(b-1)$.}
+
+\entry{Within arm a, delete two consecutive exterior vertices leaving a prefix of $i$ exterior vertices $(0\le i\le a-2)$ attached to the center and a detached path of length $a-i-2$. Option $f(i,\allowbreak b)$ xor $p(a-i-2)$.}
+
+\entry{Within arm $b$ similarly $f(a,\allowbreak j)$ xor $p(b-j-2),\allowbreak 0\le j\le b-2$.}
+
+The mex of this set is $f(a,\allowbreak b)$; no other moves are possible. Each option uses smaller parameters so the recurrence determines the entire quadrant by induction. It allows $a=0$ or $b=0$ (degenerate ray of just center), needed for recursive moves. In particular $f(0,\allowbreak 0)=1$. The two arms $a,\allowbreak b$ are interchangeable.
+
+\section{Finite-to-Infinite 34-Period Proof}
+
+Set $d=34,\allowbreak A=68,\allowbreak T=460$, and $R=T+A+d+1=563$. We verify by exact recurrence a path period base and all $641^{2}$ spider values for $0\le a,\allowbreak b\le 640$, with identities $f(a+d,\allowbreak b)=f(a,\allowbreak b)$ for $T\le a\le 640-d,\allowbreak 0\le b\le 640$. This rectangle contains 94,227 coordinate comparisons. The period proof below needs only these finite identities, not a conjectured bound on Grundy numbers.
+
+\subsection{Path Lemma}
+
+$p(n+d)=p(n)$ for all $n\ge A$. Verify the finite base $A\le n\le 2A+d$ (the included code checks further). Induct on $n$. For $n\ge 2A+d+1$, every split $i+j=n-2$ has $i\ge A$ or $j\ge A$; add $d$ to that coordinate, preserving its Grundy value by induction and giving a legal option at $n+d$. Conversely for split $i'+j'=n+d-2$, at least one coordinate $\ge A+d$: otherwise $\sum \le 2(A+d-1)$, smaller than $n+d-2$. Subtract $d$ from such coordinate, preserving its value by induction on the lower coordinate $(<n)$. Thus the option sets coincide and so do mex values. This establishes the path period independently of the spider proof (A is a safe bound, not claimed minimal).
+
+\subsection{Two-Coordinate Lifting}
+
+For all pairs $a\ge T,\allowbreak b\ge 0$ prove $P(a,\allowbreak b)$: $f(a+d,\allowbreak b)=f(a,\allowbreak b)$. Induct on the total $S=a+b$, proving in two phases at each fixed $S$: first all large shifted-coordinate statements $a\ge R$; second all remaining statements $T\le a<R$.
+
+\textbf{Phase $1 (a\ge R)$.} Compare all moves on $f(a,\allowbreak b)$ and $f(a+d,\allowbreak b)$. Moves selecting the center are matched directly by path $p$-periodicity because $a-1\ge A$. Moves in arm $b$ use $f(a,\allowbreak j)$ vs $f(a+d,\allowbreak j)$ for $j\le b-2$, hence lower total, and unchanged tail $p(b-j-2)$. Moves within arm a correspond to splits $i+j=a-2$. For smaller$\to$ larger, if $i\ge T$ shift $i$ upward by $d$ (period identity has lower total $i+b\le S-2$). Otherwise $i<T$, so $j\ge a-T-1\ge A$, shift the path tail $j$ upward by $d$. For larger$\to$ smaller, a split $i'+j'=a+d-2$ has either $i'\ge T+d$ or $j'\ge A+d$: if $i'\le T+d-1$ then $j'\ge a-T-1\ge A+d$ by $a\ge R$. Reduce the eligible coordinate by $d$, preserving its value by the proven lower-total identity $(i'-d)+b\le S-2$ or path periodicity. Consequently every option value is represented in both sets; mex equality follows. All period statements used for spider prefixes have strictly smaller $S$, irrespective of their shifted coordinate's phase.
+
+\textbf{Phase $2 (T\le a<R)$.} Let $N=640$. For $b\le N$, the desired identity is in the checked rectangle because $a+d\le R-1+d\le N$. If $b>N$, then $b-d\ge R$. By symmetry and the phase-1 identity on the large shifted coordinate $b-d$, applied at the \textbf{current} total $(b-d)+(a+d)=S$, we have $f(a+d,\allowbreak b)=f(a+d,\allowbreak b-d)$. This equal-total use is legitimate because phase 1 was completed before phase 2 at S. By the period identity shifting a at smaller total $S-d,\allowbreak f(a+d,\allowbreak b-d)=f(a,\allowbreak b-d)$. By large-coordinate period shifting $b-d$ at smaller total $S-d,\allowbreak f(a,\allowbreak b-d)=f(a,\allowbreak b)$. Thus $P(a,\allowbreak b)$ holds. Induction over the two ordered phases is well founded.
+
+This proves the uniform exact period for all $a\ge 460$, arbitrary $b$. Interchanging the arms gives the symmetric identity. The exact base contains a mismatch $f(459,\allowbreak 196)\ne f(493,\allowbreak 196)$, so no lower uniform onset is possible. (The 34-period itself is as conjectured; no claim about least period per individual row is needed.)
+
+\section{\texorpdfstring{Representative Formula for Arbitrary $g,\allowbreak n$}{Representative Formula for Arbitrary g, n}}
+
+Define $\rho (t)=t$ if $0\le t<460$, and $\rho (t)=460+((t-460)$ mod 34) otherwise. Then
+
+\displaylineitem{$G(S_{2,\allowbreak g,\allowbreak n}) = f(\rho (g-1),\allowbreak \rho (n-1))$       for all $g,\allowbreak n\ge 1$.}
+
+The small table is $494\times 494$ exact integers (maximum 59 in the checked base). The supplementary material gives the recurrence and a lookup algorithm. This formula covers all orders, including transitory values and degenerate rays. It provides direct nimber/winner computation, not merely the asymptotic table.
+
+\section{Exact Correction of the Published Per-Residue Domain}
+
+Let $r=g$ mod34, and $V[r,\allowbreak s]$ be the original published Table 3. All $1156 V$ entries, independently transcribed into two text files from the primary source, agree with large-coordinate values. Let $B*_{r}$ be the last $n$ at which a sufficiently large $g$ of residue $r$ does NOT have the ultimate table value; let $Q*_{r}$ be the last $g$ of residue $r$ for which \textbf{some $n>B*_{r}$} fails the table. These are strict threshold values. Then the exact corrected statement is:
+
+\displaylineitem{for $g>Q*_{r},\allowbreak n>B*_{r},\allowbreak G(S_{2,\allowbreak g,\allowbreak n}) = V[r,\allowbreak n$ mod34].}
+
+The following lists vectors for $r=0,\allowbreak 1,\allowbreak \cdots ,\allowbreak 33$ in order:
+
+\displaylineitem{$B* = 460,\allowbreak 387,\allowbreak 458,\allowbreak 339,\allowbreak 282,\allowbreak 337,\allowbreak 391,\allowbreak 458,\allowbreak 300,\allowbreak 350,\allowbreak 387,\allowbreak 348,\allowbreak 458,\allowbreak 339,\allowbreak 328,\allowbreak 460,\allowbreak 339$,}
+
+\displaylineitem{312,442,308,391,260,442,387,458,254,373,387,302,391,283,332,458,458}
+
+\displaylineitem{$Q* = 442,\allowbreak 205,\allowbreak 308,\allowbreak 207,\allowbreak 242,\allowbreak 311,\allowbreak 312,\allowbreak 313,\allowbreak 348,\allowbreak 315,\allowbreak 350,\allowbreak 283,\allowbreak 284,\allowbreak 387,\allowbreak 388,\allowbreak 287,\allowbreak 458$,}
+
+\displaylineitem{391,460,325,258,395,328,261,228,297,366,299,300,335,336,337,270,373}
+
+Every $B*$ is one below the published final $B$ (consistent with first-onset vs last-discrepancy terminology). $Q*$ is also the minimal strict quasi threshold if the slightly more conservative published $B$ is retained. Many published $Q$ values are too low; others are conservative.
+
+\textbf{Why the finite threshold checks are sufficient at infinity:} For any exterior length $\ge 534$, repeatedly subtract 34 until it lies in [500,533]. This preserves exact $f$ by period proof and preserves the ray residue and whether the corresponding ray vertex count exceeds any source or corrected threshold (all thresholds $<500$). Thus for testing the residue formula and stated strict inequalities it suffices to inspect exterior coordinates 0..533. To calculate $B*$, for each $g$ residue choose any representative $g$ in [501,534]; all larger $g$ in that residue have the same row by period proof, and any $n\ge 501$ is already in the correct ultimate table. Scan all $n=1$..534 for last discrepancy. To calculate $Q*$, scan $g,\allowbreak n=1$..534 under $n>B*$ and retain the largest discrepancy $g$ of each residue; no sufficiently large $g$ can be a discrepancy by the $B*$ definition. For every reported $B*,\allowbreak Q*$, the scan gives an actual mismatch at that last coordinate, hence cannot reduce the corresponding strict threshold while keeping the other stated condition. The code independently verifies the corrected domain after computing the thresholds.
+
+The finite exact scan gives 369 mismatches among 34,408 representatives of the original strict source domain (not counting equality at the quasi threshold). The first lexicographic one is $(g,\allowbreak n)=(171,\allowbreak 396)$, expected 21 and actual 14. The corrected strict domain has 31,043 checked representatives and no mismatches. This explicitly resolves the precise original conjecture negatively and supplies a stronger corrected ultimate-periodicity theorem.
+
+\subsection{Check Against the Authors' Conceptual Quasi-Preperiod Definition}
+
+It is conceivable that the true quasi-preperiod might be larger than the reported bold table entry. To exclude that ambiguity, audit\_preperiod.py uses the proved all-order representative table to compute every row's actual onset (1 plus the last positive ray length $n$ where the value differs from $n+34$). For each residue it then finds the first $g$ after which this onset is constant. The source quasi-preperiods are confirmed for 33 of the 34 residues, including residue 1: the actual quasi-preperiod is exactly 137 and the final row onset is exactly 388. Row $g=171$ itself has period onset 388. Thus the counterexample (171,396) fails the published numeric formula even under the authors' conceptual, actual stable-preperiod definition, not just the printed bold marks.
+
+The exceptional residue 18 has actual stable-row-onset quasi-preperiod 494, rather than the printed 358; this is a further correction to Table 2. Its ultimate row onset is 443, as printed. These actual quasi-preperiods describe constancy of the \textbf{onset length}, not equality of the period words. That distinction is precisely why Conjecture 1 fails. The corrected $Q*$ values above describe stabilization of the words, with explicitly chosen $B*$ thresholds; they need not equal the true stable-row-onset quasi-preperiods.
+
+\section{Verification}
+
+\entry{compute.cpp: independent row-major recurrence to $N=800$, path period check, max59, sample $S_{2},\allowbreak 750,\allowbreak 673=47$, no coordinate period discrepancies after $459,\allowbreak 34\times 34$ output identical to source tables.}
+
+\entry{verify\_corrected.cpp: diagonal sum order, symmetric triangular evaluation, bitset mex; checks path base, finite rectangle, every published table cell and corrected threshold representatives. All pure exact integer operations.}
+
+\entry{literal\_small.py: direct graph game-tree recursion over remaining vertices for each legal original edge endpoint deletion, independent of spider decomposition. Checks 121 small spiders ($a,\allowbreak b=0$..10) against recurrence.}
+
+\entry{audit\_preperiod.py checks the actual stable onset of every row residue, confirming the counterexample even under the conceptual definition.}
+
+\entry{Representative data and lookup routine permit evaluation at arbitrarily large $g,\allowbreak n$. Fresh reconstruction commands in README. This is a finite certificate of a structural induction, not a search for patterns past an unexplained cutoff.}
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://math.colgate.edu/~integers/q86/q86.pdf}.
+\end{thebibliography}
+\end{document}

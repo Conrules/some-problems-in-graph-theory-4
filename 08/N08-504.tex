@@ -1,0 +1,129 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Intermezzo on Rooted Orders of Bounded Height}{Intermezzo on Rooted Orders of Bounded Height}
+\paperabstract{Ordinary Intermezzo on cs-trees is fixed-parameter tractable in height. The algorithm also handles limited overlaps among triples.}{Intermezzo, rooted order}
+
+\section{Introduction}
+
+J. Beisegel, $E$. Köhler, F. Ratajczak, R. Scheffler, M. Strehler, \emph{Graph Search Trees and the Intermezzo Problem}, MFCS 2024, article 22, DOI 10.4230/LIPIcs.MFCS.2024.22; full version~\cite{ref1}, Section 4.1 immediately after Corollary 16. The authors explicitly ask for the complexity when the associated partial order is a cs-tree of bounded height. The paper distinguishes the unrestricted-overlap General Intermezzo (already NP-complete for height 6) from the ordinary Intermezzo, whose triples are pairwise disjoint. The result below answers precisely the ordinary bounded-height question. The original Intermezzo problem is attributed by the paper to Guttmann and Maucher.
+
+Input: a finite set A, ordered pairs $B$, and pairwise-disjoint triples $C$ of distinct elements. Seek a total order extending $B$ in which each $(x,\allowbreak y,\allowbreak z)\in C$ satisfies $x<y<z$ or $y<z<x$. Let $P$ be the transitive/reflexive closure of the order constraints $B$ and $y<z$ for each triple. A cs-tree is a partial order whose Hasse diagram is a rooted tree with unique least element. Height $h$ counts vertices, not edges, along the longest root-to-leaf path.
+
+\begin{theorem}
+Intermezzo on cs-trees is FPT parameterized by $h$; more generally if every vertex occurs as the second element of at most $b$ triples (overlaps otherwise allowed), the problem is solvable in $O(2^{((b+1)^{(h-1)})} \operatorname{poly}(n+|B|+|C|))$ time. In particular ordinary Intermezzo is polynomial for every fixed $h$.
+\end{theorem}
+
+\section{Root-Prefix Closure}
+
+First compute $P$ and its Hasse diagram in polynomial time, rejecting cyclic strict orders; check the cs-tree condition if it is not promised. A linear extension means precisely a permutation with each Hasse parent preceding its child. For every triple $(x,\allowbreak y,\allowbreak z),\allowbreak y$ is an ancestor of $z$.
+
+Consider a full rooted subtree $U$ of the Hasse tree with the triples having all three elements in U. Define its \textbf{skeleton} $S$ to be the least set containing the root of $U$ and closed under the rule:
+
+if $y\in S$ is the second element of a retained triple $(x,\allowbreak y,\allowbreak z)$, include the entire Hasse path from $y$ to $z$.
+
+It can be built by a queue of newly added vertices. $S$ remains ancestor-closed, and if $y\in S$ for a retained triple then $z\in S$. In particular removing $S$ leaves a disjoint family of full rooted subtrees $U_{i}$, incomparable across distinct components.
+
+We claim the instance on $U$ admits an ordering if and only if the induced instance on $S$ and each induced instance on $U_{i}$ admit orderings. Necessity follows by restricting any admissible total order; the induced order on a full subtree and that on $S$ are just their inherited tree orders. For sufficiency concatenate a legal ordering of $S$ with legal orderings of the $U_{i}$, in arbitrary order of the components. This is a legal linear extension since $S$ is ancestor-closed and no two $U_{i}$ are comparable. For any retained triple:
+
+\entry{If $y\in S$, closure gives $z\in S$. If $x\in S$ it was explicitly checked; otherwise $x$ occurs after $z$.}
+
+\entry{If $y\notin S,\allowbreak y$ and its descendant $z$ lie in the same $U_{i}$. If $x$ also lies there it was explicitly checked. If $x\in S,\allowbreak x$ occurs before $y$. If $x$ lies in another $U_{j}$, its entire block is before or after $U_{i}$, so $x$ is not between $y$ and $z$.}
+
+Every triple is therefore satisfied. The claim does not rely on $x$ being comparable to the other elements and does not impose an interval-order condition on the original solution.
+
+Recursive application of the claim partitions A into disjoint skeletons; solve each skeleton independently and concatenate as above. The recursion may drop a triple not wholly contained in a remaining subtree because the claim has already ensured it, including the case $y,\allowbreak z$ both belong to a remaining subtree but $x$ belongs to a previously processed ancestor skeleton. No triple needs to be copied or added. Every surviving comparison order is inherited from the original Hasse tree.
+
+\section{Size Bound}
+
+Let the height of $U$ be at most $h$ and let $N_{d}$ count skeleton vertices at depth $d$, measured from its root $(d=0,\allowbreak \cdots ,\allowbreak h-1)$. $N_{0}=1$. Each included vertex $v$ at positive depth was first inserted on a path from a previously included second element $y$ to a third element $z$; $y$ is a proper ancestor of $v$. At any fixed level $d$ each such path includes at most one vertex. There are at most $b$ paths starting at each previously included shallower vertex. Hence $N_{d}\le b \sum _{(j<d)} N_{j}$. With $P_{d}=\sum _{(j\le d)}N_{j}$ we have $P_{0}=1$ and $P_{d}\le (b+1)P_{(d-1)}$, yielding $|S|\le (b+1)^{(h-1)}$. For pairwise-disjoint triples, $b\le 1$, so $|S|\le 2^{(h-1)}$. (If $b=0$ the instance is just the tree order.)
+
+\section{Exact Algorithm for a Skeleton}
+
+Use a subset DP on S. The empty prefix is reachable. From a reachable subset $P$, one may append $v\notin P$ if its Hasse parent in $S$ is already in $P$ (or $v$ is root), and if for every internal triple $(v,\allowbreak y,\allowbreak z)$ one does not have $y\in P$ and $z\notin P$. The latter test is exactly that $v$ does not occur strictly between the other two elements; the parent test implies $y$ before $z$. All constraints are checked when the first coordinate is appended. Thus the DP reaches $S$ if and only if a legal ordering exists, and predecessors reconstruct one.
+
+The number of subsets per skeleton is at most $2^{((b+1)^{(h-1)})}$, and the number of skeletons is at most $n$. Skeleton selection, recursive partitions, checking the original partial order and all transitions are polynomial apart from that factor. This proves the stated FPT running time. The implementation is theoretical; worst-case dependence on $h$ is double exponential, not a claim of practical efficiency for growing height.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://arxiv.org/html/2404.18645v2}{arXiv:2404.18645v2}.
+\end{thebibliography}
+\end{document}

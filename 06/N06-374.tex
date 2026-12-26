@@ -1,0 +1,123 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Smallest Nonisomorphic Pairs with the Same Distance Degree Sequence}{Smallest Nonisomorphic Pairs with the Same Distance Degree Sequence}
+\paperabstract{We determine the outstanding minimum orders with maximum degree four using regular constructions and finite censuses, with the tree case recorded as prior work.}{distance degree sequence, graph isomorphism}
+
+\section{Minimum Orders}
+
+The distance degree sequence of a vertex counts vertices at each distance, starting at zero. Write DDS for the multiset of these rows. For a connected graph let \(\beta=|E|-|V|+1\). Gargano and Quintas (1983), as recorded in {Huilgol’s survey, Problems 5 and 6}~\cite{ref1}, ask for the minimum common order of nonisomorphic graphs with identical DDS and specified \(\beta\), with and without degree restrictions. Write \(p_4\) for this minimum at maximum degree at most four. For the outstanding indices the values are
+
+\[ p_4(0)=18,\quad p_4(1)=14,\quad p_4(6)=6,\quad p_4(\beta)=\beta-1\quad(\beta\ge8). \]
+
+The first two values hold without the degree restriction. The tree value is included for consistency with earlier work.
+
+\section{Small Regular Examples}
+
+The degree bound implies \(n\ge\beta-1\), with equality only for 4-regular graphs. For \(\beta=6\) order five forces the complete graph. On six vertices take the complements of \(2P_3\) and \(P_4\cup K_2\). Both have diameter two, with four degrees four and two degrees three, and different complement component sizes. At order seven the complements of \(C_7\) and \(C_3\cup C_4\) are nonisomorphic 4-regular graphs of diameter two.
+
+For orders eight through eleven the following pairs of edge lists use code \(an+b\) for \(0\le a<b<n\). Directly forming the distance rows by breadth-first search gives equal sorted rows within each pair. Counting triangles gives respective pairs \((8,7),(9,7),(6,7),(6,5)\).
+
+\[ \begin{array}{rl}8&1\,2\,10\,11\,19\,20\,28\,29\,37\,38\,46\,47\,55\,6\,7\,15\\&1\,2\,10\,11\,19\,20\,29\,37\,38\,46\,47\,55\,6\,7\,12\,31\\9&1\,2\,11\,12\,21\,22\,31\,32\,41\,42\,51\,52\,61\,62\,71\,7\,8\,17\\&1\,2\,11\,12\,21\,22\,32\,41\,42\,51\,52\,61\,62\,71\,7\,8\,13\,35\\10&1\,2\,12\,23\,24\,34\,35\,46\,56\,57\,67\,68\,79\,89\,8\,19\,5\,49\,18\,37\\&1\,2\,23\,24\,34\,56\,57\,67\,79\,8\,19\,5\,49\,18\,37\,36\,16\,28\,48\,59\\11&2\,13\,26\,38\,49\,61\,62\,73\,85\,86\,109\,9\,10\,30\,43\,20\,17\,41\,37\,21\,6\,52\\&2\,13\,26\,38\,49\,61\,62\,73\,85\,86\,109\,9\,10\,30\,43\,17\,41\,21\,6\,52\,15\,42\end{array} \]
+
+\section{Preserving Rows by Gluing}
+
+In each seven-vertex example label the original cycles consecutively starting at zero and remove the edge \(uv=03\) of the complement. Call the resulting graphs \(A,B\). Both have diameter two by the degree sums of nonadjacent pairs. The nonterminal distance vectors to \(u,v\) are one copy of \((1,1)\) and two each of \((1,2),(2,1)\), since the two sets of other nonneighbors of the terminals are disjoint pairs. Thus the multisets of triples consisting of distance row and the two terminal distances agree.
+
+For any \(n\ge12\), take the square of a cycle on \(n-7\) points and delete a cycle edge \(st\), obtaining \(R\). Join either core to \(R\) by \(us,vt\). The result is 4-regular. Both terminal distances within their pieces equal two, so leaving a piece and returning cannot shorten a path. Cross distances are
+
+\[ \min\{d(x,u)+1+d_R(s,z),d(x,v)+1+d_R(t,z)\}. \]
+
+The equal triples give equality of DDS on both sides.
+
+Before deletion every nontrivial cut of either core has at least four edges, by counting degrees on the side of size at most three. In the squared cycle either at least four cycle edges cross or the two sides are intervals with two additional distance-two crossings. Thus after deletion all internal cuts still have size at least three. The two new edges constitute the unique cut of size two. Isomorphism would imply equality of the unordered pairs of pieces, impossible since the complement of \(A\) is bridgeless and the complement of \(B\) has a bridge.
+
+\section{The Two Censuses}
+
+The finite results use the accompanying census.cpp and census.log. Produce free trees recursively by adjoining a leaf in every possible position. Encode rooted trees by enclosing the sorted list of child encodings in parentheses and minimize over centers. Leaf deletion proves completeness and the recursive code classifies rooted isomorphism. To produce unicyclic graphs, enumerate cyclic lists of rooted trees of total order \(n\), list length at least three, retaining the least rotation or reversal. Joining their roots around the cycle is exhaustive by uniqueness of the cycle.
+
+Compare complete sorted padded distance rows at each order, both globally and after the degree filter. The census gives no collisions through orders 17 for trees and 13 for unicyclic graphs. At order 18 there are 123867 trees and 123865 distinct lists, or 60523 and 60522 under the degree bound. For unicyclic graphs at order 14 the counts are 39260 and 39256, or 22565 and 22562 under the degree bound. These finite results are separate from the gluing proof.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.1155/2014/358792}{doi:10.1155/2014/358792}.
+\end{thebibliography}
+\end{document}

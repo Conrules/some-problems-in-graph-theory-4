@@ -1,0 +1,173 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Cyclic Decompositions with the Same Permutation}{Cyclic Decompositions with the Same Permutation}
+\paperabstract{We construct nonisomorphic decompositions with common factors and a common cyclic map. For a family with three factors we compute a proportion of cyclic decompositions tending to zero.}{cyclic decomposition, permutation}
+
+\section{Introduction}
+
+Alastair Farrugia, \emph{Self-complementary graphs and generalisations: a comprehensive reference manual}, 1999, \S 5.51–5.52 printed pp.163–164, {original}~\cite{ref1}.
+
+$A/B$ ask whether two non-isomorphic cyclic $(G,\allowbreak t)$-classes can exist, and whether they can have the same cyclic $t$-morphism. A $(G,\allowbreak t)$-class is an edge partition of complete simple graph into $t$ spanning copies of one fixed graph G. Equivalence allows arbitrary vertex permutation and factor permutation. A cyclic class admits a vertex permutation shifting its factors around one $t$-cycle. Here "same morphism" is on the same labeled host; the first factors are isomorphic, not required equal as labeled graphs (which would uniquely determine the cyclic class).
+
+Both A and $B$ are affirmative, already for $t=3,\allowbreak n=6,\allowbreak G=P_{6}$. At $n=6$ a cyclic and a noncyclic class also coexist; every finite power supplies arbitrarily many different cyclic classes with identical morphism, and noncyclic classes. Original $C$ asks the cyclic proportion for a sequence of graphs to tend to zero: this stronger asymptotic remains open in this report. $D$ as literally written fixes finite $G$ while varying infinitely many $t$; impossible because $t$ is bounded by the number of host edges (except vacuous null cases).
+
+\section{Two Explicit Decompositions}
+
+Use vertices 0,...,5 and edge order
+
+01 02 03 04 05 12 13 14 15 23 24 25 34 35 45.
+
+$C_{1} = 0 2 0 1 1 1 2 1 2 0 0 2 2 1 0$
+
+$C_{2} = 0 2 0 2 1 1 2 1 0 1 0 2 0 2 1$
+
+In both colorings $\sigma =(0 1 2)(3 4 5)$ satisfies $c(\sigma  e)=c(e)+1$ modulo3, checked directly. Their color0 factors are respectively the spanning paths 1-0-3-2-4-5 and 5-1-0-3-4-2; therefore every factor is $P_{6}$. All edges are assigned exactly once.
+
+For each path consider the four unordered vertex pairs whose path distance is two. In $C_{1}$ color0 path all are color2; in $C_{2}$ color0 path their colors are 1,2,2,1 in path order. The $\sigma$ action transports this property to all factors, so in $C_{1}$ every path has monochromatic distance-two pairs and in $C_{2}$ none does. This statistic is invariant under vertex permutations and arbitrary factor relabelings. Thus the classes are non-isomorphic despite the identical $\sigma$.
+
+For $t=3$ nontrivial cyclic host orders smaller than six are $n=3,\allowbreak 4$, by edge-divisibility. At $n=3$ factorization unique. At $n=4$ either three perfect matchings or three adjacent-edge pairs plus isolated vertices; the cyclic morphism must have a $3$-cycle and one fixed point, by considering edge orbit lengths. Normalize that permutation. The two edge orbits are the internal triangle and the star. After a color shift there are three relative phases: one gives disjoint pairs, two give incident pairs. Those two are equivalent by reversing the 3-cycle and changing colors accordingly (or direct vertex transposition); hence no same-$G$ example smaller.
+
+\section{Arbitrarily Many Classes with Identical Morphism}
+
+For colorings $C,\allowbreak D$ of complete graphs of orders $a,\allowbreak b$, define the lexicographic coloring on pairs $(x,\allowbreak y)$: between distinct $x$ use $C(x,\allowbreak x')$, within a common $x$ use $D(y,\allowbreak y')$. If all factors $C$ are $G$, and all $D$ factors $H$, all product factors are the same graph $G[H]$. If each coloring has the same cyclic color shift by respective $\sigma ,\allowbreak \tau$, the product shift uses sigma×tau.
+
+Choose $r$ factors each independently $C_{1}$ or $C_{2}$. Each product factors graph $G_{r}=P_{6}[P_{6}[\cdots P_{6}]]$, order $6^{r}$. Each morphism is $\sigma$ acting coordinatewise. Distinct choices are non-isomorphic, so at least $2^{r}$ classes share the same cyclic morphism.
+
+To justify recovery of fibers, each inner graph $H=G_{r-1}$ is connected and co-connected (lex products of connected graphs remain connected, and complement commutes with lex product). In any $G[H]$, each fiber is a module of $|H|$ vertices. Suppose a module $M$ meets two fibers and meets one partially. A vertex $z$ in another intersected fiber has constant adjacency to every vertex in the partial fiber. Each $x$ outside $M$ in the partial fiber must see $M$ uniformly, including $z$, so every edge between its included and excluded subsets is either present (all) or absent (all), contrary to connectedness of $H$ or its complement. Hence a module meeting multiple fibers contains them in full. Exactly the fibers are modules of size $|H|$. Every color-class isomorphism hence preserves the fibers, and yields an isomorphism of outer colored partition and inner classes. Induction recovers each binary choice.
+
+\section{Noncyclic Coexisting Classes}
+
+Use $C_{3} = 0 1 2 2 1 0 1 2 1 0 1 2 0 2 0$ in the same edge order. Each factor is $P_{6}$. No permutation of the six vertices cycles all three colors, as is seen by testing the $6!=720$ permutations. Therefore $P_{6}$ has both cyclic and noncyclic classes. Putting $C_{3}$ at the outermost level and $C_{1}$ in every inner factor gives noncyclic classes for every $G_{r}$: any hypothetical cyclic morphism would preserve the fibers and induce a cyclic morphism on $C_{3}$.
+
+\section{Related Results}
+
+Farrugia~\cite[Section~5.52, Problem~C]{ref1} asked for an infinite family of cyclically $t$-complementary graphs for which the proportion of cyclic $(G,t)$-classes tends to zero. The construction above gives such a family for $t=3$.
+
+Define a colored class as a partition of all edges of $K_{n}$ into three spanning copies of $H$, with labels 0,1,2 and modulo vertex isomorphism only. Let $X(H)$ be this finite set, $q(H)=|X(H)|$. The group $S_{3}$ acts on $X(H)$ by color relabeling; ordinary $(H,\allowbreak 3)$-classes are its orbits. A colored class is cyclic if and only if fixed by a color 3-cycle $\rho =(0 1 2)$, i.e. there exists a vertex permutation that shifts colors cyclically. This condition is invariant under $S_{3}$.
+
+\section{Rigid Recursive Family}
+
+Set $H_{0}=P_{6}$ and $H_{r+1}=T[H_{r}]$, where $T$ consists of a single edge and a separate vertex and brackets denote lexicographic product. Write $b=|H_{r}|$. Every $H_{r}$ is co-connected: this holds for $P_{6}$, and $H_{r+1}$ is disconnected so its complement is connected. Moreover $\delta _{\max }(H_{r})\le (b-1)/2$, by induction: $2\le \frac{5}{2}$ initially, and $\delta _{\max }(T[H])=b+\delta _{\max }(H)\le (3b-1)/2$.
+
+\textbf{Structural theorem.} Every colored $H_{r+1}$-decomposition of $K_{3b}$ is uniquely, modulo vertex relabeling, represented by a triple $(x_{0},\allowbreak x_{1},\allowbreak x_{2})\in X(H_{r})^{3}$. Specifically there are three $b$-vertex groups $L_{0},\allowbreak L_{1},\allowbreak L_{2}$; between $L_{j},\allowbreak L_{k}$ all edges take the third color $i$; inside $L_{i}$ the edge coloring is a representative of $x_{i}$.
+
+\emph{Proof.} In a factor of color $i$, degree distinguishes the low group $L_{i}$ (the fiber of the isolated vertex $T$: $b$ vertices, degree at most $(b-1)/2$) from the high group ($2b$ vertices of degree $b+d_{H}$ with $0\le d_{H}\le (b-1)/2$). At any vertex the sum of degrees in all three colors is $3b-1$. It cannot be high in at most one factor, since then the sum is at most $b+3(b-1)/2<3b-1$. Nor can it be high in all three, since sum at least $3b$. Thus each vertex belongs to exactly one low group. The $L_{i}$ partition all points.
+
+All edges between $L_{j},\allowbreak L_{k},\allowbreak j\ne k$, are forbidden in colors $j,\allowbreak k$ by the low components' disconnection from high components in those colors. Hence they all have color $i$. In color $i$, its high induced graph consists of two copies of $H_{r}$ complete to each other. Its complement is exactly two connected components, since $H_{r}$ is co-connected. Since color $i$ includes all cross edges of $L_{j},\allowbreak L_{k}$, these two components must be contained in $L_{j}$ or $L_{k}$. They have size $b$ each, so high fibers coincide exactly with $L_{j},\allowbreak L_{k}$. Therefore every restriction to any $L_{j}$ in every color is $H_{r}$.
+
+Conversely three arbitrary internal colored decompositions and the specified uniform cross colors produce exactly $T[H_{r}]$ in every color. Since degree identifies each low group by its color, two such decompositions are isomorphic by a color-preserving vertex map if and only if their three internal colored classes agree index-by-index. This proves the asserted exact bijection.
+
+The action of a color permutation pi on the triple sends $x_{i}$ to pi $x_{i}$ in index pi$(i)$. Thus the structural theorem is $S_{3}$-equivariant. In particular
+
+$q_{r+1}=q_{r}^{3}$.
+
+\section{Exact Proportion from Burnside}
+
+Write $f_{r}$ for the number of elements of $X(H_{r})$ fixed by any fixed transposition (same for each). A transposition pi with fixed index $i$ and swapped indices $j,\allowbreak k$ fixes exactly $f_{r} q_{r}$ triples: $x_{i}$ must be pi-fixed, $x_{j}$ arbitrary, $x_{k}=$pi $x_{j}$. A $3$-cycle $\rho$ fixes exactly $q_{r}$ triples: choose one component arbitrarily and transport it by $\rho$ to the next, with $\rho ^{3}=1$ automatically. Thus
+
+$f_{r+1}=f_{r} q_{r}$,
+
+number of ordinary classes of $H_{r+1} = (q_{r}^{3}+3f_{r} q_{r}+2q_{r})/6$.
+
+There are $q_{r}$ cyclic colored classes, parametrized by $x_{0}$. On the cyclic set, $\rho$ acts trivially, and the transposition $s=(1 2)$ fixing index0 acts by $x_{0}\mapsto s x_{0}$. Consequently the number of ordinary cyclic classes of $H_{r+1}$ equals $(q_{r}+f_{r})/2$. Their ratio is
+
+$3(q_{r}+f_{r})/(q_{r}^{3}+3f_{r} q_{r}+2q_{r}) \le  6/q_{r}^{2}$.
+
+Since $P_{6}$ has at least two ordered classes (explicit nonisomorphic cyclic witnesses in \S $5.52 A/B$ package$),\allowbreak q_{r}\ge 2^{3^{r}}\to \infty$. Each $H_{r+1}$ has at least one cyclic class, indeed $q_{r}>0$. Hence these fixed-$t$ graphs answer $C$ affirmatively. The general counting and limiting proof does not rely on any finite search or exact initial count.
+
+\section{Exact Base Counts (Small Independently Checkable Enumeration)}
+
+Order6 allows color0 fixed to path 0-1-2-3-4-5 without loss of generality. Enumerate all $6!/2=360$ undirected spanning paths for color1, keeping those disjoint from color0 and such that remaining color2 is also a spanning path. Quotient by the only two automorphisms of the fixed path, identity and reversal. This gives $q_{0}=10$. A transposition exchanging colors1,2 and fixing color0 acts freely on these ten classes, so $f_{0}=0$. Therefore
+
+$q_{r}=10^{3^{r}},\allowbreak f_{r}=0$ for all $r\ge 0$.
+
+For every $r\ge 0$ the ordinary cyclic proportion of $H_{r+1}$ is exactly
+
+$3/(10^{2\cdot 3^{r}}+2)$.
+
+In particular $H_{1} (18$ points) has 170 ordinary classes, of which 5 are cyclic; $H_{2} (54$ points) has 166667000 ordinary classes, of which 500 are cyclic. The formulas follow from Burnside, not enumeration of these large hosts.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://alastairfarrugia.net/sc-graph/sc-graph-survey.pdf#page=180}.
+\end{thebibliography}
+\end{document}

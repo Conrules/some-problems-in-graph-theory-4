@@ -1,0 +1,198 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Girth and Extremal Density in Hereditary Graph Classes}{Girth and Extremal Density in Hereditary Graph Classes}
+\paperabstract{We construct a hereditary class with cube-root behavior and a minor-closed class for which a single rational function does not suffice.}{hereditary class, girth, extremal density}
+
+\section{Introduction}
+
+Louis Esperet's public research-problem list, section {Girth and density in hereditary classes (2009)}~\cite{ref1}, fixes
+
+$\mu _{g}(F)=$sup$\{ 2|E(G)|/|V(G)|$ : $G$ in $F,\allowbreak \operatorname{girth}(G)\ge g \}$,
+
+where $F$ is hereditary (closed under induced subgraphs). Forests have infinite girth and only nonempty finite simple graphs enter the supremum. In the context of the square-root density formula for circle graphs, the author asks for a hereditary class with a cube-root-of-rational-function formula, and separately whether the formula is a rational function of $g$ for every minor-closed class (or for every fixed surface class). The associated journal paper, L. Esperet and P. Ochem, \emph{On circle graphs with girth at least five}, Discrete Math. 309 (2009), 2217–2222, DOI 10.1016/j.disc.2008.04.054~\cite{ref2}, proves the circle-graph formula; the two precise questions addressed here are from the author's publicly posted problem list, not attributed to the printed journal article.
+
+\textbf{Answer 1 (affirmative).} There is a hereditary class of subcubic planar cacti, in fact closed under all subgraphs and disjoint unions, for which
+
+$\mu _{g} = (8g/(g-1))^{(\frac{1}{3})}$       for every integer $g\ge 3$.
+
+More generally, for every nonincreasing real function $f$ on integers $\ge 3$ satisfying $2\le f(h)\le 2+2/(h-1)$, there is such a subgraph-closed cactus class with $\mu _{g}=f(g)$ (without the max-degree restriction). With $2+2/(h+1)$ as the upper envelope the class can always be subcubic.
+
+\textbf{Answer 2 (negative).} There is a proper minor-closed class (even a subclass of series-parallel graphs) with
+
+$\mu _{g} = 2+4/(2g-2+[g$ odd])     for every integer $g\ge 3$.
+
+It cannot equal a single rational function of $g$, although each individual value is rational. Thus this answers the question as literally phrased about rational FUNCTIONS, not a different question of rationality at each integer $g$. The separate \textbf{full fixed-surface} question is not closed.
+
+\section{Prescribing Whole Density Profiles with Cacti}
+
+Let $h\ge 3$ and $a\ge 0$. For $k\ge 1$ take a path spine with vertices indexed $0,\allowbreak 1,\allowbreak \cdots ,\allowbreak \lfloor (k-1)a\rfloor$. Attach a cycle of length $h$ at each spine position $\lfloor ia\rfloor ,\allowbreak i=0,\allowbreak \cdots ,\allowbreak k-1$, identifying exactly one cycle vertex with the root and using new vertices otherwise. If $a<1$ multiple cycles can share a root. Denote the resulting connected simple cactus by $C(h,\allowbreak a,\allowbreak k)$. Every simple cycle is exactly one of the attached $h$-cycles.
+
+Let $H$ be any nonempty connected subgraph of $C(h,\allowbreak a,\allowbreak k)$, containing precisely $q$ complete cycles. For $q\le 1$, ad$(H)\le 2$. For $q\ge 2$, if the smallest and largest original cycle indices are $i,\allowbreak j$, then $j-i\ge q-1$. Since these are the only routes between distinct attachments, $H$ contains all spine vertices between their roots (if roots coincide, at least the root). These provide
+
+$\lfloor ja\rfloor -\lfloor ia\rfloor +1 \ge  a(j-i) \ge  a(q-1)$
+
+vertices. Each complete cycle contributes $h-1$ additional nonroot vertices, all distinct. Hence $|V(H)|\ge (a+h-1)(q-1)$. A connected subgraph of a cactus with $q$ cycles has exactly $|V(H)|-1+q$ edges: deleting one edge from each cycle leaves a connected acyclic graph. Thus
+
+ad$(H)=2+2(q-1)/|V(H)| \le  2+2/(a+h-1)$.
+
+Disconnected subgraphs satisfy the same bound by a weighted average over components.
+
+For the full graph, $n=\lfloor (k-1)a\rfloor +1+k(h-1),\allowbreak m=n-1+k$. Consequently ad$(C(h,\allowbreak a,\allowbreak k))\to 2+2/(a+h-1)$ as $k\to \infty$. Also, any subgraph of girth $>h$ is a forest, since every cycle of the ambient cactus has length $h$.
+
+Now prescribe nonincreasing $f(h)$ with $2\le f(h)\le 2+2/(h-1)$. For each $h$ with $f(h)>2$ select the real parameter
+
+$a_{h}=2/(f(h)-2)-(h-1)\ge 0$.
+
+Let $F_{f}$ consist of all finite disjoint unions of subgraphs of the graphs $C(h,\allowbreak a_{h},\allowbreak k)$ for all eligible $h,\allowbreak k$, together with arbitrary finite paths and their subgraphs. It is closed under subgraphs and hence hereditary. If $G\in F_{f}$ has girth $\ge g$, then each component sourced from $h<g$ is acyclic and has $ad\le 2$. Components sourced from $h\ge g$ have $ad\le f(h)\le f(g)$; paths have $ad\le 2$. Thus $\mu _{g}\le f(g)$.
+
+If $f(g)>2$, the graphs $C(g,\allowbreak a_{g},\allowbreak k)$ have girth $g$ and average degrees tending to $f(g)$, proving the reverse bound. If $f(g)=2$, arbitrarily long paths give supremum 2. This proves the general profile realization theorem.
+
+\section{Subcubic Cube-Root Example}
+
+For the subcubic variant require $a\ge 1$ and instead place each $h$-cycle off the spine, joining a selected vertex of the cycle by a single bridge to the root $\lfloor ia\rfloor$. Then all roots are distinct; interior spine vertices have degree $\le 3$, cycle vertices degree $\le 3$, and the graph is a planar cactus. All simple cycles are still the attached ones.
+
+In a connected subgraph containing $q\ge 2$ cycles, all connection bridges and the intervening spine are necessary, so $n\ge a(q-1)+qh\ge (a+h)(q-1)$. The full graph has $n=\lfloor (k-1)a\rfloor +1+$kh and $m=n-1+k$. Hence exactly the same proof gives maximum average-degree upper bound $2+2/(a+h)$, approached as $k$ increases. Every higher-girth subgraph is forest.
+
+It follows that any nonincreasing $f(h)$ in $[2,\allowbreak 2+2/(h+1)]$ is achieved by this subcubic construction using $a_{h}=2/(f(h)-2)-h\ge 1$ whenever $f(h)>2$.
+
+Take $f(h)=2(h/(h-1))^{(\frac{1}{3})}$. This is nonincreasing, exceeds 2, and by concavity of the cube-root function,
+
+$f(h)-2 \le  2/[3(h-1)] \le  2/(h+1)    (h\ge 3)$.
+
+Thus the subcubic theorem applies. In fact each value is irrational: $h$ and $h-1$ are coprime, and if their ratio were a rational cube they would both be integer cubes. Consecutive positive integers $\ge 2$ cannot both be cubes. The formula is exactly the cube root of the rational function $8h/(h-1)$. This answers the first open question.
+
+\section{An Explicit Parity-Dependent Minor-Closed Profile}
+
+Let $T$ denote any subdivision of $K_{2,\allowbreak 4}$: two branch vertices $u,\allowbreak v$ joined by four internally vertex-disjoint paths of lengths initially at least 2. Let $F$ be the class of all simple graphs which are minors of such a $T$ (one may equivalently allow disjoint unions of these minors without changing the supremum). This class is minor-closed by transitivity of taking minors and proper because it is contained in the series-parallel ($K_{4}$-minor-free) class.
+
+\subsection{Core Classification for Arbitrary Minor Models}
+
+Use the branch-set model of a minor: distinct vertices of $H$ correspond to disjoint connected vertex sets of some $T$, with edges supported by some original edge between branch sets. Unused original vertices and undesired quotient edges may be discarded; parallel edges and loops are not retained in a simple minor.
+
+If neither, or only one, of $u,\allowbreak v$ is in the union of the branch sets, then $H$ is a minor of the tree or forest obtained by deleting at least one of $u,\allowbreak v$, hence a forest.
+
+If $u,\allowbreak v$ lie in distinct branch sets $U,\allowbreak V$, every other branch set is contained in one original path interior and is a contiguous segment of that path (the only connections between paths are $u,\allowbreak v$). Since $U$ is connected and excludes $v$, its intersection with a particular path is a prefix from $u$; similarly $V$ contains a suffix from $v$. Therefore quotient edges originating in one path can give at most one $U$–$V$ path, perhaps a direct edge, plus hanging or isolated path segments. Different original path interiors cannot merge away from $U$,V. Thus every simple cycle uses two distinct complete $U$–$V$ paths. After discarding tree attachments, the sole possible nonforest connected core is a union of $q$ internally disjoint $U$–$V$ paths, $2\le q\le 4$; any duplicate direct edges collapse to at most one.
+
+If $u,\allowbreak v$ belong to the same connected branch set $W,\allowbreak W$ contains at least one entire original $u$–$v$ path, because these four paths are the only routes between $u$ and $v$. Each remaining original path meets $W$ in endpoint prefixes/suffixes, leaving at most one interior interval outside W. Its quotient can contribute at most one cycle attached at $W$, or a set of hanging path segments, with no edges to interiors of other paths. Thus the possible nonforest core is a bouquet of $q\le 3$ simple cycles sharing precisely one vertex $W$. A loop or duplicate-edge cycle cannot occur as a cycle in the final simple minor. There are no other possible cyclic components.
+
+For a disconnected graph, average degree is a weighted mean of its components. For a connected graph containing a cycle, iteratively removing degree-one vertices increases or preserves average degree, since its average degree is at least 2, and does not remove any cycle. The surviving connected minimum-degree-two core is of one of the shapes just classified. Forests have ad$<2$. It is therefore sufficient to maximize over those two core families.
+
+\subsection{Four parallel paths: exact optimum}
+
+A graph consisting of $q\ge 2$ internally disjoint $u$–$v$ paths with positive integer lengths $\ell_{1},\allowbreak \cdots ,\allowbreak \ell_{q}$ has total $L=$sum $\ell_{i}$ edges and $n=L-q+2$ vertices. Its girth is the sum of the two shortest lengths. For $q=4$, put $\ell_{1}\le \ell_{2}\le \ell_{3}\le \ell_{4}$. Girth $\ge g$ means $\ell_{1}+\ell_{2}\ge g$.
+
+If $g$ is even, summing the two disjoint pair inequalities gives $L\ge 2g$, with equality all lengths $\frac{g}{2}$.
+
+If $g$ is odd and $\ell_{1}\ge (g+1)/2,\allowbreak L\ge 2g+2$. Otherwise $\ell_{1}\le (g-1)/2$ and the other three lengths are at least $g-\ell_{1}$, hence $L\ge 3g-2\ell_{1}\ge 2g+1$. The lower bound is attained by one length $(g-1)/2$ and three lengths $(g+1)/2$.
+
+In each case the chosen paths describe a finite simple graph for $g\ge 3$ (in the smallest odd case $g=3$ just one path is a direct edge). The graph is a subdivision of $K_{2,\allowbreak 4}$, or is its subdivision minor obtained by contracting exactly one path edge when a direct edge is needed.
+
+Thus the largest average degree for this core is
+
+$2 L/(L-2)=2+4/(2g-2+[g$ odd]).
+
+\subsection{All Other Cores Are Inferior}
+
+For $q=2$ parallel paths the graph is a cycle and $ad=2$. For $q=3$, the three pair sums each at least $g$ imply $L\ge 3g/2$, and therefore
+
+$ad\le 2+2/(3g/2-1) < 2+4/(2g-2+[g$ odd]).
+
+The strict inequality holds for all $g\ge 3$ by replacing the second denominator by $2g-1$ (which is at most $2g$), and simple cross multiplication.
+
+For a bouquet with $q\le 3$ cycles of length $\ge g$, its $n$ is at least qg$-q+1$. Thus $q=1$ gives $ad=2,\allowbreak q=2$ gives $\le 2+2/(2g-1)$, and $q=3$ gives $\le 2+4/(3g-2)$, both strictly lower than the four-parallel-path value for $g\ge 3$. This completes the exact maximization over all simple minors and arbitrary orders.
+
+Consequently $\mu _{g}(F)=2+4/(2g-2+[g$ odd]) for all $g\ge 3$, attained by the displayed finite examples. For integer $g=1,\allowbreak 2$ the condition is vacuous for simple graphs, so $\mu _{1}=\mu _{2}=\mu _{3}=\frac{14}{5}$, if these nonstandard parameters are included.
+
+\subsection{Not One Rational Function}
+
+Suppose a rational function $R(g)$ (even allowing real coefficients) coincided with $\mu _{g}$ for every integer $g\ge 3$, or even all sufficiently large integers. On every sufficiently large even integer, it coincides with $2+4/(2g-2)$. The difference is a rational function with infinitely many zeros, hence identically zero after clearing denominators. But on all odd $g\ge 3$ the extra denominator term 1 gives a strictly smaller value. Contradiction. This proves the negative answer for a proper minor-closed class in the rational-function sense specified by the original question.
+
+\section{Concluding remarks}
+
+These constructions answer two questions of Esperet. The hereditary class has irrational values of $\mu_g$, whereas all the individual values of $\mu_g$ in our minor-closed example are rational. The latter example shows that the dependence on $g$ need not be given by a single rational function. The question for graphs embeddable in a fixed surface remains open.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://oc.g-scop.grenoble-inp.fr/esperet/problems/#girth-and-density-in-hereditary-classes-2009}.
+\bibitem{ref2} \url{https://www.lirmm.fr/~ochem/circle5.pdf}.
+\end{thebibliography}
+\end{document}

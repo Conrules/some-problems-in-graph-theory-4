@@ -1,0 +1,109 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Determining Sets and the Cost of Distinguishing Colorings}{Determining Sets and the Cost of Distinguishing Colorings}
+\paperabstract{Connected graphs on 65 and 97 vertices separate two proposed bounds. Graphical regular representations yield a parametric family of counterexamples.}{determining set, distinguishing coloring}
+
+\section{A Translation Graph}
+
+A determining set has trivial pointwise stabilizer. A distinguishing two-coloring has trivial color-preserving automorphism group. Its cost is the smaller color-class size, minimized over such colorings. A. Gopaulsingh, Z. Molnár and A. Banerjee ask two questions at determining numbers two and three in Section 5 of {On the Cost Number of Graphs with Determining Number Two}~\cite{ref1}. We answer both and refute Conjecture 4.1 in that version.
+
+Take $X$ on the five-dimensional binary vector space, labeling its elements by integers 0 through 31. Join two vertices when their bitwise exclusive-or lies in
+
+\[   S=\{2,5,6,7,9,13,14,16,20,25,26,28,29,30\}.  \]
+
+The set spans, since it contains 2 and 16, and the sums of 20 and 16, of 5 and 4, and of 9 and 1 supply 4,1,8. Translations act transitively. To certify that the stabilizer of zero is trivial, start with zero in its own color and all other vertices together. Replace each color by the pair consisting of its old color and the sorted multiset of colors at the fourteen translates by S. Assign distinct integer ranks in lexicographic order to the distinct pairs. The numbers of classes at initialization and after successive rounds are 2,3,9,31,32. This is a finite test involving only the given set S. Every automorphism fixing zero preserves each refinement and hence fixes all vertices. Thus all automorphisms are translations.
+
+\section{The Cost of Permuting Copies}
+
+Let \(G_k\) be the join of one universal vertex with $k$ disjoint copies of X. The universal vertex is distinguished by degree. The copies may be permuted and translated independently. Therefore one point in each copy is necessary and sufficient to determine the graph.
+
+A black set distinguishes precisely when every restriction has trivial setwise stabilizer and the restrictions lie in distinct translation orbits. Otherwise a translation or an interchange of copies with suitable translations preserves the coloring. Conversely these conditions fix each copy and then each vertex. We may leave the universal vertex white.
+
+All singletons are equivalent. A two-point set is preserved by the translation adding the sum of its points. Every odd set has trivial stabilizer since nonzero translations are products of disjoint transpositions. Hence there are \(\binom{32}{3}/32=155\) orbits of triples. For \(1\le k\le156\) the exact cost is \(1+3(k-1)\), by taking a singleton and representatives of distinct triple orbits.
+
+For $k=2$ and $k=3$ these connected examples have 65 and 97 vertices and cost four and seven, respectively. The triples 0,1,2 and 0,1,4 are inequivalent by their pairwise differences. The proposed bound $k$ plus the minimum total weight of $k$ distinct binary words of length \(\lceil\log_2 k\rceil\) gives only three and five. These examples do not address boundedness at an arbitrary fixed determining number.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://arxiv.org/html/2505.21299v3\#S4}{arXiv:2505.21299v3}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,178 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Extremal Distance and Path Profiles}{Extremal Distance and Path Profiles}
+\paperabstract{We determine the sharp growth of path profiles and the adjacent-layer distance bound. We also give a corrected tail statement for the first conjecture.}{distance profile, path profile}
+
+\section{Introduction}
+
+Faghani and Katona~\cite{ref1,ref2,ref3} studied extremal problems for the Wiener profile of a graph. All graphs considered here are finite and simple. For distances we count only pairs in a common component.
+
+Let $f_j(G)$ count the unordered pairs of vertices at distance $j$, and let $P_j(G)$ count the paths of length $j$, up to reversal. The paths need not be induced. For $\ell<k$, write $T(p,\ell,k)=\max_{f_\ell(G)=p}f_k(G)$ and put
+\[
+ T(p,k)=T(p,k-1,k),\quad
+ S(e,k)=\max_{|E(G)|=e} f_k(G),\quad
+ U(p,k)=\max_{P_{k-1}(G)=p} P_k(G).
+\]
+
+Faghani and Katona~\cite{ref1} asked for a nontrivial upper bound on $T(p,3)$ in Open Problem~1 and conjectured that $U(p,3)\sim2^{\frac13}p^{\frac43}$ in Conjecture~2. Their Conjecture~1 states that $S(e,e-\ell)=\lfloor\frac{\ell}{2}\rfloor\lceil\frac{\ell}{2}\rceil$ for fixed $\ell\ge0$ and sufficiently large $e$. For $\ell=0$ a path with $e$ edges already has a pair at distance $e$. The distance between opposite leaves in the proposed construction is $e-\ell+2$. We give the corresponding corrected bound below.
+
+\section{Pairs at consecutive distances}
+
+For every $p\ge 0$ and $k\ge 3$,
+
+$T(p,\allowbreak k)=\lfloor p^{2}/4\rfloor$. This is exact for all orders and all $p$, and directly contradicts the authors' preceding intuition that quadratic growth does not recur at larger $k$. Proof follows a unified metric argument proving more generally $T(p,\allowbreak l,\allowbreak k)\le \lfloor p^{2}/4\rfloor$ when $l<k<2l$.
+
+Let $t=k-l,\allowbreak 1\le t<l$. On the set of $p$ unordered pairs at distance $l$ construct an auxiliary graph J. Two such pairs are joined when (after ordering their endpoints as $x0,\allowbreak x1$ and $y0,\allowbreak y1$) their four cross-distance values are
+
+$D(x0,\allowbreak y0)=D(x1,\allowbreak y1)=t$,
+
+and $\{D(x0,\allowbreak y1),\allowbreak D(x1,\allowbreak y0)\}=\{k,\allowbreak l-t\}$.
+
+These are distinct disjoint pairs of original vertices (all cross distances positive). The existence of a perfect matching of cross pairs at distance $t$ is part of the adjacency test. This matching is unique even when $l-t=t$: the cross distance $k$ is strictly greater than $t$, and the second possible matching includes that distance $k$.
+
+For each original pair $u,\allowbreak v$ at distance $k$ choose a shortest path $u=v0,\allowbreak v1,\allowbreak \cdots ,\allowbreak v_{k}=v$. Its extreme length-$l$ subpaths yield distance-$l$ pairs $\{v0,\allowbreak v_{l}\}$ and $\{v_{t},\allowbreak v_{k}\}$; since the path is geodesic, all four cross distances are as above. Thus one edge of $J$ per distance-$k$ pair, and the assignment is injective: the only distance-$k$ pair in the four distinct endpoints of any $J$ edge is its offmatching entry with value $k$. Consequently $f_{k}\le |E(J)|$.
+
+Claim $J$ has no triangle. Three $d_{l}$ pairs in a triangle are pairwise disjoint. Their three unique $t$-matchings are either consistent or inconsistent as bijections on two-point sets. If inconsistent, following the two $t$-matching edges through the third pair from either endpoint of the first pair lands at its offmatching counterpart in the second. Thus both offmatching distances between these two pairs are $\le 2t$, which contradicts one being $k=l+t>2t$. If consistent, label the six endpoints $x_{i,\allowbreak 0},\allowbreak x_{i,\allowbreak 1}$ for $i=1,\allowbreak 2,\allowbreak 3$, so $t$-matching always connects equal bits. For any $i\ne j$, write $M_{ij}=D(x_{i,\allowbreak 0},\allowbreak x_{j,\allowbreak 1})$, which lies in $\{k,\allowbreak l-t\}$. Values sharing row or column differ by $\le t$ by the triangle inequality, since equal-bit vertices across different pairs are at distance $t$. But $k-(l-t)=2t>t$; hence such entries are equal. The six off-diagonal positions of a $3x3$ matrix form a connected cycle under row/column sharing (crown $K_{3,\allowbreak 3}$ minus matching), so all six values equal. Yet $M_{ij},\allowbreak M_{ji}$ are $k$ and $l-t$ in some order, contradiction. This also covers $k=3,\allowbreak l=2$ (one extra cross adjacency but the matching is unique as noted). Hence by Mantel's theorem, $|E(J)|\le \lfloor p^{2}/4\rfloor$.
+
+For consecutive $l=k-1$, take two complete graphs $K_{a+1},\allowbreak K_{b+1}$, with designated gates, and join the gates by a private path of $k-2$ edges $(k\ge 3)$, disjoint interiors. Here $a=\lfloor \frac{p}{2}\rfloor ,\allowbreak b=\lceil \frac{p}{2}\rceil$, including zero if necessary. Every pair within a shore has distance 1, and the gate-to-gate path has length $k-2$. The only pairs at distance $k-1$ are each of the a non-gate vertices on left paired with right gate and each of the $b$ non-gates on right paired with left gate. The only distance $k$ pairs are pairs of non-gates on opposite sides, giving ab. Thus $f_{k-1}=p,\allowbreak f_{k}=\lfloor p^{2}/4\rfloor$. Exact all $p$, connected. For $p=0$, any such graph has diameter $k-2$; $k3$ yields $K_{2}$.
+
+\section{Sharp Asymptotic for All Nonconsecutive Distance Shadows}
+
+For fixed $2\le l<k$, as $p\to \infty$,
+
+$T(p,\allowbreak l,\allowbreak k)=(\frac{1}{4}+o(1))p^{2}$ when $k<2l$; and $(\frac{1}{2}+o(1))p^{2}$ when $k\ge 2l$.
+
+For $k<2l$ the upper was proved above. The same two gated cliques joined by path $k-2$ gives $f_{l}=a+b+(k-1-l)$: one pair per non-gate vertex to the unique path position at distance $l-1$ from its gate, plus $k-1-l$ pairs entirely on gate-to-gate path. Thus choose $a+b=p-(k-1-l)$, balanced, for lower ab$\sim p^{2}/4$.
+
+For $k\ge 2l$, assign to each distance-$k$ pair the unordered pair of its length-$l$ extreme subpath endpoint pairs. These are two distinct distance-$l$ pairs, with union containing 3 points ($k=2l$, common middle) or $4 (k>2l)$. Their only distance-$k$ pair is the two outer endpoints. Injection gives $f_{k}\le C(p,\allowbreak 2)$. For sharp asymptotic and exact $p$, put $s=k-2l\ge 0,\allowbreak r=\lfloor p^{\frac{1}{3}}\rfloor$ groups. Build a connected finite root network with $r$ designated roots pairwise distance $s$: if $s=0$ take one common root; if $s=2h>0$ a central vertex with $r$ private $h$-edge arms to the roots; if $s=2h+1$ take $K_{r}$, extend each vertex by a private $h$-edge arm reaching each designated root ($h=0$ permitted). At each root attach a private path length $l-1$ to its gate, distinct for every group even for common root case. This is the core of $O_{k}(r)$ vertices. At gate $i$ attach a clique of $a_{i}$ new vertices, all adjacent to the gate (no other outside neighbors). Within a leaf clique distances$=1<l$, across different groups exactly $2l+s=k$. Each leaf has exactly one core vertex at distance $l$, namely its own designated root: other vertices of its private arm are closer, all other core vertices beyond root farther. Core-core distances unchanged. Compute $C=f_{l}($core$)=O_{k}(r^{2})=o(p$), choose nonnegative integers $a_{i}$ summing $p-C$ and pairwise differing by at most 1. Hence $f_{l}=p$ and $f_{k}\ge \sum _{i<j}a_{i} a_{j}=(\frac{1}{2}-o(1))p^{2}$. These constructions also show asymptotic attainability for every integer sufficiently large p. For $\ell=1$ the asymptotic coefficient $\frac12$ is due to Faghani and Katona~\cite[Theorem~7]{ref1}.
+
+\section{Conjecture 2 path shadow: affirmative, with exact upper inequality}
+
+For all $p\ge 0$ and every graph $G$ with $P_{2}=p,\allowbreak P_{3}\le 2^{(\frac{1}{3})}p^{(\frac{4}{3})}$, and the constant is asymptotically attained for every large p.
+
+For graph degrees $d_{i},\allowbreak P_{2}=\sum _{i} C(d_{i},\allowbreak 2)$. Every length-3 path has unique central edge; its two other vertices can be chosen in at most $(d_{i}-1)(d_{j}-1)$ ways for central edge ij (subtract their shared neighbors if demanding four distinct vertices; upper does not need subtraction). Vertices of degree 0 or 1 contribute no central edge weight. Restrict $H$ to all vertices with original degree at least 2, set nonnegative weights $w_{i}=d_{i}-1\ge 1$ on H. Let $S=2p=\sum  d_{i} w_{i}$ on $H,\allowbreak W=\sum  w_{i}$. If $p=0$ then no paths length 3 and done. Otherwise $|V(H)|\le W,\allowbreak \sum w_{i}^{2}=S-W$ and
+
+$\sum _{i in H} d_{H}(i)^{2}\le \sum _{i in H} d_{i}^{2}=\sum w_{i}^{2}+2W+|H|\le S+2W$.
+
+Elementary spectral lemma for any nonempty graph A with adjacency matrix A, spectral radius $\lambda$, and nonnegative Perron vector $z\ne 0$: $\lambda ^{3}\le ||A1||_{2}^{2}$. If $\lambda =0$ trivial. Every entry $\lambda  z_{i}\le \sum z_{j}$ (since A binary adjacency). Therefore $||z||_{2}^{2}\le \max  z_{i}\sum z_{i}\le (\sum z_{i})^{2}/\lambda$. Also inner product $(A1)\cdot z=\lambda \sum z_{i}$, so by Cauchy $||A1||_{2}^{2}\ge \lambda ^{2}(\sum z_{i})^{2}/||z||_{2}^{2}\ge \lambda ^{3}$. This uses standard Perron–Frobenius for real symmetric nonnegative matrices, no connectivity needed.
+
+Thus, by spectral Rayleigh bound on $H$,
+
+$P_{3}\le \sum _{ij\in E(H)} w{_{iw}}_{j}\le$½ $\lambda (H)\sum w_{i}^{2}\le$½$(S+2W)^{\frac{1}{3}}(S-W)\le$½ $S^{\frac{4}{3}}$.
+
+Last inequality: $x=W/S\in [0,\allowbreak 1]$, concavity $(1+2x)^{\frac{1}{3}}\le 1+2x/3$ and $(1+2x/3)(1-x)\le 1$. Substitution gives claimed constant exactly.
+
+For lower, choose largest $n$ with $p_{n}=n C(n-1,\allowbreak 2)\le p$, so $n\sim (2p)^{\frac{1}{3}}$. Disjoint $K_{n}$ and $p-p_{n}$ copies $P_{3}$ (three vertices, two edges, each contributes one length-2 path) have $P_{2}=p,\allowbreak P_{3}=n(n-1)(n-2)(n-3)/2=(2^{(\frac{1}{3})}+o(1))p^{(\frac{4}{3})}$. If restricting connected graphs, choose $K_{n-1}$ instead and attach a path of length $r+1$ at one vertex, where $r=p-p_{n-1}-(n-2)\ge 0$ eventually (difference $p_{n}-p_{n-1}$ grows quadratically). The gate degree increases from $n-2$ to $n-1$, adding $n-2$ length-2 paths, $r$ new internal path vertices each add one. Hence same leading under connectedness. This resolves Conj2. The broader unnumbered suggestion for $k\ge 4$ is actually false, with the complete exact formula below.
+
+\section{\texorpdfstring{Paths of length $k\ge4$}{Paths of length at least four}}
+
+For every $p\ge 0$ and $k\ge 4,\allowbreak U(p,\allowbreak k)=\lfloor p^{2}/4\rfloor$. This refutes the author's unnumbered suggestion, following Proposition 4 on $p58$, that the complete-graph asymptotic lower $2^{(1/k)} p^{((k+1)/k)}$ is sharp for all $k\ge 3$. It is true for $k3$ by Conj2 above, false for every $k\ge 4$.
+
+Construct $J$ on the $p$ edge sets that form a simple $(k-1)$-edge path (each path uniquely determined by its edge set up to reversal). Two such sets are joined when their union is a simple $k$-edge path and they are its two extreme subpaths (equivalently, distinct $(k-1)$-paths whose union is a simple $k$-path). Each $P_{k}$ corresponds injectively to its $J$ edge; indeed J's edge corresponds uniquely to its union $P_{k}$. We claim $J$ triangle-free for $k\ge 3$. Three pairwise compatible distinct $(k-1)$-sets $X,\allowbreak Y,\allowbreak Z$ pairwise overlap in $k-2$ edges. Write $X=C\cup \{x\},\allowbreak Y=C\cup \{y\}, |C|=k-2$. Any $Z$ overlapping $X,\allowbreak Y$ in $k-2$ edges either contains $C$ (and adds one new edge $z$), or omits exactly one member $c$ of $C$ and includes both $x,\allowbreak y$. (If it omits two $C$ elements it cannot overlap $X$ in $k-2$, since only $x$ is outside $C$.) In the second case $X\cup Y=X\cup Z=Y\cup Z$ is a simple $k$-edge path, and it would contain three distinct $(k-1)$-edge path subgraphs; but the only two such are obtained by deleting one end edge, contradiction. In the first case $C$ is a simple $(k-2)$-edge path, because it is the intersection of two extreme subpaths of $X\cup Y$. It is nonempty because $k\ge 3$, so has two distinct endpoints. Each of $X,\allowbreak Y,\allowbreak Z$ extends $C$ by one edge at one of these endpoints, necessarily to a new vertex outside C. Pairwise compatibility requires extensions at opposite endpoints: otherwise two distinct extensions create degree 3 at the shared endpoint of $C$ rather than a simple path. Three extensions cannot be pairwise opposite. Therefore $J$ triangle-free and Mantel proves $P_{k}\le \lfloor p^{2}/4\rfloor$.
+
+For $k\ge4$, take two stars with $a=\lfloor\frac{p}{2}\rfloor$ and $b=\lceil\frac{p}{2}\rceil$ leaves and join their centers by a path of length $k-2$. Leaves of the same star have distance two. Each leaf and the opposite center are at distance $k-1$, and two leaves of opposite stars are at distance $k$. As this graph is a tree, $P_{k-1}=a+b=p$ and $P_k=ab=\lfloor\frac{p^2}{4}\rfloor$. The construction also works when one or both stars have no leaves.
+
+\section{Pairs at distance close to the number of edges}
+
+For integer $l\ge 0$ and $k=e-l\ge 3$ with $k>3l$,
+
+$S(e,\allowbreak k)=\lfloor (l+2)^{2}/4\rfloor =\lfloor (l+2)/2\rfloor \lceil (l+2)/2\rceil$.
+
+Proof lower: two stars with $a=\lfloor (l+2)/2\rfloor ,\allowbreak b=\lceil (l+2)/2\rceil$ leaves joined at their gates by a path of $k-2$ edges. Edge count $a+b+k-2=e$, exactly ab distance-$k$ pairs, as non-gate leaves on opposite sides; $k\ge 3 (k=3$ is double-star).
+
+Upper: if no distance-$k$ pair trivial; otherwise fix a geodesic $P=(v0,\allowbreak \cdots ,\allowbreak v_{k})$ of length $k$ in its connected component $G_{0}$. Total edges not on $P$, even including other components, at most $l$. Consider the graph after removing $P$ edges. Every component $C$ meeting $P$ meets a set of vertex indices with span $\le |E(C)|$, since the original $P$ subpath between extreme indices is a geodesic and $C$ connects them. Thus at most $l P$-edge positions are crossed by any such component, where position $i$ is crossed if some component has $P$ indices at most $i$ and at least $i+1$. Among the $k-2l$ positions $l\le i\le k-l-1$ there are more than $l$ by $k>3l$; choose one uncrossed. The edge $v_{i} v_{i+1}$ is a bridge of $G_{0}$: every component of removed-edge graph in $G_{0}$ meets $P$ (connectedness) and has all its $P$ indices on one side, and all other $P$ edges remain on their respective sides.
+
+No distance-$k$ pair is wholly in one of the two bridge sides. Indeed on the left, any two vertices belonging to same non-$P$ component have distance $\le l$. If in distinct such components, choose any $P$ vertex in each respective component (both indices $\le i$); paths to them use at most $|E(C)|$ and $|E(C')|,\allowbreak \sum \le l$, so distance $\le i+l\le k-1$. Right side similarly distance $\le k-i-1+l\le k-1$. Any component outside $G_{0}$ has $\le l$ edges, diameter $\le l<k$.
+
+Root each side at its bridge endpoint. Write $I,\allowbreak J$ for maximum distances to roots; since original $P$ is geodesic $I+J\ge k-1$. Let $t=I+J-(k-1)\ge 0$. If $L_{i}$ and $R_{j}$ denote sizes of root levels, each valid level from 0 to I or $J$ has at least 1 vertex (geodesic to a farthest vertex), so the total number of vertices beyond one per level is at most $(|E(G_{0})|+1)-(I+J+2)\le e-1-(I+J)=l-t$. In particular $0\le t\le l$. Any distance-$k$ pair crosses the bridge and its depths must be $I-s$ and $J-(t-s)$ for some $0\le s\le t$. Set $x_{s}=\max (0,\allowbreak L_{I-s}-1),\allowbreak y_{s}=\max (0,\allowbreak R_{J-(t-s)}-1)$ with out-of-range levels counted0. If $X=\sum x_{s},\allowbreak Y=\sum y_{s}$, then $X+Y\le l-t$; actual count is bounded by
+
+$\sum _{s=0}^{t} (1+x_{s})(1+y_{s})\le t+1+X+Y+XY\le l+1+\lfloor (l-t)^{2}/4\rfloor \le l+1+\lfloor l^{2}/4\rfloor =\lfloor (l+2)^{2}/4\rfloor$.
+
+This does not assume that an arbitrary graph with a long geodesic is a tree; the bridge found above suffices. Cycles outside the geodesic are accounted for by the edge budget.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.tandfonline.com/doi/full/10.1016/j.akcej.2018.01.003}.
+\bibitem{ref2} \url{https://www.tandfonline.com/doi/pdf/10.1016/j.akcej.2018.01.003}.
+\bibitem{ref3} \url{https://www.renyi.hu/~ohkatona/paper_148.pdf}.
+\end{thebibliography}
+\end{document}

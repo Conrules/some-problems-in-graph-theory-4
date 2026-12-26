@@ -1,0 +1,169 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Minimum Connected Domination by a Path in Hereditary Dominating-Pair Graphs}{Minimum Connected Domination by a Path in Hereditary Dominating-Pair Graphs}
+\paperabstract{We prove the remaining diameter-three case of the path characterization of a minimum connected dominating set.}{connected domination, dominating pair}
+
+\section{\texorpdfstring{The Remaining Diameter-Three Case (Deogun–Kratsch 2002, \S 7)}{The Remaining Diameter-Three Case (Deogun–Kratsch 2002, S 7)}}
+
+For every finite connected graph $G$ such that each connected induced subgraph has a dominating pair, there is a minimum-cardinality connected dominating set inducing a path. A dominating pair is a pair $x,\allowbreak y$ for which every $x-y$ path dominates; one-vertex graphs are interpreted in the natural trivial way.
+
+J. S. Deogun and D. Kratsch, Dominating Pair Graphs, SIAM Journal on Discrete Mathematics 15(3) (2002), 353–366, DOI {10.1137/S0895480100367111}~\cite{ref1}, Theorem $6.6 p366$ establishes the conclusion except diameter 3. \S $7 p366$ expressly asks about the missing diameter-three case. Their Lemmas 6.2–$6.3 p363$ identify a dominating triangle of minimum size 3 in a possible counterexample. This proof closes the path-MCDS question, NOT the separate hereditary DP recognition question.
+
+The proof is for arbitrary graph order; its only finite verification consists of 176 very small attachment masks on 9/10 fixed vertices, with explicit forbidden induced-subgraph witnesses and a transparent independent checker. No upper bound on a counterexample's order is assumed.
+
+\subsection{Reduction to a Dominating Triangle and Private Groups}
+
+It suffices by the cited Theorem 6.6 to handle $\operatorname{diam}(G)=3$. Let $x,\allowbreak y$ be a dominating pair. A shortest $x-y$ path dominates and has at most four vertices. No one vertex can dominate a diameter-three graph. If the connected domination number is $2,$ a minimum set induces an edge; if it is 4, the shortest DP path is a minimum set. Thus in a counterexample the number is 3, and as no minimum set induces $P_{3}$, there is a dominating triangle $D=\{a,\allowbreak b,\allowbreak c\}$. Assume no induced dominating $P_{3}$ (and no connected dominating pair of cardinality 2).
+
+A private A-vertex is adjacent to a and to neither $b$ nor $c$; define $B,\allowbreak C$ cyclically. The three private groups $A,\allowbreak B,\allowbreak C$ are nonempty: otherwise the other two centers form a connected dominating set. Every outside vertex sees at least one center.
+
+For every private $s$ in one group, there is a nonneighbor in EACH other private group. For example if $s\in A$ and $s$ sees all $B$, then induced path $s-a-c$ dominates all vertices: any vertex missed by $a,\allowbreak c$ would have to be private $B$, and $s$ sees all of them. This contradicts the counterexample. The same argument with $s-a-b$ treats C. Note that this uses the entire graph $G$, and vertices adjacent to multiple centers are automatically dominated by two centers.
+
+\subsection{A Forced Induced Nine-Vertex Core}
+
+Orient cross nonedges $A\to B,\allowbreak B\to C,\allowbreak C\to A$. Every vertex of this directed graph has outdegree at least one, so a shortest directed cycle exists. Every directed cycle length is a multiple of 3. A directed triangle is impossible: its three private vertices are pairwise nonadjacent and induce with $D$ the net (triangle with one private independent pendant leaf at each center). The net has no dominating pair. Indeed any adjacent pair fails to dominate one of its leaves; for nonadjacent endpoints, both lie outside some pendant leaf's closed neighborhood and are joined in the remaining graph, which contains a connected edge of the center triangle. (More explicitly, pairs of leaves use the third leaf; center and another leaf use the third leaf.) Thus the net is forbidden in an HDP graph.
+
+Let shortest directed cycle have length $3k,\allowbreak k\ge 2$. Its vertices consist of $k$ in each private group. No cross nonedge beyond the cycle occurs between these vertices: any such cross nonedge is another directed arc, giving a shorter directed cycle by following the existing cycle from its endpoint to its start. Thus between any two private groups on the cycle, the original graph induces $K_{k,\allowbreak k}$ minus a perfect matching (within-group edges not yet specified).
+
+Suppose $k\ge 3$. The induced graph $H$ on $D$ and the cycle vertices is connected ($D$ dominates it), but has no dominating pair. Check possible endpoint pairs:
+
+\entry{Two centers: their edge misses a private vertex in the third group.}
+
+\entry{A center and a private vertex of its own group: the edge misses a cross nonneighbor of the private vertex.}
+
+\entry{Center a and a private vertex $s$ of another group, say $B$: choose a cross nonneighbor $z\in C$ of $s$; the path $a-b-s$ avoids $N_{H}[z]$ because $z$ is private $C$ and misses $s$.}
+
+\entry{Two private vertices: choose the center of an unused group. Both endpoints survive deletion of its closed neighborhood, which removes all centers and that unused private group. The two surviving private groups span $K_{k,\allowbreak k}$ minus a matching, which is connected when $k\ge 3$. Hence there is an endpoint path avoiding that center.}
+
+All pairs fail, contrary to HDP. Hence $k=2$.
+
+In the $k=2$ case each pair of groups has one perfect matching of edges and one perfect matching of nonedges. If the two private vertices in one group (say A) are adjacent but the two in another (say $B$) are not, the triangle a plus the two private A vertices and three leaves (center $c$ and both private $B$ vertices) is an induced net: the two $B$ vertices attach to different private A vertices, and $c$ attaches only to a. Thus mixed within-group pair statuses are forbidden. If all three within-group pairs are adjacent, the same four-case proof just given shows $D$ plus six private vertices has no DP: the two surviving private groups are now joined cliques with matching cross edges and are connected. So all three within-group pairs are nonadjacent. The six private vertices therefore induce two disjoint triangles (the complement of the cyclic cross nonedges has exactly six edges among private vertices). With $D$ and private-center edges, this is exactly $K_{3}$ Cartesian product $P_{3},\allowbreak D$ its middle triangle, each private group a column's two other vertices.
+
+Fix labels center $a,\allowbreak b,\allowbreak c = 0,\allowbreak 1,\allowbreak 2$. Top private $A,\allowbreak B,\allowbreak C = 3,\allowbreak 4,\allowbreak 5$; bottom private $A,\allowbreak B,\allowbreak C = 6,\allowbreak 7,\allowbreak 8$. Each of $\{0,\allowbreak 1,\allowbreak 2\},\allowbreak \{3,\allowbreak 4,\allowbreak 5\},\allowbreak \{6,\allowbreak 7,\allowbreak 8\}$ is a triangle; there are column edges $i\sim i+3,\allowbreak i\sim i+6$ for $i=0,\allowbreak 1,\allowbreak 2$, and no other edges. Denote this nine-vertex induced graph by $K$, and its six private vertices by $R$.
+
+\subsection{Three Finite Local Lemmas}
+
+All attachment masks are over these fixed labels, with bit $i$ specifying adjacency to vertex $i$. Added vertices are outside the current induced set; since $D$ dominates, every mask must meet D. Each exclusion below is certified by an explicitly listed connected induced subset with \textbf{no dominating pair}. The table local\_certificate.json contains a subset mask for every rejected attachment; verify\_local.py independently checks literal graph connectivity and all endpoint pairs. Its search-space definitions are below, so an omitted mask cannot be hidden.
+
+\entry{\textbf{$L_{1}$}: Let $w$ be nonadjacent to the entire column A of $K$, including center a. Because $D$ dominates $w$, its mask $S$ meets $\{1,\allowbreak 2\}$ and avoids $\{0,\allowbreak 3,\allowbreak 6\}$. There are 3 choices of center bits and $2^{4}$ choices of other private bits, total \textbf{48}. The only mask not excluded by a forbidden no-DP induced subgraph is \textbf{$438 = \{1,\allowbreak 2,\allowbreak 4,\allowbreak 5,\allowbreak 7,\allowbreak 8\}$}, namely $w$ sees exactly the two other columns. All 47 other masks have an explicit bad induced subset on the ten vertices $K+w$.}
+
+\entry{\textbf{$L_{2}$}: Add $w$ with exactly this mask, label 9. Let $z$ be private $C$ and nonadjacent to $w$. Center bits fixed to $\{2\}$, bit9 absent, six other bits free, total \textbf{64}. Only \textbf{$508 = \{2,\allowbreak 3,\allowbreak 4,\allowbreak 5,\allowbreak 6,\allowbreak 7,\allowbreak 8\}$} is not excluded. Thus $z$ sees all six old private vertices, $c$, and not $w$. All 63 other masks have explicit bad induced subsets on $K+w+z$.}
+
+\entry{\textbf{$L_{3}$}: Instead consider $K$ plus a private $C$ vertex $z$ complete to $R$, labeled 9 (mask 508). Let $t$ be a private A vertex nonadjacent to $z$. Center bits fixed to $\{0\}$, bit9 absent; 64 choices. Only \textbf{$505 = \{0,\allowbreak 3,\allowbreak 4,\allowbreak 5,\allowbreak 6,\allowbreak 7,\allowbreak 8\}$} is not excluded. Thus $t$ is complete to R. All 63 other masks have explicit bad induced subsets on $K+z+t$. By simultaneous permutation of the three columns this statement holds for every ordered pair of distinct private groups.}
+
+Why a no-DP induced-subset witness is independently decidable: for any connected graph $H$ and distinct pair $p,\allowbreak q,$ a path between them fails to dominate if and only if some vertex $v$ is not dominated, equivalently $p,\allowbreak q$ both survive deletion of $N_{H}[v]$ and lie in the same connected component of the remaining graph. The checker tests this direct criterion, not a numerical solver, and verifies a witness for every pair in each listed bad subset. Singletons are never used. The exactly one allowed mask need not be asserted realizable for the implications; the proof only uses that all other masks are impossible.
+
+\subsection{\texorpdfstring{Force a Second Set of Private Vertices Complete to $R$}{Force a Second Set of Private Vertices Complete to R}}
+
+The column A path 3-0-6 is an induced $P_{3}$ of $K$; it cannot dominate $G$, so select $w$ outside its closed neighborhood. As $D$ dominates $G,\allowbreak w$ meets $D$, and $L_{1}$ forces its attachment to $K$ to be exactly 438.
+
+Now $a-b-w$ is an induced $P_{3}$. It cannot dominate $G$, so choose $z$ outside its closed neighborhood. $D$ dominates $G$ and $z$ misses $a,\allowbreak b$, hence $z$ is private $C$; $z$ misses $w$. All original private $C$ vertices in $K$ see $w$, so $z$ is not in $K$, and $z$ differs from $w$. $L_{2}$ forces $z$ complete to $R$.
+
+Define $Q$ to be all private vertices outside $K$ that are complete to $R$. $Q$ is nonempty by $z$. Let $q\in Q$. By \S $1 q$ has a private nonneighbor in each other group. Any such nonneighbor is outside $K$ because $q$ is complete to $R$, and by $L_{3}$ (with labels permuted) is complete to R. It therefore belongs to Q. This works for \textbf{every} such $q$, not just a selected witness. In particular $Q$ meets each of the three private groups, and every $q$ has cross nonneighbors in both other groups inside $Q$.
+
+\subsection{Completion of the Proof}
+
+Take induced $H=G[D\cup R\cup Q]$. It is connected because $D$ dominates. Every private vertex in $H$ has a private nonneighbor in each other group \textbf{inside $H$}: for $R$, use its original missing matching edges; for $Q$, use the closure just proved. Moreover $R$ and $Q$ are fully adjacent to each other.
+
+We show $H$ has no dominating pair, exhaustively:
+
+1. Two centers: the path consisting of their edge misses any private vertex in the third group.
+
+2. Center a and a private vertex of A: their edge misses a cross nonneighbor in either other group.
+
+3. Center a and a private vertex $t$ in $B$: choose its private $C$ nonneighbor $z$. The path $a-b-t$ avoids $N_{H}[z]$ because $z$ has no edge to $a,\allowbreak b,\allowbreak t$. (Relabel for any distinct groups.)
+
+4. Two private vertices $s,\allowbreak t$: there is an unused private group, whose center $c$ is adjacent to neither. If $s,\allowbreak t$ are adjacent, their edge avoids c's closed neighborhood. If nonadjacent, $s,\allowbreak t$ lie in the same block $R$ or $Q$ (the blocks are fully joined); choose a private vertex $u$ in the OTHER block belonging to one of their groups. Both blocks meet every private group, so such $u$ exists, and it sees $s,\allowbreak t$ while it is not adjacent to $c$. The path $s-u-t$ avoids $N_{H}[c]$. This also handles $s,\allowbreak t$ in the same private group.
+
+Thus every endpoint pair has a nondominating path; $H$ is not weak $D$P. This violates the hereditary DP hypothesis.
+
+Contradiction. The full diameter-three missing case is established; combining with Theorem 6.6 of the original work yields the stated theorem at every diameter. Notice that $Q$ may have arbitrarily many vertices, and no further assumptions on its internal edges or sizes were used.
+
+\section{Algorithms and Remaining Question}
+
+For a hereditary DP graph of diameter three, enumerate the at most $O(n^4)$ subsets of size at most four inducing a path and return a smallest one that dominates the graph. The theorem guarantees that this is a minimum connected dominating set. Using an adjacency matrix, we can check domination in $O(n)$ time for each candidate. The recognition problem for hereditary DP graphs posed by Deogun and Kratsch remains open.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.1137/S0895480100367111}{doi:10.1137/S0895480100367111}.
+\end{thebibliography}
+\end{document}

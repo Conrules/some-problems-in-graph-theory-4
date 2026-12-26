@@ -1,0 +1,143 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Weighted Bottom-up Memory on Trees}{Weighted Bottom-up Memory on Trees}
+\paperabstract{Minimizing peak memory is strongly NP-complete for rooted trees under the inclusive edge model. Hardness also holds when the algorithm can choose the root.}{weighted tree, bottom-up traversal}
+
+\section{Introduction}
+
+Aspvall, Proskurowski and Telle~\cite{ref1} and Telle~\cite[Section~3.9]{ref2} asked how to choose a root and a bottom-up ordering of the edges of a weighted tree to minimize the peak memory cost. Each vertex contributes its weight from its first incident edge through its last, inclusive. We prove that the decision problem with integer weights is strongly NP-complete even when the root is prescribed.
+
+We reduce from the time-dependent scheduling problem used by Dereniowski~\cite[Theorem~2]{ref3} for connected searching of weighted trees. His reduction from $3$-Partition gives instances with positive nondecreasing integer processing times $p_j(t)$, integer deadlines and polynomially bounded starting and finishing times. We adapt the construction to account for both endpoints of the edge being traversed, since both contribute to the memory cost at that step.
+
+\section{Exact Model}
+
+Reverse the entire bottom-up order. In the resulting top-down order, parent edge precedes all child edges. Reversal preserves alive intervals and maximum. At each next edge $u \to  v$, cost is the weight of every introduced vertex having a child edge still pending, PLUS $w(v)$. The root counts even at the first step, and the parent counts even if this edge is its very last incident edge. Except for root, introduction occurs exactly at the parent edge. This proves the formula including simultaneous release.
+
+\section{Reduction from TDS to Prescribed-Root Version}
+
+Let $d_{j}$ be deadlines, $L=\max  d_{j}$, and $f_{j}=$max nonnegative integer $i$ satisfying $i+p_{j}(i)\le d_{j}$. If no such $i$ for some job, return a fixed NO instance. Otherwise $f_{j}\le L-1$; all $p_{j}(i)$ for $0\le i\le f_{j}$ are positive and $\le L$. The bounded explicit scheduling instances of Dereniowski permit computing these tables in polynomial time. No idle times are needed because $p_{j}$ is nondecreasing.
+
+Set $R=H=10L$ and $K=20$L. Build a spider-like rooted tree with root $r$ of weight R. For job $j$, attach the path with vertex sequence
+
+\displaylineitem{$u_{f},\allowbreak v_{f},\allowbreak u_{(f-1)},\allowbreak v_{(f-1)},\allowbreak \cdots ,\allowbreak u_{0},\allowbreak v_{0},\allowbreak y$}
+
+where $f=f_{j}$. Define
+
+\displaylineitem{$w(v_{i})=p_{j}(i)$,}
+
+\displaylineitem{$w(u_{f})=H-f-p_{j}(f)$,}
+
+\displaylineitem{$w(u_{i})=H-i-p_{j}(i+1)$ for $i<f$,}
+
+\displaylineitem{$w(y)=H$.}
+
+All heavy vertices $u_{i}$ have weight $>8$L. Add a gate arm $g,\allowbreak h$ attached to $r$ in that order, with both weights $G=H-L=9L$.
+
+As long as $r$ is active before an edge step, and the gate has not been entered, let $S$ be the total weight of active vertices on other ordinary arms. For an entering step $r\to u_{f}$, the cost is $R+S+H-f-p(f)$. For the next step $u_{f}\to v_{f}$ the exact cost is $K+S-f$. For $i<f$ the step $v_{(i+1)}\to u_{i}$ costs exactly $K+S-i$, and $u_{i}\to v_{i}$ costs $K+S-i-p(i+1)+p(i)\le K+S-i$. These identities include both endpoints. When $r$ is active, no job can finish at $y$, since that costs at least $R+H+w(v_{0})>$K. Two active heavy job vertices cannot coexist because $R+16L>K$.
+
+\textbf{Gate must be last root edge.} Entering $g$ while $r$ is active costs $R+G+\sum$ (active job weights); feasibility implies the sum is $\le L$. If any root-to-job edge remains, $r$ stays active, $g$ itself remains active, no job can be at a heavy state, and no further step is possible: starting an unentered job or moving from light to heavy would introduce $>8L$ in addition to $R+G$; finishing an arm introduces $H$ in addition to $R+G$; $g\to h$ costs at least $R+2G>$K. Thus an order completing the tree cannot enter the gate before all jobs have been started. At the gate every job is still unfinished, and weights $>L$ of heavy states are forbidden, so all are paused at light vertices.
+
+\subsection{YES Implies Feasible Traversal}
+
+Given a feasible TDS permutation with no idle times, start each new arm and advance it to $v_{s}$, where $s$ is its scheduling start time. Previously paused arms have total weight exactly $s$. Because $s\le f_{j}$, all steps along this prefix obey the threshold inequalities above (external $S=s$ throughout that prefix). Continue until all jobs are parked at their assigned lights. Their total weight is the makespan, $\le L$. Enter $g$ with peak $\le K$, which releases $r$ after this edge. Finish $g\to h$ immediately: cost $\le 2G+L=19$L. Then finish each job arm individually; other arms' parked weights total $\le L$. Any light-heavy or heavy-light pair weighs $\le H$, and the final $v_{0},\allowbreak y$ pair weighs $\le H+$L. Hence peak after gate also $\le K$. This constructs a legal traversal.
+
+\subsection{Feasible Traversal Implies YES}
+
+Order the jobs by their first completed heavy-to-light step $u_{f}\to v_{f}$. All jobs must have such a step before the gate. Define $s_{j}$ recursively to be the cumulative duration of the previously ordered jobs, starting with zero. By induction on this order, each earlier committed job has active weight at least $p_{i}(s_{i})$ at ALL times after its first commit and before the gate. The reason is given below; heavy states weigh $>L$, and no job finishes before the gate. At the first commit of $j$ the $\sum  S$ of other active job weights is at least $s_{j}$, because all earlier commits have occurred. The exact cost formula $K+S-f_{j}\le K$ proves $s_{j}\le f_{j}$.
+
+For any later light state $v_{i}$ reached by job $j$ with $i<f_{j}$, its preceding step $v_{(i+1)}\to u_{i}$ happened after its first commit, and earlier committed jobs remained active. The exact cost $K+S-i\le K$ implies $i\ge s_{j}$. Thus $p_{j}(i)\ge p_{j}(s_{j})$ by monotonicity, including the first light state $i=f_{j}$. Heavy weights $>L\ge p_{j}(s_{j})$ establish the remaining cases. This completes the induction without normalizing arbitrary interleavings or assuming the external parked sum remains constant while a heavy step executes. At the gate, the light weights total $\le L$ and every job's start obeys $s_{j}\le f_{j}$, so the no-idle permutation obeys all deadlines.
+
+Therefore rooted traversal with peak at most $K$ exists if and only if TDS feasible.
+
+\section{Root May Be Chosen Freely}
+
+Take two disjoint copies of the rooted construction and double all their weights. Add a new center $c$ of weight 1 joined to each designated root $r$. Set budget $2K+1$. If TDS is feasible, choose $c$ as root and traverse the copies independently one after the other by the rooted witness; the center contributes at most 1. The two entrance edges individually cost $\le 2K+1$. Conversely whichever root is chosen, at least one copy does not contain it. Every parent relation inside that copy is the intended one, so restrict the top-down order to its internal edges. For each retained edge, the alive vertices in the restricted order are a subset of the global ones at that step: any inclusive interval bracketed by retained incident edges was also bracketed globally. The scaled peak is even and $\le 2K+1$, thus $\le 2$K. Dividing weights by 2 gives the prescribed-root witness and TDS feasible.
+
+All graph sizes and integer weights are polynomial in the strongly bounded source instances. The order and root form a polynomially verifiable certificate by computing all first/last edge indices. Strong NP-completeness follows for both root variants.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.cs.uoregon.edu/Reports/TR-1998-005.pdf}.
+\bibitem{ref2} \url{https://d-nb.info/1367261015/34#page=19}.
+\bibitem{ref3} \href{https://arxiv.org/pdf/1001.4341}{arXiv:1001.4341}.
+\end{thebibliography}
+\end{document}

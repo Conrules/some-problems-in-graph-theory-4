@@ -1,0 +1,149 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Tree Decompositions Indexed by Minors of Two-Connected Graphs}{Tree Decompositions Indexed by Minors of Two-Connected Graphs}
+\paperabstract{We give two-connected graphs for which the width of a tree decomposition indexed by a minor cannot be bounded in terms of treewidth alone.}{tree decomposition, graph minor}
+
+\section{Introduction}
+
+Dvořák (2019, Barbados Problem 20) asked whether every connected graph $G$ has a tree decomposition indexed by a subgraph of $G$ with width bounded by a function of tw$(G)$. Blanco, Cook, Hatzel, Hilaire, Illingworth and McCarty, \emph{On tree decompositions whose trees are minors}, J. Graph Theory 106(2), 296–306 (2024), DOI 10.1002/jgt.23083~\cite{ref1}, refuted this for connected graphs of treewidth two even for index trees that are minors. Their introduction explicitly leaves the 2-connected case open because their examples have cut vertices.
+
+\begin{theorem}
+For each positive integer $k$ there exists a finite simple 2-connected graph $G$ with tw$(G)=2$ such that every tree decomposition of $G$ indexed by a tree minor of $G$ has width greater than $k$. In particular the 2-connected version of the published question has negative answer.
+\end{theorem}
+
+The proof adapts the published reflected-tree and height arguments, but replaces the cut-vertex grafts by hierarchical two-port 2-tree grafts on edges, then uses the spanning-tree hull of the core to recover anchored core subtrees. No bounded-order enumeration is needed.
+
+\section{Reflected Core}
+
+Use the reflected graph $R_{r}$ of Blanco et al., Lemmas 4.2–4.3. $R_{1}$ is a single vertex (regard its two ports as the same vertex). $R_{2}$ is $C_{4}$ with opposite root ports $u,\allowbreak v$. For $r\ge 3$ form $R_{r}$ from disjoint copies $H,\allowbreak H$' of $R_{(r-1)}$, each having ports $a,\allowbreak b$, by adding new distinct ports $u,\allowbreak v$, adjacent respectively to each copy's a and $b$. Inductively $R_{r}$ is 2-connected for $r\ge 2$: removing $u$ leaves $v$ connecting unchanged copies, and removing $v$ is symmetric; removing a vertex in a copy leaves that copy connected with at least one surviving port, while $u,\allowbreak v$ communicate through the other copy. It has treewidth two: join the central bag $\{u,\allowbreak v\}$ to one bag $\{u,\allowbreak v,\allowbreak a\}$ and then $\{v,\allowbreak a,\allowbreak b\}$ for each copy; attach the copy's known root bag $\{a,\allowbreak b\}$ to the latter. For $R_{2}$ use the two bags $\{u,\allowbreak v,\allowbreak a\},\allowbreak \{u,\allowbreak v,\allowbreak a'\}$ adjacent to the central bag. Every required edge and running intersection is covered, and the graph contains a cycle.
+
+We recall the published matching lemma with proof. For every spanning tree $S$ of $R_{r}$, there is a matching $M$ of $r-1$ non-tree edges whose $S$-paths all contain a common edge on the root-to-root $S$-path. For $r=2$ this is immediate: any spanning tree of $C_{4}$ omits one edge whose fundamental path includes the path between opposite ports. For $r\ge 3$ the root-to-root path traverses exactly one of $H,\allowbreak H$', say H. Every component of $S$ restricted to $H$ plus roots must contain one of the roots since those are the only ports to the rest. Thus that restriction is connected, and its restriction to $H$ is a spanning tree because both new roots have just one incident edge in $H$ plus roots. The other copy plus roots has exactly two components, containing $u$ and $v$ respectively; otherwise $S$ would have a cycle or fail connectivity. Some graph edge $e'$ in that copy plus roots joins them. Its $S$-path contains the full $u$-to-$v$ path. By induction choose $r-2$ matching non-tree edges in $H$ whose $S$-paths contain one edge of the copy's own root path. Add $e'$, which is vertex-disjoint from H. This proves the lemma, including the requirement that the shared edge lies on the root path.
+
+\section{Two-Port Gadgets}
+
+Fix $k\ge 1$ and let core $C=R_{(k+4)}$, with edges $e_{j}=a_{j} b_{j} (1\le j\le M)$. On each core edge graft a complete rooted $w_{j}$-ary tree of pairs of height $h_{j}$, using the existing edge as the root pair. Each non-root pair $(u,\allowbreak v)$ of child vertices of pair $(x,\allowbreak y)$ is fresh: make $u$ adjacent to $x,\allowbreak y$, then $v$ adjacent to $u,\allowbreak y$. The edge uv serves as that child's pair edge. Distinct graft interiors are disjoint and have no connections except through their two core endpoints.
+
+This is successive triangle addition on an existing edge, one degree-two vertex at a time. Every step preserves 2-connectivity (deleting an old vertex leaves a connected old graph and at least one neighbor of the new vertex; deleting the new vertex restores the old graph). It also preserves a width-two decomposition, by adding a fresh three-vertex bag attached to a bag containing the edge used in the step. Thus tw$(G)=2$ and $G$ is 2-connected.
+
+A simple path in a pair gadget of height $h$ has at most $3^{(h+1)}-1$ vertices. For $h=0$ it has at most two; for $h>0$ there are at most two root-pair vertices on it, so at most three segments within the disjoint child subtrees. Induction gives $2+3(3^{h}-1)=3^{(h+1)}-1$. After deleting its two root vertices a path lies entirely in one child subtree, so has at most $3^{h}-1$ vertices.
+
+Set $h_{1}=2$ and $h_{j}=1+(k+2)^{3^{h_{j-1}}}$ for $j>1$. Then set widths in reverse order:
+
+$w_{j}=1+(k+1)(|V(C)|+\sum _{(i>j)}|I_{i}|)$,
+
+where $I_{i}$ denotes the graft interior, of size $2 \sum_{t=1}^{h_i} w_{i}^{t}$. All are finite integers (huge sizes are intentional).
+
+\section{Localizing a Decomposition}
+
+Suppose $(T,\allowbreak B)$ is a width-at-most-$k$ decomposition indexed by a tree minor of G. As in published Lemma 2.5, it can be replaced by a decomposition indexed by a spanning tree $T$ of $G$ of the same width: start from a branch-set model of its tree minor, extend the disjoint connected nonempty branch sets to cover $G (G$ connected), choose their internal spanning trees and one connecting edge for each minor-tree edge. Put the old bag at every node in the corresponding branch set. This yields a spanning tree and a decomposition with the same width. Denote by $T_{v}$ the nonempty connected index subtree of bags containing $v$.
+
+At most $(k+1)|V(C)|$ vertices $v$ have $T_{v}$ meeting a core node. Call these vertices free. In gadget $j$ at least one of its $w_{j}$ first-level child subtrees contains no free vertex, because they are disjoint and $w_{j}>(k+1)|V(C)|$. Follow any descending branch in this subtree, taking the first member $u$ of each child pair at levels 1 through $h_{j}-1$. These vertices form a path $P$: each first child member is adjacent to the first parent member. Each has degree at least $w_{j}$, since it has $w_{j}$ first child members as neighbors. Each neighbor occurs with $u$ in some bag, so $(k+1)|V(T_{u})|\ge \operatorname{deg}(u)$. It follows that $T_{u}$ intersects some interior $I_{i}$ with $i\le j$, since there are only $|V(C)|+\sum _{(i>j)}|I_{i}|$ other nodes.
+
+For each adjacent pair of vertices along $P$, their index subtrees meet. Therefore the union over $P$ of their $T_{u}'s$ is connected and avoids all core nodes, so lies inside one single $I_{i}$, with $i\le j$. The union (a subtree of $T$) with bags restricted to vertices of $P$ is a width-at-most-$k$ tree decomposition of $P$.
+
+Elementary height bound (published Lemma 3.1): if a path with at least $(k+2)^{H}$ vertices has a width-at-most-$k$ tree decomposition, its index tree has a path with at least $H$ edges. Indeed root the index tree arbitrarily; divide the path into $k+2$ disjoint consecutive subpaths with at least $(k+2)^{(H-1)}$ vertices. One of these avoids the root bag. Its index subtrees unite into a connected subtree in a single child component. Induction, rooted at that child, gives height at least $H-1$ in this component (the connecting route from the child to the subtree can only increase height). The base $H=0$ is immediate. Equivalently one can restrict the entire child component's bags to the chosen subpath and apply induction directly, allowing empty bags.
+
+If $j>1$ then $|P|=h_{j}-1=(k+2)^{3^{h_{j-1}}}$. Its index tree therefore has a path of at least $3^{h_{j-1}}$ edges. No $I_{i}$ for $i<j$ contains so long a simple path by the bound in Section 2 and monotonicity of the heights. Hence $i=j$, also tautologically for $j=1$. The first member of the first child pair is adjacent to both $a_{j},\allowbreak b_{j}$. Their index subtrees must each meet that child's index subtree. We have proved:
+
+\textbf{Localization:} for every core edge ab, $T_{a}$ and $T_{b}$ both meet the interior of the graft on ab.
+
+\section{Recovering an Anchored Core Decomposition}
+
+Let $U$ be the minimal subtree of $T$ containing every core vertex. Every core vertex a has at least two incident core edges. Its $T_{a}$ meets both corresponding distinct graft interiors by localization; every path between these interiors encounters a core node. Thus $T_{a}$ meets U. Restrict $T_{a}$ to $U$ for every core a. This intersection remains nonempty and connected. It preserves intersections for edges of $C$: if a common node of $T_{a},\allowbreak T_{b}$ is outside $U$, the unique attachment of its component in $T-U$ to $U$ belongs to both subtrees since both meet $U$.
+
+The hull $U$ is a subdivision of a spanning tree $S$ of C. To see this, no noncore vertex is a leaf of $U$ (minimality), and each noncore component lies within one graft and can attach to the core only at its two root ports $a,\allowbreak b$. Since $U$ is a tree, any nonempty such component must connect to both ports, and it is exactly the interior of a single path between them, with no branching (an extra branch would have a noncore leaf). Keep every core edge of $U$ and replace each such a–$b$ path by core edge ab. No duplicate ab is possible because $U$ is acyclic, including a direct edge and an a–$b$ path. The resulting $S$ is a spanning tree of $C$.
+
+For each $S$-edge ab let $Q_{ab}$ be the corresponding $U$ path (possibly the edge itself). The graft on ab meets $U$ only in this segment, including its endpoints; when $U$ uses the core edge directly its only $U$ nodes from that graft are $a,\allowbreak b$. Any path in $T$ from a node of that graft to $U$ first reaches $U$ in $Q_{ab}$, because it cannot leave the graft except at a or $b$. By localization $T_{a}$ meets the graft, and $T_{a}$ also meets $U$; connectedness implies $T_{a}\cap U$ meets $Q_{ab}$. Similarly $T_{b}\cap U$ meets $Q_{ab}$.
+
+If a has $S$-degree at least two, $T_{a}\cap U$ meets two distinct incident segments, hence contains a itself. If a is a leaf of $S$, enlarge its restricted subtree by the path along its sole incident segment from its own node a to the nearest node of $T_{a}\cap Q_{ab}$. The enlargement does not require any other core vertex, and different leaves' newly added paths are disjoint: each lies on a distinct leaf edge of $S$, excluding the opposite core endpoint ($S$ has $>2$ vertices). Thus this operation increases each bag size by at most one. We now have connected subtrees for core vertices, containing their own core node, meeting across every edge of $C$, with width at most $k+1$.
+
+\section{Contradiction}
+
+Apply the reflected-core matching lemma to S. There are $k+3$ non-tree edges forming a matching and with their $S$-paths all using a common $S$-edge. Choose any node $x$ of its corresponding $U$ segment. For every matching edge ab the enlarged subtrees for $a,\allowbreak b$ meet and contain $a,\allowbreak b$ themselves; their union contains the full $U$-path between a and $b$. Consequently $x$ belongs to at least one of the two subtrees for each matching edge. Distinct matching edges have disjoint endpoints, so $x$ belongs to at least $k+3$ distinct subtrees. Its bag size is at least $k+3$, giving width at least $k+2$ contrary to width $\le k+1$.
+
+This completes the arbitrary-$k$ negative answer. The construction is intentionally large and is not a practical graph generator for $k\gg 1$, but directly supplies finite witnesses for every $k$. The computational regression only checks small independent cores and port geometry; it is not the basis of the universal proof.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://arxiv.org/html/2302.12106v1}{arXiv:2302.12106v1}.
+\end{thebibliography}
+\end{document}

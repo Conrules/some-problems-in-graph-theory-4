@@ -1,0 +1,124 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Graphical Balanced Designs with Variable Block Size}{Graphical Balanced Designs with Variable Block Size}
+\paperabstract{A two-layer construction gives infinitely many graphical balanced designs with fixed multiplicity nine and disproves the general finiteness conjecture.}{balanced design, graphical design}
+
+\section{Introduction}
+
+Chouinard, Kramer and Kreher introduced graphical $t$-wise balanced designs in \emph{Discrete Mathematics} 46 (1983), 227–240, DOI 10.1016/0012-365X(83)90117-6~\cite{ref1}. Their three restrictions are no repeated blocks, no blocks of size $t$, and no complete size-$k$ layer for any $t<k\le v$. Thus the whole ground set is not a block. Graphical means invariance under the symmetric group on the vertices of $K_{n}$ acting on the edge ground set $X=E(K_{n})$.
+
+The conjecture was communicated privately in 1989 and printed by Y. M. Chee, \emph{Graphical $t$-designs with block sizes three and four}, Discrete Math. 91 (1991), 201–206, {Conjecture 1, p.206}~\cite{ref2}. It asserts finiteness of nontrivial simple graphical $t$-wise balanced designs for fixed $\lambda$. L. G. Chouinard (1996), {DOI 10.1016/0012-365X(95)00117-F}~\cite{ref3}, proved finiteness when $t$ and $\lambda$ are both fixed. Chee and Kaski (2008), J. Combin. Des. 16, 70–85, also state the conjecture. The latest source Y. M. Chee, {arXiv:2608.21846 (22 Aug 2026), \S \S 1,6}~\cite{ref4}, proves it for \emph{uniform $t$-designs} and explicitly leaves the general $t$-wise balanced problem open. The distinguished issue is whether strength $t$ can grow with fixed index $\lambda$.
+
+Our examples use two different block sizes, so do not contradict the 2026 uniform theorem. They do satisfy every nontriviality restriction from the 1983 definition.
+
+\section{\texorpdfstring{The counterexample (all $n\ge 6$)}{The counterexample (all nge 6)}}
+
+Let $n\ge 6,\allowbreak X=E(K_{n}),\allowbreak v=C(n,\allowbreak 2)$, and $t=v-9\ge 6$. Form a simple family $B$ of subsets of $X$ by taking $X\setminus F$ in exactly these two cases:
+
+1. $F$ has exactly seven edges and contains a copy of $K_{4}$.
+
+2. $F$ has exactly eight edges and does not contain a copy of $K_{4}$.
+
+This is a nontrivial graphical $t$-wise balanced design of fixed index $\lambda =9$.
+
+\emph{Proof.} Fix any $t$-subset A of X. Its complement $Q=X\setminus A$ has nine edges. The blocks containing A correspond precisely to the selected $F\subseteq Q$. Let $h$ be the number of four-cliques of Q. Any two distinct four-cliques share at most three edges, so their union has at least $6+6-3=9$ edges. In particular no seven- or eight-edge subset of $Q$ contains two distinct copies of $K_{4}$.
+
+Each four-clique has six edges. Of the nine edges in $Q$, exactly three are outside it. It is therefore contained in exactly three seven-edge subsets of $Q$ (choose one of those three edges) and exactly three eight-edge subsets of $Q$ (choose two). Because no such subset is counted twice, $Q$ contains precisely $3h$ seven-edge subsets that contain $K_{4}$, and precisely $3h$ eight-edge subsets that contain $K_{4}$. Since there are $C(9,\allowbreak 8)=9$ eight-edge subsets in total, it contains precisely $9-3h$ eight-edge subsets without $K_{4}$. Our chosen complements in $Q$ thus number
+
+$3h + (9-3h) = 9$.
+
+This is independent of the fixed $t$-subset A, establishing the required index. $\square$
+
+All block sizes are $v-7=t+2$ and $v-8=t+1$, strictly between $t$ and $v$. The construction uses isomorphism-invariant properties and is therefore graphical. It is manifestly simple. Each of the two layers is nonempty and proper: for $n\ge 6$, subgraphs of $K_{3},\allowbreak 3$ with 7 or 8 edges do not contain $K_{4}$, whereas a $K_{4}$ augmented by 1 or 2 edges outside it gives a graph with exactly 7 or 8 edges that does. Thus no full size layer is included. As $n$ ranges over all integers $\ge 6$, the ground-set size and strength grow unboundedly, with $\lambda =9$ fixed. Consequently the general finiteness conjecture is false.
+
+\section{General Principle}
+
+More generally, fix a graph $H$ with $c\ge 1$ edges such that any two distinct copies (distinct edge sets) have union at least $c+3$ edges. Put $q=c+3,\allowbreak t=v-q$. Use complements of $(c+1)$-edge subgraphs containing $H$ and $(c+2)$-edge subgraphs avoiding H. Exactly the same counting gives $\lambda =C(q,\allowbreak c+2)=q$. Whenever both layers are proper and nonempty for sufficiently large $n$, this gives infinitely many nontrivial simple graphical $t$-wise balanced designs. All complete graphs $H=K_{m},\allowbreak m\ge 4$ satisfy the union condition, since two distinct edge sets differ by at least $m-1$ edges. Thus one may produce more fixed-index counterexamples, for $\lambda =C(m,\allowbreak 2)+3$. The $\lambda =9$ case already resolves the conjecture. No claim is made that 9 is the smallest possible index for an infinite family.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.sciencedirect.com/science/article/pii/0012365X83901176}.
+\bibitem{ref2} \url{https://ymchee66.github.io/home/PDF/graphical34.pdf#page=6}.
+\bibitem{ref3} \url{https://www.sciencedirect.com/science/article/pii/0012365X9500117F}.
+\bibitem{ref4} \href{https://arxiv.org/html/2608.21846v1}{arXiv:2608.21846v1}.
+\end{thebibliography}
+\end{document}

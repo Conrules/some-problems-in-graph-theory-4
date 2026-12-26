@@ -1,0 +1,129 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Length-Bounded Path Partitions of Bipartite Distance-Hereditary Graphs}{Length-Bounded Path Partitions of Bipartite Distance-Hereditary Graphs}
+\paperabstract{The path partition problem with an input length bound is strongly NP-complete even on connected convex bipartite distance-hereditary graphs of diameter at most four.}{path partition, distance-hereditary graph}
+
+\section{Introduction}
+
+N. Korpelainen, \emph{Well-quasi-ordering of graphs}, PhD thesis, 2012, \S 2.4, PDF page 43,
+For the original statement, see~\cite{ref1}.
+states that unbounded path partition is polynomial for bipartite distance-hereditary graphs but the length-bounded problem is unknown. The question is repeated in N. Korpelainen, \emph{A Boundary Class for the $k$-Path Partition Problem}, Electronic Notes in Discrete Mathematics (2018), DOI 10.1016/J.ENDM.2018.05.009, conclusion,
+For the original statement, see~\cite{ref2}.
+Definition: partition vertices into the minimum number of disjoint paths, each having at most $k$ edges; paths need not be induced. The two named open classes are BDH and biconvex, and our result concerns the former.
+
+Earlier G. Steiner, TCS 290 (2003), 2147–2155, proved hardness on cographs; K. Asdre and S.D. Nikolopoulos, \emph{NP-completeness results for some problems on subclasses of bipartite and chordal graphs}, TCS 381 (2007), 248–259, Thm 3.1~\cite{ref3}, proved hardness on convex graphs using path-shaped item components. Their idea of connecting item components is the input; the new observation is that replacing each item path by a complete bipartite graph puts the hard instances inside BDH. NP-hardness for chordal bipartite graphs is already known; it does not imply hardness on the subclass BDH. Likewise hardness for cographs does not imply it.
+
+\begin{theorem}
+Given a connected bipartite distance-hereditary graph $G$ of diameter at most 4 and integers $k,\allowbreak K$, deciding if there is a partition of $V(G)$ into at most $K$ paths of at most $k$ edges is strongly NP-complete.
+\end{theorem}
+
+\subsection{Reduction}
+
+Use strongly NP-complete 3-PARTITION (Garey–Johnson): input $3K$ positive integers $s_{i}$ satisfying $\frac{B}{4}<s_{i}<\frac{B}{2}$ and $\sum _{i} s_{i}=$KB; decide partition into $K$ triples each of sum B. Restrict to $K\ge 1$, and multiply all $s_{i}$ and $B$ by 2 if needed so each $s_{i}\ge 2$. The strong formulation permits $B$ polynomial in input length.
+
+For every item $i$ create a component $Q_{i}=K_{s_{i},\allowbreak s_{i}-1}$, with larger shore $S_{i}$ and smaller shore $T_{i}$. Add an independent set $C$ of $2K$ vertices adjacent to every vertex in every $S_{i}$, and to no $T_{i}$. No other edges. Set $k=2B-2$ and threshold $K$.
+
+All graphs are simple. Each $G$ has 2KB-$K$ total vertices. All vertices are in the bipartition (union $S_{i},\allowbreak C$ union $T_{i}$), and distances are at most 4, because all $S_{i}$ share the nonempty C. The graph is convex over the $S$ shore by ordering the $S_{i}$ consecutively: every $T_{i}$ sees exactly its block, and each $C$ sees the whole shore.
+
+To see distance-heredity, begin with the tree consisting of a central vertex $c$, one length-two spoke $c-u_{i}-v_{i}$ for each item $i$. Trees are distance-hereditary. Duplicate $c$ by false twins until its multiplicity is $2K$; duplicate $u_{i}$ by false twins until multiplicity is $s_{i}$, and $v_{i}$ until multiplicity is $s_{i}-1$. This creates exactly $G$.
+
+For completeness, adding a false twin preserves distance-heredity: distances between old vertices do not change, since any path through the new twin can use its old twin instead, with a walk shortened to a path if needed. If a connected induced subgraph contains the new twin but not the old, replace it by the old twin; the induced subgraph is isomorphic to the replacement. If it contains both twins and more than one vertex, both share a neighbor in that subgraph, so their mutual distance is 2, while removal of one twin preserves connectivity and distances among the rest. This proves the required preservation by induction, also treating a singleton trivially.
+
+\subsection{Forward Direction}
+
+For each bin take its item components. Since $Q_{i}$ is complete bipartite with shore sizes differing by 1, it has an alternating Hamilton path whose two endpoints are in $S_{i}$. Concatenate the three item paths in each bin using two distinct connectors in C. All $2K$ connectors can be used this way. The resulting path for bin I has $\sum _{i in I}(2s_{i}-1)+(|I|-1)=2B-1$ vertices, hence $k$ edges.
+
+\subsection{Reverse Direction, Including All Potential Split Items}
+
+Suppose at most $K$ disjoint paths cover $G$ and each has at most $k$ edges. Remove all vertices of $C$ from those paths. Deleting one vertex from a path increases the total number of nonempty path components by at most one (it is zero or negative for endpoint or singleton deletion). The result is therefore a path partition of $G-C$ into at most $K+2K=3K$ paths. But $G-C$ has precisely $3K$ nonempty connected components $Q_{i}$. Each requires at least one path, so equality holds everywhere: the original partition had exactly $K$ paths, and each $Q_{i}$ was traversed as one spanning path. Each spanning path in $Q_{i}$ necessarily starts and ends in $S_{i}$ by the alternating property and $|S_{i}|=|T_{i}|+1$.
+
+Equality also forces every deletion of a connector to increase the path count by one. Thus all connectors were path-internal and each final path consists of complete item paths separated by one connector. In particular a final path using a set I of items contains exactly $2 \sum _{i in I}s_{i} - 1$ vertices. The bound $k$ implies $\sum _{i in I}s_{i}\le B$. All items are used once, totaling KB, and there are $K$ paths, so each item-sum is precisely B. Because $\frac{B}{4}<s_{i}<\frac{B}{2}$, each bin has exactly three items. This gives a $3$-partition.
+
+Certificate verification is polynomial: check vertex coverage, distinctness and adjacency of consecutive vertices and path lengths. The constructed order 2KB-$K$ is polynomial for strong 3-PARTITION. Thus the result is strong NP-completeness. It also implies NP-completeness on distance-hereditary graphs (not just bipartite) and on the intersection of convex and BDH graphs. For fixed $k$, no hardness assertion follows.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://wrap.warwick.ac.uk/id/eprint/50011/1/WRAP_THESIS_Korpelainen_2012.pdf#page=43}.
+\bibitem{ref2} \url{https://repository.derby.ac.uk/download/ce19b3a571a9e2e95731b6b4b861b0583ca4bac9116a8c0ed663ffd0e78328bd/242754/Korpelainen_2018_A_Boundary_Class_for_the_k-Path_Partition_Problem_accepted_manuscript.pdf#page=8}.
+\bibitem{ref3} \url{https://www.cs.uoi.gr/~stavros/J-Papers/J-2007-TCS.pdf#page=6}.
+\end{thebibliography}
+\end{document}

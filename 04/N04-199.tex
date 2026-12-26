@@ -1,0 +1,239 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Hamilton Paths and Cycle Partitions of Arithmetic Graphs on the Integers}{Hamilton Paths and Cycle Partitions of Arithmetic Graphs on the Integers}
+\paperabstract{We rule out a one-way Hamilton path and construct both a two-way Hamilton path and a partition into finite cycles for every parameter at least two.}{Hamilton path, cycle partition}
+
+\section{Introduction}
+
+N. Lichiardopol, Problem 7 (BCC19.7), in P. J. Cameron (ed.), \emph{Problems from the Nineteenth British Combinatorial Conference}, August 2003, p.5:~\cite{ref1}. Original conference list states the graph $G_{m}$ on the integers, $m\ge 2$ an integer, with unordered edges between distinct integers $x,\allowbreak y$ when $y=x\pm m,\allowbreak y= mx$ or $y=x/m$. Ignore loops (only possible multiplication loop at zero) and repeated descriptions of an undirected edge, which do not affect any of the constructions or the ray obstruction. The three questions are existence of a spanning one-way Hamilton path (ray), a spanning two-way Hamilton path (double ray), and a partition into finite vertex-disjoint cycles.
+
+\textbf{Complete answers for every integer $m\ge 2$:}
+
+\entry{one-way Hamilton path: \textbf{no};}
+
+\entry{two-way Hamilton path: \textbf{yes};}
+
+\entry{partition into finite cycles: \textbf{yes}.}
+
+\section{\texorpdfstring{$(a)$ No Hamilton Ray}{(a) No Hamilton Ray}}
+
+Remove finite set $S=\{-m,\allowbreak \ldots ,\allowbreak m\}$. No edge of $G_{m}-S$ links a positive vertex to a negative vertex: multiplication and integer division by positive $m$ preserve sign, and a $\pm m$ edge cannot jump this wide removed interval. Both sign sides contain infinitely many vertices. A simple spanning ray meets finite $S$ only finitely often; its remaining tail lies entirely on one sign side, so it cannot visit infinitely many vertices on the opposite side. Contradiction.
+
+\section{\texorpdfstring{$(b)$ The Case $m=2$}{(b) The Case m=2}}
+
+The positive ray starts 2,1,3. For each odd $a\ge 3$ use the following contiguous path block beginning at a; the indicated descending and ascending sequences have (2)
+
+$a,\allowbreak 2a,\allowbreak 2a-2,\allowbreak \ldots ,\allowbreak a+1,\allowbreak 2a+2,\allowbreak 4a+4,\allowbreak 4a+2,\allowbreak \ldots ,\allowbreak 2a+4,\allowbreak a+2,\allowbreak a+4,\allowbreak \ldots ,\allowbreak 4a+3$.
+
+The exceptional transitions are multiplication by 2 or division by 2. This visits every integer in $[a,\allowbreak 4a+4]$ exactly once: both even ranges partition all evens there, and the initial a plus the final odd run partition all odds there. Its endpoint $4a+3$ joins by $+2$ to next block start $a'=4a+5$. Start first block $a=3$, then iterate. Prefix 2,1 joins the first block and no overlap. This constructs a Hamilton ray of the positive integers starting at 2. Reflect through zero for negative integers starting at$-2$. Join the two first points to vertex 0 with edges of difference2. Traversing the negative ray towards0 followed by positive ray away from 0 gives the desired spanning double ray.
+
+\section{\texorpdfstring{Simple strip subgraph $H_{m}$}{Simple strip subgraph H m}}
+
+For all $m\ge 3$, use the following subgraph of $G_{m}$ (we also use it for special $m=4$ cycle construction). Central track vertices $C_{j}= mj$ for $j\in Z$, with edges $C{_{jC}}_{j+1}$. The $m-1$ outer tracks have vertices $O_{r,\allowbreak k}=mk+r (1\le r\le m-1,\allowbreak k\in Z)$, horizontal edges $O_{r,\allowbreak k}O_{r,\allowbreak k+1}$, and spokes $O_{r,\allowbreak k}C_{mk+r}$. The last edge is multiplication by $m$. These distinct vertices partition all integers. A column $k$ consists of $C_{mk},\allowbreak C_{mk+1},\allowbreak \ldots ,\allowbreak C_{mk+m-1}$ and $O_{r,\allowbreak k}$ for each $r$. The central end of column $k$ links to central start of column $k+1$. We may select additional original multiplication edges $C{_{jC}}_{mj}$ only in the special $m=4$ construction.
+
+\section{\texorpdfstring{Period-four systematic construction on $H_{m}$}{Period-four systematic construction on H m}}
+
+This simultaneously supplies the double ray for all $m\ge 3$ and finite cycle cover for all $m$ except $m=4$, which is handled separately below. All constructions have period four in column $k$. For each outer row use one of five types, encoded by (active column bitmask, omitted horizontal edge bitmask), with column residues 0,1,2,3:
+
+\entry{$A=(3,\allowbreak 1)$: spokes at 0,1; omit outer edge $0\to 1$;}
+
+\entry{$B=(6,\allowbreak 2)$: spokes at 1,2; omit outer edge $1\to 2$;}
+
+\entry{$C=(12,\allowbreak 4)$: spokes at 2,3; omit outer edge $2\to 3$;}
+
+\entry{$D=(15,\allowbreak 5)$: spokes at all four; omit outer edges $0\to 1,\allowbreak 2\to 3$;}
+
+\entry{$E=(15,\allowbreak 10)$: spokes at all four; omit outer edges $1\to 2,\allowbreak 3\to 0$ of next period.}
+
+Select every other horizontal outer edge. At each column the active outer row indices form runs of even length; pair consecutive active indices within each run, and omit the corresponding central edge between $C_{mk+r}$ and $C_{mk+r+1}$. Select every other central edge, including cross-column edge. Finally select all active spokes and no inactive ones.
+
+This gives degree 2 at every vertex: active outer vertex has one retained track edge and one spoke, inactive has two retained track edges. Central vertices with active spoke have one omitted central edge incident; others, including every $C_{mk}$, keep both central edges. Runs are even for all row words below: AA and BB each have one pair of active rows when active, AA BB has columns with 0,2 or 4 active, $D E$ always pair, A $D D$ A has all four in columns0,1 and middle two elsewhere, A $E C$ has active first two in columns0,1 and last two in $2,\allowbreak 3,\allowbreak A D C D E$ (or A $E C D E$, same active masks) has active rows1,2 and 4,5 in 0,1 and rows2..5 in 2,3. Concatenation preserves even runs and pairing within each subword.
+
+On quotient by period four, graph has $4(2m-1)$ vertices and degree 2. Retain signed step $\Delta k$ of each oriented edge (ordinary 0 or $\pm 1$). For each quotient cycle, sum of steps is $4w$ for an integer $w$, its winding number. The lift of a quotient cycle of $w=0$ gives disjoint finite simple cycles covering all lifts of its vertices. A quotient cycle of $|w|=1$ lifts to a single doubly infinite path containing all lifts of its vertices, since one traversal transports each vertex to the corresponding copy in the immediately next/previous period. In general $|w|>0$ gives $|w|$ disjoint double rays, not sufficient for our Hamilton claim; we explicitly verify $|w|=1$.
+
+\subsection{\texorpdfstring{Periodic Hamilton row words, all $m\ge 3$}{Periodic Hamilton row words, all mge 3}}
+
+Prefix $P=(A,\allowbreak A,\allowbreak B,\allowbreak B)$; append a tail:
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}{>{\raggedright\arraybackslash}p{0.3128\linewidth}>{\raggedright\arraybackslash}p{0.5672\linewidth}}\toprule
+m & row word\\\midrule\endhead
+$4j+3$ & $P^{j} A$ A\\
+$4j+5$ & $P^{j} A D D$ A\\
+$4j+4$ & $P^{j} A E C$\\
+$4j+6$ & $P^{j} A D C D E$\\
+\bottomrule\end{longtable}}
+
+$j\ge 0$. Each has $m-1$ rows. Note all integer $m\ge 3$ occur.
+
+We provide an exact constant-size tangle proof that each word induces \textbf{one quotient Hamilton cycle of winding $-1$}, not a finite-order extrapolation. A tangle/slab of some outer rows comprises that consecutive run of rows and corresponding central vertices with four boundary input ports $L_{0},\allowbreak \ldots ,\allowbreak L_{3}$ and four output ports $R_{0},\allowbreak \ldots ,\allowbreak R_{3}$ (one at each quotient column) replacing the central links from previous/next row. Ports have degree 1, inner vertices degree 2, and edges carry their signed column step. The all-order behavior of any slab is completely determined by its boundary pairing with accumulated signed displacement and its closed internal cycle components. When concatenating two slabs, identify $R_{k}$ of first with $L_{k}$ of next, as degree 2 port (equivalently connect them by zero-step edge and suppress the artificial degree 2 ports). This is exactly the central adjacency pattern; pairing does not alter winding. For first/last row, the remaining boundary links via $C_{mk}$ connect port $R_{k}$ to $L_{k+1}$ with step$+1$.
+
+For $P=A A B B$, the complete tangle data (direction as printed, displacement $\sigma$) is:
+
+\entry{$L_{0} \to  L_{1}$ : $\sigma =-3$;}
+
+\entry{$L_{2} \to  R_{0}$ : $\sigma =+6$;}
+
+\entry{$L_{3} \to  R_{3}$ : $\sigma =0$;}
+
+\entry{$R_{1} \to  R_{2}$ : $\sigma =-3$;}
+
+\entry{no internal cycles.}
+
+The appended executable reconstructs this 32-interior-vertex tangle independently from row definitions. Concatenation $P P$ yields same tangle: the $L_{2}\to R_{0}$ through path is extended through next $L_{0}\to L_{1}$, first $R_{1}\to R_{2}$ and next $L_{2}\to R_{0}$, giving total displacement $6-3-3+6=6$; $L_{3}\to R_{3}$ remains at zero, and the extreme two cups remain unchanged. All these paths account for all slab paths; no internal cycle forms. Thus $P^{j}$ has this same tangle for every $j\ge 1$ by induction, with no additional closed component. For $j=0$ and $j=1$ the finite quotient graph is independently verified in exact integer steps; its complete component table [size,winding] is:
+
+\entry{$m3 [20,-1],\allowbreak m7 [52,-1]$;}
+
+\entry{$m5 [36,-1],\allowbreak m9 [68,-1]$;}
+
+\entry{$m4 [28,-1],\allowbreak m8 [60,-1]$;}
+
+\entry{$m6 [44,-1],\allowbreak m10 [76,-1]$.}
+
+The four tail pairs cover all residue classes. Tangle identity proves that for larger $j$ connectivity and winding of the quotient cycle are the same as $j=1$ (with longer paths). Hence every row word gives a single doubled ray upon lifting, spanning all $G_{m}$ vertices. Along with explicit $m=2$ ray, completes $(b)$.
+
+\subsection{Periodic Finite-Cycle Row Words}
+
+For odd $m=2j+3,\allowbreak j\ge 0$, use $(A A)^{j} D E$.
+
+For even $m=2j+6,\allowbreak j\ge 0$, use $(A A)^{j} A E C D E$.
+
+They have exactly $m-1$ rows, and include all $odd\ge 3$ and $even\ge 6$. Use tangle $Q=A$ A. Its boundary pairing:
+
+\entry{$L_{0} \to  L_{1}$ : $-3$;}
+
+\entry{$L_{2} \to  R_{2}$ : 0;}
+
+\entry{$L_{3} \to  R_{3}$ : 0;}
+
+\entry{$R_{0} \to  R_{1}$ : $-3$;}
+
+\entry{no internal cycles.}
+
+In $Q Q$, the first right cup and second left cup concatenate in opposite directions to form one closed cycle of total signed displacement $(-3)-(-3)=0$. All remaining paths reproduce Q's pairing and displacement; thus any $Q^{j},\allowbreak j\ge 1$, has same boundary tangle plus exactly $j-1$ closed zero-winding cycle$(s)$. The finite quotient base tables:
+
+\entry{$m3 [10,\allowbreak 0],[10,\allowbreak 0]$; $m5 [36,\allowbreak 0]$;}
+
+\entry{$m6 [24,\allowbreak 0],[20,\allowbreak 0]$; $m8 [28,\allowbreak 0],[12,\allowbreak 0],[20,\allowbreak 0]$.}
+
+Every component has zero winding; by $Q$ induction this remains true for all $j$. The lift partitions every vertex into finite disjoint cycles. Only $m2,\allowbreak m4$ still need $(c)$, handled next.
+
+\section{\texorpdfstring{$(c)$ Cycle Partition for $m=2$}{(c) Cycle Partition for m=2}}
+
+A central finite circle is
+
+$0,\allowbreak 2,\allowbreak 4,\allowbreak 8,\allowbreak 6,\allowbreak 3,\allowbreak 1,-1,-3,-6,-8,-4,-2,\allowbreak 0$.
+
+It covers 0, all odd vertices with absolute value $\le 3$ and all even vertices with absolute value $\le 8$. This leaves positive odd $x\ge 5$ and positive central indices $j\ge 5$ (actual even vertices $2j\ge 10$) and their negatives.
+
+For a positive odd $a\ge 5$ choose $b=2a+1,\allowbreak g=b+1=2a+2$. Take odd track from a through $a+2,\allowbreak \ldots ,\allowbreak b$. Its endpoints attach via multiplication spokes to central vertices $C_{a}$ and $C_{b}$, where $C_{j}=2j$. The connector path on \textbf{central indices}, whose allowable moves are $\pm 1$ or $\times 2$, is
+
+$a,\allowbreak 2a,\allowbreak 2a-1,\allowbreak \ldots ,\allowbreak a+1,\allowbreak g,\allowbreak b$.
+
+The first jump doubles a, last jump before $b$ doubles $a+1$, other moves difference1. This covers exactly all $j\in [a,\allowbreak b+1]$ once. Together with the odd path and two spokes it forms a finite simple cycle, since odd and even tracks disjoint. Next $a'=b+2=2a+3$. Odd points and central-index intervals then divide both positive tails contiguously with no omissions. Start $a=5$ and repeat; mirror on negative tails. Thus every integer belongs to exactly one finite cycle.
+
+\section{\texorpdfstring{$(c)$ Cycle partition for $m=4$: finite block cycles and gap surgery}{(c) Cycle partition for m=4: finite block cycles and gap surgery}}
+
+Use strip $H_{4}$, optionally original central multiplication $C{_{jC}}_{4j}$.
+
+For any integers $a<b$ create a finite block with all outer vertices $O_{r,\allowbreak k},\allowbreak 1\le r\le 3,\allowbreak a\le k\le b$, and central vertices $C_{j}$ for $4a+1\le j\le 4b+3$. Select entire three outer-track paths, and all six spokes at their first and last columns (no interior spokes). Select all consecutive central edges in the interval except those with central-index pairs $(4a+2,\allowbreak 4a+3)$ and $(4b+1,\allowbreak 4b+2)$. Degree2 holds: first/last outer vertices one horizontal and one spoke, interior outer vertices two horizontals; central endpoints and endpoints of deleted edges each one central and one spoke, all others two central. This finite graph is one cycle (trace from $C_{4a+1}$ to $C_{4a+2}$, along second outer track to last column, along last central pair to $C_{4b+3}$, back along third outer track to first column, along the central long segment to $C_{4b+1}$, back along first outer track to origin). The fact that it's one cycle is not essential, only 2-regularity.
+
+To absorb missing right boundary index $g=4b+4$, if cut edges are distinct in central long/short segments, perform this degree-preserving surgery on CENTRAL INDEX pairs:
+
+delete $(b,\allowbreak b+1), (4b,\allowbreak 4b+1), (4b+2,\allowbreak 4b+3)$;
+
+add $(b+1,\allowbreak g), (g,\allowbreak 4b+3), (b,\allowbreak 4b), (4b+1,\allowbreak 4b+2)$.
+
+The previously unused $g$ is included. New edges are multiplication by 4 for first and third, difference1 for second and fourth (actual central vertices are $4j$). Edges distinct and valid; each old cut endpoint regains one edge, $g$ gets two. All other degrees unchanged. The new finite graph is 2-regular (possibly several finite cycles, desired) and covers central $[4a+1,\allowbreak 4b+4]$, all outer $k\in [a,\allowbreak b]$. For positive tails $a\ge 3$ choose $b=4a+3$. Then low deleted edge $b\to b+1$ belongs to central long segment $[4a+3,\allowbreak 4b+1]$; high deleted edge $4b\to 4b+1$ also belongs to it and distinct; $4b+2\to 4b+3$ is last short segment. Added edges were absent or incident to new $g$. Choose next $a'=b+1$. This partitions all positive outer vertices with $k\ge 3$ and central $j\ge 13$, as central intervals of successive blocks are consecutive. Mirror through0 for outer $k\le -4$ and central $j\le -13$.
+
+Remaining central finite block: $a=-3,\allowbreak b=2$. First use unsurgered finite block (outer $k=-3$..2, central $j=-11$..11). Apply right surgery with $b=2$ (low cut $2\to 3$, high cuts$8\to 9,\allowbreak 10\to 11$; absorb $g=12$). Apply its exact mirror through0 (left surgery with reflected $b=2$, lower cuts $-2\leftrightarrow -3$ and $-8\leftrightarrow -9,-10\leftrightarrow -11$; absorb $-12$). These two sets of affected vertices are disjoint. All cuts exist in the initial block (low $\pm 2,\allowbreak \pm 3$ in long central segment $[-9,\allowbreak 9]$). Each surgery preserves 2-regularity with new index inserted. Therefore central $[-12,\allowbreak 12]$ and outer $k=-3$..2 split into finite cycles. This exactly complements the positive and negative tails, including zero. All $m\ge 2$ covered.
+
+\section{Verification}
+
+The supplementary JavaScript program implements quotient graph generation and winding directly, independently reconstructs the slab tangles and their composition; verifies every base table and 186 periodic orders; verifies 6 positive $m2$ Hamilton blocks with no gaps or repeats, 9 pairs of $m2$ finite cycles, $m4$ middle and 5 pairs of tail blocks, degree 2 and exact edge/coverage. No finite checking is used in place of the arbitrary-index inductive statements.
+
+The two computations are given in Listing~1 and Listing~2 of the supplementary material.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://webspace.maths.qmul.ac.uk/p.j.cameron/bcc/bccp19.pdf}.
+\end{thebibliography}
+\end{document}

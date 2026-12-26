@@ -1,0 +1,186 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Local Minimality for Independent Sets and Matchings}{Local Minimality for Independent Sets and Matchings}
+\paperabstract{We determine the complexity of several fixed-radius local minimization problems for independent sets and matchings, including bipartite, planar and chordal restrictions.}{local minimality, matching}
+
+\section{Introduction}
+
+Manlove~\cite[Section~5]{ref1,ref2} conjectured that for every fixed $k>2$, finding a $k$-maximal independent set of minimum cardinality is NP-hard on bipartite graphs and on planar graphs, and polynomial-time solvable on trees. He made a similar complexity conjecture for $k$-maximal matchings in bipartite graphs and asked related questions for chordal graphs and for exchange sizes close to the maximum.
+
+A set $S$ is $k$-maximal if it is independent and there is no independent set obtained by deleting $l-1$ of its points and adding $l$ points outside $S$, for any $1\le l\le k$. Write $b_{k}(G)$ for the minimum size of such an independent set; write $f_{k}(G)$ for the matching analogue (independent set in line graph).
+
+\section{\texorpdfstring{Independent Sets, All Fixed $k$}{Independent Sets, All Fixed k}}
+
+NP membership for fixed $k$ uses the set certificate and enumerates all improving exchanges up to $k$.
+
+\subsection{Bipartite}
+
+Replace each vertex of $H$ by $k$ independent false twins, replacing each edge by all cross edges between the two associated classes. Call the result $H'$. A maximal independent set of $H'$ selects all or none of each class: a missing twin of a selected vertex could be added. Therefore the maximal independent sets correspond exactly to maximal independent sets of $H$, with $k$-fold sizes. Each such set in $H'$ is $k$-maximal: adding any new vertex requires removing every one of the $k$ clones of some neighboring chosen class, because its original class was outside a maximal independent set. This is more than $k-1$ permitted deletions. Thus $b_{k}(H')=k i(H)$, with $i$ the independent domination number. Bipartiteness is preserved, and for fixed $k$ this is a polynomial reduction from minimum independent dominating set, known NP-complete for bipartite graphs (cited in Manlove introduction).
+
+\subsection{Planar graphs of maximum degree three: explicit formula}
+
+Take an arbitrary planar cubic graph $H$ with $n$ vertices. For $k\ge 2$ replace each $v$ by a gadget comprising three disjoint $2k$-cycles $C_{v,\allowbreak 1},\allowbreak C_{v,\allowbreak 2},\allowbreak C_{v,\allowbreak 3}$, and a triangle whose three vertices $t_{v,\allowbreak 1},\allowbreak t_{v,\allowbreak 2},\allowbreak t_{v,\allowbreak 3}$ correspond to the cycles. In each cycle distinguish two different even-indexed vertices: one port, and one tied to its triangle vertex by a single edge. Assign the three incident edges of $v$ bijectively to the three ports, and replace each original edge by an edge between the corresponding ports of its two gadgets. The graph $G$ is planar: place the triangle centrally in the disk replacing $v$, its three cycles in radially separated sectors in the cyclic order of the original incident edges, with tie and external port on the boundary of each cycle. Each port/tie gets one additional edge, each triangle vertex has degree 3, and other cycle vertices have degree 2. Hence maximum degree 3. All odd cycle vertices have no external neighbors. This is the longer-cycle extension of Manlove's original $k=2$ gadget.
+
+Claim $b_{k}(G)=(3k+1)n-\alpha (H)$.
+
+For every $k$-maximal $S$, each cycle has exactly $k$ selected points. It cannot have more than $k$ by independence; if fewer, delete its selected even vertices and add enough previously unselected odd vertices to increase its size by one (possible since the whole odd class has size $k$, all its neighbors outside itself are within that cycle, and the number of deletions is at most $k-1$). Thus the cycle is filled maximally, and an independent set of size $k$ in $C_{2k}$ is necessarily one of the two alternating parity classes. The triangle is empty if and only if all three cycles use even parity: if any uses odd parity and the triangle is empty, the corresponding triangle vertex could be added; if all even, each triangle point is blocked. Thus the only possible gadget costs are $3k$ for a cheap all-even gadget and $3k+1$ otherwise. Adjacent vertices of $H$ cannot both have cheap gadgets, because both linked ports would be selected. Hence $|S|\ge (3k+1)n-\alpha (H)$.
+
+Conversely take any independent set I in H. At $v$ in I select all three even classes and no triangle point; at other $v$ choose the three odd classes plus any one triangle point. The resulting $S$ is independent and has size $(3k+1)n-|I|$. We show it is $k$-maximal. In any proposed improving exchange with at most $k-1$ deleted vertices, a cycle initially having $k$ selected points can either retain $k$ or lose points, never gain. If it retains $k$, its parity cannot change: a parity flip deletes all $k$ of its old points. A gain of one triangle point in a previously empty triangle requires deleting the adjacent even vertex from one of its previously even cycles. The cycle cannot flip and hence must suffer a deficit of at least one. Different gaining triangles are in different gadgets and charge distinct cycles. All other triangles contribute no gain. Thus total gains cannot exceed losses, ruling out an improvement. Take I maximum to attain the lower bound. This proves the claim and NP-hardness by the known planar cubic maximum independent set problem, as in the original $k=2$ reduction.
+
+\subsection{Trees and Bounded Treewidth}
+
+For fixed $k$ the statement that $S$ is independent and no improving exchange exists is first-order in the graph with unary predicate $S$, by explicitly quantifying $l-1$ distinct points in $S$ and $l$ distinct points outside $S$ and checking all pairs in the new set for nonadjacency, for $l=1,\allowbreak \cdots ,\allowbreak k$. Minimizing $|S|$ subject to this fixed MSO property admits linear-time optimization for trees (and fixed bounded treewidth given a decomposition) by the standard MSO optimization framework; the witness can be recovered. This invokes existing general machinery rather than a new complexity theorem about MSO. Together the results settle the first fixed-radius conjecture.
+
+\section{\texorpdfstring{Matching Analogue, All Fixed $k$}{Matching Analogue, All Fixed k}}
+
+A matching is $k$-maximal if and only if it has no augmenting path with at most $2k-1$ edges. This follows from the alternating-components decomposition of the symmetric difference with an improving matching; an augmenting component consumes at most $k-1$ old and $k$ new edges. The reverse implication follows by flipping that augmenting path.
+
+For any graph $H$, attach a private path of length $2s$ (thus $2s$ new vertices) to every original vertex $v$, giving G. For $k_{0}\ge 1$ and $s\ge 0$ put $k=k_{0}+2s$. We prove the exact identity
+
+$f_{k}(G)=s|V(H)|+f_{k_{0}}(H)$.
+
+The case $s=0$ is immediate. Otherwise let $M'$ be any $k$-maximal matching of $G$, and $M$ its restriction to the original edges of H. If $v$ is matched by $M$, the $2s$ tail vertices must be perfectly internally matched: otherwise they contain at least two unmatched vertices, and the subpath between consecutive unmatched vertices is augmenting of length $\le 2s-1\le 2k-1$. The alternation is forced by the fact that all interior vertices between the chosen unmatched pair are matched along a path. If $v$ is unmatched by $M$, the path including $v$ and its $2s$ new vertices must have exactly one unmatched vertex, for the same reason (the path has odd order). Hence each private path contributes exactly $s$ edges, and $|M'|=|M|+s|V(H)|$.
+
+An augmenting path of $M$ in $H$ of length at most $2k_{0}-1$ would lift to an augmenting path of $M'$ by extending each unmatched endpoint along its tail to its unique unmatched point. The extension has even length $\le 2s$, begins (at the original endpoint) with a matched edge and ends with an unmatched edge when nonempty; thus concatenation alternates. The tails are disjoint and outside H. Total length $\le 2k_{0}-1+4s=2k-1$, contradiction. So $M$ is $k_{0}$-maximal.
+
+Conversely, given a $k_{0}$-maximal matching $M$ of $H$, extend it as follows. If $v$ is matched in $H$, use the perfect matching on its $2s$ internal tail vertices. If $v$ is unmatched, match $v$ to the first tail vertex, next two together, and so forth, leaving only the last tail vertex unmatched. All unmatched vertices of $G$ are now distant leaves of tails of unmatched original vertices. Any augmenting path of the extended matching has distinct such endpoints, must traverse their complete tails, and then an $M$-augmenting path in H. It cannot enter another tail as an internal excursion since a tail has no other connection and the path is simple. Its length equals the base length plus $4s$. Hence no augmenting path of length $\le 2k-1$ exists. This proves the exact identity.
+
+The attachment preserves bipartiteness and is polynomial for fixed $s$. For every odd $k$ use $k_{0}=1$, and for every even $k$ use $k_{0}=2$. NP-complete base problems for bipartite graphs are known: minimum maximal matching (Yannakakis–Gavril 1980), and minimum 2-maximal matching (McRae 1994; Dean et al., \emph{Matchability and $k$-maximal matchings}, Discrete Applied Math. 159 (2011) 15–22, DOI 10.1016/j.dam.2010.09.006). NP membership is immediate for fixed $k$ by checking augmenting paths. Thus the second fixed-radius conjecture is also completely settled.
+
+\section{\texorpdfstring{Chordal Graphs, Complete Complexity Classification (All Fixed $k$)}{Chordal Graphs, Complete Complexity Classification (All Fixed k)}}
+
+The original Section 5 also asks the complexity of $b_{2}$ on chordal graphs. We show NP-completeness for every fixed $k\ge 2$, while $b_{1}$ is polynomial there by the known independent domination algorithm. This reduction is independent of the planar gadget.
+
+Take a SET COVER instance with universe $U$ and $m$ nonempty subsets $S_{1},\allowbreak \cdots ,\allowbreak S_{m}$ whose union is U. Let $\tau$ be the least number of sets covering U. Set $t=m+1$. Construct a clique $C$ indexed by $U$, and add a vertex $s$ complete to C. Attach a leaf a to $s$ and $t$ disjoint private paths of length $2k-1$ from $s$ (each has new vertices numbered $1,\allowbreak \cdots ,\allowbreak 2k-1$, with vertex 1 adjacent to $s$). For each $S_{j}$ take a disjoint variable path $P_{2k+1}$ with positions $1,\allowbreak \cdots ,\allowbreak 2k+1$, and attach its vertex 1 to exactly those core vertices in $S_{j}$. No further edges. This graph $G$ is chordal: delete the private tree-path leaves inward; delete the variable paths from position $2k+1$ down to 2; each remaining position 1 is simplicial with neighbors contained in $C$; finally delete $C$ plus $s$. It is connected.
+
+Claim $b_{k}(G)=1+t(k-1)+km+\tau$.
+
+Every $k$-maximal independent set I selects at least $k$ points from each variable path: its $k$ even positions have no external neighbors, so a smaller selection can be improved by replacing its odd selections and adding enough even points to increase the size by one. This requires at most $k-1$ deletions. If $s$ is absent, leaf a is forced by maximality, and each private path must have exactly $k$ chosen vertices (it is an unrestricted $P_{2k-1}$; any smaller selection can switch toward the odd parity class using an allowed exchange). Then $|I|\ge 1+tk+km$, greater than the claimed value since $t=m+1>\tau$.
+
+If $s$ is present, then $C$ and a are absent. In every private path position 1 is blocked, leaving $P_{2k-2}$; its maximum independent set size is $k-1$, and any smaller selection can improve toward the even positions. Thus exactly $k-1$ per private path are chosen. In each variable path, the unique maximum independent set consists of all $k+1$ odd positions. A local selection of $k$ points that intersects this odd class but is not equal to it admits an improvement by replacement with the odd class: at most $k$ new points and at most $k-1$ old deletions. Here no core point is selected, so there is no external conflict. Thus variable paths either use all $k$ even points (cheap) or all $k+1$ odd points (expensive). The only way an independent selection with at most $k$ points can be $k$-maximal on the variable path is this all-even class.
+
+Each core point $c$ is adjacent to $s$. If $c$ has no selected position-1 neighbor from an expensive path, then deleting $s$ and adding $a,\allowbreak c$ gives a larger independent set (a is not adjacent to $c$, and neither has another selected neighbor). Since $k\ge 2$ this contradicts $k$-maximality. Thus expensive paths correspond to a set cover, and the claim's lower bound follows.
+
+Conversely use any set cover, choose $s$, choose all even positions $(k-1)$ of each private path, and choose expensive odd classes in its variable paths and cheap even classes in all remaining paths. This is independent and has size $1+t(k-1)+km+$the cover size. To prove $k$-maximality, consider any independent set obtained by deleting at most $k-1$ chosen points. Each variable path cannot gain points: the expensive ones are already maximum, while a cheap one could gain only by switching to the unique maximum odd class, requiring deletion of all $k$ old even points. If $s$ is retained, then $C$ and a are blocked and private paths cannot gain. If $s$ is deleted, a private path could gain only by attaining its unique maximum of $k$ odd positions, requiring deletion of its $k-1$ selected evens in addition to $s,$ a total of $k$ deletions, forbidden. Adding leaf a merely compensates the loss of $s$. Adding a core point (at most one since $C$ is a clique) must remove at least one selected position 1 in an expensive path that covers this point; that path then loses at least one point since its unique maximum includes position 1. So any core gain is compensated by a deficit on a variable path. No net gain is possible. This proves the identity and NP-hardness, with NP membership already shown. Therefore the original chordal question is completely settled, and strengthened to all fixed $k\ge 2$.
+
+\section{Exchange sizes close to the maximum}
+
+We distinguish between a variable deficit and a fixed positive deficit. When the deficit $c$ is part of the input, $j=\alpha -c$ (or $\nu -c$ for matchings). On bipartite graphs $\alpha$ is polynomially computable. The variable-deficit independence decision problem is NP-hard already by selecting $c=\alpha -1$ (the fixed radius 1 problem); we do not claim NP membership with variable $j$. For matchings, variable-deficit NP-hardness follows identically with $c=\nu -1$. Checking any matching $M$ for $k$-maximality is polynomial even for $k$ part of the input: find a minimum-cost matching of size $|M|+1$ with cost 0 on $M$ edges, 1 on other edges (standard weighted matching). If none exists, $M$ is maximum. Otherwise failure occurs exactly when optimum cost $\le k$. So the variable-deficit matching decision problem is NP-complete, as a simple consequence of known base results. The remaining fixed-positive-deficit variants are different.
+
+\subsection{Independent sets: fixed deficit one on bipartite graphs}
+
+Suppose $\alpha \ge 2$ and $j=\alpha -1$. A nonmaximum $j$-maximal independent set has size $\alpha -1$: a smaller independent set has fewer than $j$ points and can be replaced by a larger subset of a maximum one with an allowable exchange. For a set $S$ of size $\alpha -1$, it is $j$-maximal exactly if it is disjoint from every maximum independent set: any larger independent set must have size $\alpha$, and an overlap would allow adding at most $\alpha -1$ new vertices and deleting one fewer. Define $U$ as the union of all maximum independent sets. Then $b_{\alpha -1}=\alpha -1$ if and only if $\alpha (G-U)\ge \alpha -1$; otherwise it equals $\alpha$. Compute $U$ by testing for each $v$ whether $\alpha (G-N[v])+1=\alpha (G)$. All these maximum independent set problems are polynomial on bipartite graphs (König). This gives a polynomial algorithm at deficit one.
+
+In fact every fixed deficit $c\ge 1$ is polynomial on bipartite graphs. Compute one maximum independent set $X$, of size $\alpha$, and put $j=\alpha -c\ge 1$. A deficient $j$-maximal independent set $S$ has size $s\ge j$ (otherwise improve toward a maximum independent set by an exchange adding at most $j$ points). It also satisfies $|S$ intersect $X|\le c-1$: if it shares at least $c$ points, take a subset of $X$ of size $s+1$ containing all common points (or as many as needed to share at least $s+1-j\le c$), which yields an improving exchange with at most $j$ new points. Since a bipartite graph has $\alpha \ge \frac{n}{2}, |V-X|\le \alpha$. Thus $S$ chooses at most $c-1$ points of $X$ and omits at most $\alpha -(s-c+1)\le 2c-1$ points of $V-$X. Enumerate all such choices, $n^{O(c)}$, and retain independent $S$ of sizes $j,\allowbreak \cdots ,\allowbreak \alpha -1$.
+
+For each candidate of size $s=\alpha -d$, let $q=s+1-j=c-d+1$, an integer between 1 and $c$. An improving exchange of radius $j$ exists exactly when some $q$-subset A of $S$ extends to an independent set of size at least $s+1$. Indeed an improved set of size $s+1$ must overlap $S$ in at least $q$ points; conversely any large independent extension of A may be trimmed to size $s+1$ containing A, giving at most $j$ additions. Determine extendability via $|A|+\alpha (G-N[A])\ge s+1$, using polynomial bipartite maximum independent set. This gives an $n^{O(c)}$ algorithm for every fixed $c$; if no deficient candidate passes, return $\alpha$. The variable-deficit problem is not thereby classified.
+
+In particular ordinary local-optimum checking is not automatically NP membership for variable radius: in a bipartite graph with $S$ one whole shore, an improving exchange of radius $j$ is equivalent to a Hall violator of size $\le j$ on the other shore. Smallest Hall violator (transversal matroid girth) is known NP-hard, e.g. McCormick's theorem and the direct reduction in the recent paper "The Parameterized Complexity of Maximum Span on Natural Matroid Classes", MFCS 2026~\cite{ref3}. Hence checking a given candidate with variable $j$ is coNP-complete; this alone does not prove the existential optimization problem is outside NP or is $\sum _{2}^{P}$-hard.
+
+\subsection{\texorpdfstring{Matchings: every fixed deficit $c$ in bipartite graphs (XP in $c$)}{Matchings: every fixed deficit c in bipartite graphs (XP in c)}}
+
+We first describe the deficit-one case. Let $H$ be bipartite, maximum matching number $p\ge 2$, and suppose it has a $(p-1)$-maximal matching $M$ of size $p-1$. An $M$-augmenting path must use all $p-1$ edges of $M$, and has length exactly $2p-1$. Orient its vertices in bipartition order as
+
+$L_{0},\allowbreak R_{1},\allowbreak L_{1},\allowbreak R_{2},\allowbreak \cdots ,\allowbreak L_{p-1},\allowbreak R_{p}$,
+
+where the old matching uses $L_{i} R_{i}$ for $i=1,\allowbreak \cdots ,\allowbreak p-1$. An edge $L_{a} R_{b}$ with $b>a+1$ within this path would give a shorter augmenting path by skipping the intervening segment. Therefore, relative to the maximum matching $N$ using $L_{i-1} R_{i}$, all allowed edges of this core are lower triangular (diagonal entries correspond to $N$, and all immediate subdiagonals are present as old matching edges). Its perfect matching is unique.
+
+Every vertex outside the path is unmatched, since the path uses all matching edges. An outside left vertex can have neighbors only at $R_{1}$: any edge to $R_{b}$ with $b>1$ gives a shorter augmenting path to $R_{p}$. Dually an outside right vertex can be adjacent only to $L_{p-1}$. Edges between unmatched outside vertices are forbidden. Hence outside vertices are isolated or degree-one twins of $L_{0}$ and $R_{p}$, which themselves have degree one. All other core vertices have degree at least two.
+
+This gives a complete constructive polynomial recognition and enumeration of deficient matchings in this case. Delete isolates and collapse each group of degree-one vertices sharing a neighbor to a representative (choose any; record originals). The reduced graph must have order $2p$ and a unique perfect matching N. Form a digraph on the $p$ matching pairs, with arc $a\to b$ for each nonmatching edge from the left endpoint of pair a to the right endpoint of pair $b$. Uniqueness of $N$ is equivalent to this digraph being acyclic (any directed cycle yields an alternating cycle and conversely). Its necessary extra property is a directed Hamilton path. This is equivalent to the longest directed path of the DAG having $p$ vertices, computable by a topological-order $D$P. If such a path exists, its order is unique since adjacent chain arcs force the total order. In reverse order this reconstructs exactly the old matching $M$ of immediate subdiagonal edges along the path. The endpoint leaf duplicates can be assigned any representatives; reconstruct all possible such matchings in polynomial time (at most quadratic choices). Conversely the core with this ordering has no shortcut forward from an unmatched left endpoint toward an unmatched right endpoint: along an $M$-alternating path, each successive forward nonmatching step can advance at most one position. Extra endpoint twin leaves can only start at the first $R$ or finish at the last $L$, with the same bound, and isolated vertices cannot be path endpoints of a nontrivial augmenting path. Thus shortest augmenting length $\ge 2p-1$. In the recognition algorithm an explicit alternating BFS check of the reconstructed matching can equivalently be used, ruling out any ambiguity of order or twin handling.
+
+For general fixed $c\ge 1$, write $\nu$ for maximum matching number of the input bipartite graph $G$ and $j=\nu -c\ge 1$. If $\nu \le 2c$, enumerate all matchings of size $\le 2c$ (polynomial for fixed $c$). Otherwise a deficient $j$-maximal matching $M$ must have size $\nu -1$: if it has deficiency $d$, its symmetric difference with a maximum matching has at least $d$ disjoint $M$-augmenting path components; each consumes at least $j$ old matching edges. Thus $\nu -d\ge dj$, which is impossible for $d\ge 2$ when $\nu >2c$. Choose a shortest $M$-augmenting path P. It contains at least $j$ old matching edges and at most $\nu -1$. Therefore the other old matching edges form a set $F$ with $r\le c-1$ edges. Enumerate all possible such matchings $F$, and delete their endpoints to form H. Its maximum matching number is $p=\nu -r$: augment $M$ along $P$ for the lower bound and add $F$ to a matching of $H$ for the upper bound. The restricted matching $M-F$ has size $p-1$, and $P$ uses all its matching edges. Since $P$ was shortest in $G$, no shorter augmenting path exists in H. Hence $M-F$ is a deficient $(p-1)$-maximal matching, one of the polynomially enumerable candidates just described. Add $F$ to each such candidate and check its $j$-maximality using the ordinary bipartite alternating directed BFS. Every valid $M$ is found by this enumeration, and if no deficient $M$ exists return $\nu$. Complexity is $n^{O(c)}$. This settles all fixed positive deficits on bipartite graphs for matching, not the general-graph fixed-deficit question.
+
+\section{Related Work}
+
+Dean et al. settled the case $k=2$ and studied the problem of finding a $3$-maximal matching. Nisse–Salch–Weber and Bensmail et al. 2016–2018 consider a longest sequence of bounded augmentations from a given matching, a different objective. Kobayashi–Kurita–Yamaguchi AAAI 2026, \emph{Finding One Local Optimum Is Easy—but What About Two?}~\cite{ref4}, studies existence of two locally optimal sets/matchings, and gives standard bounded-cliquewidth MSO reasoning; it does not settle these minimum-cardinality fixed-radius conjectures.
+
+Standard matching and independence theorems are inputs, not logically stronger results resolving these local-optimum minimization conjectures. All fixed-deficit bipartite variants are settled above; general-graph fixed-deficit matching and the full variable-deficit independence complexity remain unresolved here. The chordal case is settled above.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.dcs.gla.ac.uk/~davidm/pubs/6525.pdf}.
+\bibitem{ref2} \url{https://www.dcs.gla.ac.uk/~davidm/publications.html}.
+\bibitem{ref3} \url{https://drops.dagstuhl.de/storage/00lipics/lipics-vol386-mfcs2026/html/LIPIcs.MFCS.2026.95/LIPIcs.MFCS.2026.95.html}.
+\bibitem{ref4} \url{https://ojs.aaai.org/index.php/AAAI/article/download/41029/44990}.
+\end{thebibliography}
+\end{document}

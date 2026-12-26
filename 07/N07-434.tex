@@ -1,0 +1,153 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Optimal Periodic Gossiping on Trees}{Optimal Periodic Gossiping on Trees}
+\paperabstract{We give a polynomial-time algorithm for the optimal periodic gossip schedule on any tree and for every period parameter.}{periodic gossiping, tree}
+
+\section{Introduction}
+
+R. Labahn, S. T. Hedetniemi and R. Laskar, “Periodic gossiping on trees,” Discrete Applied Mathematics 53 (1994), 235–245, DOI 10.1016/0166-218X(94)90187-2.~\cite{ref1}. The model originates A. L. Liestman and D. Richards, “Network communication in edge-colored graphs: gossiping,” IEEE Transactions on Parallel and Distributed Systems 4 (1993), 438–445. For a tree $T$ and integer $c\ge \Delta (T),$ a proper edge coloring by integers $1,\allowbreak \cdots ,\allowbreak c$ determines a repeated schedule. In each period, at round $i$ all edges colored $i$ make simultaneous bidirectional calls, each endpoint receiving the union. The objective $PGT_{c}(T)$ is the least number of periods until all vertices know all other vertices' initial items, minimized over proper $c$-edge colorings (definition p. 236). The authors explicitly did not have optimality for arbitrary $T,\allowbreak c$, solving selected cases via Algorithm Color$(T,\allowbreak c)$, and near the end of p. 243 discuss the unsolved cases where exact time depends on $c$. Their Theorem 4.2 handles maximal-size trees of diameter $d$ and maximum degree $\Delta$ when $c=\Delta$; large $c\ge 2\Delta -2$ and certain other classes had been solved. The new algorithm handles \emph{all} finite trees and $c$, not just a fixed max degree or diameter. This is not perpetual gossip with arbitrary starting phase, nor asymptotic average-consensus periodic gossip.
+
+\section{Reduce to Descents Along Colored Paths}
+
+For a nontrivial directed path $P$ with consecutively ordered edge colors $b_{1},\allowbreak \cdots ,\allowbreak b_{l}$, define desc$(P)=$number of indices $i$ with $b_{i}>b_{(i+1)}$. Adjacent colors are different by properness. An item first becomes available across the first path edge in period 1; each next edge is reached in the same period if its color increases and next period if it decreases. Hence earliest arrival is period $1+$desc$(P)$. Any walk delivering the item must traverse the unique simple path in order, so no better route exists. Consequently PGT$(T,\allowbreak \varphi )=1+\max _{ordered distinct vertices x,\allowbreak y}$ desc$(P_{xy})$. For $n=1 PGT=0$. Optimize by deciding whether all ordered path descents can be bounded by an integer $K$ (target period $K+1$). It suffices to take $0\le K\le n-2$. Tree edge color existence requires $c\ge \Delta$. For unrestricted color lists, $c>n-1$ is equivalent to $c=n-1$: relabel the distinct used colors by their ranks, preserving every comparison and the proper coloring.
+
+\section{Subtree States}
+
+Root $T$ at any vertex. Fix K. For each nonroot vertex $v$ and a in $[c]$, attach a formal parent leaf $p$ adjacent to $v$ with edge color a. A state $F_{v}(a,\allowbreak d,\allowbreak u)$ with $0\le d,\allowbreak u\le K$ is true if the edges of the rooted subtree at $v$, together with that parent edge, admit a proper $c$-coloring such that
+
+\entry{every ordered pair path in this extended subtree has at most $K$ descents;}
+
+\entry{paths from $p$ to every vertex of subtree at $v$ have at most $d$ descents;}
+
+\entry{reverse paths to $p$ have at most $u$ descents.}
+
+States are monotone in caps $d,\allowbreak u$. Negative caps false; higher caps may be replaced by $K$. A leaf has true states for all nonnegative caps, as the single parent edge has no consecutive pair. At root use $a=0$ as a sentinel no parent edge, $d=u=K$; only the internal path condition matters.
+
+At $v$ let children indexed $i$. Select child edge colors $b_{i}$ pairwise distinct and different from a when $a\ne 0$. Let $d_{i},\allowbreak u_{i}$ be actual maxima in child i's extended subtree, whose formal parent is $v$. The cap condition relative to actual parent a becomes
+
+$d_{i}+[a>b_{i}]\le d,\allowbreak u_{i}+[b_{i}>a]\le u$,
+
+when parent a exists. When $a=0$ omit both comparison increments. Paths confined to one child extended tree are already covered by its state. Every other path either uses parent edge (covered by these caps) or goes from child $i$ to child $j,\allowbreak i\ne j$. Exact maximum over the latter oriented paths is
+
+$u_{i} + [b_{i}>b_{j}] + d_{j}$.
+
+Indeed extrema in two disjoint branches can be attained independently. Thus the local feasibility condition for all distinct $i,\allowbreak j$ is this quantity $\le K$.
+
+\section{Polynomial Local Decision by Three-Case Matching}
+
+Guess numbers $D=\max _{i} d_{i},\allowbreak U=\max _{i} u_{i}$ (enumerate 0..$d$ and 0..$u$). Our tests impose upper caps, not necessarily exact realization; this is harmless for sufficiency, and for necessity the actual maxima define a successful guess. The crucial structural result is that all pairwise inequalities disappear into a bipartite matching after choosing one of three types.
+
+Type I: $D+U<$K. Every cross condition holds even after adding a descent. Each child-color pair is allowed if its own state is true with caps $d_{i}\le D,\allowbreak u_{i}\le U$, additionally tightened by parent-color comparisons. Assign all children distinct available colors using standard bipartite matching.
+
+Type II: $D+U=$K. The only possible cross violation is a child with $u_{i}=U$ whose color exceeds that of a different child with $d_{j}=$D. Thus all $U$-type children must precede all $D$-type children in color order, except a child of both types may occur at the separating color. In any feasible assignment, max color of $U$-type children is no larger than min color of $D$-type children: for different indices this is strict by the cross inequality and properness, and equality only for the same child. So guess a threshold $\lambda \in [c]$. For $b_{i}<\lambda$ forbid $d_{i}=D$, i.e. cap $d_{i}\le D-1$; for $b_{i}>\lambda$ forbid $u_{i}=U$, cap $u_{i}\le U-1$; at $b_{i}=\lambda$ allow both caps. Since colors are distinct at most one child is assigned $\lambda$, and any $U$-type and $D$-type on different children occur in increasing order. Matching with these tightened caps and parent caps is therefore sound and complete. A negative cap makes a child-color assignment impossible. If no children, the state is already a leaf base case.
+
+Type III: $D+U>K$. A child attaining $U$ and a child attaining $D$ cannot be different: the cross path between them would exceed $K$ even without the comparison. Thus a single exceptional child attains both maxima, and both maxima are unique. Guess its index $e$ and its color $b_{0}$. Restrict matching so it gets only $b_{0}$ and all others exclude $b_{0}$. For exceptional child allow original caps $D$,U. For every other child with color $b$ impose
+
+$d_{i}\le  \min (D,\allowbreak K-U-[b_{0}>b])$,
+
+$u_{i}\le  \min (U,\allowbreak K-D-[b>b_{0}])$.
+
+These are exactly the cross constraints with an exceptional child attaining both maxima (and harmless sufficient upper bounds if guessed caps are not tight). Any two nonexceptional children automatically satisfy cross constraints because
+
+$u_{i}+d_{j}+1 \le  2K-D-U+1 \le  K$.
+
+As before include parent caps. Bipartite matching is now sufficient and necessary.
+
+To decide whether a child-color pair is allowed, just query its previously computed monotone $F$ state at the tightened caps. There is no need for numerical optimization or solving for profiles simultaneously. If any matching covers all children for some guess, the state is true; otherwise false. Induction using the exact path decomposition proves correctness for every rooted tree.
+
+\section{Algorithm, Complexity, Witness}
+
+Compute the above tables bottom-up for fixed $K$, then ask the root state. Monotonicity in $K$ allows binary search for minimum. Output that $K+1$. To recover an optimum coloring, store successful $D,\allowbreak U$,type, threshold or exceptional child+color and the actual matching for each accepted state. Starting from accepted root, walk down its assigned matching/state choices. Child subtrees have independent edge sets, so their accepted colorings concatenate and the parent color matches.
+
+For $n$ vertices, effective $c\le n-1,\allowbreak K\le n-2$, maximum degree $\Delta \le n-1$, number of states $O(n c (K+1)^{2})$. Each state considers $O((K+1)^{2})$ maxima pairs; each uses $\le O(\Delta  c)$ auxiliary guesses (Type II $\le c$, Type III $\le \Delta c$), each a bipartite graph with $\le \Delta c$ potential edges and $O(\Delta ^{2}c)$ time augmenting matching. Total $O(n c^{3} (K+1)^{4} \Delta ^{3})$ per fixed threshold, conservatively $O(n^{11})$. Binary search multiplies by $O(\log  n)$, hence $O(n^{12})$ as a coarse integer operation bound. The proof is also valid for arbitrary explicitly given allowed edge-color lists, by refusing disallowed child-color pairs; complexity polynomial in input size after replacing all globally occurring colors by their order ranks. This list strengthening is supplemental, not a separate historical question.
+
+\section{Verification}
+
+Standalone JavaScript below evaluates the full three-case matching DP and compares it with exhaustive proper-color enumeration and actual unique-path comparison (independent brute solution). All Prufer words for $n=2,\allowbreak \cdots ,\allowbreak 6$ and every allowed $c$ from max degree to $n-1$, plus 120 reproducibly random $n7$–8 cases. Actual output \{tests:4453,random:$120\}$, zero disagreement. The code verifies the value; storing a successful matching per state gives constructive witness recovery as in Section 4.
+
+The computation is given in the supplementary material (Listing~1).
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.sciencedirect.com/science/article/pii/0166218X94901872}.
+\end{thebibliography}
+\end{document}

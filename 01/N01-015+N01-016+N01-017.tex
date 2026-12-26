@@ -1,0 +1,265 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Rationality and Attainment of Circular Mixing Parameters}{Rationality and Attainment of Circular Mixing Parameters}
+\paperabstract{We prove that the circular mixing number and the circular mixing threshold of an $n$-vertex graph are rational with reduced numerators at most $n+1$. We give an algorithm to compute both parameters and decide whether they are attained. The ratio of the circular mixing threshold to the ordinary mixing threshold is unbounded, even for graphs with ordinary mixing threshold four. We also construct a connected nonbipartite graph for which neither circular parameter is attained and a bipartite graph with circular mixing threshold two that does not dismantle to an edge.}{circular coloring, recoloring, mixing number, mixing threshold}
+
+\section{Introduction}
+
+Let $G$ be a finite simple graph with at least one edge. For positive integers $p,q$ with $p\ge 2q$, a \emph{$(p,q)$-coloring} of $G$ is a mapping $x:V(G)\to\{0,\ldots,p-1\}$ such that $q\le |x(u)-x(v)|\le p-q$ for each $uv\in E(G)$. The circular chromatic number $\chi_c(G)$ is the infimum of the ratios $\frac{p}{q}$ for which $G$ admits a $(p,q)$-coloring. Two $(p,q)$-colorings are adjacent if they differ at precisely one vertex. We say that $G$ is \emph{$(p,q)$-mixing} if the resulting graph of colorings is nonempty and connected.
+
+Brewster and Noel~\cite{BN} defined the circular mixing number and the circular mixing threshold by
+\[
+\begin{aligned}
+m_c(G)&=\inf\left\{\frac{p}{q}:G\text{ is }(p,q)\text{-mixing}\right\},\\
+M_c(G)&=\inf\left\{r\in\mathbb Q:r\ge\chi_c(G),\ G\text{ is }(p,q)\text{-mixing whenever }\frac{p}{q}\ge r\right\}.
+\end{aligned}
+\]
+We allow all integral representations of a ratio. Thus attainment of $m_c(G)$ requires mixing for some representation, whereas attainment of $M_c(G)$ requires mixing for every representation at and above the threshold. Restricting to $q=1$ and integral thresholds gives the ordinary mixing number $m(G)$ and the ordinary mixing threshold $M(G)$, respectively. We write $k$-mixing for $(k,1)$-mixing.
+
+Brewster and Noel~\cite[Section~7.1]{BN} asked whether the two circular parameters are rational and when they are attained. Our first result gives a finite set of possible values and a decision procedure for attainment.
+
+\begin{theorem}\label{thm:rational}
+Let $G$ be a graph of order $n$ with an edge, and let
+\[
+ R_n=\left\{\frac{a}{b}: a,b\in\mathbb N,\ 2b\le a\le n+1\right\}.
+\]
+Then $m_c(G),M_c(G)\in R_n$. On each component of $[2,\infty)\setminus R_n$, the number of components of the graph of $(p,q)$-colorings depends only on the interval containing $\frac{p}{q}$. Both circular parameters and their attainment can be determined by a finite algorithm.
+\end{theorem}
+
+For an edgeless graph any coloring can be changed into any other by changing one vertex at a time. Both infima are then two under the restriction $p\ge2q$, or one if the one-color target is admitted.
+
+Brewster and Noel~\cite[Theorem~4.12]{BN} proved that $M_c(G)\le\max\{\frac{n+1}{2},M(G)\}$. They asked whether $M_c(G)/M(G)$ is bounded. We sharpen their upper bound for even $n$ and show that equality may hold with $M(G)=4$ and $n$ arbitrarily large.
+
+\begin{theorem}\label{thm:separation}
+Every graph $G$ of order $n$ with an edge satisfies
+\[
+ M_c(G)\le\max\left\{\left\lceil\frac{n}{2}\right\rceil,M(G)\right\}.
+\]
+For each integer $t\ge2$, let $G_t$ be the graph on $\mathbb Z_{3t+1}$ in which two vertices are adjacent if their difference modulo $3t+1$ belongs to $\{t+1,\ldots,2t\}$. Then $M(G_t)=4$ and $M_c(G_t)\ge\frac{3t+1}{2}$. For odd $t\ge3$, equality holds in the latter bound and the threshold is not attained.
+\end{theorem}
+
+A \emph{fold} deletes a vertex $u$ for which $N(u)\subseteq N(v)$ for some other vertex $v$. A graph dismantles to $K_2$ if a sequence of folds reduces it to $K_2$. Brewster and Moore~\cite{BM} proved that $m_c(G)=2$ for every bipartite graph with an edge. The next theorem concerns the threshold as well.
+
+\begin{theorem}\label{thm:examples}
+There exist connected graphs $H$ and $B$, neither of which dismantles to $K_2$, satisfying the following properties.
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item $H$ is nonbipartite and $m_c(H)=M_c(H)=4<5=m(H)=M(H)$.
+\item $B$ is bipartite and $m_c(B)=M_c(B)=\chi_c(B)=2$.
+\end{enumerate}
+Neither circular parameter is attained for either graph.
+\end{theorem}
+
+Theorems~\ref{thm:separation} and~\ref{thm:examples} answer Questions~7.7, 7.8, 7.10 and 7.11 of~\cite{BN}. In particular, the identity $\lceil m_c(G)\rceil=m(G)$ can fail for a nonbipartite graph. The graph $H$ also answers Noel's question~\cite{Noel} on attainment of the threshold for nonbipartite graphs.
+
+\section{The graph of colorings}
+
+Orient each edge from the vertex of smaller color to the vertex of larger color. For a fixed orientation $D$, the colorings inducing $D$ are precisely the integral solutions of
+\begin{equation}\label{eq:system}
+ x_v\ge x_u+q,\qquad x_u\ge x_v+q-p\quad(uv\in A(D)),\qquad
+ 0\le x_v\le p-1\quad(v\in V(G)).
+\end{equation}
+
+\begin{lemma}\label{lem:connect}
+If $\frac{p}{q}\notin R_n$, then any two colorings inducing the same orientation can be joined by recoloring one vertex at a time without changing the orientation.
+\end{lemma}
+
+\begin{proof}
+Represent an inequality $x_j\ge x_i+w$ on an edge by an arc $ij$ of weight $w$. Call the arc tight if equality holds. A directed cycle of tight arcs of length $\ell$ with $b$ arcs of weight $q-p$ would give $\ell q-bp=0$. This is impossible since $\ell\le n$ and $\frac{p}{q}\notin R_n$.
+
+The coordinatewise maximum $z$ of two solutions of~\eqref{eq:system} is again a solution. Starting from either solution $x$, mark each vertex $i$ with $x_i<z_i$. If $ij$ is tight and $i$ is marked, then $z_j\ge z_i+w\ge x_j+1$, so $j$ is marked. Hence, as long as a marked vertex remains, some marked vertex has no outgoing tight arc. Increasing its color by one preserves all inequalities, including the upper bound. Repeating this operation gives a path to $z$ from each solution.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rational}]
+For $\frac{p}{q}\notin R_n$, contract the colorings inducing each nonempty orientation class to a single vertex. By Lemma~\ref{lem:connect}, the number of components is unchanged. We determine which orientations occur and which pairs of distinct orientations are adjacent. For the former we test~\eqref{eq:system}. For the latter, take a copy of the system for each orientation and identify all corresponding variables except at a vertex $v$. A solution gives two colorings agreeing off $v$ and necessarily differing at $v$, since the orientations differ. Thus it suffices to test these systems for all $v$.
+
+In either test, replace the bounds on each variable $x_i$ by $x_i\ge z$ and $z\ge x_i+1-p$ for one additional variable $z$. We can translate any solution to have $z=0$. A system of difference inequalities with integral weights has an integral solution if and only if every directed cycle has nonpositive weight. Necessity follows by addition. For sufficiency, add a source with arcs of weight zero to every vertex. The maximum weight of a walk from the source to each vertex is finite, since deleting a cycle never decreases the weight. These maxima give an integral solution.
+
+A simple directed cycle avoiding $z$ has weight $\ell q-bp$, where $\ell\le n+1$ and $b$ counts the arcs of weight $q-p$. A simple cycle through $z$ has weight $\ell q-(b+1)p+1$, where $\ell\le n$ counts the arcs avoiding $z$. In the first case the test fails if $b=0$, and otherwise it is equivalent to $\frac{p}{q}\ge\frac{\ell}{b}$. In the second case integrality gives the strict inequality $\frac{p}{q}>\frac{\ell}{b+1}$. All comparison values at least two belong to $R_n$. This proves the assertion about components.
+
+We next treat a ratio $\frac{a}{b}\in R_n$ in lowest terms. At scale $d$, write a color as $du+r$, where $0\le u<a$ and $0\le r<d$. On an edge, the two values of $u$ must be distinct. If $u_i<u_j$, the conditions are
+\[
+ b\le u_j-u_i\le a-b,\qquad
+ r_i\le r_j\ \text{if }u_j-u_i=b,\qquad
+ r_i\ge r_j\ \text{if }u_j-u_i=a-b.
+\]
+Indeed, these follow by substituting the two colors and using $|r_i-r_j|<d$. Thus replacing the residues by their images under any nondecreasing map into another residue set, with the corresponding change of scale, preserves colorings. A move is preserved or becomes an equality. In particular, projecting to scale one is surjective, since all residues can be set to zero. Mixing at some scale therefore implies mixing at scale one.
+
+In fact, mixing at scales $1,\ldots,n$ implies mixing at every scale. Given any coloring, order its $h\le n$ distinct residues and replace them by their ranks from $0$ to $h-1$. At scale $h$, recolor to a fixed $(a,b)$-coloring lifted with all residues zero. Mapping the ranks back to the original residues lifts the entire path. It ends at the fixed coloring with constant residue equal to the smallest original residue. If this residue is positive, use mixing at scale two and map its two residues to zero and this smallest residue to reach the fixed coloring with residue zero. Thus all colorings reach a common coloring.
+
+We may now test one rational point in each open interval, including the unbounded one, and the first $n$ scales at each exceptional ratio. Feasibility determines $\chi_c(G)$ by taking the infimum over the nonempty cases. All sufficiently large ratios are mixing by~\cite[Theorem~4.12]{BN}. Hence $m_c(G)$ is the left endpoint of the first interval or singleton admitting a mixing pair. Likewise $M_c(G)$ is the larger of $\chi_c(G)$ and the supremum of ratios admitting a nonmixing pair, with the latter omitted if there is no such pair. These endpoints belong to $R_n$. The tests at the endpoints decide attainment.
+\end{proof}
+
+\section{Ordinary and circular mixing thresholds}
+
+Following~\cite{BN}, call $G$ \emph{$(p,q)$-flexible} if every $(p,q)$-coloring can be recolored to one omitting a color.
+
+\begin{lemma}\label{lem:tail}
+Let $G$ be a graph of order $n$ and let $k\ge3$ be an integer. Suppose that $G$ is $j$-mixing for all $j\ge k$. If $G$ is $(p,q)$-flexible for $q\ge2$, $kq<p\le n$, then $G$ is $(p,q)$-mixing for every $\frac{p}{q}>k$.
+\end{lemma}
+
+\begin{proof}
+A proper $k$-coloring gives a $(p,q)$-coloring by using $0,q,\ldots,(k-1)q$. For $p>n$ every coloring omits a color. First consider coprime $p,q$ and use induction on $q$. For $q=1$ the assertion follows by hypothesis. For $q>1$ let $(p',q')$ be the lower parent, so $pq'-p'q=1$ and $1\le q'<q$. Since $(p-kq)q'\ge1$, we have $p'\ge kq'$. At equality the lower parent is $(k,1)$, and otherwise we apply induction. By flexibility and~\cite[Lemma~4.3]{BN}, the number of components cannot exceed that for the lower parent, so $G$ is $(p,q)$-mixing.
+
+For a reduced ratio above $k$ every multiple is flexible by hypothesis or by its numerator exceeding $n$, except possibly the reduced pair when $q=1$. In this case mixing and the existence of a $k$-coloring imply flexibility as $p>k$. Thus~\cite[Lemma~4.6]{BN} gives mixing for all multiples.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:separation}]
+Take $k=\max\{M(G),\lceil\frac{n}{2}\rceil\}$. Since a graph with an edge cannot be $2$-mixing, $k\ge3$. There are no pairs with $q\ge2$ and $kq<p\le n$, so Lemma~\ref{lem:tail} gives the upper bound.
+
+Put $n=3t+1$ and $\ell=t+1$. The graph $G_t$ is the graph $F_{t,2}$ of~\cite[Section~7]{BN} after multiplying labels by three modulo $n$. Indeed, under the coloring $i\mapsto 3i\bmod n$, the colors on the neighbors of a vertex differ from its color by $2,5,\ldots,n-2$. Each such offset forbids itself and the two adjacent offsets. These triples partition the nonzero offsets. Thus this $(n,2)$-coloring admits no move, whereas rotating all colors gives a different coloring. Hence $M_c(G_t)\ge\frac{n}{2}$.
+
+It remains to show that $M(G_t)=4$. Every independent set lies in an arc of $\ell$ consecutive positions. Indeed, translate one member to zero and represent the others in $[-t,t]$. If the extreme positions are $-a,b$ with $a+b>t$, their difference belongs to $[t+1,2t]$, a contradiction. Conversely every such arc is independent. Since $2\ell<n<3\ell$, we have $\chi(G_t)=3$. The graph cannot be $3$-mixing by~\cite[Theorem~5.1]{BN}, which gives $m_c\ge4$ for nonbipartite graphs.
+
+Consider a proper coloring with a palette of at least four colors. For each used color choose an arc of length $\ell$ containing its class, where length counts positions. The arcs cover all vertices. In cyclic order the gaps between their starts sum to $n$ and are at most $\ell$. We allow starts to coincide. Moving a start by one position while maintaining the cover can be realized by at most one recoloring. Indeed, if the lost endpoint has the color of the moving arc, recolor it with the color of another arc covering it. We may retain an arc even if its color becomes unused.
+
+Suppose that $h\ge4$ arcs remain, with gaps $g_1,\ldots,g_h$. If $g_1>0$, take the first $j\ge2$ with $g_j<\ell$. Such a $j$ exists since $(h-1)\ell>n$. Transfer one unit from $g_{j-1}$ to $g_j$, then from $g_{j-2}$ to $g_{j-1}$, and so on down to $g_1$ and $g_2$. Each transfer moves a single start, and all intermediate gaps stay in $[0,\ell]$ since $g_2,\ldots,g_{j-1}$ were full. Repeating this operation makes $g_1=0$. Merge the two color classes with the same arc one vertex at a time and discard one arc. We may therefore reduce to three arcs.
+
+The deficits $\ell-g_i$ now sum to two. We can move a unit of deficit between any two gaps by shifting their common start, since all gaps stay at least $\ell-2\ge1$. Hence we can obtain gaps $\ell,\ell,\ell-2$. Starting immediately after a gap smaller than $\ell$, move each start clockwise once in cyclic order. At each move the preceding gap has room to increase, and the final gaps are unchanged. Thus we can prescribe the first start as well. Using an unused color to hold a class temporarily, we can interchange any two colors and hence prescribe the labels of the three arcs. Finally recolor each vertex to a fixed choice among the arcs covering it. Every coloring reaches the same coloring, proving $M(G_t)=4$.
+
+For odd $t\ge3$ we have even $n\ge10$. The upper bound gives $M_c(G_t)=\frac{n}{2}$, and the frozen $(n,2)$-coloring shows nonattainment. In particular, $G_3$ consists of two $5$-cycles given by the differences $\pm4$ and a perfect matching given by the difference $5$.
+\end{proof}
+
+\section{Two graphs that do not dismantle to an edge}
+
+We use a common observation for the two examples. Let $X,Y$ be the parts of a bipartite graph, and prescribe colors $y$ on $Y$. For $u\in X$ let $L_u(y)$ consist of the colors compatible with every color on $N(u)$. An assignment $y$ extends to a coloring if and only if all these lists are nonempty. The extensions of a fixed $y$ are connected, since the colors on $X$ can be chosen independently. Two extendible assignments $y,z$ differing at one vertex can be joined by a move between their extensions if and only if
+\begin{equation}\label{eq:lists}
+ L_u(y)\cap L_u(z)\ne\varnothing\qquad\text{for all }u\in X.
+\end{equation}
+Indeed, one may first give each $u$ a color in the intersection. Also, a set of colors admits a common compatible color if and only if some cyclic gap between consecutive colors is at least $2q$. This follows by placing the common color at distance at least $q$ from both ends of the gap.
+
+\begin{proof}[Proof of Theorem~\ref{thm:examples}\textup{(i)}]
+Let $X=\{x_1,\ldots,x_4\}$ and $Y=\{y_1,\ldots,y_4\}$. Join $x_i$ to $y_j$ precisely when $i\ne j$, and attach a triangle at $y_1$ using two new vertices. The resulting graph $H$ has chromatic number three. Since every fold is a homomorphism, the triangle precludes dismantling to $K_2$.
+
+In any $3$-coloring the triangle cannot change. In a $4$-coloring giving $x_i$ and $y_i$ color $i$, every vertex of the bipartite subgraph sees all other colors there, so none can change. This coloring extends to the triangle. The graph is $3$-degenerate, since we may delete the two new vertices first and then the vertices of $X$. Hence $m(H)=M(H)=5$ by~\cite[Theorem~2.1]{BN}.
+
+Fix $p>4q$. We first recolor the bipartite subgraph using only unit changes on $Y$. Order the four colors of $Y$ cyclically, with repetitions, and denote the successive gaps by $g_0,g_1,g_2,g_3$. If a gap is at least $2q$, give all vertices of $X$ a common compatible color. The colors compatible with this fixed color form an interval on the circle. Thus the vertices of $Y$ can be moved one unit at a time to a common color. Any common color can be advanced by one by first choosing a color on $X$ compatible with both positions, since $p\ge2q+1$.
+
+Suppose now that every gap is less than $2q$. Each triple of positions must have a gap of at least $2q$, since it is a neighborhood. Omitting one position merges two successive gaps. Thus
+\[
+ g_i+g_{i+1}\ge2q\qquad(i\in\mathbb Z_4).
+\]
+All gaps are positive. Any unit shift preserving these four inequalities and the cyclic order satisfies~\eqref{eq:lists}. Indeed, for each triple the gap obtained by omitting the fourth position has length at least $2q$ before and after the shift. At most one end of this gap moves, so its shorter version is free of all positions of the triple before and after the shift.
+
+We increase $g_0$ until some gap reaches $2q$. If $g_1+g_2>2q$, transfer one unit from $g_1$ to $g_0$. If $g_2+g_3>2q$, we may instead transfer one from $g_3$ to $g_0$. If both sums equal $2q$, then $g_0>g_2$ since the four gaps sum to $p>4q$. Transfer one unit from $g_1$ to $g_2$, which is possible since $g_0+g_1>2q$. Now $g_2+g_3>2q$, so a transfer from $g_3$ to $g_0$ is possible unless we are already done. This proves that every assignment reaches a constant one.
+
+It remains to lift these moves to the triangle. With $y_1$ colored zero, its other two vertices have colors in $[q,p-q]$ separated by at least $q$. Decreasing the smaller to $q$ and increasing the larger to $p-q$ connects all assignments of a given order. The order can be reversed via
+\[
+ (q,p-q),\quad (q,2q),\quad (p-q,2q),\quad (p-q,q),
+\]
+since $p\ge4q$. Moreover, the colors $q+1,2q+1$ work for both zero and one at $y_1$. By translation and reversal, every unit move at $y_1$ lifts. Hence $H$ is $(p,q)$-mixing whenever $p>4q$.
+
+Since $H$ is nonbipartite, $m_c(H)\ge4$ by~\cite[Theorem~5.1]{BN}. It follows that $m_c(H)=M_c(H)=4$. Failure at $(4,1)$ implies failure at every multiple by the projection in the proof of Theorem~\ref{thm:rational}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:examples}\textup{(ii)}]
+Take $Y=\{a,b,c,d,e\}$ and six independent vertices in $X$ whose neighborhoods are, in order,
+\[
+ abc,\quad abd,\quad acd,\quad abe,\quad bce,\quad cde,
+\]
+where juxtaposition denotes a set. The graph $B$ is connected and the six triples are distinct. Number the vertices of $X$ from $1$ to $6$. The neighborhoods of $a,b,c,d,e$ are $1234,1245,1356,236,456$, respectively. None contains another, so no fold is possible.
+
+Fix $p>2q$ and a coloring of $B$. Call a subset of $Y$ admissible if the colors on it have a common compatible color. All six triples above are admissible. We claim that $Y\setminus\{u\}$ is admissible for some $u\in\{a,b,d,e\}$. Order the five vertices cyclically by their colors, breaking ties arbitrarily. The pairs $ab,be,ed,da$ form a $4$-cycle and hence cannot all be consecutive in this cyclic order. Choose a nonconsecutive pair. Its complement is one of the six triples, so deleting the pair leaves a gap of length at least $2q$. Since the deleted positions were nonconsecutive, at most one of them lies in this gap. We may therefore restore the other position while keeping the gap. This proves the claim.
+
+The simultaneous interchanges $a\leftrightarrow b$ and $d\leftrightarrow e$ preserve the six triples. Thus it suffices to consider $u=a,d$. Write $ABCDE$ for the original colors of $a,b,c,d,e$, allowing repetitions. We use the following moves.
+\[
+\begin{array}{c|l}
+ u & \text{Successive assignments on }Y\\ \hline
+ a & ABCDE\ \longrightarrow\ ABCDB\ \longrightarrow\ AACDB\
+       \longrightarrow\ CACDB\ \longrightarrow\ CCCDB\\
+ d & ABCDE\ \longrightarrow\ AACDE\ \longrightarrow\ CACDE\
+       \longrightarrow\ CCCDE
+\end{array}
+\]
+We verify~\eqref{eq:lists}. In the first row, for the move $E\to B$ the only neighborhood containing $e$ but not $b$ is $cde$, and $bcde$ is admissible. For the next move $B\to A$ at $b$, the colors on $bce$ before and after the move belong to $\{A,B,C\}$. Every other affected triple already contains $a$. In the second row, the first move $B\to A$ is possible since $bce$ is the only affected triple missing $a$ and $abce$ is admissible.
+
+In both rows we next change $a$ and $b$ from $A$ to $C$. The colors before and after either move on each affected triple are contained in $\{A,C,D\}$, $\{A,B,C\}$ or $\{A,C,E\}$. The last set is needed only in the second row, where $abce$ is admissible. The final assignments use colors from $\{B,C,D\}$ in the first row and $\{C,D,E\}$ in the second. These sets have a common compatible color in each case, by admissibility of $bcde$ and $cde$, respectively. Thus we can assign a common color to $X$ and then make $Y$ monochromatic. All constant assignments on $Y$ are connected by unit changes as in part~\textup{(i)}, since $p\ge2q+1$.
+
+It follows that $B$ is $(p,q)$-mixing whenever $p>2q$. Since $B$ is bipartite with an edge, $\chi_c(B)=2$, and its two proper $2$-colorings admit no move. This proves nonattainment, since the projection in the proof of Theorem~\ref{thm:rational} excludes every multiple of $(2,1)$.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{9}
+\bibitem{BM} R.~C. Brewster and B. Moore, Characterizing circular colouring mixing for $\frac{p}{q}<4$, \emph{J. Graph Theory} \textbf{102} (2023), 271--294. \href{https://arxiv.org/abs/2008.12185}{arXiv:2008.12185}.
+\bibitem{BN} R.~C. Brewster and J.~A. Noel, Mixing homomorphisms, recolorings, and extending circular precolorings, \emph{J. Graph Theory} (2015). \href{https://doi.org/10.1002/jgt.21846}{doi:10.1002/jgt.21846}. The numbering follows \href{https://arxiv.org/abs/1412.3493}{arXiv:1412.3493}.
+\bibitem{Noel} J.~A. Noel, \href{https://www.openproblemgarden.org/op/mixing_circular_colourings_0}{Mixing circular colourings}, Open Problem Garden, 2012.
+\end{thebibliography}
+\end{document}

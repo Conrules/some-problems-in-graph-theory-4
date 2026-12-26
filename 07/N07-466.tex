@@ -1,0 +1,153 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Minimum Latency with Several Servers on a Unit Tree}{Minimum Latency with Several Servers on a Unit Tree}
+\paperabstract{The rooted multiple-server problem is strongly NP-complete on spiders. We derive an exact arm-load formula and a fixed-server dynamic program on this class.}{minimum latency, tree}
+
+\section{Introduction}
+
+Steve Hedetniemi, Clemson University, Algorithms and Complexity Problems list (September 1998), \#15 attributed Hedetniemi 1993~\cite{ref1}. Input rooted tree $T=(V,\allowbreak E,\allowbreak r)$, positive integers $K$ and $V$ (threshold); asks existence of $K$ walks starting at $r$ collectively covering all vertices with weighted sum $\le$ threshold. Explains single-walk weighted sum as sum of first-occurrence walk lengths at vertices, cites Robert Reynolds DFS result, then asks multiwalk version. Use explicit usual multiple-repairman objective $t(v)=$earliest arrival time over all $K$ walks and $LAT=\sum _{v} t(v)$, all edges unit (unweighted graph), servers start simultaneously at $r$, can remain idle, no requirement to return. Returning after last discovery costs no latency, so same results if return imposed. If one interprets old wording as counting first occurrence separately in each walk with duplicate customers charged repeatedly, same spider theorem and hardness still follow: that more restrictive objective dominates global earliest objective, and constructed tours share only root, so achieve same optimum. The two variants can differ on general trees; do not conflate.
+
+\section{Related Work}
+
+\entry{Averbakh \& Berman, “Routing and Location-Routing $p$-Delivery Men Problems on a Path,” Transportation Science28 (1994), 162–166, DOI10.1287/trsc.28.2.162, publisher PDF $p163$ explicitly $p$ given DIFFERENT home locations in Problem 2 and variable locations in Problem 3, general positive vertex weights and edge lengths. Theorem discussion references NP-completeness on general trees for these weighted/multidepot variants. Not this problem.}
+
+\entry{Averbakh \& Berman “Sales-delivery man problems on treelike networks,” Networks25 (1995),45–58, DOI10.1002/NET.3230250204 also has a separate primary criterion of tour length, unlike original pure latency.}
+
+\entry{Sitters 2002 strongly NP-hard single-server WEIGHTED trees. Single-server unweighted DFS remains positive (Minieka 1989 and Blum et al.1994). Not this result.}
+
+\entry{2003/2007 Fakcharoenphol–Harrelson–Rao, $k$-traveling repairman approximation, 2015 multi-depot approximation, 2021 firefighter weighted approximations all broad models. $2004 k$-spider embedding results use spider as target metric for general repairman, not exact input unweighted spiders.}
+
+\section{Basic Latency Charge}
+
+Let $N=|V|-1$ be nonroot count, $d(v)$ depth from $r,\allowbreak D=\sum _{v\ne r}d(v)$. Any feasible $K$ walks, simultaneous time0, have global first arrival times $t(v)$. Assign each nonroot vertex once to an agent $j$ attaining its first arrival (ties arbitrarily fixed). Let $L_{j}$ be its assigned number. On each agent, order its assigned discoveries by its route time (at most one distinct vertex at each time; no simultaneity within one route); let $q_{j}(v)$ be index starting1 of $v$ among assigned discoveries. Let $W_{j}(v)$ be set of nonroot vertices visited by this agent by first arrival at its assigned $v$. Its visited set together with $r$ is connected, a subtree. Every edge of this subtree not on unique $r-v$ path must have been traversed an even positive number (at least 2) to return toward $v$, and each edge on path traversed at least 1. Thus
+
+$t(v) \ge  2 |W_{j}(v)| - d(v) \ge  2 q_{j}(v) - d(v)$.
+
+Summing gives LAT $\ge  \sum _{j} L_{j}(L_{j}+1)-D = \Sigma  L_{j}^{2}+N$-D. Since $\Sigma  L_{j}=N$, with $N=$Kq$+r0,\allowbreak 0\le r0<K$, this is $\ge  (K-r0)q^{2}+r0(q+1)^{2}+N-D$.
+
+Equality characterization for any rooted tree: equality at all summands means $W_{j}(v)$ contains ONLY vertices assigned to $j$ (the $q_{j}(v)$ distinct assigned already). In particular all nonroot ancestors of $v$ belong to same agent $j$. Therefore every component of $T-r$ lies entirely in one assignment class (apply to any $v$ and its top branch vertex). Equality of convex load bound requires sizes $q$ or $q+1$. Conversely partition whole root components into $K$ load groups of these sizes and run independent DFS of each agent's rooted subtree (disjoint off-root), giving $t(v)=2q_{j}(v)-d(v)$ at every first visit (all previously traversed off-path edges exactly twice). Thus lower threshold attained if and only if root-component sizes admit a balanced partition. Idle agents allowed if $N<$K. For fixed $K$ simple multidimensional subset-sum over component sizes decides equality in $O(K*$rdeg$*(N+1)^{(K-1)}$) time.
+
+\section{Exact spiders: rounding shows splitting/overlap never necessary}
+
+Suppose $T$ is rooted at its hub and all $m$ components of $T-r$ are paths (arms), lengths $a_{i}\ge 1$ in edges/nonroot vertices. For arbitrary walks and first-arrival assignment above, denote $a_{ij}$ number of vertices of arm $i$ assigned to agent $j$, so $\sum _{j} a_{ij}=a_{i},\allowbreak L_{j}=\sum _{i} a_{ij}$. Strengthen charge by each strict ancestor $w$ of $v$ on same arm assigned to another $j$': $w$ was visited by agent $j$ by time $t(v)$ but is not assigned to it, so contributes to difference $|W_{j}(v)|-q_{j}(v)$. No overcount for a single $v$ because each ancestor distinct. Thus
+
+LAT $\ge  \sum _{j} L_{j}^{2} + N-D + 2 \sum _{i} [$\#unordered pairs on arm $i$ with distinct assigned agents]
+
+\displaylineitem{$= \sum _{j} L_{j}^{2} + N-D + \sum _{i}(a_{i}^{2} - \sum _{j} a_{ij}^{2})$.}
+
+Independently assign all of arm $i$ to agent $J_i$, where $\Pr(J_i=j)=p_{ij}=a_{ij}/a_i$. Put $Y_j=\sum_i a_i\mathbf1_{\{J_i=j\}}$. Then $\mathbb E Y_j=L_j$ and $\operatorname{Var}(Y_j)=\sum_i a_i^2p_{ij}(1-p_{ij})$. Consequently,
+
+\[ \mathbb E\sum_jY_j^2=\sum_j L_j^2+\sum_i\left(a_i^2-\sum_j a_{ij}^2\right). \]
+
+For some assignment of whole arms, the sum of squares is at most this expectation. For this assignment the depth-first traversals have total latency $\sum_jY_j^2+N-D$, at most the latency of the original walks.
+
+Conversely, for every partition $(S_1,\ldots,S_K)$ of the $m$ arms into $K$ labeled classes, possibly empty, the depth-first traversals attain the corresponding sum of squares plus $N-D$. Thus
+
+\[ \operatorname{OPT}_K(T)=N-\sum_{i=1}^m\frac{a_i(a_i+1)}2+\min_{(S_1,\ldots,S_K)}\sum_{j=1}^K\left(\sum_{i\in S_j}a_i\right)^2. \]
+
+For fixed $K$, exact DP: process arms, store possible loads of first $K-1$ bins (last determined by processed total), each arm assigned to one of $K$ bins. States at most $(N+1)^{(K-1)}$, time $O($mK$(N+1)^{(K-1)}$), memory $O((N+1)^{(K-1)})$ plus reconstruction. Minimize sum squares among final states. If $K\ge m$, each arm independently receives one agent and trivial latency D. This is polynomial in explicit graph order for fixed K. General unrestricted $K$ strongly NP-hard below.
+
+Section 2 also yields simple approximation transfer: since $D\le (\sum _{i} a_{i}^{2}+N)/2 \le (\sum _{j} Y_{j}^{2}+N)/2,\allowbreak OPT\ge$ (min load square $+N)/2$. A $(1+\varepsilon /2)$ approximation to identical-bin sum squares gives $(1+\varepsilon )$ approximation to latency. No new PTAS claimed here without a separate source.
+
+\section{Strong NP-Completeness, Already on Unit-Edge Rooted Spiders}
+
+Use strongly NP-complete 3-PARTITION: integers $a_{1},\allowbreak \cdots ,\allowbreak a_{3K}$, total KB, $\frac{B}{4}<a_{i}<\frac{B}{2}$. Build spider with these arm lengths, one customer at each vertex, exactly $K$ agents from hub. $N=$KB, $D=\sum _{i} a_{i}(a_{i}+1)/2$. Threshold $L=K B^{2}+N-D$ (positive since $D \le (\Sigma  a_{i}^{2}+N)/2$ and $\Sigma  a_{i}^{2} < KB^{2}/2$). By sections1/2, minimum $\ge L$ and equals $L$ if and only if all $K$ loads $B$ and whole branches assigned indivisibly. By item bounds each load $B$ contains exactly 3 arms. Thus answer YES exactly 3-partition. Strong hardness: strong 3-PARTITION remains NP-complete with magnitudes polynomially bounded, so graph $N=$KB and threshold $O(N^{2})$ polynomial in input; no compressed weights needed.
+
+NP membership for general tree: $K$ can cap at $N$ (one per nonroot suffices for minimum possible latency $D$, extra idle). Any feasible walks can replace segments between successive globally-first vertices assigned to each agent (from $r$ initially) by unique shortest paths, remove after last assigned first visit. Such replacement arrives at each assigned vertex no later than originally; incidental visits may only improve global earliest latency. Each walk has $\le N$ assigned visits and each gap $\le N$ edges, so $O(N^{2})$ steps per walk; all $O(N^{3})$ certificate or stronger total $O(N^{2})$ since assigned counts sum N. Compute earliest times, sum, compare threshold. Unit edge walks integer times. If $K$ binary huge, at most $N$ nontrivial agents in certificate plus padding idle implicit. Hence decision in NP.
+
+Conclusion original general rooted unweighted tree problem strongly NP-complete under natural objective, despite all single-agent unweighted trees polynomial and exact simple formula. Fixed-$K$ arbitrary branching remains open , no claim of NP-hardness for fixed $K$.
+
+\section{Extra Exact Polynomial Algorithm When Leaf Count Fixed}
+
+For any rooted unit tree with $\ell$ leaves (root-oriented leaves; singleton trivial), if $K\ge \ell$, one agent per root-leaf path visits every vertex at earliest possible depth; $OPT=$D. Otherwise $K<\ell$. At any discrete time global visited set is a rooted connected subtree, uniquely represented by its furthest visited vertex along each root-leaf path, so at most $(N+1)^{\ell}$ states of visited sets (allow compatibility checking). State also records $K$ current vertices $(\le (N+1)^{K})$, and each tick chooses each agent neighbor or stay, updates visited. Transition cost number of currently unvisited vertices, before step. Path-cost until all visited exactly sum first arrival times (each unvisited vertex contributes once per time interval before discovery). Nonnegative weights; shortest path in this finite state graph yields optimum. Maximum degree $\le \ell +1$ (each child subtree contains distinct root-oriented leaf; add parent), so transition branching $\le (\ell +2)^{K}$. Thus polynomial for fixed $\ell$, even $K$ given as input since it caps as above. Waiting allowed in state model cannot improve over routes, because remove waits independently and all arrivals occur no later. This is an effective exact algorithm not a general fixed $K$ arbitrary $\ell$ claim.
+
+\section{Verification}
+
+In the supplementary shortest path algorithm, a state consists of (sorted agent positions, bitmask visited), bucket shortest path cost, independent arm partition enumeration. Integer unit travel time, every move neighbor or wait. Nontrivial spider all integer partitions of total nonroot $\le 11$ with $>K$ arms for $K_{2}$: 153 types, no discrepancy. $K_{3}$ total $\le 8$: 26 types, no discrepancy. Remaining $\le K$ arms trivially all depth paths. Deterministic JS on $V8$, actual PASS.
+
+The computation is given in the supplementary material (Listing~1).
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://people.computing.clemson.edu/~hedet/algorithms.html}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,144 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Vertex Ranking of Circle Graphs}{Vertex Ranking of Circle Graphs}
+\paperabstract{We prove NP-completeness of vertex ranking on circle graphs, even in a chordal subclass, and give polynomial algorithms with a bounded polygon parameter.}{vertex ranking, circle graph}
+
+\section{Introduction}
+
+\begin{theorem}Vertex ranking is NP-complete on circle graphs, even when restricted to chordal distance-hereditary circle graphs.\end{theorem}
+
+J.S. Deogun, T. Kloks, D. Kratsch, $H$. Müller, \emph{On vertex ranking for permutation and other graphs} (1993 technical report, STACS 1994 proceedings)~\cite{ref1} section 6, explicitly asks for a polynomial algorithm on circle graphs (and separately chordal graphs). Their later paper \emph{On the vertex ranking problem for trapezoid, circular-arc and other graphs}, Discrete Applied Mathematics 98 (1999), DOI10.1016/S0166-218X(99)00179-1, \S 8 reiterates the open circle graph case and discusses the failure of unrestricted piece enumeration even on trees. Their established piece-DP framework is the inspiration and is credited: we supply a bounded representation parameter under which piece cardinality is polynomial. They already solve permutation graphs $(k=2)$ and circular-arc graphs. Biconvex graphs are a known $k=4$ subclass with ranking solved in 2000, DOI10.1016/S0166-218X(99)00217-6; our algorithm handles every $k$-polygon graph. A circle graph is not the same as a circular-arc graph or a polygon-circle graph.
+
+E.S. Elmallah, L.K. Stewart, \emph{Polygon Graph Recognition}, J.Algorithms 26 (1998) 101–140, DOI10.1006/jagm.1997.0883, explicitly gives $O(4^{k} n^{2})$ time to decide if a circle graph has a $k$-polygon model and to produce that model. Their model has straight chords with both endpoints on distinct polygon sides; the degenerate $k=2$ case means two parallel sides. We use the equivalent cyclic endpoint word with $k$ marked gaps (corners); successive marked gaps delimit the $k$ side blocks, and each chord has endpoints in distinct blocks. Endpoints may be taken distinct and away from corners. This ordinal model suffices even for $k=2$. Given an unpromised graph, one can first recognize circle graphs in polynomial time (e.g. 2026 STACS linear recognition); on the promised $k$-polygon class use Elmallah–Stewart to obtain the model. Thus subsequent DP is an ordinary-input exact algorithm.
+
+\section{Full NP-Completeness of Ordinary Circle Graph Vertex Ranking}
+
+\textbf{Source for the reduction.} D. Dereniowski and A. Nadolski, \emph{Vertex rankings of chordal graphs and weighted trees}, Information Processing Letters 98 (2006) 96–100, DOI10.1016/j.ipl.2005.12.006, explicitly proves strong NP-hardness of weighted vertex ranking on trees (publisher abstract). In Dirks–Schirrmacher–Siebertz–Vigny, \emph{Weighted Treedepth is NP-complete on Graphs of Bounded Degree}, arXiv:$2510.18584v1 (2025)$~\cite{ref2}, \S 1 and \S 2 explicitly define weighted depth as maximum over root-to-leaf paths of the SUM OF VERTEX WEIGHTS, cite the 2006 result for exactly this definition, and assume positive integer weights polynomially bounded in the number of vertices. Their Theorem 3.1 explicitly uses the clique blow-up identity below. Thus the hardness source uses weighted elimination height, not a different weighted search convention (some search papers stop before querying the last known target; we do not use those conventions). These cited facts supply the NP-hard input with polynomial-sized positive integer weights.
+
+For any weighted tree $T$ with positive integer weights $w(v)$, construct $G$ by replacing each vertex $v$ by a clique $Q_{v}$ of $w(v)$ true twins, adding all edges between $Q_{u}$ and $Q_{v}$ exactly when uv is a tree edge. The construction has $\sum _{v} w(v)$ vertices, polynomial in the strong-hardness promise above. The known clique blow-up identity states td$(G)=$wtd$(T)$. Here is a self-contained proof: an elimination forest for $T$ may be expanded by substituting a chain of length $w(v)$ for each vertex, with its former children's chains attached to the deepest member; this is an elimination forest for $G$ of exactly the original weighted height. Conversely, take an elimination forest of G. Every clique $Q_{v}$ lies along a single ancestor chain. Let $r_{v}$ be its deepest member. Restrict the original forest to representatives $r_{v}$, replacing each parent by the closest retained ancestor if any. Because $Q_{u}$ and $Q_{v}$ are fully joined whenever $uv\in E(T),\allowbreak r_{u}$ and $r_{v}$ are comparable; hence the restricted forest is a valid elimination forest for T. For any root-to-leaf representative path, every member of each corresponding $Q_{v}$ lies on the original root-to-deepest-representative path (all are ancestors of $r_{v}$); these disjoint groups contain exactly the sum of the respective weights. Thus the weighted height of the restricted forest is at most the ordinary height of the original forest, proving equality.
+
+\textbf{New circle-preservation observation.} Every tree has a chord representation constructible by pendant insertion. Start with the root chord and insert vertices in any order with parent previously inserted. For a new leaf $v$ adjacent to $u$, select one endpoint $e$ of the $u$ chord; put both endpoints of $v$ immediately before and immediately after $e$ in the cyclic endpoint word, with no other old endpoints between them. The new chord crosses $u$ because precisely one $u$ endpoint lies between its endpoints, and crosses no other old chord because neither endpoint of any other chord lies there. This is an exact circle representation by induction; no geometric small-distance precision is needed beyond the symbolic order.
+
+Now expand each occurrence of $v$ in that cyclic word into $w(v)$ distinct endpoint tokens $v_{1},\allowbreak \cdots ,\allowbreak v_{w(v)}$, in the SAME order at both occurrences. For $i<j$ the four tokens of $v_{i},\allowbreak v_{j}$ occur cyclically $v_{i},\allowbreak v_{j},\allowbreak v_{i},\allowbreak v_{j}$, so they cross, making $Q_{v}$ a clique. For different original $u,\allowbreak v$ the interleaving pattern of their four endpoint blocks equals the old pattern, independent of positions within the blocks, hence the copies cross completely if and only if $u$ and $v$ crossed originally. This representation is exactly G. It is also chordal: repeatedly remove the entire clique replacing a current tree leaf, whose vertices are simplicial while the parent clique remains. It is distance-hereditary by the standard pendant/true-twin characterization (Bandelt–Mulder, JCTB 41 (1986) 182–208): construct the unweighted tree by pendant operations and each clique by true-twin operations. Thus the same reduction proves NP-hardness even for the ptolemaic subclass (chordal distance-hereditary graphs), in particular even for chordal circle graphs. In fact a clique-width-three expression is easy: for each rooted subtree return its root clique with label 1 and all other vertices with label 2. Construct its root clique with labels 1 and auxiliary 3, joining a newly created label-3 vertex to label 1 then relabeling it 1. Build child expressions independently with the same invariant, relabel each child root from 1 to 3, take disjoint union with the partially assembled parent, join labels 1 and 3, then relabel 3 to 2. This directly constructs exactly the expanded tree in polynomial expression length, without joining unrelated child subtrees. Membership in NP follows by the elimination forest certificate; verify edge comparability and depth in polynomial time. Given an arbitrary graph one can also check a submitted chord word, or use known circle graph recognition to enforce the class. Hence ordinary vertex ranking decision on circle graphs is NP-complete.
+
+\section{Minimal Separators Are Scanline Cuts (Self-Contained)}
+
+Let $H$ be an induced chord graph in a circle representation, and let $S$ be an inclusion-minimal set whose deletion leaves at least two nonempty connected components. If $H$ is disconnected use $S=$empty. Every component of $H-S$ then has neighborhood exactly $S$: for connected $H$, restoring any one $s\in S$ must reconnect the graph, so it must see each component; when $S=$empty the assertion is immediate. Take two components $C,\allowbreak D$. A chord disjoint from all chords of $C$ must have both endpoints in one of the gaps between successive endpoints of C. Otherwise it cuts the endpoints of $C$ into two nonempty arcs, and since it crosses no $C$ chord all $C$ chords would lie entirely on one or other side, with no crossings between sides; this contradicts connectedness of C. Chords contained in distinct such gaps do not intersect. Thus all chords of connected $D$ lie within a single gap $J$ of $C$.
+
+Each $s\in S$ crosses some chord of $C$ and some chord of D. To cross $D$ it needs at least one endpoint in $J$; to cross $C$ it cannot have both endpoints in J. So $s$ has exactly one endpoint in J. Conversely, any chord with one endpoint in $J$ and one outside $J$ intersects $C$ by the previous connectivity argument (outside $J$ means in a genuinely different gap of $C$, since all endpoints distinct). Such a chord is necessarily in $S$ because $C$ is a component of $H-$S. Hence $S$ is precisely the set of chords with one endpoint in $J$ and one outside it. Pick scanline endpoints in boundary gaps adjacent to the two extremes of $J$ (between original endpoint tokens, without coinciding with any); its crossing set in $H$ is exactly S. Both diagonal regions contain chords, namely $C$ and $D$ respectively, and no chord lying completely in one region intersects a chord lying completely in the other. This proves the lemma for every recursive induced H. If $H$ has no genuine separator, the all-vertices chain is always allowed.
+
+\section{Polygon Interval States}
+
+We encode a region by an interval of endpoint-token positions on each of the $k$ original side blocks (possibly empty). Initially each interval is the whole side. Its active graph consists of all original chords \emph{both} of whose endpoints are in these intervals. Orphan endpoints belonging to inactive chords can remain in the state; they never make a chord active later because child endpoint sets only shrink.
+
+Choose any two gaps between consecutive original endpoint tokens (including corner gaps). The two associated circular arcs define a scanline division. For a genuine split of the active graph, both regions contain at least one whole active chord, and the scanline endpoints cannot lie strictly inside the same original side block: one of the two arcs would then be confined to a single side and cannot contain both endpoints of any chord. Therefore each arc's intersection with any original side is one interval, possibly empty or the whole side. Corner gaps cause no issue: they are boundaries of side blocks rather than interior cuts. Intersect these intervals with the current state's intervals to obtain the two child states. The active chords of the parent fall into exactly three categories: fully in one child, fully in the other, or touching both arcs and therefore removed by the separator. No inactive chord can become active. Every exact minimal separator from \S 1 is among the allowed divisions, and every division with two nonempty active children yields a legal (not necessarily minimal) separator.
+
+There are at most $(2n+1)^{2k}$ interval states (use an empty interval sentinel, endpoints chosen from token indices; each side has $\le 2n$ tokens). At most $O(n^{2})$ divisions are considered per state. The active graph and the two induced child masks can be computed by scanning all $n$ chords with $O(1)$ side-index/token comparisons each, and child intervals by $O(k)$ endpoints arithmetic (for fixed $k,\allowbreak O(n+k)$). Recursion strictly reduces number of active chords whenever both children nonempty. Store computed values by dense interval-index array or exact balanced map; dense indexing avoids hash complexity. Thus $O(n^{2k+3})$ arithmetic time and $O(n^{2k+1})$ space suffice, taking $k$ fixed; original polygon recognition adds $O(4^{k} n^{2})$. For a uniform parameter display multiply by polynomial in $k$ where appropriate. This is not an FPT claim.
+
+\section{Vertex Ranking and Weighted Path Height}
+
+Vertex ranking equals minimum depth of an elimination forest whose closure contains $G$ (edges connect ancestor-descendant vertices). A valid elimination strategy for connected $H$ starts with a chain until it branches into at least two nonempty subtrees, or never branches, the latter equivalent to using a chain of all vertices. If it branches, its initial chain $S$ disconnects H. Choose a minimal separator $S'\subseteq S$ and put $S'$ at top in any order; in each component of $H-S$' restrict the original elimination tree by retaining only that component's vertices, connecting each to its closest retained ancestor if present. Such restricted forests preserve original comparable pairs among the retained vertices, hence contain the component's edges. No new comparable unordered pair is introduced: pairs touching $S'$ were all comparable originally ($S'$ lies in the initial chain), and all other comparable pairs belong to restrictions. Moreover the new maximum root-path weight does not increase for positive vertex weights: any original vertex outside initial $S$ already had all $S'$ as ancestors, and loses a subset of its original ancestors under restriction; vertices originally in $S$ still have path containing only vertices of original $S$, whose total weight was bounded by original maximum. If $H$ itself disconnected, restricting its forest separately to components is no worse than joining components, and $S'=$empty is legal.
+
+For weighted height $R(X)$ in state $X$ (weight $w(v)>0$), use base zero on empty graph and option $\sum  w(v)$ over active graph (the full chain). For each genuine scanline split with crossing set $S$ and child $X_{1},\allowbreak X_{2}$, candidate
+
+$\sum _{v in S} w(v)+\max (R(X_{1}),\allowbreak R(X_{2}))$.
+
+Take minimum of these candidates. Correctness by the separator replacement and \S 1; any candidate gives a valid forest by joining children beneath the separator chain. Standard unweighted vertex ranking sets $w(v)=1$. Binary positive integral or rational weights require only polynomial bit arithmetic; heights are sums of input weights. Recover an optimal ranking or elimination tree via recorded minimizing pointers and chain construction.
+
+\section{Minimum Weighted Trivially Perfect Completion, Optional Height Cap}
+
+A trivially perfect graph is exactly the closure of a rooted forest. For a graph $H$, the minimum-cost trivially perfect supergraph is therefore the minimum, over elimination forests for $H$, of the sum of costs on all ancestor-descendant unordered pairs; set cost 0 for existing edges and nonnegative cost $c(u,\allowbreak v)$ for missing edges (ordinary minimum fill $c=1$). The chain replacement above never introduces a new comparable unordered pair, so it does not increase any such cost and does not increase the forest height. Therefore an optimum can start with a minimal scanline separator or be a full chain.
+
+For state $X$, height limit $h$ (integer number of vertices per root path), let $F(X,\allowbreak h)$ be optimum completion cost; impossible means $+\infty$, empty graph cost0. Full-chain option valid if $h\ge$ active count, with cost $\sum  c$ over all unordered pairs of active vertices. For each genuine split $S$, if $|S|\le h$, candidate
+
+sum\_\{unordered active pairs $\{u,\allowbreak v\}$ meeting $S\} c(u,\allowbreak v)$
+
+\entry{$F(X_{1},\allowbreak h-|S|)+F(X_{2},\allowbreak h-|S|)$.}
+
+No cross-child ancestor edges occur. The additive cost exactly counts all pairs from separator chain and descendants. To solve unrestricted completion choose $h=n$. For each state and $h=0$..$n,\allowbreak O(n^{2})$ crossing divisions and $O(n^{2})$ summation naively, giving $O(n^{2k+5})$ arithmetic time, $O(n^{2k+1})$ table entries; repeated crossing costs could be preprocessed. Rational costs of binary input size have polynomial bit complexity since any feasible closure cost sums at most $\binom{n}{2}$ costs. This supplies every height-vs-fill optimum on fixed polygon-number classes; it does not imply a corresponding result on all circle graphs.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://pure.tue.nl/ws/portalfiles/portal/2173954/9312831.pdf}.
+\bibitem{ref2} \href{https://arxiv.org/html/2510.18584v1}{arXiv:2510.18584v1}.
+\end{thebibliography}
+\end{document}

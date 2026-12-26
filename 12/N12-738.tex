@@ -1,0 +1,138 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Edge-Rotation Distance Between Spiders}{Edge-Rotation Distance Between Spiders}
+\paperabstract{We prove strong NP-completeness for edge-rotation distance between two spiders. The same reduction works when every intermediate graph must be a tree.}{edge rotation, spider}
+
+\section{Introduction}
+
+\begin{theorem}
+Determining whether two finite simple graphs of equal order and size have edge-rotation distance $\le K$ is NP-complete, even when both graphs are trees with exactly one vertex of degree at least three (spiders), and the target spider has all arms of the same length. The proof also applies when every intermediate graph must be a tree.
+\end{theorem}
+
+\section{Related Results}
+
+L. E. Clarke, \emph{On Cayley's formula for counting trees}, J. London Math. Soc. 33 (1958), 471–474 (introduces rotations in tree enumeration). S. M. Hedetniemi, \emph{Open problems in combinatorial optimization: Algorithms and complexity problems}, Sept 1998, \#20~\cite{ref1}, explicitly asks the decision problem with arbitrary given graphs of equal order and size, rotating either endpoint of an edge, and identifies isomorphic graphs at distance 0. The year 1958 is the operation origin, not a claim that Clarke stated the complexity question then.
+
+R. J. Faudree, R. H. Schelp, L. Lesniak, A. Gyárfás, J. Lehel, \emph{On the rotation distance of graphs}, Discrete Math. 126 (1994), 121–135, DOI 10.1016/0012-365X(94)90258-5~\cite{ref2}, $p122$ defines arbitrary intermediate graph rotations and restricted tree rotations separately; \S 4 develops degree bounds, including Proposition 4.6. Their arguments do not establish computational hardness for spiders. We use the maximum-degree obstruction, directly in the proof, rather than a new graph-edit model.
+
+\section{Definition and NP Membership}
+
+An edge rotation deletes an existing edge uv and adds a missing edge uw with distinct $u,\allowbreak v,\allowbreak w$, keeping $u$ as pivot. Result remains simple. For unlabeled graphs, distance is the minimum sequence length after which final graph is isomorphic to prescribed target. We can work on one fixed labeled vertex set throughout and choose an isomorphism at the end. If a sequence is initially described by unlabeled intermediate isomorphism classes, transport each next rotation through the preceding chosen isomorphism to get a fixed-label sequence of the same length.
+
+The problem is in NP even if $K$ is binary-encoded. Indeed any pair of graphs with equal $n,\allowbreak m$ can transform to each other in $\le 2m$ rotations on a fixed common labeled set: choose mismatch old $e=$uv and new missing $f=$xy. If they share a vertex use one rotation. Otherwise the intermediate ux has distinct endpoints. If ux is absent, rotate uv to ux then ux to xy. If ux is present, first rotate ux to xy and then uv to ux, restoring ux. Either way the net result exchanges exactly one mismatched edge and uses at most two operations, without violating simplicity. Repeat at most $m$ times. Therefore any YES instance has polynomial-length witness (if $K$ smaller, use minimum sequence; if larger, the upper bound suffices); verify rotations, final bijection and its adjacency preservation. For the tree-only variant, each labeled tree can be rotated to a star at fixed center $r$ in at most $n-1$ operations: root at $r$, reattach each non-root child directly to $r$ in place of its old parent edge when needed, preserving connectivity and acyclicity. The target tree reversed gives $\le 2(n-1)$, so NP membership for that variant too.
+
+\section{Exact Coarsening Theorem for Spiders}
+
+For $p\ge q\ge 3$ and positive integers $a_{1},\allowbreak \cdots ,\allowbreak a_{p}$ and $b_{1},\allowbreak \cdots ,\allowbreak b_{q}$ summing to the same $M$, let $S(a)$ and $S(b)$ denote the spiders having a single hub and these arm lengths in edges. Each arm is a path on $a_{i}$ nonhub vertices preceded by the hub. Both have order $M+1$ and size M. Write $\rho$ for ordinary unlabeled rotation distance and $\tau$ for tree-preserving rotation distance. Then
+
+\displaylineitem{$\rho (S(a),\allowbreak S(b))\ge p-q$,}
+
+\displaylineitem{$\tau (S(a),\allowbreak S(b))\ge p-q$,}
+
+and the following are equivalent:
+
+$(i) \rho =p-q$;
+
+$(ii) \tau =p-q$;
+
+(iii) the $p$ item indices can be partitioned into $q$ nonempty sets $I_{1},\allowbreak \cdots ,\allowbreak I_{q}$ with $\sum _{i in I_{j}} a_{i}=b_{j}$ for every $j$ (targets can be ordered arbitrarily).
+
+Necessity: start with actual source hub $r$ of degree p. At every rotation, its degree decreases by at most one; final graph is isomorphic to $S(b)$, whose maximum degree is $q$. Thus no sequence can have length $<p-q$. If length is exactly $p-q$, every rotation must decrease r's degree by exactly one, and final $r$ has degree $q$, hence is the unique target hub $(q\ge 3)$. This holds for unrestricted intermediate graphs too. In particular every deleted edge is incident to $r$ and no added edge is incident to $r$. Therefore all edges of the original $p$ arm-paths among their nonhub vertices survive intact. These $p$ disjoint vertex sets partition $V$ minus $r$, each internally connected by its unchanged path ($a_{i}=1$ allowed, trivially connected). In final spider, deleting $r$ leaves exactly $q$ connected components, each a whole target arm of $b_{j}$ vertices. No original arm-path can meet two distinct components. So group the original arms by their target component; their total vertex counts give exactly the required sums $b_{j}$. No assumption about the label correspondence of nonhub vertices is needed.
+
+Sufficiency: given groups $I_{j}$, order each group's original arms arbitrarily. Keep the first arm attached to $r$. For each later arm $i$ in that group, rotate its edge from $r$ to its first vertex $v_{i}$, pivoting at $v_{i}$, replacing $r v_{i}$ by an edge between $v_{i}$ and the last vertex of the already concatenated group path. This edge did not exist, since the new arm is disjoint and currently attaches only to $r$. The deletion splits off exactly the next original arm; the added edge attaches it to the existing connected tree, preserving the tree. The group's final path extends from $r$ and has length $\sum  a_{i}=b_{j}$. The operations for different groups are independent. There are $\sum _{j}(|I_{j}|-1)=p-q$ rotations, ending at $S(b)$. In fact every intermediate graph is itself a spider, with some concatenated arms; its hub degree stays $\ge q\ge 3$. Hence the equivalence also holds if intermediate graphs must remain spiders.
+
+\section{Strong NP-Hardness Reduction}
+
+Use 3-PARTITION in its strongly NP-complete form: given $3m$ positive integers $a_{i} (m\ge 3)$, target $B$, with $\frac{B}{4}<a_{i}<\frac{B}{2}$ and $\sum  a_{i}=$mB, determine whether they form $m$ triples each summing to $B$. (One may preprocess the finitely small $m=1$ and $m=2$ case via unary-size DP when relying on strong hardness; known strongly NP-complete bounded-number restriction has $m$ unbounded and input values polynomially bounded.) Cite Garey and Johnson, \emph{Computers and Intractability}, 1979, problem SP15, 3-Partition.
+
+Construct $G=S(a_{1},\allowbreak \cdots ,\allowbreak a_{3m})$ and $H=S(B,\allowbreak \cdots ,\allowbreak B) (m$ equal arms); order $1+$mB, size $m$B. Let $K=2m$. The above theorem gives:
+
+$G$ to $H$ by $\le 2m$ rotations if and only if $3m$ arms can be grouped into $m$ target sums $B$ if and only if a valid 3-partition exists.
+
+The strict item bounds guarantee each group summing $B$ contains exactly three items: two sum $<B$, four sum $>$B. The reduction output has explicit size $O($mB) and is polynomial on the strongly NP-complete input restriction with $B$ polynomially bounded (equivalently unary representation). The source and target are unlabeled tree graphs with only one branching vertex, and their vertex sets can be output in any labeling (we test isomorphism at finish). The unreduced and tree-only variants both therefore are NP-complete; spider-only intermediates also NP-complete. This is an exact threshold at the elementary degree lower bound, and the target's all arms same length makes the hardness especially restricted.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://people.computing.clemson.edu/~hedet/algorithms.html}.
+\bibitem{ref2} \url{https://www.renyi.hu/~gyarfas/Cikkek/66_FaudreeSchelpLesniakGyarfasLehel_OnTheRotationDistanceOfGraphs.pdf}.
+\end{thebibliography}
+\end{document}

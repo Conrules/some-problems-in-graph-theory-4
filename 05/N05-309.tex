@@ -1,0 +1,137 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{A Limitation of the Spectral Bound for Balancing Signed Graphs}{A Limitation of the Spectral Bound for Balancing Signed Graphs}
+\paperabstract{Signed line graphs with least eigenvalue minus two can have unbounded balancing degree. We also give a bound under a clique restriction.}{signed graph, spectral bound}
+
+\section{Introduction}
+
+Thomas Zaslavsky, Problems in Signed, Gain, and Biased Graphs, June8–10 1998, primary author's problem webpage~\cite{ref1} Section I.4. Definition: $\Delta _{b}(\Sigma ) =$ minimum maximum degree $\Delta (S)$ of an edge set $S$ whose deletion makes signed graph $\Sigma$ balanced. Hoffman theorem cited there gives a function bounding $\Delta _{b}$ in terms of least eigenvalue of signed adjacency for signed complete graphs. Question I.4.1 asks whether it generalizes to other simple graphs / to all simple graphs. Question I.4.2 invites further bounds. We disprove the all-simple-graphs extension using an exact family with $\lambda _{\min }$ fixed $-2$. Also answer positively for bounded-clique-number graph families, not characterization of all possible classes.
+
+\section{\texorpdfstring{Balancing Degree $=$ Min Switched Negative-Degree Maximum}{Balancing Degree = Min Switched Negative-Degree Maximum}}
+
+A signed graph balanced if and only if some vertex switch makes all its edges positive; elementary argument choose a root in each component and assign each vertex the sign product along a path from root, well defined since all cycles positive. If deleting $S$ balances, such a switch on the remaining graph leaves negative edges of entire graph only inside $S$, so its negative-degree maximum $\le \Delta (S)$. Conversely deleting all negative edges after any switch yields balanced graph. Thus $\Delta _{b}$ equals min over switches of maximum negative degree. A switch minimizing number of negative edges has each vertex negative degree $\le$ half its total degree, else flipping that vertex improves. Consequently $\Delta _{b}(\Sigma )\le \lfloor \Delta$ (underlying$)/2\rfloor$.
+
+\section{Exact Counterexample Family}
+
+Let $G=K_{(r+1)},\allowbreak r\ge 2$. Give all edges any orientation. Let $B$ be ordinary oriented vertex-edge incidence matrix: each column indexed by an arc $u\to v$ has $+1$ at tail, $-1$ at head, zero elsewhere. Define a signed simple graph $\Sigma$ on edge-vertices of $G$, with adjacency exactly the line graph $L(G)$, sign + if incidence signs at their common endpoint match and $-$ otherwise. Distinct edges share at most one endpoint, so off-diagonal entries of $B^{T}B$ are precisely $\pm 1$ for line adjacencies and 0 otherwise; diagonal2. Hence $A(\Sigma )=B^{T}B-2$I. Gram matrix PSD. $G$ contains a cycle, so $B$ has nontrivial kernel (take oriented cycle vector with coefficients $\pm 1$); $\lambda _{\min }(A)=-2$. Explicitly for $K_{(r+1)},\allowbreak BB^{T}$ is usual Laplacian with nonzero $r+1$ eigenspace mult $r$, so A eigenvalues $r-1$ mult $r$ and $-2$ mult $m-r$.
+
+Switching at an edge-vertex is negating that column of $B$, equivalently reversing its base arc. Thus possible switched negative-degree maxima exactly correspond to all orientations (tournaments) of G. For arc $u\to v$, its negative line-neighbors are other arcs entering $u$ plus arcs leaving $v$: incidence sign opposite at corresponding endpoint. Negative degree $d^{-}(u)+d^{+}(v)=r-d^{+}(u)+d^{+}(v)$.
+
+If an orientation contains directed cycle, sum outdegree drops along it is 0, so some arc has $drop\le 0$ and negative degree $\ge r$. If acyclic, it is transitive tournament, with outdegrees $r,\allowbreak r-1,\allowbreak \cdots ,\allowbreak 0$ in order. All arcs $drop\ge 1$, and adjacent vertices in order attain drop1. Therefore optimal negative-degree maximum exactly $r-1$. In particular $\Delta _{b}(\Sigma )=r-1=\Delta (L(G))/2$, saturating general degree bound while $\lambda _{\min }$ remains $-2$. No function of that eigenvalue alone bounds $\Delta _{b}$ for all signed simple graphs.
+
+\section{Additional Structural Results}
+
+1. For any base simple graph $G$ (nonempty edge set), the same incidence-line signed graph has $\Delta _{b}($G's signed line$)\le \Delta (G)-1$, either from general degree bound (line max degree $\le 2\Delta -2$) or explicit orientation: iteratively remove a currently maximum-degree vertex, directing all its still-present incident edges to later vertices. For arc $u\to v,\allowbreak d^{+}(v)\le d^{+}(u)-1$ since residual degree of $v$ at $u$-removal is at most $d^{+}(u)$, then uv removed, and further removals only decrease. Therefore $d^{-}(u)+d^{+}(v)\le \operatorname{deg}_{G}(u)-1$.
+
+2. For $r$-regular base $G$ with $\chi (G)\ge 2$, let $d=\Delta _{b}$ of incidence-line signing. For orientation attaining $d$, each arc outdegree $drop\ge r-d$. If $d<r$, set $s=r-d\ge 1$; coloring each vertex by $\lfloor d^{+}/s\rfloor$ is proper (drops $\ge s$ along edges), with $\le \lfloor r/s\rfloor +1$ colors. Thus $d\ge r-\lfloor r/(\chi -1)\rfloor$. (If $d\ge r$ bound vacuous but still true.) For equal-part complete $k$-partite $G$ with part size $a,\allowbreak r=a(k-1),\allowbreak \chi =k$. Orient all edges from earlier to later part. Outdegrees $a(k-i)$ in part $i=1,\allowbreak \cdots ,\allowbreak k$; adjacent parts differ by at least a, attained consecutive parts. Gives $d\le r-a$, matching lower. Hence \textbf{$d=a(k-2)$} exactly. For $k\ge 3$ all these signed line graphs have $\lambda _{\min }=-2 (G$ has cycle). For $k2$ they are balanced, $d0$.
+
+3. Positive answer for fixed bounded clique number $s$: let $\lambda _{\min }(A(\Sigma ))\ge -$R. Every induced star $K_{(1,\allowbreak t)}$ of underlying admits a switching to all positive and has signed adjacency min eigen $-\sqrt{t}$. Cauchy interlacing implies $t\le R^{2}$; thus each vertex neighborhood has independence number at most $\lfloor R^{2}\rfloor$. It has clique number $\le s-1$. Ramsey bound $\Delta$ (underlying$)<R(s,\allowbreak \lfloor R^{2}\rfloor +1)$ (Ramsey notation), and general lemma gives $\Delta _{b}\le \lfloor \Delta /2\rfloor$, hence a function of lower eigenvalue bound and fixed $s$. In particular triangle-free gives $\Delta \le R^{2}$ directly. No claim this is necessary or optimal, and bounded-complement-degree classes may also allow other bounds.
+
+\section{Verification}
+
+The supplementary program enumerates all orientations for $K_{3}$..$K_{6}$ and four complete multi-partite cases, independently recomputes negative degree by $B$ Gram matrix for first128 orientations per case; actual verification:
+
+[3,1,3,3,8,1]
+
+[4,1,4,6,64,2]
+
+[5,1,5,10,1024,3]
+
+[6,1,6,15,32768,4]
+
+[2,2,4,4,16,0]
+
+[2,3,6,9,512,0]
+
+[2,4,8,16,65536,0]
+
+[3,2,6,12,4096,2]
+
+Total 104024 orientations. Mathematical argument covers arbitrary orders without enumeration.
+
+The computation is given in the supplementary material (Listing~1).
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://people.math.binghamton.edu/zaslav/Bsg/sgbgprobs.html}.
+\end{thebibliography}
+\end{document}

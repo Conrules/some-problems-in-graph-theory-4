@@ -1,0 +1,133 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Unique List Colorings of Complete Split Graphs}{Unique List Colorings of Complete Split Graphs}
+\paperabstract{For clique size $2k-2$, the smallest independent side allowing unique $k$-list colorability is the central binomial coefficient with top index $2k-2$.}{unique list coloring, split graph}
+
+\section{Introduction}
+
+\textbf{Primary exact problem.} Y. Wang, Y. Wang and X. Zhang, "Some Conclusion on Unique $k$-List Colorable Complete Multipartite Graphs", Journal of Applied Mathematics (2013), Article ID 380861, DOI 10.1155/2013/380861~\cite{ref1}. \S 4, final Problem (p.5 of article) asks the minimum $s$ for which $K_{1*(2k-2),\allowbreak s}$ is $U_{kLC}$, for every $k\ge 2$. Notation $K_{1*r,\allowbreak s}=K_{r}\vee I_{s}$ (complete split graph$),\allowbreak U_{kLC}$ means existence of exactly $k$ colors per vertex in the lists and a unique proper coloring. Their Theorem 10 gives $s\le (k-1) \binom{2k-2}{k-1}$ but asks for the exact minimum, noting example $k=3$ has known exact 6 rather than 12.
+
+\begin{theorem}
+For every integer $k\ge 2$, with $t=k-1$, the graph $K_{2t}\vee I_{s}$ is uniquely $(t+1)$-list colorable if and only if
+
+\[ s\ge \binom{2t}{t}. \]
+\end{theorem}
+
+Thus the exact answer to the 2013 Problem is $s_{\min }(k)=\binom{2k-2}{k-1}$, saving a factor $k-1$ over the authors' construction when $k\ge 3$. For $k=2$ the threshold is 2, for $k=3$ it is 6 (already known$),\allowbreak k=4 20,\allowbreak k=5 70,\allowbreak k=6 252$, and $k=7 924$. The original paper's domain $k\ge 2$ is explicit in Theorem 10 and discussed in \S 4; $k=1$ if interpreted literally gives the trivial ordinary singleton-list case (minimum positive $s=1$ with 0 clique vertices).
+
+\subsection{Lower Bound (Works for Arbitrary Lists)}
+
+Suppose $G=K_{2t}\vee I_{s}$ has a unique proper $(t+1)$-list coloring $c$. Write $u_{i}$ for clique vertices, with pairwise distinct chosen colors $a_{i}=c(u_{i})$, color set A of size $2t$. Let $B$ be the set of chosen colors on independent vertices; A and $B$ disjoint. Every color appearing in any list is used by $c$, since otherwise a vertex whose list contains an unused color could switch to it. For an independent vertex $v$, its list is necessarily $\{b_{v}\} \cup  T_{v}$ with $b_{v}=c(v)\in B$ and $T_{v} a t$-subset of A: any other color not in A could replace $b_{v}$ without conflict, because its neighbor set is the entire clique and no other independent vertex.
+
+Build auxiliary digraph on clique vertices, with arc $u_{i}\to u_{j} (i\ne j)$ if color $a_{j}$ is in $L(u_{i})$. It is acyclic: a directed cycle would permit cyclically permuting colors among its clique vertices while holding other clique vertices and all independent vertices fixed; since these colors are in A and all distinct, this yields a new proper list coloring. Fix topological order.
+
+For every nonempty set $W$ of clique vertices, the last vertex in $W$ under that topological order has $t$ alternatives (its list minus its own chosen color), none in $\{a_{i}$:$u_{i}\in W\}$ because such an alternative would create an arc to another vertex in $W$, necessarily later, impossible. Each member $u_{i}$ of $W$ also has $a_{i}$ in its list. Thus the union of clique lists over $W$ has cardinality at least $|W|+t$. In particular for every $t$-subset $S\subset A$, deleting $S$ from every clique list gives, by Hall's theorem, a system of $2t$ distinct representatives for the clique. Call the new clique assignment $f$. Since it does not use $S$, at most $t$ of its colors belong to A, so at least $t$ lie in $B$, and the set $R_{free}$ of old A colors no longer used has size $h$ equal to the number of colors from $B$ used, $h\ge t$. If $h>t$, then every independent vertex $v$ whose $b_{v}$ is occupied by $f$ has some color in $T_{v}\cap R_{free}$, because both are subsets of A with sizes $t$ and $>t$ and $|A|=2t$. Recolor such vertices independently using free colors, keep others unchanged, obtaining an alternative proper coloring of G. Contradiction.
+
+Necessarily $h=t$ and $R_{free}=$S. If no independent vertex has $T_{v}=A\setminus S$, then $T_{v}\cap S$ is nonempty for every independent vertex, so the same extension works (even if a vertex's original $b_{v}$ now occupied), again contradiction. Therefore, for EVERY $t$-subset $S$ of A, at least one independent vertex has list's A-part exactly $A\setminus S$. One vertex witnesses only one such S. This yields $s\ge \binom{2t}{t}$. Does not assume anything about number or distribution of original $B$-colors or structure of original lists beyond uniqueness. In particular, when $s$ equals the lower bound, each $t$-subset $T\subset A$ occurs exactly once as the A-part of some leaf list.
+
+\subsection{Upper Bound (Explicit Family)}
+
+Take disjoint colors $A=\{a_{1},\allowbreak \cdots ,\allowbreak a_{2t}\}$ and $B=\{b_{0},\allowbreak \cdots ,\allowbreak b_{t-1}\}$; split $A=A_{0}\cup A_{1}$ with $|A_{i}|=t$. Each clique vertex $u_{i}$ receives list $\{a_{i}\}\cup B$. For every $t$-subset $T\subset A$ create exactly one independent vertex $v_{T}$, with list
+
+\[ L(v_T)=T\cup\{b_{|T\cap A_0|\bmod t}\}. \]
+
+The displayed intended coloring gives every $u_{i}$ color $a_{i}$, every $v_{T}$ its indicated $b$ and is proper. Suppose there is a distinct proper list coloring. If clique unchanged, all leaf colors forced, impossible. So $h\ge 1$ clique vertices use $B$ instead of their personal $a_{i}$; clearly $h\le t$ and these $h B$ colors distinct. Exactly $h$ old A colors are released; call $S$ that set. Put $R=A\setminus S (A$ still occupied by the clique), and write $z_{0}=|R\cap A_{0}|,\allowbreak z_{1}=|R\cap A_{1}|$. Then $z_{0},\allowbreak z_{1}\le t,\allowbreak z_{0}+z_{1}=2t-h\ge t$. Among $t$-subsets $T$ of $R$, the intersection count $|T\cap A_{0}|$ can attain every integer from $t-z_{1}$ to $z_{0}$ inclusive. There are $t-h+1$ consecutive possibilities; since $h\ge 1$, this is at most $t$, and their residues mod $t$ are pairwise distinct (including $t=1$). Hence there are at least $t-h+1$ different $B$ labels attached to those $T\subset R$. Since the clique uses $h$ distinct colors from the $t$-element set $B$, it uses at least one such label. Pick the corresponding $v_{T}$: all its A-list colors $T$ are occupied by the clique, and its sole $B$-list color is also occupied. It has no allowable color, contradiction. So intended coloring is unique. For $s$ larger, append duplicate independent vertices with any one existing list (their unique color is then forced by the same clique coloring), preserving uniqueness. \hfill\(\square\)
+
+\subsection{An Additional Bound}
+
+The same lower-bound Hall argument gives compact independent proof of nonuniqueness when clique shore $r<2t$: still union of any $W\ge |W|+t$ if unique. If $r<t$, leaf has no possible $t$-subset of clique colors. Otherwise pick any $t$-subset $S$ of A and match clique avoiding it, releasing at least $t$ former A colors; every $t$-subset of A has nonempty intersection with released set, because $r<2t$. Hence re-extension yields a contradiction. This was already known by Wang et al. 2014.
+
+The opposite boundary $s=2t$, minimum clique $r$, is not claimed fully determined here. One simple construction improves existence to $r=t(t+1)$: partition A into $t+1$ disjoint $t$-sets $A_{0},\allowbreak \cdots ,\allowbreak A_{t}$; $B$ has $t$ colors $b_{1},\allowbreak \cdots ,\allowbreak b_{t}$; each $b_{i}$ has two leaves (lists $A_{0}\cup \{b_{i}\}$ and $A_{i}\cup \{b_{i}\}$); each clique's list its private $a_{i}$ plus ALL B. Any changed clique assignment uses $h$ distinct $b_{i}$ and releases $h$ A colors, but recoloring the corresponding $2h$ leaves would require meeting the $h+1$ pairwise disjoint sets $A_{0}$ and $A_{i}$ for all $h$ indices. Impossible.
+
+\section{Verification}
+
+Pure proof above, with independent JS as an optional sanity check: verifies explicit blocking-mask construction by enumerating ALL nonempty $S, |S|\le t$, for $t=1$..8 (52,470 released sets), and directly enumerates every clique injection for $t=1$..4, checking nonextendability. Also tests Hall matching with 100 independently generated acyclic clique-list arrangements per $t=1$..6 and all $t$-subsets forbidden (127,400 matching decisions). All passed.
+
+The computation is given in the supplementary material (Listing~3).
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://onlinelibrary.wiley.com/doi/10.1155/2013/380861}.
+\bibitem{ref2} \url{https://www.sciencedirect.com/science/article/pii/S002001901400194X}.
+\bibitem{ref3} \url{https://www.revistas.unitru.edu.pe/index.php/SSMM/en/article/view/3709}.
+\end{thebibliography}
+\end{document}

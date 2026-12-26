@@ -1,0 +1,107 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Cycle Frequencies of Incident Edges in Cubic Graphs}{Cycle Frequencies of Incident Edges in Cubic Graphs}
+\paperabstract{A cubic 3-connected graph with 47 cycles has a vertex at which each incident edge belongs to 24 cycles. A recursive extension yields infinitely many such counterexamples.}{cubic graph, cycle frequency}
+
+\section{Local Frequency Question}
+
+R. C. Entringer and P. J. Slater, \emph{On the maximum number of cycles in a graph}, Ars Combinatoria 11 (1981), 289–294, {Conjecture 3, p. 293}~\cite{ref1}, ask whether at every vertex of a graph of minimum degree at least three, excluding the two stated exceptional graphs, some incident edge occurs in at most half of all simple cycles. Their weaker global assertion asks for a single such edge somewhere in the graph.
+
+\section{The Construction}
+
+Keep one vertex \(v\) of \(K_4\) and expand each of the other three vertices into a triangle, attaching the three former incident edges to distinct corners. Any cycle other than an internal triangle crosses each three-edge cut zero or two times. It contracts to a simple cycle in \(K_4\), and each visited triangle admits two internal routes. The three original triangles through \(v\) lift to twelve cycles, the three quadrilaterals to twenty-four, and the triangle avoiding \(v\) to eight. Including the internal triangles gives 47 cycles. By symmetry each of the three edges at \(v\) lies on \(2(12+24)/3=24\) of them. This disproves the stated local assertion.
+
+Expansion preserves 3-connectivity. With at most two vertices removed outside the triangle, contract the intact triangle and apply the original connectivity. If a corner is deleted, at most one exterior vertex is lost. The exterior remains connected after deleting the original expanded vertex and this possible second vertex. At least one attachment survives and the remaining corners are connected.
+
+\section{Iteration}
+
+Starting with a single vertex with three labeled attachment positions, form a new block from three copies of the old one connected cyclically, leaving one external attachment per copy. The three positions are symmetric by induction. Write \(p_h\) for the number of internal paths between specified distinct positions and \(q_h\) for the number of internal cycles at depth \(h\). The same cut argument gives
+
+\[ p_0=1,\quad q_0=0,\quad p_{h+1}=p_h^2+p_h^3,\quad q_{h+1}=3q_h+p_h^3. \]
+
+A route traverses two blocks directly or uses the third. A cycle either stays inside one copy or visits all three. Substituting the blocks at the three noncentral vertices yields \(3p_h^2+4p_h^3+3q_h\) cycles, with \(2p_h^2+2p_h^3\) using each central edge. The required inequality is \(p_h^2>3q_h\). It holds at depth one, and thereafter the difference at the next depth exceeds \(p_h^2(1+p_h)[p_h^2(1+p_h)-3]>0\). This gives infinitely many cubic 3-connected examples.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://oeis.org/A006188/a006188.pdf#page=4}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,206 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Shortest Fault-Tolerant Bidirectional Routing in Hypercubes}{Shortest Fault-Tolerant Bidirectional Routing in Hypercubes}
+\paperabstract{We establish the required routing for every dimension at least three. A probabilistic tail argument is complemented by explicit certificates in the outstanding small dimensions.}{fault-tolerant routing, hypercube}
+
+\section{Introduction}
+
+A bidirectional routing of the hypercube $Q_d$ assigns a path to each unordered pair of distinct vertices, using its reverse for travel in the opposite direction. We require every such path to be shortest. For a set $F$ of faulty vertices and edges, the surviving route graph has the nonfaulty vertices as its vertex set. Two vertices are adjacent in this graph if the path assigned to them avoids $F$.
+
+Dolev, Halpern, Simons and Strong~\cite[Theorem~2]{ref1} constructed shortest routes for which the surviving route graph has diameter at most two whenever $|F|<d$. The two directions of a pair may use different paths in their construction. They showed that a bidirectional routing with this property need not exist for $d=2$ and asked in Remark~2 whether one exists for every $d\ge3$, both for vertex faults alone and for simultaneous vertex and edge faults.
+
+Kawaguchi and Wada~\cite{ref2} obtained such bidirectional shortest routes for $d\ge3$ with $d\equiv0,1\pmod3$. For $d\equiv2\pmod3$ they allowed almost shortest routes. We prove the following result.
+
+\begin{theorem}
+For every $d\ge3$, the hypercube $Q_d$ has a bidirectional routing by shortest paths such that the surviving route graph has diameter at most two for every set of at most $d-1$ faulty vertices and edges.
+\end{theorem}
+
+We first give a probabilistic proof for $d\ge14$. Together with the result of Kawaguchi and Wada, this leaves only $d=5,8,11$. We give explicit routings for these three dimensions in the last section.
+
+\section{A Random Routing in Large Dimensions}
+
+\begin{theorem}
+For each integer $d\ge 14$ construct a random routing on $Q_{d}$ by choosing independently for each unordered pair $\{x,\allowbreak y\}$ a uniform random shortest path, then using its reverse for the opposite direction. With positive probability, simultaneously for every set of at most $d-1$ vertex/edge faults, the surviving route graph has diameter at most 2. For $d\ge 22$ the probability of any violation is at most
+
+\[ \exp\left(d^2-\frac{3\cdot2^{d-2}}{10d^2}\right), \]
+
+which tends to zero doubly exponentially in $d$ up to polynomial factors. The worst-case diameter 2 is optimal: one faulty edge deletes the unique minimal route between its endpoints.
+\end{theorem}
+
+\section{Basic Notation and Good First Coordinates}
+
+Fix distinct nonfaulty endpoints $x,\allowbreak y$ and an arbitrary fault set $F, |F|\le d-1$. Bit coordinates identify $Q_{d}$. A first coordinate a of $x$ is good if both the edge $x\to x$ xor $e_{a}$ and its other endpoint are nonfaulty. Let gx,gy be number of good coordinates at $x,\allowbreak y$. Each fault can destroy at most one first coordinate per endpoint. It can destroy one at both endpoints only when it is a common neighbor vertex (at most two, if distance$(x,\allowbreak y)=2$), or the edge xy (at most one, when distance 1). These cases cannot occur together. Hence $(d-gx)+(d-gy)\le |F|+2\le d+1$; thus gx,$gy\ge 1$ and gx$+gy\ge d-1$. At least $d-$gx distinct faults block first coordinates at $x$, so among all faults at most gx$-1$ do not block a first coordinate. A shortest path whose first coordinate is good cannot encounter any first-coordinate-blocking fault later.
+
+For a good coordinate a at $x$ let $t_{x}(a)$ count faulty vertices at distance 2 from $x$ which can be encountered immediately after taking a, together with faulty edges from layer 1 to layer 2 which can be that second edge. Such a fault cannot block a first coordinate at $x$. Each such vertex contributes to at most two $t_{x}(a)'s$ (its two flipped coordinates), and each edge to at most one. Consequently sum over all good a of $t_{x}(a) \le 2(gx-1)$. Analogous at $y$.
+
+An intermediate $z$ is compatible with distinct first coordinates a at $x$ and $b$ at $y$ if $z$ differs from $x$ in a and from $y$ in $b$. There are $2^{(d-2)}$ such $z$, each different from $x,\allowbreak y$. Given $z$, routes $x\to z$ and $y\to z$ are independent. Each is uniform over permutations of its differing coordinates, so the probability first coordinate is a resp. $b$ is 1/Lx,1/Ly, where $Lx=d(x,\allowbreak z),\allowbreak Ly=d(y,\allowbreak z)$. Conditional on first coordinate, remaining permutation is uniform. Different candidate z's use distinct unordered pairs $(x,\allowbreak z),(y,\allowbreak z)$, excluding $x,\allowbreak y$; thus their success events are independent. It suffices to lower bound the sum of their success probabilities, because probability that every candidate fails $\le \exp (-$sum).
+
+\section{\texorpdfstring{Simple symbolic bound for $d\ge 22$}{Simple symbolic bound for dge 22}}
+
+Choose endpoints in order of increasing number of good first coordinates. At the smaller-$g$ endpoint choose a good a with $t\le 1$ by the averaging bound above. The other endpoint has at least $(d-1)/2\ge 2$ good coordinates; exclude a and choose $b$ with $t\le 2$ because sum over its good coordinates $\le 2(g-1)$, and at least $g-1$ remain. Thus $a\ne b$.
+
+Choose $z$ uniformly from the compatible set. Analyze conditioned shortest $x\to z$ route with first coordinate a. Before additionally fixing $b$, the length of its remaining path is Binomial$(d-1,\allowbreak \frac{1}{2})$; conditional on having $\ge r$ subsequent steps, the first $r$ flipped remaining coordinates form a uniform $r$-subset of the $d-1$ remaining dimensions (symmetry of uniformly random endpoint subset and uniformly random permutation). Prescribing compatible bit $b$ conditions on an event of probability 1/2 and multiplies each bound by at most 2. A particular faulty vertex at layer $j\ge 2$ can be visited only if the $(j-1)$-subset reached after the first step is its unique support relative to $x$ minus a. The probability is at most
+
+2 Pr[Bin$(d-1,\allowbreak \frac{1}{2})\ge j-1] /$ binomial$(d-1,\allowbreak j-1)$.
+
+A faulty edge between layers $j-1,\allowbreak j$ is bounded by the same probability of hitting its farther endpoint. Layer 1 faults are avoided by the chosen good first step and can never be visited later. For layer 2 probability $\le 2/(d-1)$, and there are at most $t_{x}(a)$ such compatible faults. For layer $j\ge 3$ put $r=j-1$. If $2\le r\le d-3$, the bound is $\le 4/[(d-1)(d-2)]$ by the binomial coefficient. For $r=d-2,\allowbreak d-1$, use the crude bound $2d/2^{(d-1)}$ on twice the binomial tail; this is $\le 4/[(d-1)(d-2)]$ for $d\ge 22$ (check $d=22$; ratio decreases). Sum over $\le d-1$ faults. The expected conditioned path failure at $x$ is $\le 2/(d-1)+4/(d-2)$ and at $y \le 4/(d-1)+4/(d-2)$.
+
+If $p_{x}(z),\allowbreak p_{y}(z)$ denote conditioned route success probabilities, $p_{x} p_{y}\ge 1-(1-p_{x})-(1-p_{y})$. Averaging thus gives $\ge 1-6/(d-1)-8/(d-2)\ge \frac{3}{10}$ for $d\ge 22$. Actual independent shortest routes each take the prescribed initial step with probability $\ge 1/d$; so sum of actual success probabilities over all compatible $z \ge (\frac{3}{10})2^{(d-2)}/d^{2}$, as claimed.
+
+\section{\texorpdfstring{Exact distribution bound for $14\le d\le 21$}{Exact distribution bound for 14le dle 21}}
+
+This replaces crude $1/d^{2}$ factors and worst-tail estimates by exact binomial sums; only a small finite table in dimension $d$ is used, not enumeration of routings.
+
+Fix $t=d(x,y)$. By translation assume $y=0$ and let $D$ be the support of $x$, so $|D|=t$. For each $z$, let $L_x=d(x,z)$ and $L_y=d(y,z)$. Define
+
+\[ B_t=\min_{a\ne b}\ 2^{-d}\sum_{\substack{z\ \text{compatible}\\\text{with }a,b}}\frac{1}{L_xL_y}. \]
+
+This depends only on whether $a,\allowbreak b$ belong to D. With aType,bType $\in \{0,\allowbreak 1\}$, the compatible conditions force bType ones and aType zeros in $D$ and $2-$aType$-$bType ones outside $D$; distinctness requires aType+bType $\le t$ and $2-$aType$-$bType $\le d-t$. Enumerate these $\le 4$ feasible types.
+
+Define $W_{t}$ to be the maximum over all first coordinates a at $x$ and all vertices $f$ at distance $j\ge 2$ from $y$ of
+
+$2^{(-d)} \sum _{z: a in support(x xor z),\allowbreak support(f) subset support(z)} 1/[$Lx binomial(Ly,$j)]$.
+
+It is precisely the probability that for a common random endpoint $Z$ the random shortest path $x\to Z$ starts with a and the independently chosen $y\to Z$ passes through $f$. (Uniform permutation has first $j$ set equal to support$(f)$ with probability 1/binomial(Ly,$j$).) For an edge fault in layer $j\ge 2$, hitting its farther endpoint bounds it above. To compute $W_{t}$ enumerate aType $\in \{0,\allowbreak 1\},\allowbreak j=2,\allowbreak \cdots ,\allowbreak d,\allowbreak u=|$support$(f)\cap D|,\allowbreak \zeta =[a\in$ support$(f)]\in \{0,\allowbreak 1\}$. Check cardinality consistency (when aType$=1,\allowbreak \zeta =1$ requires $u\ge 1,\allowbreak \zeta =0$ requires $u<t$; analogous outside $D$; supports fit). If aType$=\zeta =1$ the simultaneous forced bit is impossible, contributes zero. Otherwise forced counts are: ones $u$ in $D$, zeros aType in $D$, ones $j-u+[$aType$=0$ and $\zeta =0]$ outside, zero outside. These cover all cases by coordinate permutation symmetry.
+
+For either binomial sum, suppose forced counts of ones/zeros in $D$ and outside $D$ are $i_{D},\allowbreak o_{D},\allowbreak i_{O},\allowbreak o_{O}$. Let $f_{D}=t-i_{D}-o_{D},\allowbreak f_{O}=d-t-i_{O}-o_{O}$. Enumerate remaining numbers $u_{D}=0$..$f_{D},\allowbreak u_{O}=0$..$f_{O}$ of free ones; multiplicity binomial$(f_{D},\allowbreak u_{D})$ binomial$(f_{O},\allowbreak u_{O})$. Put $z_{D}=i_{D}+u_{D},\allowbreak z_{O}=i_{O}+u_{O},\allowbreak Lx=t-z_{D}+z_{O},\allowbreak Ly=z_{D}+z_{O}$. Evaluate summand via the stated denominator and weighted multiplicity.
+
+Now put $h=\min (gx,\allowbreak gy),\allowbreak G=$max, so $h\ge 1,\allowbreak G\le d,\allowbreak h+G\ge d-1$. There are $M\ge h(G-1)$ ordered distinct pairs of good first coordinates $a,\allowbreak b$. The events for a fixed $z$ corresponding to different ordered first pairs are mutually exclusive. Therefore the averaged probability of both routes having good first coordinates is at least $M B_{t} \ge h(G-1)B_{t}$ (ignoring pairs where both first coordinates are the same only weakens lower bound). From this subtract probability either route hits some later fault. The route from the endpoint with $h$ good coordinates has at most $h-1$ faults not blocking its first coordinates; each such fault at layer $j\ge 2$ has at most $G W_{t}$ probability of simultaneously occurring while the other route starts at ANY of its $G$ good first coordinates (disjoint events per first coordinate). The same with $h/G$ exchanged. $W_{t}$ is symmetric upon exchange of $x,\allowbreak y$ by hypercube automorphism, since only distance $t$ matters. Thus sum of genuine safe two-route probabilities over all $z\ne x,\allowbreak y$ is at least
+
+$2^{d} \{ h(G-1) B_{t} - [G(h-1)+h(G-1)] W_{t} \}$.
+
+In subtraction we may include all same-coordinate pairs, which remains a valid lower bound. Contributions from $z=x$ or $z=y$ were absent from initial term (both first coordinates exist only for distinct endpoint), so need not worry about these degenerate candidates.
+
+The following \emph{exact rational} table certifies this lower bound exceeds $d^{2}$ for every $t=1$..$d$ and all admissible $h,\allowbreak G$ in $14\le d\le 21$. It uses a common denominator $Q$ divisible by each possible product Lx Ly and Lx binomial(Ly,$j$); all binomial sums in numerator are integer. No floating point is used in assertions. Actual output floors of the minimum lower bound: $d14 269,\allowbreak d15 935,\allowbreak d16 1912,\allowbreak d17 3805,\allowbreak d18 7541,\allowbreak d19 14895,\allowbreak d20 29355,\allowbreak d21 57756$. Minimizer triples $(t,\allowbreak h,\allowbreak G)$ respectively (1,6,7), (1,1,13), (14,1,14), (15,1,15), (16,1,16), (17,1,17), (18,1,18), (19,1,19).
+
+The computation is given in the supplementary material (Listing~1).
+
+Approximate values printed only as readable diagnostics; exact integer comparisons certify all.
+
+\section{Union Bound and Construction}
+
+There are $\le 2^{(2d)}$ ordered endpoint pairs and at most $d\cdot (d\cdot 2^{d})^{(d-1)}$ fault sets (total edge+vertex components $2^{d}+d2^{(d-1)}\le d2^{d}$). Thus $\log$ (number scenarios$)\le (d^{2}+d$)ln$2+d \ln  d<d^{2}$ for $d\ge 14$: dividing by $d^{2}$ gives $\le (1+\frac{1}{14})$ln$2+($ln$14)/14<1$ by monotonicity of $\ln  d/d$. For $14\le d\le 21$ the exact lower bound on sum of successful-intermediate probabilities is $>d^{2}$, so the total failure probability is $<1$. For $d\ge 22$, the symbolic lower bound $(\frac{3}{10})2^{(d-2)}/d^{2}>d^{2}$ at $d=22$ and thereafter since $2^{d}/d^{4}$ increases. Independence across $z$ established in Section 1 gives the claimed exponential failure bound. Hence a bidirectional globally fixed minimal routing exists simultaneously for every admissible set F. Surviving route graph is undirected for our bidirectional routing; successful $x\to z$ and $y\to z$ routes give the required $x\to z\to y$ path by reversing the latter.
+
+The probabilistic proof gives simple randomized construction. It also gives a deterministic conditional-expectation construction in $N^{O(\log  N)}$ time, $N=2^{d}$: enumerate all scenarios and maintain summed conditional failure probability. For each scenario the failure event factors over candidate z's because involved unordered route variables are disjoint among $z$ after excluding endpoints. Under any partial assignments, each such factor is exactly computable by counting all shortest routes for its two constituent pairs (assigned routes use probability 0/1, unassigned at most $d$! permutations). For each unordered pair variable, enumerate its possible paths and choose one with nonincreasing conditional sum by averaging. Initial expectation $<1$, final integer number of failed scenarios therefore zero. Number of scenarios $\exp (O(d^{2}))$, paths per pair $\exp (O(d \log  d))$, and route variables $O(N^{2})$, with rational arithmetic bit lengths polynomial in $N$ and $d$ (products of factorial-denominator factors across $O(N)$ candidates). This is not a claimed polynomial-in-$N$ optimal routing-table algorithm; it is a deterministic quasipolynomial consequence.
+
+\section{The Remaining Dimensions}
+
+\subsection{Dimension Five}
+
+Vertices $Q_{5}$ are binary integers 0..31. Each unordered pair $a<b$ is assigned a shortest path by a word of distinct coordinate indices 0..4 to flip, from a to $b$. Words are in lexicographic order of endpoint pairs (a ascending, then $b$ ascending). The reverse route is used in reverse direction, so bidirectional. For each pair $x,\allowbreak y$ let $P$ be the family of physical-component sets of the direct route and of the concatenations $x\to z\to y,\allowbreak z\ne x,\allowbreak y$, using the assigned routes. Include every physical edge and every visited vertex except endpoints $x,\allowbreak y$ (which are conditioned nonfaulty). Even if concatenation is a walk rather than simple path, it consists of two permissible direct routes in route graph and is sufficient. A set $F$ of at most 4 faults prevents communication within 2 route steps if and only if it hits every set P. We independently check that $P$ has no hitting set of size $\le 4$ for all 496 pairs. Exact recursive branching chooses any still-unhit route set; every hitting set must choose some atom from it, and then recursively remove all sets containing that atom and decrease budget. This proves completeness, not heuristic. No external dependencies.
+
+The verification covers all $496$ endpoint pairs. The recursion visits $600078$ nodes in total and at most $7381$ for a single pair.
+
+The computation is given in the supplementary material (Listing~2).
+
+\subsection{Dimension Eight}
+
+For $Q_8$, encode vertices by the integers from $0$ to $255$. In lexicographic order of the $32640$ pairs $a<b$, apply the Fisher--Yates shuffle to the increasing list of coordinates on which $a,b$ differ. For a shuffle of the first $i$ entries, exchange the last one with the entry indexed by $1+\lfloor i s/2^{32}\rfloor$, decreasing $i$ by one at each iteration. Start with $s=163$ and replace $s$ by $1664525s+1013904223$ modulo $2^{32}$ before each exchange. Flip the coordinates in the resulting order for the route from $a$ to $b$ and reverse this route for the other direction.
+
+As in the dimension-5 certificate, for each $x,\allowbreak y$ the family $P$ consists of physical-component sets of the direct route and all concatenated two-route walks via $z\ne x,\allowbreak y$. Each physical component (vertex or undirected edge) has unique index; $x,\allowbreak y$ are excluded from fault sets. A fault set of size at most seven can disconnect $x,\allowbreak y$ in the surviving route graph at distance $\le 2$ if and only if it is a transversal of all P. The verifier first tries to produce eight pairwise disjoint component sets in $P$ by searching one candidate per first coordinate at $x$ and distinct first coordinate at $y$; it verifies actual pairwise component disjointness via BigInt masks, not merely first/last uniqueness. If found, no seven faults can hit all sets. If the bounded packing search finds nothing, the independent exact transversal solver checks all possible covers: every physical component has a mask of the $P$ sets it hits. In choosing an uncovered set, candidate masks dominated by another candidate mask (subset) can be discarded without harming existence of a size-$\le 7$ cover; substituting the superset covers at least the same constraints. Choose an uncovered set with few candidates, branch over every nondominated candidate, remove covered sets, decrease budget. Memoization of failed states is sound because every step strictly decreases uncovered-set mask. If the hitting search reaches cap or proves failure, the whole certificate rejects. The observed run had no timeouts.
+
+For $30429$ pairs we find eight walks with pairwise disjoint sets of components, excluding their common ends. For each of the remaining $2211$ pairs, the recursion rules out a hitting set of size at most seven. It visits $3638776$ nodes in total and at most $91496$ for a single pair. Thus the surviving route graph has diameter at most two under any seven faults.
+
+The computation is given in the supplementary material (Listing~3).
+
+\subsection{Dimension Eleven}
+
+Identify the coordinates of $Q_{11}$ with $\mathbb F_{11}$. Let $\Gamma$ be the group of order $220$ consisting of the affine coordinate permutations $i\mapsto ai+b$, where $a\in\mathbb F_{11}\setminus\{0\}$ and $b\in\mathbb F_{11}$, with or without simultaneous complementation of all bits. These operations preserve vertices, edges and paths, and hence the size of every fault set. We call an unordered pair \emph{free} if its orbit has size $220$. Taking the images of each previously unmarked pair under all group elements gives $9743$ orbits on the $\binom{2048}2=2096128$ pairs. Of these pairs, $2051280$ are free and $44848$ are not.
+
+For each free orbit, assign a shortest path to its representative by the shuffle used for $Q_8$, starting the sequence with $s=163$. Each member of the orbit is the image of the representative under exactly one group element. Assign the corresponding image path to this pair. The routing on free pairs is therefore equivariant under $\Gamma$. On the other pairs, choose any shortest route and its reverse.
+
+For $x,y\in V(Q_{11})$, consider the direct route when $\{x,y\}$ is free, together with all two-route walks through vertices $z$ for which both $\{x,z\}$ and $\{y,z\}$ are free. Let $\mathcal P$ consist of the sets of vertices and edges of these walks, excluding $x,y$. A set of at most ten faults destroys every such walk precisely when it meets every member of $\mathcal P$. Since the routing on free pairs is equivariant, it suffices to consider one representative from each of the $9743$ orbits. Any routes assigned to the remaining pairs can only increase the number of available walks.
+
+We first look for eleven pairwise disjoint members of $\mathcal P$. Grouping the walks by their first coordinate at $x$, we select one from each group, requiring distinct first coordinates at $y$ and disjoint sets of components. This gives the required families for $9475$ pairs. Trying the shorter walks first gives such families for a further $240$ pairs. We treat the remaining $28$ pairs as follows.
+
+For each component $u$, record the set of members of $\mathcal P$ containing $u$. If this set is contained in the corresponding set for $v$, then $v$ can replace $u$ in any hitting set. Thus we may keep one component for each inclusion-maximal set. Choose a member of $\mathcal P$ still to be met, branch over the retained components it contains and discard all members met by the chosen component. Decrease the number of available faults by one. Every hitting set must meet the chosen member, so these branches exhaust the possibilities. The recurrence rules out a hitting set of size at most ten in all $28$ cases.
+
+The same $28$ cases also admit a direct counting verification. Give each listed walk a positive integer multiplicity. Let $T$ be the total multiplicity and $M$ the largest sum of multiplicities of walks containing a single component other than $x,y$. In each case $T=10M+1$, where $36\le M\le302$. Since ten faults destroy at most $10M$ copies, some walk survives.
+
+The supplementary program \texttt{verify\_d11.js} constructs the free routes, checks the disjoint families and verifies the integer multiplicities for the $28$ remaining pairs. Together these account for $9475+240+28=9743$ representatives. This proves the assertion for dimension eleven and completes the proof.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.cs.huji.ac.il/~dolev/pubs/new-look.pdf}.
+\bibitem{ref2} \url{https://www.sciencedirect.com/author/7401668463/koichi-wada}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,157 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Cover-Preserving Embeddings of Rooted Trees in Boolean Lattices}{Cover-Preserving Embeddings of Rooted Trees in Boolean Lattices}
+\paperabstract{The minimum dimension is the maximum sum of child counts along a root-to-leaf path. The proof also yields a construction and an enumeration.}{Boolean lattice, order embedding}
+
+\section{Introduction}
+
+Wagner and Wild~\cite{ref1,ref2} asked which rooted trees admit a cover-preserving order embedding into a Boolean lattice. See also the concluding remarks in~\cite{ref3,ref4}.
+
+The question asks when a finite rooted tree $T$, ordered with the root as largest and descendants below ancestors, admits a map into the Boolean lattice of all subsets of $[n]$, satisfying $(i) x\le y$ if and only if $\varphi (x)\subseteq \varphi (y)$, and $(ii)$ each cover relation in $T$ maps to a cover relation in the full Boolean lattice. Thus an edge downward removes exactly one coordinate; unrelated vertices must remain incomparable, not just distinct and nonadjacent.
+
+Wild~\cite{ref5} studied posets with both a greatest and a least element. A branching rooted tree has several incomparable minimal elements. Adding a least element would introduce additional cover constraints.
+
+\section{The Exact Theorem}
+
+Write $d(v)$ for number of children of $v$. For each $v$ let $s(v)=\sum _{u a strict ancestor of v} d(u)$. Define
+
+$D(T)=\max _{v} (s(v)+d(v))=\max _{root-leaf path P} \sum _{v\in P} d(v)$.
+
+Then $T$ has a cover-preserving order embedding into $B_{n}$ exactly when $n\ge D(T)$. This includes a singleton $T$, for which $D=0$.
+
+\subsection{Necessary}
+
+Let $\varphi$ be such an embedding. If $x_{1},\allowbreak \cdots ,\allowbreak x_{d}$ are children of $x$, then $\varphi (x_{i})=\varphi (x)$ minus $\{c_{i}\}$, with pairwise distinct $c_{i}$ (injectivity). Call these $c_{i}$ the sibling coordinate block at $x$. For every descendant $z$ of $x_{i}$ (including $x_{i}),\allowbreak \varphi (z$) lacks $c_{i}$ but retains $c_{j}$ for $j\ne i$. Indeed, $c_{j}\notin \varphi (z)$ would imply $\varphi (z)\subseteq \varphi (x)$ minus $\{c_{j}\}=\varphi (x_{j})$, contradicting that $z$ is incomparable to sibling $x_{j}$. Thus along a root-leaf path, every sibling block is disjoint from all blocks strictly below it: its chosen child coordinate is already absent and cannot be removed again; its other coordinates must remain present, and cannot be removed along ANY edge inside that child subtree. All coordinates lie in the root image of size at most $n$. Hence $n\ge \sum _{P} d(v)$ for every path $P$.
+
+\subsection{Sufficient}
+
+Use $D(T)$ coordinates (and add unused coordinates if $n>D(T)$). For each node $x$, reserve the next $d(x)$ coordinates after all $s(x)$ coordinates allocated to strict ancestors, i.e. $s(x)+1,\allowbreak \cdots ,\allowbreak s(x)+d(x)$. Assign these bijectively to children at $x$. These coordinates may be reused in different, disjoint subtrees; never reuse an ancestral block. Start with $\varphi$ (root$)=[n]$, and descend an edge by deleting its assigned coordinate. Every such deletion is valid since along a root path no coordinate repeats. Images of ancestors/descendants are strictly nested. For incomparable vertices $u,\allowbreak v$, let $x$ be their last common ancestor and let $x_{i}\ne x_{j}$ be the children leading to $u$ and $v$. Then $\varphi (u)$ lacks $c_{i}$ and contains $c_{j}$, whereas $\varphi (v)$ contains $c_{i}$ and lacks $c_{j}$: incomparable. Every tree cover deletes exactly one element, so the two conditions hold. This completes the original question.
+
+The criterion/coordinate labels require $O(|V(T)|)$ time with a single rooted traversal computing $s,\allowbreak d$, and maximum. Store a set image implicitly as the path's removed coordinates; explicitly listing all sets can use $O(n|V(T)|)$ output size. If the root is not supplied and one wants some rooting admitting the embedding, minimize $D$ over roots; the same tree recurrence can be rerooted in linear time. (Optional algorithmic note: for a nontrivial tree, $D_{r}=1+\max _{leaf or root path} \sum (\operatorname{deg}(v)-1)$; singleton separate.)
+
+\section{Exact Number of Embeddings}
+
+Vertices distinguished (not modulo domain or codomain automorphism). Fix a root image $A\subseteq [n]$ of cardinality $m$. At each vertex $v$, its sibling coordinate block must use $d(v)$ distinct coordinates outside every ancestor block, and any such choices work by the sufficiency proof. There are $(m-s(v))_{d(v)}$ ordered choices, where $(a)_{b}=a(a-1)\cdots (a-b+1)$ for $a\ge b\ge 0$; when $m<D(T)$ count zero. This count does not depend on actual prior chosen coordinates, only their number. Recursive choices in different subtrees are entirely independent because cross-subtree incomparability is already certified by their first divergent sibling block. Conversely every embedding recovers all chosen edge coordinates from successive singleton differences. Thus the exact count is
+
+$E(T,\allowbreak n)=\sum _{m=D(T)}^{n} \binom{n}{m} \prod _{v\in V(T)} (m-s(v))_{d(v)}$.
+
+A singleton has $E=2^{n}$ as required.
+
+\section{\texorpdfstring{Maximum possible order in $B_{n}$}{Maximum possible order in B n}}
+
+Let $M(n)=$maximum order of a rooted tree admitting such an embedding. Since root with $d$ children requires each child subtree to embed in dimension $n-d$ (after excluding all $d$ sibling coordinates), we have $M(0)=1$ and, for $n\ge 1$,
+
+$M(n)=\max _{1\le d\le n}(1+d M(n-d))$.
+
+A full $d$-way rooted tree of optimal child subtrees realizes the recurrence (not just an upper bound). To derive closed form, write $F_{d}(X)=1+$dX. A maximizing recurrence choice becomes a composition $d_{1}+\cdots +d_{j}=n$ of positive integers, evaluated as $F_{d_{1}}\circ \cdots \circ F_{d_{j}}(1)$.
+
+\entry{Any $d\ge 5$ can be replaced by $3,\allowbreak d-3$ since $F_{3}(F_{d-3}(X))-F_{d}(X)=3+(2d-9)X>0$.}
+
+\entry{Any $d=4$ can be replaced by 2,2, gaining 2 exactly.}
+
+\entry{Sort the remaining factors in nonincreasing $d$; swapping $F_{b}\circ F_{a}$ to $F_{a}\circ F_{b}$ for $a\ge b$ changes output by $a-b\ge 0$.}
+
+\entry{Two consecutive 1 factors can be replaced by a $2$, because $F_{2}(X)-F_{1}(F_{1}(X))=X-1\ge 0$.}
+
+Thus some maximizing composition uses 3,2 and at most one 1, ordered nonincreasingly. If $n\ge 8$ and none of its entries is 3, at least four entries are 2. Replacing its initial 2,2,2 by 3,3 saves no budget and changes the value by $(4+9X)-(7+8X)=X-3\ge 0$, because the remaining suffix contains a $2$, giving $X\ge 3$. Therefore some maximizing composition begins with 3, so $M(n)=1+3M(n-3)$ for all $n\ge 8$.
+
+Exact $M(n)$ for $n=0,\allowbreak \cdots ,\allowbreak 7$ is (1,2,3,5,7,11,16,23), by evaluating recurrence. For $b\in \{5,\allowbreak 6,\allowbreak 7\},\allowbreak n=b+3t,\allowbreak t\ge 0$:
+
+$M(n)=(M(b)+\frac{1}{2})3^{t}-\frac{1}{2}$.
+
+In particular $M(n)=\Theta (3^{\frac{n}{3}})$. The particular Wagner–Wild decomposition tree $T_{n}$ has $2^{n-1}+1$ vertices; hence NO rooted tree of that size can be a cover-preserving order subposet of $B_{n}$ for $n\ge 4$. For $n=4,\allowbreak 5,\allowbreak 6,\allowbreak 7$ compare $7<9,\allowbreak 11<17,\allowbreak 16<33,\allowbreak 23<65$; the inequality perpetuates by the recurrence since $1+3(2^{n-4}+1)=3\cdot 2^{n-4}+4<8\cdot 2^{n-4}+1=2^{n-1}+1$ for $n\ge 8$. This does not challenge the paper's ordinary edge decomposition; it shows that its stronger order requirement is impossible regardless of the orientation/root for the size they use.
+
+\section{Verification}
+
+The supplementary program checks the product formula and the existence criterion for rooted trees of order at most seven and $0\le m\le6$. It tests the subset and ancestor relations directly.
+
+The computation is given in the supplementary material (Listing~1).
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.1016/j.disc.2012.01.033}{doi:10.1016/j.disc.2012.01.033}.
+\bibitem{ref2} \url{https://www.sciencedirect.com/science/article/pii/S0012365X1200057X}.
+\bibitem{ref3} \url{https://math.sun.ac.za/swagner/Hypercube.pdf#page=7}.
+\bibitem{ref4} \url{https://www.researchgate.net/publication/251773452_Partitioning_the_hypercube_Qn_into_n_isomorphic_edge-disjoint_trees}.
+\bibitem{ref5} \url{https://www.researchgate.net/publication/226813193_Cover-preserving_order_embeddings_into_Boolean_lattices}.
+\end{thebibliography}
+\end{document}

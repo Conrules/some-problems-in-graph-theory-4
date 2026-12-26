@@ -1,0 +1,229 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Prescribed Pairs of Spanning Paths on Cographs}{Prescribed Pairs of Spanning Paths on Cographs}
+\paperabstract{We give a polynomial algorithm for disjoint spanning paths joining an unbounded list of prescribed pairs in a cograph. The method allows optional vertices with weights.}{disjoint paths, cograph}
+
+\section{Introduction}
+
+Asdre and Nikolopoulos~\cite[Section~1.1, Problem~B]{ref1} asked for a collection of vertex-disjoint paths covering every vertex of a graph, with one path joining each prescribed pair of terminals. They solved the unpaired endpoint problem on cographs and suggested a variant with two sets of terminals. We consider arbitrary cographs with distinct terminals and with the number of prescribed pairs as part of the input.
+
+We give a simple uniform polynomial cotree algorithm, with an $O(n^{6}+m)$ decision/witness implementation (and a simpler $O(n^{8}+m)$ base DP). Furthermore arbitrary specified vertices may be required to be visited while other vertices are optional; maximum total input vertex weight on the paired paths can be optimized in $O(n^{8} \log  n+m)$ arithmetic operations. Exact-weight operations take polynomial bit complexity. We also give polynomial algorithms for the paper's two-terminal-set variant and for maximizing the number of semi-terminal paths among minimum unpaired terminal path covers. It remains open whether the latter optimization can be performed in linear time.
+
+Hung~\cite{ref2} obtained a linear-time algorithm for the unpaired terminal path cover problem on cographs. The ordinary disjoint paths problem, in which some vertices may be left uncovered, is polynomial-time solvable on cographs~\cite{ref3}. For disjoint path covers of unit interval graphs and spanning paths under additional structural parameters, see~\cite{ref4,ref5}.
+
+\section{Cotree States}
+
+A cograph has a binary cotree with leaves vertices and internal operations disjoint union and complete join. A linear-time cotree construction is known (Corneil–Perl–Stewart 1985); see original 2007 \S 2.1. Binarization introduces only linearly many nodes.
+
+Fix prescribed disjoint terminal pairs M. At a cotree node $U$, denote by $I(U)$ the number of pairs both endpoints in $U$, and by $E(U)$ the number of terminals in $U$ whose partners lie outside U. The state $(q,\allowbreak p)$ is feasible when there is a collection of disjoint paths covering every required vertex of $U$ (including all terminals; all vertices required for the original $B$), whose used vertices are contained in $U$, with:
+
+\entry{each terminal occurring as a path endpoint;}
+
+\entry{every path with two terminals joins exactly one prescribed pair;}
+
+\entry{exactly $q$ of the $I(U)$ internal pairs not joined yet;}
+
+\entry{exactly $p$ paths with no terminal.}
+
+A singleton is allowed, and a terminal singleton is regarded as a one-terminal path. Thus the other counts are determined: $I(U)-q$ closed prescribed pairs, and $2q+E(U)$ one-terminal paths ("open paths"). Every endpoint of an unresolved internal pair and every external terminal belongs to its own open path.
+
+We store only feasibility or a maximal weight for each state. In the weighted variant the value is the sum of weights of used vertices, and unused optional nonterminal vertices are permitted. Keeping a best realization per state suffices: as shown below, all future join operations depend solely on counts, and can use ANY realization of a state. In particular different unresolved internal pair identities within $U$ have the same future possibilities, because every pair within $U$ remains internal at all ancestor nodes. When its endpoints must be connected at a higher join, they are two separate paths arising from the same child, and any opposite-child free segments are interchangeable. Terminals whose partners are not in $U$ have fixed identities and are always separate open paths, so crossing-pair endpoints at the next join are known.
+
+Leaf of terminal: state (0,0), the singleton terminal. Leaf of nonterminal: state (0,1), the singleton free path; optionally also (0,0) empty if not required. Empty input is handled trivially.
+
+Let $U=A\cup B$, the two children. Define $I_{A},\allowbreak I_{B}$ internal pair counts, $X$ the number of pairs having one endpoint in A and the other in $B$, and $E_{A},\allowbreak E_{B}$ the numbers of terminals in $A/B$ whose partners are outside U. These counts are directly computed from terminal positions. Thus $I(U)=I_{A}+I_{B}+X$.
+
+For a disjoint union the unique combination rule is
+
+\displaylineitem{$q=q_{A}+q_{B}+X,\allowbreak p=p_{A}+p_{B}$.}
+
+All crossing pairs remain unresolved. Add weights when optimizing.
+
+\section{Exact Complete-Join Transition}
+
+Suppose $U$ is the complete join of A and B. Choose child states $(q_{A},\allowbreak p_{A}), (q_{B},\allowbreak p_{B})$. We treat each child path as a segment of side A or $B$, oriented arbitrarily as needed. Closed pair paths cannot be connected further because both endpoints already terminal. (A parent path that actually leaves and reenters a child is represented instead by the finer child path cover obtained from its maximal subpaths inside that child.)
+
+Choose integers $c_{A},\allowbreak c_{B},\allowbreak c_{X}$: numbers of currently unresolved internal pairs to close inside A, inside $B$, and crossing the two children, respectively, with
+
+\displaylineitem{$0\le c_{A}\le q_{A},\allowbreak 0\le c_{B}\le q_{B},\allowbreak 0\le c_{X}\le X$,}
+
+\displaylineitem{$c_{A}\le p_{B},\allowbreak c_{B}\le p_{A}$.}
+
+Choose ANY $c_{A}$ of the unresolved internal A pairs, $c_{B}$ of the analogous $B$ pairs, and $c_{X}$ crossing pairs. Each chosen same-A pair has its two open paths on side A, and can be closed using exactly one free $B$-segment between them. Same-$B$ pair uses one free A-segment. Cross pair can be joined directly. These operations use disjoint child paths and are possible because every cross edge exists.
+
+The remaining free segments and open paths of each child have counts
+
+\displaylineitem{$R_{A}=p_{A}-c_{B},\allowbreak R_{B}=p_{B}-c_{A}$,}
+
+\displaylineitem{$O_{A}=2(q_{A}-c_{A})+X-c_{X}+E_{A}$,}
+
+\displaylineitem{$O_{B}=2(q_{B}-c_{B})+X-c_{X}+E_{B}$.}
+
+The parent unresolved pair count is
+
+\displaylineitem{$q=q_{A}+q_{B}+X-c_{A}-c_{B}-c_{X}$.}
+
+Call a newly closed pair path, or any open path, an "active" terminal output; the already closed child paths are not active. Then the exact possible numbers $p$ of free-only parent paths form an integer interval $[L,\allowbreak H]$, where $H=R_{A}+R_{B}$, and
+
+\displaylineitem{$L=\max (0,\allowbreak R_{A}-R_{B}-O_{B},\allowbreak R_{B}-R_{A}-O_{A})$,      if $c_{A}+c_{B}+c_{X}+O_{A}+O_{B}>0$;}
+
+\displaylineitem{$L=\max (1,|R_{A}-R_{B}|)$,                    if no active terminal output and $H>0$;}
+
+\displaylineitem{$L=0$,                                  if no active terminal output and $H=0$.}
+
+\subsection{Necessity}
+
+In any parent path cover, cut every cross edge into maximal consecutive child segments. Every child segment is a path of one of the three allowed types. Each same-A closure contains exactly two A open segments (its terminals), with an alternating free-segment chain beginning and ending on $B$ between them. Thus it uses one excess free $B$, and otherwise equal numbers of A and $B$ free segments. Similarly same-$B$ closure uses one excess A; cross closure uses equal numbers, including zero. The mandatory reservations above are necessary (even for arbitrary parent paths). Each remaining open terminal path from side A uses either equal free counts or one extra $B$; from $B$, either equal or one extra A. Each free-only output consists of an alternating chain, hence has $A-B$ free count in $\{-1,\allowbreak 0,\allowbreak 1\}$. These facts give $p\ge R_{A}-R_{B}-O_{B}$ and $p\ge R_{B}-R_{A}-O_{A}$; clearly $p\ge 0$ and $p\le H$. If no active terminal output, all remaining free segments must form free-only paths, implying $p\ge \max (1,|R_{A}-R_{B}|)$ for $H>0$, otherwise $p=0$.
+
+\subsection{Sufficiency and Constructive Interval}
+
+Begin with mandatory closures, and keep all other child open paths as separate open outputs. The remaining $R_{A}+R_{B}$ free segments are initially singleton \emph{segment paths} (each segment itself may have many vertices), giving $p=H$.
+
+If there is an active terminal output, suppose without loss $R_{A}\ge R_{B}$. Add $\min (R_{A}-R_{B},\allowbreak O_{B})$ excess A free segments to the open $B$ paths, one per path, at their free end. Each operation reduces $p$ by one. Keep the leftover excess A free segments as separate paths. Now pair all balanced remaining $A/B$ segments. For each pair, first merge the two into a free-only two-segment path, reducing $p$ by one. Then insert this pair into any active output, reducing $p$ by another one. For an open terminal path, append it at the free end, orienting the pair to start on the opposite side. For a newly closed pair, its mandatory construction contains a cross edge, and the pair can be inserted at this cross edge by orienting its two segments in the appropriate order. Every step is a legal complete-join concatenation, and the path endpoints are maintained. The number left is exactly $\max (0,\allowbreak R_{A}-R_{B}-O_{B})$. The mirror handles excess B. This construction explicitly attains every $p$ from $H$ down to $L$, because each elementary operation decreases $p$ exactly one.
+
+If there is no active terminal output, form a longest alternating free-segment chain beginning with a majority side; all minority segments are consumed, leaving only the required excess singleton chains (or one balanced chain). This attains $\max (1,|R_{A}-R_{B}|)$ when nonempty; merging along that chain one edge at a time attains every intermediate count. When no remaining segments $p=0$.
+
+This proves exactness of transition, and also proves witness reconstruction from arbitrary child state realizations. It never relies on changing a prescribed pair to a different pair.
+
+The root requires $(q,\allowbreak p)=(0,\allowbreak 0)$. This forces one terminal path per prescribed pair, and no open or free-only path. Consequently exactly the original paired spanning paths are obtained. If the input $M$ is empty, the empty family is feasible precisely when there are no required vertices, as expected.
+
+\section{Polynomial Algorithms and Weights}
+
+At each node there are $O(n^{2})$ states. For the join, enumerate $O(n^{4})$ pairs of child states and $O(n^{3})$ closure-count triples. Each creates a range of $p$ with fixed $q$, using weight equal to the sum of child weights if applicable. For plain feasibility, use a difference-array interval update for each $q$ and scan the array at end. This costs $O(n^{7})$ per node, $O(n^{8}+m)$ throughout. On reconstruction, recompute one successful transition at each node and use the constructive interval proof. We can instead store interval witnesses; either is polynomial and no exponential pair identities are carried.
+
+For optional vertex weights, keep maximal weight at each $(q,\allowbreak p)$. Every transition contributes the same sum to all $p$ in its interval. For each $q$, use a segment tree of range-max lazy tags (no online reads needed): each interval update touches $O(\log  n)$ segment-tree nodes, then propagate maximum tags to leaves. This yields $O(n^{8} \log  n+m)$ arithmetic operations and polynomial bit complexity for integer/rational weights. A witness pointer can accompany each best tag or be recovered by scanning transitions. The final answer is the best weight at (0,0). Negative weights allowed; optional vertices may be omitted. Requiring all vertices recovers original $B$; requiring none except terminals recovers a weighted routing version of ordinary Disjoint Paths.
+
+\subsection{\texorpdfstring{A decision algorithm in $O(n^6+m)$ time}{A faster decision algorithm}}
+
+For fixed $p$, if state $(q,\allowbreak p)$ exists, so do all $(q',\allowbreak p)$ for $q\le q'\le I(U)$: split any completed pair path at one edge into two distinct open paths, leaving the free-only count unchanged. Therefore feasibility can be stored as a minimum unresolved count $a(p)$ for each $p$, or $+\infty$. This works also with optional vertices in the unweighted decision problem. For weights, the basic DP remains necessary; a minimum-$q$ witness need not maximize weight at another $q$.
+
+At a join choose $p_{A},\allowbreak p_{B}$ with finite $a(p_{A})=a$ and $b(p_{B})=b$, then choose $k_{A},\allowbreak k_{B},\allowbreak r_{X}$, the numbers of unresolved same-child $A/B$ pairs left open after this join, and of crossing pairs still unresolved. Parent $q=k_{A}+k_{B}+r_{X}$. The old $c_{A},\allowbreak c_{B}$ are now free choices with independent ranges
+
+\displaylineitem{$c_{A}\in [\max (0,\allowbreak a-k_{A}),\allowbreak \min (I_{A}-k_{A},\allowbreak p_{B})]$,}
+
+\displaylineitem{$c_{B}\in [\max (0,\allowbreak b-k_{B}),\allowbreak \min (I_{B}-k_{B},\allowbreak p_{A})]$.}
+
+Indeed the child unresolved count is $k_{A}+c_{A}$ or $k_{B}+c_{B}$; exactly the values above are feasible under the compressed child states and necessary bridge resources. Skip empty ranges. Also $c_{X}=X-r_{X}$ is fixed. The remaining free counts form a rectangle
+
+\displaylineitem{$R_{A}\in [l_{A},\allowbreak u_{A}]=[p_{A}-\max  c_{B},\allowbreak p_{A}-\min  c_{B}]$,}
+
+\displaylineitem{$R_{B}\in [l_{B},\allowbreak u_{B}]=[p_{B}-\max  c_{A},\allowbreak p_{B}-\min  c_{A}]$;}
+
+the open counts are fixed
+
+\displaylineitem{$O_{A}=2k_{A}+r_{X}+E_{A},\allowbreak O_{B}=2k_{B}+r_{X}+E_{B}$.}
+
+For every integer point in the rectangle we obtain interval $[L,\allowbreak H]$ as in \S 3. The union over the rectangle is itself an integer interval: neighboring points differ in one coordinate by one, so $H$ changes by one, and $L$ changes by at most one. The last assertion holds for active points by its max formula. If status changes from no-active to active, the no-active point is the top-right corner with $c_{A}=c_{B}=0$ and $O_{A}=O_{B}=c_{X}=0$; its lower bound $\max (1,|R_{A}-R_{B}|)$ (or zero if empty) differs by at most one from that at its neighbor, where the active formula is $|R_{A}-R_{B}|$. Thus neighboring intervals overlap or touch and the rectangle grid is connected.
+
+The largest upper endpoint is $u_{A}+u_{B}$. If active status holds throughout, the minimum lower endpoint is
+
+\displaylineitem{$\max (0,\allowbreak l_{A}-u_{B}-O_{B},\allowbreak l_{B}-u_{A}-O_{A})$.}
+
+This follows by minimizing the signed difference $R_{A}-R_{B}$, whose possible values exhaust the interval $[l_{A}-u_{B},\allowbreak u_{A}-l_{B}]$; choose a value closest to $[-O_{A},\allowbreak O_{B}]$. If a no-active corner exists, compute its own lower bound and take the minimum with the active formula on the at most two rectangles obtained by deleting this corner ($R_{A}\le u_{A}-1$ or $R_{B}\le u_{B}-1$), omitting empty rectangles. This costs $O(1)$.
+
+Therefore each choice of $(p_{A},\allowbreak p_{B},\allowbreak k_{A},\allowbreak k_{B},\allowbreak r_{X})$ generates a parent $q$ and a full feasible $p$ interval in constant time. Use difference arrays per $q$ and scan to derive minimum $q$ for each p. There are $O(n^{5})$ choices per join, so $O(n^{6}+m)$ total. Storage $O(n^{2})$ for compressed node tables and $O(n^{2})$ temporary difference arrays; counts fit $O(\log  n)$ bits. Union uses the simple min-$q$ rule at each p.
+
+For reconstruction of a minimum-$q$ state at a node, choose one tuple whose interval contains the desired $p$ and whose $q$ is the stored minimum; find an actual rectangle point by scanning this chosen rectangle in $O(n^{2})$ time. Reconstruct each child minimum-$q$ state, increase its $q$ to the necessary value by splitting the needed completed paths, and then perform the complete-join construction. This preserves $p$, all used vertices and all pair constraints. Re-enumerating transitions costs no more than the decision bound.
+
+\section{Two Terminal Sets and Exact Secondary Unpaired Objective}
+
+Asdre and Nikolopoulos~\cite{ref1} also considered two sets of terminals and asked for a linear-time algorithm maximizing the number of semi-terminal paths among minimum unpaired path covers. We show how the same recurrence gives polynomial-time algorithms for both variants.
+
+Given disjoint terminal sets $T_{0},\allowbreak T_{1}$, permit a terminal path only if one endpoint lies in each set, without prescribed matching. At a node store $(c,\allowbreak p)$ where $c$ is number of closed opposite-color terminal paths and $p$ free-only paths. The number of open paths of each color is predetermined by its terminal count minus $c$. At a union add $c$,p. At a join choose counts:
+
+\entry{$c_{A},\allowbreak c_{B}$ same-child closures between open terminals of opposite colors;}
+
+\entry{$c_{AB},\allowbreak c_{BA}$ closures of A-color0 to $B$-color1, and A-color1 to $B$-color0.}
+
+These selections are possible precisely when each open color stock is sufficient and $c_{A}\le p_{B},\allowbreak c_{B}\le p_{A}$. No identity matching remains. The residual $R_{A},\allowbreak R_{B},\allowbreak O_{A},\allowbreak O_{B}$ are identical to \S 3 after setting $c_{X}=c_{AB}+c_{BA}$ and counting all remaining open terminals of each child. The same interval $L$..$H$ gives exact outcomes. At root minimize total paths $p+|T_{0}|+|T_{1}|-c$, or require $c=|T_{0}|=|T_{1}|$ and $p=0$ for fully paired (but arbitrarily matched) spanning routes. Complexity $O(n^{9}+m)$ by $O(n^{4})$ child state pairs and $O(n^{4})$ closure quadruples per join plus interval updates.
+
+For a single terminal set with no pairing requirement, use the same $(c,\allowbreak p)$, where $c$ terminal paths close any two distinct terminals. At join choose same-child closure counts bounded by half its open count, cross closure count bounded by remaining open counts on both sides. Formula \S 3 applies again, with no need to store terminal identities. At root minimize $\lambda =p+|T|-c$ and then minimize $c$ among covers attaining $\lambda$; this maximizes the number $|T|-2c$ of semi-terminal paths. $O(n^{8}+m)$ suffices.
+
+\Needspace{21\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.cs.uoi.gr/~stavros/Papers/J-Networks.pdf}.
+\bibitem{ref2} \url{https://par.cse.nsysu.edu.tw/~algo/paper/paper06/B14.pdf}.
+\bibitem{ref3} \href{https://doi.org/10.1016/j.tcs.2021.10.019}{doi:10.1016/j.tcs.2021.10.019}.
+\bibitem{ref4} \href{https://doi.org/10.1016/j.dam.2015.12.002}{doi:10.1016/j.dam.2015.12.002}.
+\bibitem{ref5} \href{https://arxiv.org/abs/2607.09342}{arXiv:2607.09342}.
+\end{thebibliography}
+\end{document}

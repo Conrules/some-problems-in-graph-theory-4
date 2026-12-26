@@ -1,0 +1,124 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{A Hereditary Sandwich Problem with a Hard Complement}{A Hereditary Sandwich Problem with a Hard Complement}
+\paperabstract{We construct a hereditary graph class for which sandwich recognition is polynomial but sandwich recognition for the complementary property is NP-complete even when optional edges form a matching.}{graph sandwich, hereditary class}
+
+\section{Two Existence Questions}
+
+For graphs \(L\subseteq U\) on the same vertices, a sandwich is a graph \(J\) with \(L\subseteq J\subseteq U\). Chudnovsky, de Figueiredo and Spirkl, \emph{The sandwich problem for decompositions and almost monotone properties}~\cite{ref1}, Section 4, and Cameron, Chaniotis, de Figueiredo and Spirkl, \emph{The sandwich problem for odd-hole-free and even-hole-free graphs}~\cite{ref2}, Section 4, ask whether a hereditary class can have polynomial recognition, or even a polynomial sandwich algorithm, while sandwich membership for the complementary property is NP-complete. We give one class with both features. Complementation here exchanges a property and its negation.
+
+\section{Defining the Property}
+
+Form an anchor by chaining one \(K_6\) and seven copies of \(K_5\). Consecutive blocks meet at a single vertex, distinct from the next intersection. Other pairs are disjoint. The unique largest block fixes the order of the seven articulation vertices \(a_1,\dots,a_7\). An anchor description in a graph consists of the image set of an ordinary subgraph embedding and the ordered images of these seven vertices. Different embeddings giving the same data count once. Extra edges are allowed.
+
+A vertex outside the image has role \(i\) if adjacent to \(a_i\). Roles in order are start, finish, intermediate, \(X\), \(Y\), positive occurrence and negative occurrence. The first three are stage roles. For distinct stage vertices \(p,q\), put an edge in the skeleton \(S\) if there are an occurrence \(l\) and endpoints \(x\in X,y\in Y\) with edges \(lp,lq,lx,ly\). Require all five vertices distinct. That witness activates the edge if \(xy\) is present for a positive occurrence or absent for a negative one. Let \(D\) contain the edges activated by at least one witness.
+
+Define \(P\) by the disjunction of the following conditions.
+
+\entry{There are two distinct anchor descriptions.}
+
+\entry{For some anchor, an outside vertex has multiple roles, a start or finish is repeated, \(X\) or \(Y\) has an internal edge, an endpoint belongs to a five-clique, or the skeleton has a cycle or a vertex of degree at least three.}
+
+\entry{For some anchor the active graph connects a start to a finish.}
+
+The first two conditions persist under addition of edges. All three persist under induced extension, since old witnesses retain even required nonedges. Thus the class \(\mathcal H\) where \(P\) fails is hereditary. Recognition is polynomial by enumerating injections on 34 vertices, local witnesses and paths.
+
+\section{Hardness of Attaining the Property}
+
+From a $3$-SAT formula with \(m\ge1\) clauses force one anchor. Create stages \(p_0,\ldots,p_m\) with the corresponding start, intermediate and finish roles. For each variable make endpoints \(x_i,y_i\) whose optional edge encodes truth. These optional edges form a matching. For each literal in clause \(j\) add an occurrence of the appropriate sign joined to \(p_{j-1},p_j,x_i,y_i\). Implement every role by its unique forced adjacency to the appropriate articulation vertex. Forbid all unspecified edges.
+
+Outside the anchor a clique has size at most three. Each outside vertex sees only one anchor vertex, so no outside vertex lies in a five-clique. Since each anchor vertex must belong to such a clique, all embeddings use exactly the original image. They preserve the ordered articulations by the automorphism property. There are no structural violations. The skeleton is the stage path, and an edge is active precisely when the corresponding clause is satisfied. The formula is satisfiable precisely when a completion satisfies \(P\). Membership in NP follows from recognition.
+
+\section{Finding an Avoiding Sandwich}
+
+Enumerate anchor descriptions in \(L\). With none, use \(L\) itself. With two or a structural violation, reject by persistence. Otherwise the anchor is unique and its skeleton is a path forest. If there is no start-to-finish path use \(L\). In the remaining case let \(Q\) be that unique path.
+
+For each edge \(pq\) of \(Q\), impose the conditions killing all its witnesses from \(L\). Require \(xy\) absent for each positive occurrence witness and present for each negative one. Discard inconsistent conditions or requirements violating the input bounds. Add to \(L\) only the required present pairs and test the resulting graph for membership in \(\mathcal H\). Accept if any test succeeds.
+
+Indeed, if an avoiding completion \(J\) exists then the original skeleton path persists and at least one edge on it is inactive. Its conditions are consistent, and our constructed graph lies between \(L\) and \(J\). It has no structural violation or second anchor, by persistence. Only \(X\)-to-\(Y\) pairs have been added. Roles remain unchanged and no new skeleton witness can arise because every witness edge touches an occurrence vertex. The selected edge is inactive on the unique path, proving avoidance. There are at most linearly many recognition tests, as required.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.1007/s00453-018-0409-6}{doi:10.1007/s00453-018-0409-6}.
+\bibitem{ref2} \href{https://doi.org/10.1016/j.disc.2024.114383}{doi:10.1016/j.disc.2024.114383}.
+\end{thebibliography}
+\end{document}

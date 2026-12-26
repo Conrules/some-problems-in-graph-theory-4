@@ -1,0 +1,127 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{The Extremal Size of Graphs Avoiding a Partially Subdivided Star}{The Extremal Size of Graphs Avoiding a Partially Subdivided Star}
+\paperabstract{We determine the extremal edge count and the unique extremal graph in the prescribed order range. A separate family disproves the proposed minimum-degree condition.}{extremal graph, subdivided star}
+
+\section{Partially Subdivided Star}
+
+P. Erdős, \emph{Some Recent Problems and Results in Graph Theory, Combinatorics and Number Theory} (1976), p. 5, asks about a star with \(2m\) spokes of which \(m\) are subdivided once. See~\cite{ref1}. Denote this tree by \(T_m\). We prove
+
+\[ \mathrm{ex}(4m+1,T_m)=\binom{3m}{2}+\binom{m+1}{2}=5m^2-m. \]
+
+For \(m\ge2\) the only extremizer is the disjoint union of the two indicated cliques. We also disprove the suggested minimum-degree condition. No exact Ramsey sequence is claimed.
+
+\section{Matching Criterion}
+
+At a proposed center \(v\) of degree \(d\), let \(A=N(v)\), with \(B\) the other vertices except \(v\). In \(G-v\) let \(H\) consist of edges meeting \(A\) and \(Q\) of cross edges between \(A\) and \(B\). An embedding centred at \(v\) exists precisely when
+
+\[ d\ge2m,\qquad \nu(H)\ge m,\qquad \nu(Q)\ge3m-d. \]
+
+Indeed the second edges of the long spokes form a matching and at most \(d-2m\) of their outer ends lie in \(A\). Conversely choose an \(m\)-matching in \(H\) maximizing its cross count \(c\). If \(c<\min(m,\nu(Q))\), augment its cross portion in \(Q\). The endpoint in \(B\) is free. If the endpoint in \(A\) was internally matched, delete that internal edge, otherwise delete any internal edge after augmenting. The resulting matching improves \(c\), a contradiction. Thus at least \(m\) vertices in \(A\) remain free for the short spokes.
+
+\section{The Edge Bound}
+
+The clique union avoids the connected tree by order. For \(m=1\) each component avoiding a four-vertex path is a star or triangle, giving the bound directly. Suppose \(m\ge2\) and at least \(E=5m^2-m\) edges are present. A maximum-degree vertex has \(d\ge5m/2-1\) by averaging and integrality. Assume there is no embedding.
+
+If \(\nu(H)<m\), the Erdős–Gallai matching bound on \(4m\) vertices gives at most \(7m(m-1)/2\) edges of \(H\). Consequently
+
+\[ e(G)\le7m(m-1)/2+d+\binom{4m-d}{2}\le37m^2/8-m/4-1<E, \]
+
+by evaluating the convex expression at the endpoints \(5m/2-1,4m\).
+
+Otherwise \(\nu(Q)\le3m-d-1\). By König's theorem a cover of this size exists and both sides have at most \(d\) vertices, so \(e(Q)\le d(3m-d-1)\). Summing the degrees in \(A\) gives \(2e(G[A])+e(Q)\le d(d-1)\). Therefore
+
+\[ e(G)\le\binom{d+1}{2}+\binom{4m-d}{2}+d(3m-d-1)/2. \]
+
+At the endpoints \(5m/2-1,3m-1\) this convex quadratic takes values \(39m^2/8-3m/4\) and \(E\). Thus equality requires \(d=3m-1\) unless \(m=2,d=4\). In the latter case all four cross edges must have a common endpoint, impossible on the \(A\) side because of \(v\), and impossible on the \(B\) side because equality requires a clique there. At \(d=3m-1\) there are no cross edges and both parts, including \(v\) in the first, must be complete.
+
+\section{Minimum Degree Does Not Suffice}
+
+For \(m\ge47\) take cliques \(X,Y\) of orders \(2m+2,2m-1\). Partition \(Y\) as evenly as possible into eight groups \(Y_i\). Choose eight disjoint triples \(U_i\) in \(X\) and add exactly the cross edges between each triple and its corresponding group. Minimum degree is \(2m+1\). Put \(s=\lceil(2m-1)/8\rceil\), so \(2s+22<m\) by direct substitution at 47 and 48 and the ceiling bound thereafter.
+
+For a center outside the triples the degree is \(2m+1\) and all edges of \(Q\) meet the 24 triple vertices. For a center in \(U_i\) the degree is \(2m+1+|Y_i|\) and \(Q\) is covered by \(Y_i\) together with the other seven triples. In each case the cover size is strictly below \(3m-d\). No embedding exists. The complement has maximum degree at most \(2m-1\), so the construction also excludes a monochromatic copy at the proposed Ramsey order.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.renyi.hu/~p_erdos/1976-45.pdf#page=4}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,174 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Path-Distance-Width on Proper Interval Graphs}{Path-Distance-Width on Proper Interval Graphs}
+\paperabstract{The decision problem is NP-complete even for clique blow-ups of a path supplied with a unit interval representation. This also resolves the interval-graph case.}{path-distance-width, proper interval graph}
+
+\section{Introduction}
+
+\begin{theorem}
+Deciding whether a connected proper interval graph $G$ has path-distance-width at most $K$ is NP-complete, even given a unit-interval representation, and even when $G$ is obtained from a path by replacing each vertex with a nonempty clique and every path edge with a complete bipartite join between its cliques. Thus the same is true for all interval graphs.
+\end{theorem}
+
+Otachi et al.~\cite{ref1,ref2} proved that computing the path-distance-width is NP-hard for co-bipartite graphs of diameter two. They gave a linear-time algorithm for cochain graphs and approximation algorithms for proper interval graphs and AT-free graphs. They asked for the complexity of the exact problem on interval graphs and proper interval graphs.
+
+\section{Definition and Clique-Path Representation}
+
+For a connected graph $G$ and a nonempty set $S\subseteq V(G)$ let $L_d(S)=\{v\in V(G):\operatorname{dist}(v,S)=d\}$ for $d\ge0$. In particular $L_0(S)=S$. The path-distance-width of $G$ is $\min_{\varnothing\ne S\subseteq V(G)}\max_d |L_d(S)|$. The set $S$ need not induce a connected graph. Given $S$, we can compute the layers by a breadth-first search starting at all vertices of $S$, so the decision problem belongs to NP. If $S$ has width at most $K$, then $|N[S]|=|L_0(S)|+|L_1(S)|\le2K$.
+
+A clique-path is indexed by consecutive integers $j$ with groups $P_{j}$ of positive size $w_{j}$, with edges within each group and between consecutive groups, and no further edges. It is a proper interval graph by taking one unit interval $[2j/3,\allowbreak 2j/3+1]$ for each member of $P_{j}$. Exact equality of intervals is permitted in unit interval representations; if distinct endpoints are desired, use arbitrarily small rational pairwise-distinct shifts $(<\frac{1}{12})$. Distances between different groups equal their index difference in absolute value. For groups meeting $S$, chosen vertices have distance 0, their remaining members distance 1. For any other group, every vertex's distance equals the nearest seeded group index difference. This follows since traversing one edge can change group index by at most 1, and all consecutive-group edges exist.
+
+\section{Reduction Data}
+
+Take a $3$SAT formula with $m\ge 1$ variables $x_{i}$ and $q\ge 1$ clauses, with exactly three literals on distinct variables per clause. This is the standard NP-complete restricted 3SAT form (tautologies removed, repeated-literal short clauses padded using fresh variables by replacing a two-literal clause A by (A or $y$) and (A or not $y$), and a one-literal clause by two such shorter clauses). We may restrict to $m\ge 3$ and nonempty formula. Trivial degenerate formula inputs can be dealt with separately.
+
+Parameters:
+
+\displaylineitem{$B=3m+1$,}
+
+\displaylineitem{$Cmax=(2m+1)(B+1)$,}
+
+\displaylineitem{$K=$Cmax$+B+1$,}
+
+\displaylineitem{$H=4q+10$,}
+
+\displaylineitem{$r_{i}=(2H-2)i$ for $i=1,\allowbreak \cdots ,\allowbreak m$,}
+
+\displaylineitem{$M=r_{m}+H$.}
+
+Construct clique-path groups $P_{j}$ for $-M\le j\le M$.
+
+Central groups:
+
+\displaylineitem{$w_{0}=K+1$,}
+
+\displaylineitem{$w_{1}=B$,}
+
+\displaylineitem{$w_{-1}=K-3m-B-1 =$ Cmax$-3m$.}
+
+In particular $w_{-1}>3m$ and all are positive.
+
+Right-hand groups $j>0$: start with weight $B$ everywhere. For each variable $i$, put four singleton groups at indices $r_{i}-1,\allowbreak r_{i},\allowbreak r_{i}+1,\allowbreak r_{i}+2$. These windows are disjoint, well inside $[2,\allowbreak M-1]$. Call their middle two the eligible seed indices. Set clause distance $d_{h}=4h+4$ for $h=1,\allowbreak \cdots ,\allowbreak q$. For each occurrence of $x_{i}$ in clause $h$ (unnegated), increase weight of group $r_{i}+d_{h}$ by 1; for each occurrence of not $x_{i}$, increase weight of group $r_{i}+1+d_{h}$ by 1. All these signal locations are distinct: distinct clauses are spaced by 4 in distance, each variable has at most one occurrence per clause, and distinct variable slots have disjoint such zones. All are outside singleton windows, strictly inside the right strip, and not in $P_{1}$. Thus their weights are $B+1$, all other non-window weights $B$.
+
+Left reference arm $j=-d,\allowbreak d\ge 2$: define
+
+\displaylineitem{$C_{d}=(2m+1)B+2$ if $d=d_{h}$ for a clause $h$;}
+
+\displaylineitem{$C_{d}=$Cmax if $2\le d\le H$ and $d$ is not a clause distance;}
+
+\displaylineitem{$C_{d}=0$ if $H<d\le M$.}
+
+Put $w_{-d}=K-C_{d}$. Every such weight is at least $B+1>3m$, and at most K. All $d_{h}$ are between 8 and $H-6$.
+
+The graph has $O((m+1)(q+1))$ groups and all group sizes $O(m^{2})$. Explicit vertex/edge encoding size polynomial; coordinates use $O(\log (M+1))$ bits with exactly repeated intervals, or polynomial bits with distinct tiny perturbations. All edges unweighted, graph connected and simple.
+
+\section{\texorpdfstring{Necessary Shape of Every Width-$K$ Solution}{Necessary Shape of Every Width-K Solution}}
+
+Assume $S$ is a nonempty set of width $\le K$.
+
+$(a) P_{0}$ must be seeded. If it were unseeded, all $K+1$ members would appear in one distance layer. Since $P_{0}$ is seeded, $N[S]$ includes $P_{-1},\allowbreak P_{0},\allowbreak P_{1}$, whose sizes sum to $2K-3m$. All additional groups covered by $N[S]$ may therefore contribute at most $3m$ vertices in total.
+
+$(b)$ No negative group can be seeded. For $j\le -2$, the group itself has weight$>3m$ and is outside the above baseline; for $j=-1$, its neighbor $P_{-2}$ would be covered and likewise too big. No $P_{1}$ seed because $P_{2}$ has weight $B>3m$; $P_{2}$ is outside the baseline. For $j\ge 2,$ a non-window group contains at least $B>3m$ and cannot be seeded. Either outer singleton of a four-singleton window would cover an adjacent weight-$B$-or-larger group outside baseline, also forbidden. Hence the only possible seeded group indices other than 0 are $r_{i}$ or $r_{i}+1$.
+
+$(c)$ Every variable window needs a seed. On the left arm, with no negative seed and some central seed, each entire $P_{-d}$ for $d\ge 1$ is in $L_{d}(S)$. For $H<d\le M$ it has size K. Every right-arm vertex has distance $\le M$ to the central seed, so none may appear at a distance greater than $H$ (there is no capacity left in that level). If neither eligible index in variable i's window is seeded, its middle point at $r_{i}$ is at distance at least $2H-3$ from any other possible noncentral eligible index, and distance $r_{i}\ge 2H-2$ from central seed. This exceeds H. Contradiction.
+
+$(d)$ One seed per window exactly. The closed neighborhoods of a single seed at either eligible index occupy exactly three of the four singleton groups. If both eligible seeds are selected their neighborhoods occupy all four. These are disjoint across windows and disjoint from baseline. Since every window is seeded, the $3m$ remaining total capacity in $N[S]$ is fully consumed by choosing exactly one seed in each window. There is no choice of higher multiplicity since the eligible groups are singletons. Therefore $|N[S]|=2K$ exactly; width cap forces $|S|=K$ and $|L_{1}|=$K. In particular $S$ contains precisely $K-m$ vertices of $P_{0}$, which is feasible $(K-m>0,\allowbreak \le K+1)$. The only remaining choices are one bit per variable. This argument forbids roots anywhere else, regardless of whether these roots are adjacent or separated.
+
+\section{Clause Check and Sufficiency}
+
+For any choice of one middle seed per window, plus $K-m$ central vertices, define $x_{i}=$true if and only if seed is at $r_{i}+1$. All left reference layers are exactly their prescribed groups, $|L_{0}|=|L_{1}|=$K. The consecutive seed index gaps in the right arm (including 0) are at most $2H-1$ and at least $2H-3$. The right endpoint is at most $H$ from the last seed. Therefore every right group is within distance $H$ of a seeded group. For $d\ge 2$ at most $2m+1$ distinct right group indices can have distance $d$ (the central seed gives at most one candidate to its right, the $m$ variable seeds at most two each). All groups have size $\le B+1$, so the right contribution $\le$ Cmax. At non-clause distances $2\le d\le H$ this fits exactly the allowed reference-arm capacity, and at $d>H$ the right contribution is zero.
+
+Fix clause $h$ and its designated distance $d=d_{h}$. It is $\le H-6$, so for every variable seed $p_{i}$ each of the two indices $p_{i}-d,\allowbreak p_{i}+d$ is positive and interior to the strip, is at distance exactly $d$ from its own seed, and is farther from every other seed. Indeed distinct seed indexes differ by $\ge 2H-3>2d$, and the first is at least $2H-2$ from 0; the right endpoint is $H$ or $H-1$ from the last seed. The central right index $d$ is likewise at distance $d$ from 0 and farther from all other seeds. All these $2m+1$ indices are distinct, outside the singleton windows $(d\ge 8)$, so their base weights contribute $(2m+1)B$.
+
+Signals from other clauses cannot contribute in $L_{d}$: a signal associated with clause $h'$ always belongs to its own local seed's nearest zone (distance $\le H-5$, other seeds $>2$ times that away in index gap) and has distance one of $d_{h'}-1,\allowbreak d_{h'},\allowbreak d_{h'}+1$; clause centers are separated by 4. Within clause $h,$ a positive occurrence gives extra vertex at $r_{i}+d$ whose distance to $p_{i}$ is $d$ exactly when $p_{i}=r_{i} (x_{i}$ false), otherwise $d-1$. Negative occurrence gives extra vertex at $r_{i}+1+d$ whose distance is $d$ exactly when $p_{i}=r_{i}+1 (x_{i}$ true, so negative literal false), otherwise $d+1$. None of these signals are lost because these are literal vertex weights on groups. Hence the right contribution to $L_{d}$ is precisely $(2m+1)B+f_{h}$, where $f_{h}$ is the number of false literals in clause $h$. Left contribution is $K-[(2m+1)B+2]$. Total $|L_{d}|=K+f_{h}-2$; it is $\le K$ if and only if clause $h$ has at least one true literal.
+
+Consequently if $S$ has width $\le K$, its forced shape yields a satisfying 3SAT assignment. Conversely a satisfying assignment gives exactly the indicated seed set, and all its levels satisfy width $\le K$. This is an if and only if reduction, not a heuristic.
+
+\section{Conclusions}
+
+The simple connected unit interval graph clique-path construction is polynomial. Membership NP and the above 3SAT reduction imply NP-completeness of deciding path-distance-width $\le K$ even on clique-paths with a supplied ordered representation. Both explicitly unresolved 2011/2014 questions (proper interval graphs, all interval graphs) are therefore answered negatively for a polynomial algorithm unless $\mathrm P=\mathrm{NP}$.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.sciencedirect.com/science/article/pii/S0166218X12004441}.
+\bibitem{ref2} \url{https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/1744-09.pdf}.
+\end{thebibliography}
+\end{document}

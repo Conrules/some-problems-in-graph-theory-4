@@ -1,0 +1,136 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{The Locality Gap of Vertex Interchange for Graph Centers}{The Locality Gap of Vertex Interchange for Graph Centers}
+\paperabstract{We classify worst-case ratios for equal-weight centers under exchanges of exactly $k$ or at most $k$ facilities. The finite and unbounded cases differ for the two neighborhoods.}{vertex interchange, locality gap}
+
+\section{Introduction}
+
+Plesn\'ik~\cite[Section~4]{ref1,ref2} studied the interchange heuristic for locating centers and medians in a graph. A move exchanges exactly $k$ selected vertices for $k$ previously unselected vertices. All vertices are demands and possible facility locations. We consider connected simple graphs with positive edge lengths and unit vertex weights, and take the supremum over all graphs of order $n$ with $n>p$ and $n-p\ge k$. We also consider the neighborhood consisting of exchanges of any size from one to $k$.
+
+For $X\subseteq V$ with $|X|=p$, write $R(X)=\max _{v} d(v,\allowbreak X),\allowbreak C(X)=\sum _{v} d(v,\allowbreak X)$, and $R^*,C^*$ for optima. Strict improvement is required. Equal radius/cost does not count as an improvement.
+
+\section{Complete Center Classification}
+
+\begin{theorem}
+Let $p\ge2$. For exactly $k$ exchanges, $1\le k\le p$, the worst-case ratio for the center objective is two when $(p,k)=(2,1)$ and is unbounded otherwise. For at most $k$ exchanges the ratio is unbounded for $1\le k\le p-2$, equals two for $k=p-1$, and equals one for $k\ge p$. The lower bounds hold for trees with positive integral edge lengths.
+\end{theorem}
+
+For $p=1$, allowing one exchange gives the optimum.
+
+Proof, unbounded case for all $k\le p-2$. Take a star with a hub, $p-1$ short leaves joined to the hub by edges of length 1, and $p-1$ long leaves joined by edges of length $L\ge 2$. Initially select the hub and all short leaves, so $R=$L. Any $\le p-2$ exchanges leave a long leaf unselected, at distance $\ge L$ from any center. In contrast, selecting the hub and all long leaves achieves $R*=1$ (all $n>p$ and all nonzero distances $\ge 1$). This proves infinite gap with all such exchanges allowed.
+
+Proof for exact $k\ge 2$ (including $k=p$, if desired). Take vertices $a,\allowbreak b$ joined by length 1; attach $p-2$ singleton leaves $B$ to a by edges of length $M$; attach a center $c$ to a by length $L\ge 2$ and put $k-1$ pendant leaves at $c$ with edges of length 1. Set $T=\{a,\allowbreak b\}\cup B (p$ centers), hence the only $k$ outside vertices form the $c$-star. $R(T)=L+1,\allowbreak C(T)=$kL$+k-1$. Every exact $k$ exchange selects the entire $c$-star. If it drops any $B$ vertex, the cost is at least $M$ in both objectives. If it drops no $B$ vertex, $k=2$ and it must drop both $a,\allowbreak b$; the new uncovered distances are $L,\allowbreak L+1$, hence neither objective decreases. Take $M>$kL$+k-1$. The optimum selects a, all of $B$, and $c$, with $R*=1$ and $C*=k$ (there are exactly $k$ nonselected vertices and min positive distance 1). Consequently both gaps diverge with L. In particular the median exact $k\ge 2$ statement holds on trees for each fixed pair $p\ge k\ge 2$. The $k<p$ restriction of Plesník's original cases is included.
+
+Proof for $\le p-1$ upper bound. Let $X$ be local, $Y$ optimal. If they intersect, exchanging $X\setminus Y$ for $Y\setminus X$ is legal or $X=Y$, hence $R(X)=R*$. If disjoint, pick any $x\in X$ and its nearest $y\in Y$ (distance $\le R*$). The set $(Y-\{y\})\cup \{x\}$ differs from $X$ by exactly $p-1$ exchanges. Every demand formerly within $R*$ of $y$ is within $2R*$ of $x$ by triangle inequality, and the other demands retain their nearest optimal center. Thus $R(X)\le 2R*$. For sharpness join $p$ disjoint three-point paths $a_{i}-b_{i}-c_{i}$ (edge length 1) by bridges of length 4 between consecutive $b_{i}$. $X=\{a_{i}\}$: radius 2. Radius below 2 would require exactly $b_{i}$ in every cluster (other clusters distance $\ge 4$ and there are $p$ centers). Thus $X$ is local for all proper exchanges, while $Y=\{b_{i}\}$ has radius 1. At most $p$ exchanges can reach $Y$ directly. For $p=2,\allowbreak k=1$ the exact and at-most neighborhoods agree. Done.
+
+\section{Stronger Unit-Edge Example}
+
+Even all edge lengths 1 give infinite gap when $p$ is allowed to grow and the swap budget $K$ stays fixed. Put $m=K+1$ arms of length $L$ at a hub $h$. Add $p-1$ leaves directly at $h$, with $p=1+m \lceil \frac{L}{3}\rceil$. Initially select $h$ and these $p-1$ leaves. Every $\le K$ swap leaves an arm without a new center, hence its endpoint is $\ge L$ away. Select $h$ and cover the vertices along each arm by one center in each consecutive block of at most 3 arm vertices (center the block), padding if needed: radius 1. All demands and candidate locations are vertices, and the graph is a unit-edge tree. This is not a statement about fixed $p$ on unit-edge trees.
+
+\section{The Median Interpretation and Existing Results}
+
+For $k\ge2$ the second construction in the theorem also gives an unbounded locality gap for the median problem with unit vertex weights. In contrast, when all exchanges of sizes at most $k$ are allowed, Arya et al.~\cite{ref3,ref4} proved the upper bound $3+\frac{2}{k}$ for the metric median problem. In particular, the one-swap upper bound is five.
+
+\section{The complexity of finding a local optimum}
+
+The center objective with arbitrary vertex weights is always one of the $n^{2}$ numbers $w(v)d(v,\allowbreak u)$, including zero. Thus every strict interchange descent has $\le n^{2}-1$ steps. With rational input and fixed $k$, enumerate all $O(n^{2k})$ swaps, evaluate by precomputed shortest paths in $O(np)$, and obtain a polynomial algorithm.
+
+Alekseeva, Kochetov and Plyasunov~\cite{ref5} studied the complexity of local search for median problems with general cost matrices. We prove PLS-completeness for the one-swap neighborhood in Plesn\'ik's graph metric, with unit vertex weights and positive integral edge lengths.
+
+We reduce from weighted MAX-CUT under single-vertex flips~\cite{ref6}. Given a graph on $N$ vertices with positive integral edge weights $w_e$, put $p=N$. Let $W_{0}=\sum  w_{e}$ and $M=2+2W_{0}$. Make two literal facility groups per variable, each of $q=4c+4$ clones where $c=N+2|E|$ is the number of clients below. Distances within a group are 1 between different clones, between distinct groups M. Make a variable-client per variable, and two clause-clients for each edge ij, with clauses ($x_{i}$ OR $x_{j}$) and (NOT $x_{i}$ OR NOT $x_{j}$). Variable-client distances to its own two groups are $M$, to other groups 2M. Clause-client distances are $M$ to the groups satisfying the clause and $M+w_{e}$ to other groups. Inter-client distances 2M. Distances to clones in a common group are identical from outside, and all inter-group/client distances are in $[M,\allowbreak 2M]$. These facts prove the triangle inequality, including triangles containing a clone pair. Realize as complete simple weighted graph; all vertices are demands/available centers, weights 1.
+
+A center set with fewer than $p$ represented literal groups has either a selected client or a redundant selected clone. Swap such a center for a clone from an unrepresented group. That group's cost decreases by at least $qM-(q-1)$, and the removal costs at most 1 among facility-group demands: after the swap all unrepresented groups have distance $M$ (the new center exists), and previously represented groups remain represented. Total possible client cost increase $\le 2Mc$. Because $q(M-1)>2Mc$, the swap improves. So every local optimum has $p$ centers in distinct literal groups.
+
+For a set of $p$ distinct groups, the facility demand sum is the constant $p(q-1)+pqM$. If some variable lacks a chosen literal group, another has both. Move one of that pair to a missing variable: variable-client cost decreases by $M$, clause-client cost may increase by at most $2W_{0}<M$. So a local optimum chooses exactly one literal per variable. Such a set encodes a cut, for which client sum $= c M + \sum _{e uncut} w_{e}$. Flipping one variable is a legal exact single swap. Accordingly every local optimum decodes to a FLIP-local maximum cut. Construction polynomial in binary input size; distances may be large but their bit lengths are polynomial; membership in PLS follows from polynomial evaluation, initial set, and checking every one-swap. This proves PLS-complete.
+
+If a set of $p$ centers represents $r<p$ groups and contains $s$ clones, its contribution from facility demands is at least $rq-s+(2p-r)qM$. This exceeds the contribution for a valid set by at least $(p-r)q(M-1)>2Mc$. Among sets representing $p$ distinct groups, omitting a variable costs $M>2W_0$, more than any change in the clause penalties. Thus any strictly improving sequence starting with one literal per variable retains this property. Each improving swap corresponds to a single flip, since exchanging clones within the same group leaves the cost unchanged.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://dml.cz/handle/10338.dmlcz/128709}.
+\bibitem{ref2} \url{https://dml.cz/bitstream/handle/10338.dmlcz/128709/MathSlov_37-1987-2_10.pdf}.
+\bibitem{ref3} \href{https://doi.org/10.1137/S0097539702416402}{doi:10.1137/S0097539702416402}.
+\bibitem{ref4} \url{https://www.cse.iitd.ac.in/~pandit/lsearchSICOMP.pdf}.
+\bibitem{ref5} \href{https://doi.org/10.1016/j.ejor.2006.12.063}{doi:10.1016/j.ejor.2006.12.063}.
+\bibitem{ref6} \href{https://doi.org/10.1137/0220004}{doi:10.1137/0220004}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,182 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Exact Indegrees in Primal and Dual Orientations}{Exact Indegrees in Primal and Dual Orientations}
+\paperabstract{We prove NP-completeness for exact primal and dual indegree constraints with variable genus. We also settle a one-sided orientation question for planar graphs.}{plane graph, orientation, indegree}
+
+\section{Introduction}
+
+Frank proposed the problem of prescribing indegrees simultaneously in a graph and its dual. Matuschke~\cite[Section~4]{ref1} asked whether the exact problem has an algorithm polynomial in both the genus and the size of the graph. Disser and Matuschke~\cite{ref2} proved fixed-parameter tractability with respect to the genus $g$ and showed that there are at most $2^{2g}$ solutions. They again asked whether the problem is polynomial-time solvable when the genus is unrestricted.
+
+\textbf{Exact problem:} input a connected graph $G$ cellularly embedded in a closed orientable surface, with integer prescriptions $\alpha (v)$ on each vertex and $\alpha *(f)$ on each face. Orient each edge such that $v$ receives $\alpha (v)$ arcs and the induced dual orientation (crossing primal arc from its right to its left) gives precisely $\alpha *(f)$ dual indegree at every face. Equivalently $\alpha *(f)$ is the number of edge occurrences on the boundary of $f$ oriented so $f$ lies on their left. If an edge has $f$ on both sides, its dual loop always contributes one. Rotation systems suffice as polynomial encoding of cellular orientable embeddings.
+
+\begin{theorem}
+Exact primal-dual orientation, with the genus of the supplied embedding unbounded, is NP-complete, already on simple, connected, bipartite, subcubic underlying graphs of girth at least any fixed integer $h\ge 3$. All $\alpha (v)$ are in $\{0,\allowbreak 1,\allowbreak 2\}$. This degree threshold is sharp: with maximum degree $\le 2$ the problem is linear-time solvable. The number of feasible orientations in the reduction equals the number of satisfying assignments of the source formula (once its connectedness preprocessing has been done). In particular the polynomial-in-genus question has a negative complexity-theoretic answer unless $\mathrm P=\mathrm{NP}$, without contradicting the previously known FPT result.
+\end{theorem}
+
+Reduce from positive ONE-IN-THREE SAT. NP-complete by Schaefer, \emph{The Complexity of Satisfiability Problems}, STOC 1978, 216–226, DOI 10.1145/800133.804350~\cite{ref3}. A modern explicit source for the positive relation is \emph{Beyond PCSP(1-in-3,NAE)}~\cite{ref4}. Repeated variable occurrences in a triple cause no difficulty; each occurrence has its own private path. For connectedness, delete unused variables and, if necessary, introduce a shared fresh variable $z$ and for each incidence component choose a variable $X_{i}$ in it and add a clause $(X_{i},\allowbreak z,\allowbreak P_{i})$ with private new $P_{i}$. Any old satisfying assignment extends with $z=0,\allowbreak P_{i}=1-X_{i}$, and any new solution restricts to an old one. Thus the positive formula may be assumed incidence-connected and nonempty.
+
+\section{Rotation Systems and a Face-Merging Rule}
+
+A dart is an oriented incidence (directed version) of an undirected edge; let $\tau$ reverse darts. At each vertex fix a cyclic ordering $\sigma$ of departing darts, choosing its sense so that $\varphi =\sigma \circ \tau$ follows boundary walks with the corresponding face on the left. The cycles of permutation $\varphi$ give the faces of the orientable cellular embedding obtained by thickening this ribbon graph and capping its boundary components by discs. Thus specifying $\sigma$ at all vertices constructs an embedding algorithmically, with no drawing problem or genus guess. For connected $G$ this surface is connected, and its genus is $(2-|V|+|E|-|F|)/2$. Each face's dual indegree under a chosen orientation counts its darts that agree with that orientation; if both darts of an edge occur on a face, just one agrees. Exactly one dart of each edge agrees, so total dual indegrees equals $|E|$.
+
+\textbf{Merging two distinct faces.} Choose a corner in each, i.e., consecutive face darts $d_{i},\allowbreak e_{i}$ with $\varphi (d_{i})=e_{i}$, ending/starting at a common vertex $v_{i}$. For now assume distinct $v_{1},\allowbreak v_{2}$. Add a new edge $v_{1}v_{2}$ with departing darts $p$ at $v_{1}$ and $q$ at $v_{2}$, inserting $p$ immediately after $\tau (d_{1})$ in the cyclic rotation and $q$ immediately after $\tau (d_{2})$. Hence
+
+$\varphi '(d_{1})=p,\allowbreak \varphi '(p)=e_{2},\allowbreak \varphi '(d_{2})=q,\allowbreak \varphi '(q)=e_{1}$.
+
+All other old successor relations are unchanged. The two original face cycles merge into one, all other faces unchanged. Inserting a path instead of just an edge has the same effect, with a degree-two rotation at each new internal vertex. This is a purely combinatorial operation on rotation systems, permitting a handle to increase genus. We never require preservation of the old surface genus.
+
+\section{Fixed-Orientation Connector Path}
+
+A new path of length $p\ge 2$ from distinct existing vertices $u$ to $v$, with private internal vertices, can be forced to point away from its first internal vertex $w$ toward both endpoints: prescribe $\alpha (w)=0$ and $\alpha =1$ on every other internal vertex of the path. Since these internal vertices have degree 2 and no other incident edge, orientation $w\to u$ and $w\to$ next are forced, and the latter direction propagates along the path. Both endpoints therefore receive exactly one incoming edge from this path. Along the dart walk $u\to v$, precisely $p-1$ of the edges agree with orientation; along $v\to u$ precisely one does. These contributions are fixed independent of any choices in the remaining graph.
+
+Such a path can be length at least $h$ and either parity, with length at most $h+1$; this will later also force large girth and bipartiteness. Any new connector endpoint will be a distinct vertex on a variable cycle, and each such vertex is used by at most one connector.
+
+\section{Variable Cycles and the Designated Clause Faces}
+
+Fix an odd integer $L\ge h$, e.g. $h$ or $h+1$, common to all clauses. For every variable $X$ with $r\ge 1$ occurrences, create a private even cycle composed of $2r$ paths of length $L$ alternating:
+
+\entry{occurrence path $O_{i}$ from $s_{i}$ to $t_{i}$, one per occurrence $i$ of $X$;}
+
+\entry{spacer path $S_{i}$ from $t_{i}$ to $s_{i+1}$ (indices cyclic).}
+
+The reference cyclic orientation follows all these paths in the stated directions. Since $L\ge 3$ and the paths share only consecutive endpoints, even $r=1$ yields a simple cycle of length $2L\ge 6$. Different variable cycles are vertex-disjoint. The occurrence endpoints $s_{i},\allowbreak t_{i}$ are all distinct. Assign $\alpha =1$ to every variable cycle vertex initially; for each additional forced incoming connector incident to a variable vertex increase that prescription to 2. By Section 3, all such additional edges are forced incoming, so every variable vertex still requires exactly one incoming edge among its two cycle edges. Consequently every variable cycle has just two possible orientations (consistent reference direction or its reversal). The former will mean $X=$true, the latter false.
+
+For a clause containing three occurrences $(i,\allowbreak j,\allowbreak k)$, create three private fixed-orientation connector paths of length $L$:
+
+$t_{i}\to s_{j}$ (as a boundary dart traversal, not as a final arc orientation),
+
+$t_{j}\to s_{k}$,
+
+$t_{k}\to s_{i}$.
+
+Each path has its internal source at the first internal vertex relative to this traversal, as in Section 3. Its two endpoint variable vertices both receive a forced incoming edge, so prescribe $\alpha =2$ there. The six paths, three occurrence paths alternating with three connectors, form a simple cycle $W_{C}$ of length 6L. Distinct clause cycles have disjoint vertex sets because distinct occurrences' paths (including endpoints) are disjoint and all connectors private. This remains true for repeated variables in one clause. Each occurrence endpoint is now degree 3 and has exactly one connector.
+
+At each vertex on $W_{C}$ choose its local rotation so that the boundary walk in the displayed direction belongs to one face. At a degree-three endpoint this fixes one successive pair of distinct departing darts (the reverse of the arriving dart, then the departing dart); such a circular order always exists. At a degree-two path interior the transition is automatic. There is no clash among these rotation requirements because the clause cycles are disjoint. Other rotations are arbitrary. The resulting rotation system has a distinct designated face for each $W_{C}$, whose boundary is exactly that simple directed dart walk (not including reverse darts). Under the true reference orientation, an occurrence path contributes $L$ to its clause face indegree; under false it contributes 0. Each connector contributes exactly $L-1$, independent of truth bits. Prescribe each designated face exact dual indegree
+
+\displaylineitem{$A_{C} = 3(L-1)+L = 4L-3$.}
+
+This is equivalent to requiring exactly one of its three occurrences be true.
+
+The resulting graph is connected, by incidence-connectedness of the formula and the three connector paths joining its three variable cycles at each clause. It is simple and subcubic. It is bipartite: on each variable cycle assign $s_{i}$ color 0 and $t_{i}$ color 1, which is consistent because every $O_{i},\allowbreak S_{i}$ has odd length L. The clause connectors connect a color-$1 t$ to a color-$0 s$ and are also odd length $L$, so extend the coloring. The graph of paths is of girth at least $h$: any cycle using a connector must traverse the complete connector path of length $L\ge h$, since its interiors are private degree-two vertices; any cycle avoiding connectors lies on a variable cycle of length at least 2L. We will preserve this fact in all later operations.
+
+\section{Eliminate All Other Face Constraints Except a Redundant One}
+
+After Section 4 the rotation may have other faces, which we call residual faces. They cannot simply be left unconstrained because the original problem uses exact prescriptions on \textbf{every} face. We now merge all residual faces into a single remaining face, without altering the designated clause faces or the variable logic.
+
+First every residual face contains a dart of some spacer edge. To see this, note designated face cycles consume exactly one directed dart per occurrence-path and connector-path edge. Spacers have neither dart used by any designated face. At an endpoint of an occurrence path (degree 3, with incident path edges from occurrence, connector and spacer), the designated face consumes the transition between occurrence and connector in one order. In the remaining two cyclic transitions at that vertex, one of the two incident departing/arriving edges is necessarily spacer. Hence an undirected occurrence or connector path's reverse boundary dart walk, when followed to an endpoint (all private interiors degree 2), must reach a spacer either at its arriving or its departing transition. A residual face containing only variable-cycle edges also necessarily meets a spacer, since the occurrence paths do not touch each other directly. These facts cover all darts. There is at least one residual face (spacers exist).
+
+Let residual faces be $F_{1},\allowbreak \cdots ,\allowbreak F_{q}$ in any order. We plan to merge them along a chain $F_{1}$–$F_{2}$–...–$F_{q}$. Each $F_{i}$ requires one or two private corners at distinct variable vertices (none if $q=1$). For each $F_{i}$ choose one spacer edge occurring on its boundary. Subdivide every chosen spacer edge by four additional degree-two variable-cycle vertices; at most two distinct residual faces choose any one edge (its two sides), and each face needs at most two corners, so allocate distinct new vertices to their demands. For each vertex reserved to $F_{i}$, reserve its corner on $F_{i}'s$ side of the subdivided edge. These are all distinct vertices. Subdivision changes no face count or cyclic incidence other than replacing the edge darts by the corresponding directed path darts; it does not affect clause faces (spacer edges never on them), preserves even variable-cycle length (four additional vertices), and maintains consistent variable orientations by $\alpha =1$ at these new vertices. Fix their bipartite colors along the subdivided spacer.
+
+For $i=1,\allowbreak \cdots ,\allowbreak q-1$, join the reserved corner of $F_{i}$ for its connection to $F_{i+1}$ and the reserved corner of $F_{i+1}$ by a new private fixed-orientation connector path from Section 3 of length $\ge h$ and parity matching its endpoints' bipartite colors. For $i>1$ the corner of $F_{i}$ is now on the accumulated face $F_{1}\cup \cdots \cup F_{i}$; it remains untouched because its reserved vertex is distinct from all other path endpoints. Use Section $2's$ rotation insertion. Exactly the two specified distinct residual face cycles merge, and no designated face alters. Increase $\alpha$ at each endpoint from 1 to 2, accounting for its new forced incoming edge. All internal vertices private, no repeated use of endpoint; maximum degree stays 3. Every connector path is simple with distinct endpoints and private vertices. The underlying graph remains simple, bipartite, and connected. The argument for girth applies also to new paths: any cycle using one of them must traverse its entire length $\ge h$; every cycle avoiding all connectors still lies on a variable cycle. The prescribed clause face contributions remain those of Section 4.
+
+Now there are exactly $m$ designated clause faces ($m=$number of clauses) and one residual face $F_{0}$. Set its exact dual indegree to
+
+\displaylineitem{$\alpha *(F_{0})=|E(G)|-m(4L-3)$.}
+
+This is nonnegative because the designated clause faces have edge-disjoint boundaries of length $6L$, and each required $4L-3\le 6$L. The expression is at most $|E(G)|$ and within the residual dual degree (every edge has at least one residual side since no two designated faces share an edge). By the total-dual-indegree identity in Section 2 this last equality is automatic as soon as all clause face prescriptions hold. Thus the construction meets the source's exact, not ranged, requirement.
+
+All sizes are polynomial for fixed $h$. Number of residual faces $\le 2|E_{initial}|$ from their dart representation, each causes $\le 4$ added spacers and one new path of length at most $h+1$. More precisely genus is $O(m)$, since before merging each variable cycle contributes $E-V=0$, the $3m$ connector paths add $3m$ to $E-$V. Subdivision changes neither difference nor face count. With $m+q$ initial faces and connectedness, Euler gives $q\le 2m+2$. The $q-1$ merging paths increase $E-V$ by $q-1$ and decrease total number of faces by $q-1$, each adds one to genus. Final genus $m+\frac{q}{2}$, which is $O(m)$ and may grow with the instance. This construction is meant for the question where genus is part of the input, not fixed-genus hardness.
+
+\section{Soundness, Completeness and Polynomial Threshold}
+
+If the formula is satisfiable, orient the variable cycles in accordance with truth, and each connector path in its forced orientation. All internal prescriptions and all variable indegree prescriptions hold by construction. Each designated clause receives $3(L-1)+L$, and the final residual equality follows from total $|E|$. This is a globally feasible orientation.
+
+Conversely any globally feasible orientation must orient all connectors in their forced directions by their internal $\alpha$ constraints; all variable cycles consequently have exactly one incoming cycle edge at each vertex and hence uniform direction. Take reference-oriented variables true. With each designated face's exact indegree, exactly one occurrence in each clause must be true. This gives a satisfying assignment of the original instance. Indeed the forced paths and uniform cycles determine the entire orientation from the variable assignment, proving the claimed correspondence after preprocessing.
+
+The problem is in NP: from a one-bit orientation of every edge, verify vertex indegrees directly and face indegrees by traversing each face cycle in the supplied rotation system and counting agreeing darts. Input validity/face permutation is also easy to check. Therefore the reduction proves NP-completeness with all the structural restrictions in Section 1.
+
+For maximum degree at most $2$ a connected simple graph is an isolated vertex, a path or a cycle. For path/cycle choose either orientation of an initial edge, then propagate along degree-two vertices using their exact indegrees (the next edge has a unique forced orientation once the previous one is oriented, or the prescription is impossible); check ends or close the cycle consistently. At most two possible orientations are generated; verify the supplied face constraints in linear time. Isolated vertices are trivial. Thus degree 2 linear and degree 3 NP-hard establish sharp threshold.
+
+The result is a negative answer to a polynomial-time bound polynomial in both genus and graph size unless $\mathrm P=\mathrm{NP}$. It leaves the known algorithms exponential in genus entirely valid, and does not claim hardness for exact prescriptions in a fixed genus.
+
+\section{One-Sided Bounds}
+
+Woeginger also asked about one-sided local bounds. We may replace all exact prescriptions in our construction by lower bounds. Since the total indegree is fixed in each graph and equals the sum of the prescriptions, every feasible orientation must attain all the bounds with equality. This gives NP-hardness for unrestricted genus.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://egres.elte.hu/qp/egresqp-10-03.pdf}.
+\bibitem{ref2} \url{https://www2.mathematik.tu-darmstadt.de/~disser/pdfs/DisserMatuschke16.pdf}.
+\bibitem{ref3} \url{https://www.khoury.northeastern.edu/home/lieber/courses/csg260/f06/materials/papers/max-sat/p216-schaefer.pdf}.
+\bibitem{ref4} \url{https://www.sciencedirect.com/science/article/abs/pii/S0890540122001092}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,166 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Spanning Tree Congestion Five at Radius Two}{Spanning Tree Congestion Five at Radius Two}
+\paperabstract{We prove that deciding whether spanning tree congestion is at most five is NP-complete even for simple graphs of radius exactly two.}{spanning tree congestion, radius}
+
+\section{Introduction}
+
+We consider graphs of radius two and congestion bound $K=5$. The spanning tree is not required to have depth two.
+
+\section{Introduction}
+
+Let $G$ be connected. For each edge $e$ of a spanning tree $T$, its congestion is the number of edges of $G$ crossing the two components of $T-e$. The spanning tree congestion stc$(G)$ is the minimum over $T$ of the maximum such value. The $K$-STC decision problem asks stc$(G)\le K$ for fixed integer K. It is motivated by network/commodity routing and numerical algorithms for water distribution networks. The parameter is formalized in M. I. Ostrovskii, \emph{Minimal congestion trees}, Discrete Math. 285 (2004), 219–226; earlier routing formulations include Khuller–Raghavachari–Young (1994).
+
+Luu and Chrobak~\cite{ref1,ref2}, \emph{Better Hardness Results for the Minimum Spanning Tree Congestion Problem}, Algorithmica 87 (2025), 148–165; online 26 Oct 2024; DOI 10.1007/s00453-024-01278-5, arXiv:2209.08219. The final \S 5, printed p.164, explicitly leaves $K=4$ and $K=5$ on graphs of radius 2 open. Their general $K$-STC hardness for $K\ge 5$ does not settle this restriction. Theorem 2 gives bipartite radius-two hardness for $K\ge 6$. Their \S 4 Lemma 2 proves NP-completeness of $M2P1N$-SAT; their \S 2 Lemma 1 gives double-weight realization used below.
+
+Atalig et al.~\cite{ref3} studied spanning tree congestion on subcubic graphs with variable $K$ and gave an algorithm for $K$-STC on $K$-edge-connected graphs.
+
+\section{Replacing weighted edges}
+
+In an auxiliary graph, an edge of double weight $l$:$h$ (positive integers $l\le h\le 4$) contributes $h$ when it is itself the tree edge whose congestion is tested, and contributes $l$ when it is a non-tree edge crossing that tree cut. An ordinary integer edge of weight $w$ has $l=h=w$. As in Luu–Chrobak Lemma 1, replace uv of weight $l$:$h$ by $l$ fresh vertices $w_{i}$ and paths $u--w_{i}--v$; the $u--w_{i}$ edge has ordinary weight 1 and $w_{i}--v$ has ordinary weight $h-l+1$. For a tree on original vertices, if uv is selected choose one full path and attach the other $w_{i}$ as leaves at $v$; if unselected attach all as leaves at $v$. The new cuts along a used path incur self contributions $l$ and $h$ respectively (other original edges' contributions unchanged, or at most corresponding original cut); every new leaf edge has congestion $h-l+2\le 5$. Conversely at most one of the $l$ paths is traversed completely; collapse this path when it exists, delete the remaining auxiliary leaves, and recover a tree on original vertices. The heavy edge of the traversed path contributes $h-l+1$ and each other path contributes at least 1, so the cut incurs at least $h$; all other original cuts separating $u,\allowbreak v$ see at least $l$. Thus the resulting tree has weighted congestion $\le 5$ whenever the expanded one does. This is exactly the decision equivalence of the source lemma, with its stated condition $h\le K-1$ satisfied. Ordinary integer edge $w$ is then replaced by one direct unit edge and $w-1$ internally distinct two-edge unit paths. Its used path cuts cost $w$, other cuts separating the endpoints cost $w$, pendant auxiliary edges have congestion 2. The same forward/reverse collapse proves equivalence, allowing a direct edge between the weighted edge's endpoints. All replacement vertices are unique to their edge; the final graph is simple.
+
+\section{\texorpdfstring{Reduction from $M2P1N$-SAT}{Reduction from M2P1N-SAT}}
+
+The source Lemma $2's$ NP-complete promise: clauses are either $3P$ (three positive literals$),\allowbreak 2P$ (two positive), or $2N$ (two negative), each with distinct variables. Each variable appears exactly once in each of these three types; two clauses share at most one variable. We use the first two properties, not the final linearity assumption. Nonempty instances are sufficient for NP-hardness.
+
+Introduce global root $r$. For each variable, introduce five fresh vertices $p,\allowbreak q,\allowbreak n,\allowbreak a,\allowbreak b$; $p$ is its $3P$ occurrence, $q$ its $2P$ occurrence, $n$ its $2N$ occurrence. All ordinary unit edges, in this order, are
+
+rp, rq, rn, pa, na, qb, nb, ab.
+
+Add fat edge ra of weight 1:4. The same $r$ is shared by all gadgets; no other vertices are shared.
+
+For every clause introduce one vertex $c$. Connect it to the occurrence vertex of each of its literals and to $r$, with weights as follows.
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}{>{\raggedright\arraybackslash}p{0.134\linewidth}>{\raggedright\arraybackslash}p{0.2137\linewidth}>{\raggedright\arraybackslash}p{0.5324\linewidth}}\toprule
+type & rc (double) & each incidence c-to-literal (double)\\\midrule\endhead
+$3P$ & 1:3 & 1:2\\
+$2P$ & 2:4 & 1:2\\
+$2N$ & 1:4 & 1:3\\
+\bottomrule\end{longtable}}
+
+All weights meet Lemma $1's$ requirements. The construction is linear in the formula length (weight sizes bounded constants). It is important that the literal vertices $p,\allowbreak q,\allowbreak n$ have direct root edges, and $a,\allowbreak b$ also have an ordinary path of length 2 from $r$.
+
+\section{Necessity: clause vertices are leaves}
+
+Let $T$ be a weighted tree of congestion at most 5. An rc edge cannot be selected: for each distinct variable of $c$ its direct $r$-to-literal edge and incidence edge form an edge-disjoint $r$-to-$c$ path, disjoint also from rc. If rc were a tree edge its congestion would be at least $3+3=6$ for $3P$, and $4+2=6$ for either 2-clause.
+
+Likewise variable edge ra cannot be selected, as the two paths $r-p-a$ and $r-n-a$ are disjoint from one another and from ra, yielding congestion $\ge 4+2=6$.
+
+For any literal vertex $x$ there are two edge-disjoint $r$-to-$x$ paths inside its variable gadget using only ordinary edges (one direct, one through a or $b$ and a different literal). Suppose a clause $c$ were not a leaf. Since rc is excluded, root $T$ at $r$ and take the tree edge $e$ from its parent literal to $c$. At least one different incident literal $x$ is a descendant of $c$. The cut of $e$ sees at least two distinct unit edges of x's variable gadget by these two root-to-$x$ paths. Its parent incidence contributes its high weight, and rc contributes its low weight. For $3P$ the third distinct variable contributes one more edge: if its literal is outside the descendant shore then its edge to $c$ crosses, while if inside its direct root-to-literal edge crosses. All these contributions are disjoint (different variable gadgets and different clause incidence edges). Thus congestion $\ge 2+1+2+1=6 (3P),\allowbreak \ge 2+2+2=6 (2P)$, or $\ge 3+1+2=6 (2N),$ a contradiction. Every clause is a leaf attached to one literal.
+
+Delete the clause leaves from T. The remaining tree is precisely a union at $r$ of spanning trees of the individual variable gadgets. For a tree edge within a gadget its cut has one shore $S$ not containing $r$ and entirely in that gadget, apart from clause leaves attached to literals in S. Its congestion is exactly the sum of internal low weights crossing $S$, plus $h-l$ if the tested edge is fat, plus an effective load on each literal in $S$. A nonselected clause-to-literal incidence contributes 1 to the cut if its literal in $S$, since $c$ attached to a different variable (distinct variables in each clause). A selected incidence brings $c$ inside $S$ and instead contributes its low rc weight plus one from each of the other incidences, totaling 3 for $3P,\allowbreak 3$ for $2P,\allowbreak 2$ for 2N. No clause lacking a selected local incidence can lie in S. Consequently the external loads on $p,\allowbreak q,\allowbreak n$ are 1 or 3, 1 or 3, 1 or 2, respectively, where the larger load indicates that the variable was chosen to satisfy the corresponding clause.
+
+\section{Structural Variable Gadget}
+
+Write $x_{p},\allowbreak x_{q},\allowbreak x_{n}\in \{0,\allowbreak 1\}$ for the three choices. Set $L_{p}=1+2x_{p},\allowbreak L_{q}=1+2x_{q},\allowbreak L_{n}=1+x_{n}$. For any subtree shore $S$ not containing $r$, the internal cut is the number of unit-weight edges crossing $S$ (including ra, low weight 1) plus any tested fat edge adjustment; ra is never selected. Add $L_{v}$ for its literals in $S$.
+
+\textbf{Feasible choices allow both positives, or the single negative, but never a positive and the negative.}
+
+Positive case (1,1,0): use tree rp,$rq,\allowbreak rn,\allowbreak na$,nb. Root-child shores are $\{p\},\allowbreak \{q\},\allowbreak \{n,\allowbreak a,\allowbreak b\}$; their cut loads are 5,5,5. The leaves $a,\allowbreak b$ have cut loads 4,3. Negative case (0,0,1): use rp,$rq,\allowbreak rn,\allowbreak pa$,qb. Root-child shores $\{p,\allowbreak a\},\allowbreak \{q,\allowbreak b\},\allowbreak \{n\}$ have cut loads 5,4,5; $a,\allowbreak b$ leaves again 4,3. Either tree works for all subchoices by nonnegative load monotonicity.
+
+For the converse, root $T$ at $r$. Every root-child branch $S$ contains at least one literal (its first vertex is $p,\allowbreak q$ or $n$, since ra forbidden). Suppose $p$ and $n$ are selected, so $L=(3,\allowbreak 1,\allowbreak 2)$ without loss of generality (a larger $q$ load only increases the cut). Consider the branch containing a. If it does not contain $b$, the contribution of the edge ra and ab together is 2. With all literals provisionally outside $S$, edges from a or $b$ to literals contribute 1,0,1, totaling 2. Putting any literal into $S$ raises that literal's own contribution by at least 3: its direct root edge and its load are counted, and its incident internal edges are recomputed. These changes are independent across literals, since there are no interliteral edges. Thus a nonempty set of literals in $S$ gives cut $load\ge 2+2+3=7$. If $S$ also contains $b$, the fixed contribution is $1 (ra)$, and all literals provisionally outside contribute 1,1,2, totaling 4; putting any literal inside raises its contribution by at least 1, so the $load\ge 6$. Both contradict the required bound.
+
+If $q$ and $n$ are selected take $L=(1,\allowbreak 3,\allowbreak 2)$ and consider the branch containing $b$. When a is outside, fixed contribution $1 (ab)$ plus all-literals-outside contribution $0+1+1=2$, and each literal moved inside raises its contribution by at least 3: total $\ge 6$. When a also lies inside, fixed contribution 1 plus all-outside $1+1+2=4$; each change raises by at least 1, again total $\ge 6$. This excludes both mixed pairs, and hence their superset. The permitted mask set is exactly $\{000,\allowbreak 001,\allowbreak 010,\allowbreak 011,\allowbreak 100\}$, in order $(p,\allowbreak q,\allowbreak n)$ with $p$ least significant bit. The separate exact verifier enumerates every 5-edge subset of the nine gadget edges, independently computes all cuts, and confirms this truth table.
+
+\section{Equivalence}
+
+If $T$ exists, set a variable false if its negative clause incidence is selected, true otherwise. The structural lemma ensures that no selected positive incidence belongs to a false variable. Every clause has exactly one selected incidence, so its literal is satisfied.
+
+Conversely choose a satisfying assignment, and choose one satisfying literal in each clause. Select one of the two local gadget trees according to the variable's truth value. Add a clause leaf through its chosen incidence. This is a spanning tree. The local gadget cut loads are bounded by the two maximal masks, as proved above. Each clause-leaf edge has congestion exactly 5, from the incidence high weight + other incidences' low weights + rc low weight: $2+2+1 (3P),\allowbreak 2+1+2 (2P),\allowbreak 3+1+1 (2N)$. Thus congestion $\le 5$. Double-weight expansion preserves feasibility by \S 2.
+
+\section{Radius and Complexity}
+
+Use the heavier half of each double-weight path adjacent to its endpoint $v$ chosen as follows: for root-to-auxiliary and root-to-clause edges choose $v=r$; for clause incidences choose $v=$literal. The final realization of an ordinary integer edge contains its direct unit edge, and every extra midpoint is adjacent to both endpoints. Every original literal is a direct neighbor of $r$. Each original $a,\allowbreak b$ lies within two steps through a literal; each original clause is within two steps via a path introduced in its root-to-clause double-weight edge. For every double-weight replacement vertex, the heavy endpoint $v$ is either $r$ itself or a literal adjacent to $r$; the replacement vertex is directly adjacent to $v$, and each additional midpoint of its weighted heavy edge is also adjacent to $v$. Hence all vertices of the final graph are at distance $\le 2$ from $r$. Direct edges from $r$ to literals were never replaced except by themselves. The graph is simple, connected and has no universal vertex: $r$ misses at least a and $b$; any other vertex in a variable, clause or replacement gadget misses a literal outside its own small neighborhood (one may append disjoint fixed satisfiable formula components if necessary to ensure at least four variable gadgets). Thus radius is exactly 2; in any case radius $\le 2$ is enough, and instances of radius $\le 1$ cannot be counterexamples to decision equivalence. Every edge is unit. The number of vertices/edges is linear in formula size; all choices are fixed-size gadgets.
+
+5-STC is in NP (guess $n-1$ tree edges, check connectedness and each of $n-1$ edge cuts in polynomial time); radius two is checkable by BFS from all vertices. Hence 5-STC restricted to finite simple graphs of radius exactly 2 is NP-complete. This closes $K=5$ from the 2024 question. The construction deliberately uses a nonbipartite auxiliary shape ($a-b-n$ triangle). It does not prove hardness on bipartite radius-two graphs or the open $K=4$ threshold.
+
+\section{Verification}
+
+The supplementary program checks the local truth tables and the edge cuts of the resulting simple graphs for satisfying assignments.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://d-nb.info/1353580067/34}.
+\bibitem{ref2} \href{https://doi.org/10.1007/s00453-024-01278-5}{doi:10.1007/s00453-024-01278-5}.
+\bibitem{ref3} \href{https://arxiv.org/html/2601.10881v2}{arXiv:2601.10881v2}.
+\end{thebibliography}
+\end{document}

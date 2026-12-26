@@ -1,0 +1,113 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Winged Odd Cycles in Perfect Graphs}{Winged Odd Cycles in Perfect Graphs}
+\paperabstract{A nine-vertex perfect graph fails to be 2-perfect although every winged odd cycle has crossing chords. This answers Berge’s question in the negative.}{perfect graph, odd cycle}
+
+\section{Berge’s Question}
+
+In \emph{The $q$-perfect graphs. Part I. The case $q=2$}~\cite{ref1}, p. 74, Claude Berge asks whether every perfect graph failing 2-perfection has an odd cycle with a perfect induced graph on its vertex set, no crossing chords and an external common neighbor on each cycle edge. Such a cycle will be called winged if it satisfies the last condition. We allow its external witnesses to coincide.
+
+For a graph \(H\), let \(\alpha_2(H)\) be the maximum order of a bipartite induced subgraph, and \(\theta_2(H)\) the least sum of \(\min(2,|C|)\) over partitions into cliques \(C\). Equality on every induced subgraph defines 2-perfection.
+
+\section{Perfect Graph with Unequal Parameters}
+
+Our graph on vertices zero through eight has edges
+
+\[  04,06,07,15,17,25,28,36,38,46,47,56,57,58,68,78.  \]
+
+It has independent color classes \(\{0,5,3\},\{4,8,1\},\{6,7,2\}\). Every induced subgraph containing a triangle therefore has equal clique and chromatic numbers. The vertices 1, 2 and 3 are simplicial and cannot appear on an induced cycle of length at least four. True twins 0 and 4 cannot both appear on one. Among the remaining five vertices after omitting one twin there are seven edges, precluding an induced pentagon. Thus every triangle-free induced subgraph is bipartite by the shortest odd cycle argument, proving perfection.
+
+The triangles are \(046,047,157,258,368,568,578\). Since the graph is perfect and three-colorable, \(\alpha_2\) equals nine minus the smallest triangle transversal size, and \(\theta_2\) equals nine minus the maximum number of disjoint triangles. The disjoint triangles 046 and 157 witness a packing of size two. Three disjoint triangles would cover vertices 1 and 2, whose respective triangles intersect. A transversal of size three is \(\{0,5,8\}\). To meet 046 and 047 with two points one must use a twin or choose 6 and 7. The latter misses 258. In the former case the other point cannot meet 157, 258 and 368 simultaneously. Consequently \(\alpha_2=6\) and \(\theta_2=7\).
+
+\section{Winged Cycles}
+
+A winged cycle cannot contain any of 1, 2 or 3, each having degree two. Using both twins would leave an edge from a twin to 6 or 7 whose only common neighbor is the other twin on the cycle. With neither twin the possible odd cycles are 568 and 578, respectively failing at 56 and 78. With one twin \(u\), its neighbors 6 and 7 are nonadjacent. The only remaining odd possibilities up to reversal are
+
+\[ u,6,5,8,7,u\qquad\text{and}\qquad u,6,8,5,7,u. \]
+
+The first fails at 56. In the second the chords 65 and 87 cross. Hence no cycle meets Berge’s requirements.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://korandi.org/docs/misc/setsgraphsnumbers/setsgraphsnumbers03.pdf#page=8}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,171 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{An Algorithm for the Shortest Cycle Supporting Two Dispersed Sets}{An Algorithm for the Shortest Cycle Supporting Two Dispersed Sets}
+\paperabstract{We determine the minimum feasible circumference for arbitrary positive integer parameters by a compressed dynamic program and binary search.}{shortest cycle, dispersed set}
+
+\section{Introduction}
+
+P. Cameron (ed.), Problems from BCC22, p.18~\cite{ref1}; also published as Problem 523, Research Problems from the BCC22 (2010). Given positive integers $a,\allowbreak b,\allowbreak \alpha ,\allowbreak \beta ,\allowbreak \gamma$, determine the smallest order $L(a,\allowbreak b,\allowbreak \alpha ,\allowbreak \beta ,\allowbreak \gamma )$ of a cycle admitting $A,\allowbreak B$ of cardinality $a,\allowbreak b$, with same-set distinct-point distances at least $\alpha ,\allowbreak \beta$ and cross-set distances at least $\gamma$ \textbf{only for distinct points}. Thus overlaps are allowed. Here cycles are ordinary simple cycles (length $\ge 3$). The original notes a special expression $\min (a\gamma ,\allowbreak 4a+2\gamma -4)$ when $a=b,\allowbreak \alpha =\beta =2$; as literally printed, for $\gamma =1$ or $a=1$ this may violate $\alpha$ or minimum cycle order, so we use the expression only in its valid domain $a,\allowbreak \gamma \ge 2$.
+
+\section{Main Theorem (All Parameters)}
+
+There is an exact algorithm polynomial in $a+b$ and in the binary lengths of the three separation parameters, not pseudopolynomial in the separation values. It outputs the minimum length, and can return an achieving arrangement by keeping predecessors. This is a complete effective answer to the original determination question, not a single closed form for every parameter. A fixed-dimension ILP and a concise explicit formula cover two broad parameter regimes below.
+
+\subsection{Finite Arithmetic Candidate Positions}
+
+For a proposed order $N\ge 3$, suppose a feasible arrangement exists. Its $q=|A\cup B|\le K=a+b$ marked vertices appear in clockwise order, at positions $x_{0}=0<x_{1}<\cdots <x_{(q-1)}<N$ after translating the cycle. Their symbols $S_{i}$ are A-only, $B$-only, or both C. For distinct marks $i,\allowbreak j$ define $d_{ij}$ as the maximum of the applicable positive requirements: $\alpha$ if both marks include $A,\allowbreak \beta$ if both include $B,\allowbreak \gamma$ if one includes A and the other B. There is always at least one such requirement. Distances in a cycle are at least $d_{ij}$ precisely when both clockwise arcs have length at least $d_{ij}$. Thus for $i<j$ the complete system is
+
+$x_{j}-x_{i} \ge  d_{ij},\allowbreak x_{i}-x_{j} \ge  d_{ij}-N$.
+
+The first inequalities ensure distinct and ordered integer positions since all $d_{ij}>0$.
+
+View this as difference lower bounds directed $i\to j$ of weight $d_{ij}$ and $j\to i$ of weight $d_{ij}-$N. Feasibility rules out every positive-weight directed cycle (sum the inequalities). Conversely, in that case, maximum weights of directed walks from 0 are finite and attained by simple paths, since any repeated-vertex portion is a nonpositive-weight closed walk and can be removed without decreasing the weight. Let $y_{i}$ be those maximum weights. The empty walk gives $y_{0}=0$, since every closed walk has nonpositive weight. For every arc $i\to j$, concatenating a maximum walk to $i$ with that arc shows $y_{j}\ge y_{i}+w_{ij}$. In particular $0<y_{i}\le N-d_{0}i<N$ for $i>0$ and the ordering holds. All coordinates are integers. In case $q=1,\allowbreak y_{0}=0$ alone is valid.
+
+Every arc weight is one of $\alpha ,\allowbreak \beta ,\allowbreak \gamma$ or that value minus $N$. A simple path has $\le q-1$ arcs. Consequently all $y_{i}$ lie in the finite explicitly generated set
+
+$P_{N}=\{u\alpha +v\beta +w\gamma -$hN : $u,\allowbreak v,\allowbreak w,\allowbreak h$ nonnegative integers, $u+v+w\le K,\allowbreak h\le K,\allowbreak 0\le$ expression$<N\}$.
+
+Its cardinality is at most $(K+1)\cdot \binom{K+3}{3}=O(K^{4})$, and the arithmetic has only polynomially many bits in the given parameters. No traversal of $N$ positions is required. This proves that feasibility at $N$ is equivalent to feasibility using only $P_{N}$.
+
+\subsection{Exact Small-State Recurrence}
+
+Sort distinct candidate positions $P_{N}$ increasingly. Sweep them once, choosing none, A-only, $B$-only, or simultaneously A and $B$ at each position. A state remembers counts $i,\allowbreak j\le a,\allowbreak b$, first occupied $A,\allowbreak B$ coordinates $f_{A},\allowbreak f_{B}$ and last occupied $A,\allowbreak B$ coordinates $l_{A},\allowbreak l_{B}$, each with a sentinel if empty. Initially the counts are zero and all coordinates absent. At a new coordinate $x$, choosing A requires $x-l_{A}\ge \alpha$ if $l_{A}$ exists and $x-l_{B}\ge \gamma$ if $l_{B}$ exists. Choosing $B$ requires the analogous $\beta$ and $\gamma$ tests. Choosing $C$ requires all these tests against the \emph{previous} state; the two new occurrences share one coordinate and must not be tested against each other. Update counts and extrema, and discard if counts exceed the desired numbers. These tests suffice for every forward arc between distinct marks because the most recent prior occurrence of any required label is nearest among all prior occurrences of that label.
+
+At the end require exact counts and test wraparound:
+
+\entry{If $a\ge 2,\allowbreak N+f_{A}-l_{A}\ge \alpha$; omit when $a=1$.}
+
+\entry{If $b\ge 2,\allowbreak N+f_{B}-l_{B}\ge \beta$; omit when $b=1$.}
+
+\entry{If $l_{A}>f_{B}$, require $N+f_{B}-l_{A}\ge \gamma$.}
+
+\entry{If $l_{B}>f_{A}$, require $N+f_{A}-l_{B}\ge \gamma$.}
+
+The last two conditional tests are exact: the minimum backward wrap length over all ordered distinct A-before-wrap-to-$B$ pairs with later source and earlier target is attained by the last A and first $B$, provided the last A is strictly later than the first B. If they are equal or ordered the other way, no descending-index A-to-$B$ pair exists and there is no such wrap constraint. Same-label extremes are similar when at least two occurrences exist; a one-element set has no distance restriction to itself.
+
+Thus the recurrence rejects no feasible arrangements on $P_{N}$ and accepts only genuinely feasible ones. At most $O($ab $|P_{N}|^{4}$) distinct states occur per sweep step, each with four transitions; storing reachable states and optional predecessor pointers gives $O($ab $|P_{N}|^{5}$) operations and polynomial bit complexity. The running time is polynomial in $a+b$.
+
+Feasibility is monotone in $N$: insert unmarked vertices in cycle edges, never reducing any of the two arcs between any marked pair. A universal upper bound is $\max (3,(a+b) \max (\alpha ,\allowbreak \beta ,\allowbreak \gamma ))$, obtained from all $a+b$ marks distinct with that maximum gap, padded to length $\ge 3$. Accordingly binary search in $[3,(a+b)\max (\alpha ,\allowbreak \beta ,\allowbreak \gamma )+3]$ returns $L$ exactly.
+
+\section{\texorpdfstring{Broad closed-form regime: $\gamma \ge \max (\alpha ,\allowbreak \beta )$}{Broad closed-form regime: gamma ge max (alpha , beta )}}
+
+When $a=b=1,\allowbreak L=3$ (take identical singleton sets). Otherwise let
+
+$D=\alpha (a-1)+\beta (b-1)+2\gamma$,
+
+$E=\alpha (a-b-1)+(b+1)\gamma$ if $a>b$,
+
+$E=\beta (b-a-1)+(a+1)\gamma$ if $b>a$,
+
+$E=a\gamma$ if $a=b\ge 2$.
+
+Then $L=\max (3,\allowbreak \min (D,\allowbreak E))$.
+
+\emph{Proof.} Let $c=|A\cap B|,\allowbreak X=a-c,\allowbreak Y=b-c,\allowbreak C=c$. The minimum consecutive gap is $\alpha$ within two A-only marks, $\beta$ within two $B$-only marks, and $\gamma$ for every gap between different symbol types or involving C. These bounds also guarantee all nonconsecutive distances: for any same-label pair, an intermediate mark either has that label, so the arc contains a subarc with the required threshold, or includes a different type, so two cross gaps suffice. Any cross-label pair has a cross gap on every arc unless both lie in a homogeneous type, and then use $C$-C. More formally, a forward arc can violate a requirement only if it lacks all consecutive gaps of that requirement or higher; with $\gamma \ge \max (\alpha ,\allowbreak \beta )$, this forces an arc entirely in A-only or $B$-only and cannot violate the corresponding same-label bound. This applies in each direction.
+
+If $X,\allowbreak Y>0$, use baseline $q\gamma  (q=a+b-c)$. Every $A-A$ gap saves $\gamma -\alpha$, every $B-B$ gap saves $\gamma -\beta$; at most $X-1$ and $Y-1$ occur, attained simultaneously by grouping each of the three types consecutively. The minimum for $c$ is $\alpha (a-c-1)+\beta (b-c-1)+(c+2)\gamma$, including $c=0$. It is affine in $c$ on $0\le c\le \min (a,\allowbreak b)-1$, so only its endpoint values need be considered. If $a>b$ and $c=b$, group all A-only together and all $C$ together: length $\alpha (a-b-1)+(b+1)\gamma$, strictly smaller than the $c=b-1$ endpoint by $\alpha$. Symmetric if $b>a$. If $a=b\ge 2$ and $c=a$, only $C$ occurs with cost $a\gamma$, no larger than the $c=a-1$ endpoint $(a+1)\gamma$. The minimum is therefore $\min (D,\allowbreak E)$. If this is less than 3, pad by unmarked vertices as above. All formulas refer to a and $b$ positive.
+
+This extends the author's symmetric $\alpha =\beta =2,\allowbreak \gamma \ge 2$ formula in the full $\gamma \ge$ max regime.
+
+\section{Intermediate Exact Fixed-Dimension Integer Optimization}
+
+Use symbol types $A,\allowbreak B,\allowbreak C$ with counts $x=a-c,\allowbreak y=b-c,\allowbreak z=c$. Gap costs:
+
+$d_{AA}=\alpha ,\allowbreak d_{BB}=\beta ,\allowbreak d_{CC}=\max (\alpha ,\allowbreak \beta ,\allowbreak \gamma )$,
+
+$d_{AB}=\gamma ,\allowbreak d_{AC}=\max (\alpha ,\allowbreak \gamma ),\allowbreak d_{BC}=\max (\beta ,\allowbreak \gamma )$.
+
+These consecutive-gap constraints suffice. For a pair needing same-label separation $\alpha$ or $\beta$, if the considered arc includes a symbol with that same label before the endpoint, use the prefix to the first such symbol: either consecutive or passes through a run of opposite-only symbols and thus includes two gaps $\ge \gamma$, totaling $\ge 2\gamma \ge$ the threshold. Analogously for the other label. For a pair needing cross separation $\gamma$, along either arc there must be a consecutive transition of different types or a consecutive gap involving $C$, unless the arc consists only of one exclusive label type, which cannot have endpoints satisfying the cross requirement. Thus the $\gamma$ bound follows. All claims refer to arcs between distinct marks.
+
+Let 6 integer variables $m_{AA},\allowbreak m_{BB},\allowbreak m_{CC},\allowbreak m_{AB},\allowbreak m_{AC},\allowbreak m_{BC}$ count gaps of each unordered pair-type, corresponding to loops and parallel edges of a multigraph on occupied types. Enforce $2m_{AA}+m_{AB}+m_{AC}=2(a-c)$, and analogous equations for $B$,C. All variables nonnegative, $0\le c\le \min (a,\allowbreak b)$, and the multigraph support on used types is connected. These are exactly the degree constraints of any cyclic symbol word. Conversely a connected such multigraph with even degrees has an Euler circuit; listing visited types cyclically produces a word with each symbol appearing precisely degree/2 times, each loop counted once as a gap. The case $q=1$ is handled separately as $a=b=1$ and complete overlap. Since all consecutive gap weights suffice, minimizing $\Sigma  m_{ij} d_{ij}$ gives the exact minimum order (then max with 3). Connectivity is expressible by a finite choice of occupied subset of $\le 3$ types and a spanning tree of that subset, requiring its edges positive. This is an integer LP of fixed dimension with linear constraints, solvable in polynomial parameter bit time by fixed-dimension ILP algorithms, or directly by bounded integer enumeration. This supplements the general polynomial-in-$K$ algorithm.
+
+\section{Verification}
+
+The supplementary program compares the recurrence with direct enumeration for all $a,b,\alpha,\beta,\gamma\in\{1,2,3\}$. It also checks the closed formula where applicable.
+
+The computation is given in the supplementary material (Listing~1).
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://webspace.maths.qmul.ac.uk/p.j.cameron/preprints/prob22.pdf}.
+\end{thebibliography}
+\end{document}

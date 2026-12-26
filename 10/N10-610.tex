@@ -1,0 +1,131 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{No Universal Fractional Coloring Bound from a Large Induced Subgraph}{No Universal Fractional Coloring Bound from a Large Induced Subgraph}
+\paperabstract{We disprove the proposed constant bound even for connected regular triangle-free graphs. This separates the auxiliary conjecture from the ultimate independence-ratio problem.}{fractional chromatic number, induced subgraph}
+
+\section{Introduction}
+
+Clow, Kumar and Pragada~\cite[Conjecture~7.5]{ref1} conjectured that there is an absolute constant $c>0$ such that for every graph $G$ with $\chi(G)>\omega(G)$ and every largest induced subgraph $H$ of $G$ satisfying $\chi(H)\le\omega(G)$, one has
+
+\[  \chi_f(G)<c\,\frac{\omega(G)|V(G)|}{|V(H)|}.  \]
+
+\begin{theorem}
+For every $c>0$ there exists a connected regular triangle-free graph $G$ with $\chi(G)>\omega(G)$ such that, for a largest induced subgraph $H$ of $G$ with $\chi(H)\le\omega(G)$, we have $\chi_f(G)>c\omega(G)|V(G)|/|V(H)|$.
+\end{theorem}
+
+\section{A Construction with Pendant Vertices}
+
+There are finite connected triangle-free graphs $F_{j}$ with $\chi _{f}(F_{j})$ tending to infinity. A self-contained proof is given below. Let $n_{j}=|V(F_{j})|$ and attach $n_{j}^{2}$ leaves to any vertex of $F_{j}$ to form $G_{j}$. Then $\omega (G_{j})=2,\allowbreak \chi _{f}(G_{j})\ge \chi _{f}(F_{j})$, and all those leaves induce a bipartite (indeed edgeless) subgraph, so any largest $H_{j}$ with $\chi (H_{j})\le 2$ has at least $n_{j}^{2}$ vertices. Consequently
+
+\[  \frac{\omega(G_j)|V(G_j)|}{|V(H_j)|}\le2(1+1/n_j)\le4, \qquad\chi_f(G_j)\to\infty.  \]
+
+This is already a counterexample for every proposed absolute $c>0$. All $G_{j}$ eventually satisfy $\chi (G_{j})\ge \chi _{f}(G_{j})>2=\omega (G_{j})$.
+
+\section{Stronger Refutation on Connected Regular Triangle-Free Graphs}
+
+Fix a connected triangle-free $F$ with large fractional chromatic number, and put $d=\Delta (F)$. We may assume $d\ge 3$. To construct a connected triangle-free $d$-regular graph $R$ containing $F$ as an induced subgraph, repeatedly take two copies of the current graph and add an edge joining each pair of corresponding vertices whose degree is less than $d$. Each new crossing-edge set is a matching, so no triangle crosses between the copies. Degrees below $d$ increase by one and existing degree-$d$ vertices stay degree $d$. If any deficient vertex remains, the two connected copies join by at least one edge; stop when no deficiency remains. At most $d$ rounds suffice. Thus $R$ remains connected, triangle-free, $d$-regular, and contains $F$ induced.
+
+Choose a nonbridge edge xy of R. Such an edge exists since a finite graph of minimum degree $\ge 2$ has a cycle. Let $N\ge \max (d+1,|V(R)|^{2})$. Take a fresh bipartite graph $B$ whose shores are copies of \(\mathbb Z_N\), with $i$ on the first shore adjacent to $j$ on the second if and only if \(j-i\in\{0,1,\ldots,d-1\}\pmod N\). It is simple, connected (differences 0 and 1 suffice), and $d$-regular. It has a nonbridge edge uv (again minimum degree $\ge 2$). Delete xy and uv and add xu and yv. The resulting $G$ is simple, connected and $d$-regular. No triangle crosses the two original blocks because the two added edges are disjoint, and neither block contained a triangle.
+
+For any graph $Q$ and edge $e$, \(\chi_f(Q-e)\ge\chi_f(Q)-1\): take an optimal fractional coloring of $Q-e$ (nonnegative weights on independent sets covering each vertex by total weight at least one), delete one endpoint of $e$ from all its independent sets, then add its singleton with weight one. The other vertices retain coverage, and all resulting independent sets are valid in Q. Thus
+
+\[  \chi_f(G)\ge\chi_f(R-xy)\ge\chi_f(R)-1\ge\chi_f(F)-1.  \]
+
+As $B-$uv is an induced bipartite subgraph of $G$, the largest $H$ has at least $2N$ vertices. We obtain
+
+\[  \omega(G)\frac{|V(G)|}{|V(H)|}\le 2\left(1+\frac{|V(R)|}{2N}\right)\to2  \]
+
+along our sequence, while $\chi _{f}(G)$ tends to infinity. Here all values of $d$ can vary with $F$, as required to have $\chi _{f}$ unbounded. This disproves the stated universal constant even with these extra regularity and connectedness requirements. We make no claim for a vertex-transitive restriction (indeed on vertex-transitive graphs $\chi _{f}(G)=n/\alpha (G)$ makes a comparison of this type plausible).
+
+\section{Triangle-free graphs of large fractional chromatic number}
+
+For large $n$ let $p=n^{-\frac{2}{3}}$, and sample the simple random graph $G(n,\allowbreak p)$. Its expected number $T$ of triangles is at most $\frac{n}{6}$, so by Markov, $T\le \frac{n}{2}$ with probability at least 2/3. Let \(s=\lceil3n^{2/3}\log n\rceil<n\). The expected number of independent $s$-subsets is at most
+
+\[  \binom ns(1-p)^{s(s-1)/2} \le\exp(s\log n-ps(s-1)/2)=o(1),  \]
+
+since \(p(s-1)/2\ge(3/2)\log n-o(1)\). Hence for all sufficiently large $n$ a realization exists with $T\le \frac{n}{2}$ and no independent $s$-subset. Delete a vertex from every remaining triangle (at most $T$ deletions) to get a triangle-free graph $F'$ on at least $\frac{n}{2}$ vertices with $\alpha (F')<s$. The ratio $|V(F')|/\alpha (F')$ tends to infinity. Some connected component $F$ of $F'$ has \(|V(F)|/\alpha(F)\ge |V(F')|/\alpha(F')\), since the latter is the $\alpha$-weighted average of the component ratios. Finally \(\chi_f(F)\ge |V(F)|/\alpha(F)\) by summing the vertex coverage constraints of a fractional coloring. This supplies the connected sequence used above.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://arxiv.org/html/2511.18747v1\#S7}{arXiv:2511.18747v1}.
+\end{thebibliography}
+\end{document}

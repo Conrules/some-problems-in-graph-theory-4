@@ -1,0 +1,188 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{The Mixed Eulerian Sandwich Problem}{The Mixed Eulerian Sandwich Problem}
+\paperabstract{We prove NP-completeness on connected simple cubic bipartite graphs of arbitrarily prescribed girth with a mandatory matching and an acyclic optional part. Maximum degree two admits a polynomial algorithm.}{mixed graph, Euler tour, graph sandwich}
+
+\section{Introduction}
+
+Durand de Gevigney, Klein, Nguyen and Szigeti~\cite[Section~4.3]{ref1,ref2} introduced the mixed Eulerian sandwich problem.
+
+Given mixed graphs $(V,E_1\cup A_1)$ and $(V,E_2\cup A_2)$ with $E_1\subseteq E_2$ and $A_1\subseteq A_2$, we ask whether there are $E_1\subseteq E\subseteq E_2$ and $A_1\subseteq A\subseteq A_2$ such that the edges of $E$ can be oriented so that every vertex has equal indegree and outdegree in the resulting digraph. Connectivity is not required.
+
+They gave polynomial-time algorithms when no undirected edge is mandatory and when $E_1=E_2$ under an additional parity condition~\cite[Theorems~9 and~10]{ref1}. They left the general case open. In our construction a mandatory clause edge has an endpoint of odd undirected degree with no outgoing optional arc, so the parity condition fails.
+
+\begin{theorem}
+Mixed Eulerian Sandwich is NP-complete. More strongly, for every fixed integer $g\ge 3$, it remains NP-complete under all the following restrictions.
+
+\entry{the underlying graph of the larger mixed graph is simple, connected, bipartite, cubic (degree exactly 3), and has girth at least $g$;}
+
+\entry{$E_1=E_2$ is a matching (all undirected edges mandatory);}
+
+\entry{$A_1=\varnothing$, and the optional directed-arc subgraph $(V,A_2)$ is acyclic.}
+\end{theorem}
+
+On simple mixed graphs of maximum underlying degree at most 2 the same decision problem is in linear time. Thus maximum degree 3 is the smallest hard threshold unless $\mathrm P=\mathrm{NP}$.
+
+NP-complete problem: positive ONE-IN-THREE SAT, where a list of triples of variables must have exactly one true occurrence each. T. J. Schaefer, \emph{The Complexity of Satisfiability Problems}, STOC 1978, pp. 216–226, DOI 10.1145/800133.804350, original~\cite{ref3} (example One-in-Three Satisfiability and dichotomy). Alternatively the explicit positive 1-in-3 relation is documented as NP-hard by Schaefer in~\cite{ref4} (\emph{Beyond PCSP(1-in-3,NAE)}). The reduction works even when a variable occurs multiple times in one triple, because each occurrence gets its own private gadget. Unused variables can be removed.
+
+\section{Membership in NP}
+
+A certificate lists selected optional edges/arcs and one orientation for each selected undirected edge. Check all compulsory inclusions and integer in/out degree equalities. Verification is polynomial, in fact linear in input length given edge IDs. This applies also to all restrictions below.
+
+\section{Four-Port Equality Switch}
+
+Use a square $a-b-c-d-a$. Edges ab and cd are mandatory undirected; the other edges are optional directed arcs $b\to c$ and $d\to a$. Give a and $c$ one extra optional outgoing arc (their external ports$),\allowbreak b$ and $d$ one extra optional incoming arc. All four vertices then have total degree 3.
+
+In a feasible balanced subgraph, exactly one of the two optional arcs incident to any vertex must be selected: it already has one mandatory edge, and the total selected degree must be even. At a, selecting the internal arc $d\to a$ forces ab to point $a\to b$, while selecting the external outgoing arc forces ab to point $b\to a$. At $b$, selecting $b\to c$ forces ab to point $a\to b$, selecting its external incoming arc forces ab to point $b\to a$. Therefore the internal-arc selection bit at a equals that at $b$. The same argument for cd gives equality between the internal-arc selection bits at $c$ and $d$. Since $b$ and $c$ share one internal arc, $d$ and a the other, all four internal selection bits coincide. Consequently all four external port bits are equal, say $x$.
+
+Conversely both states are feasible:
+
+\entry{$x=0$: omit all external arcs, select $b\to c,\allowbreak d\to a$ and orient ab $a\to b$, cd $c\to d$, completing a directed square.}
+
+\entry{$x=1$: select all four external arcs, omit the internal arcs, orient ab $b\to a$ and cd $d\to c$; all four vertices are balanced.}
+
+This 4-port relation produces an arbitrary number of occurrences through binary-equality wiring without introducing any high-degree vertex or fixed directed arc.
+
+\section{Variable and Clause Construction}
+
+For each occurrence $i$ of variable $X$ create a private equality switch $(a_{i},\allowbreak b_{i},\allowbreak c_{i},\allowbreak d_{i})$. For consecutive occurrences of $X$ in a cyclic order, connect $a_{i}\to b_{next}$ as an optional arc. Thus each a-port outgoing and each $b$-port incoming is used once; balance forces the common external bit of every occurrence to agree with that of the next occurrence, also the last with the first. A variable with a single occurrence uses the corresponding one-arc connection; we will subdivide any such connection to avoid endpoint overlap with its mandatory edge ab.
+
+For a clause with three occurrences $i=1,\allowbreak 2,\allowbreak 3$, give it private collector vertices $U_{1},\allowbreak U_{2}$ and distributor vertices $V_{1},\allowbreak V_{2}$. Use mandatory undirected edge $U_{2}V_{2}$ and the following optional arcs:
+
+$c_{1}\to U_{1},\allowbreak c_{2}\to U_{1},\allowbreak U_{1}\to U_{2},\allowbreak c_{3}\to U_{2}$;
+
+$V_{2}\to V_{1},\allowbreak V_{1}\to d_{1},\allowbreak V_{1}\to d_{2},\allowbreak V_{2}\to d_{3}$.
+
+Every $c$-port and $d$-port is used exactly once. All four new vertices have total degree 3. At the collector $U_{2}$ there are two optional incoming arcs and the mandatory edge, no potential outgoing arc other than that edge. Balance forces the mandatory edge to be oriented $U_{2}\to V_{2}$ and exactly one incoming optional arc to be chosen. At $U_{1}$ the outgoing indicator equals the sum of the two incoming indicators. Thus the collector's three incoming occurrence indicators sum to one. At the distributor conservation gives the same equation for outgoing occurrence indicators. For a satisfying assignment choose the collector and distributor branches corresponding to the unique true occurrence; orient $U_{2}V_{2}$ as above. All local balances hold because the input and output bits of each occurrence switch are equal.
+
+Conversely any Eulerian sandwich determines the truth bit of every switch by Section 3; the variable-cycle arcs imply equal bits per variable, and the collector equality at each clause yields exactly one true occurrence. This is precisely satisfiability of the positive one-in-three formula. Every true assignment extends to exactly the indicated gadget solution (orientations and selected arcs are fixed by bits). Constructing the mixed graph takes time linear in number of literal occurrences before any subdivisions. Every undirected edge is mandatory and undirected edges form a matching. There are no compulsory directed arcs.
+
+\textbf{Acyclicity of the optional arc subgraph.} Ignoring all mandatory undirected edges, the optional arcs follow the levels
+
+$V_{2},\allowbreak V_{1},\allowbreak d_{i},\allowbreak a_{i},\allowbreak b_{j},\allowbreak c_{j},\allowbreak U_{1},\allowbreak U_{2}$,
+
+where arcs may skip levels. In particular $d_{i}\to a_{i}\to b_{next}\to c_{next}$ is a path, never returning to a-ports because $b\to a$ is possible only using the mandatory edge ab. The literal variable ring of switches therefore creates no directed cycle using optional arcs alone. All optional arcs respect a common topological order.
+
+To arrange connectedness in the larger graph, add to the SAT instance one shared fresh variable $z$ and for each nontrivial incidence component choose a variable $X_{j}$ there and add a triple $(X_{j},\allowbreak z,\allowbreak P_{j})$ with private fresh $P_{j}$. Any satisfying assignment of the old formula extends by $z=0,\allowbreak P_{j}=1-X_{j}$, and any satisfying new assignment restricts to an old one. This is a polynomial transformation to an incidence-connected instance (trivial empty formula can be handled separately). The undirected underlying graph of the constructed gadgets is now connected, since occurrence switches are connected inside a variable by the recurrence links, and all clause collector/distributor gadgets are connected and join their three variable occurrences.
+
+\section{Bipartiteness, Simplicity, and Arbitrarily Large Fixed Girth}
+
+Choose an arbitrary two-coloring of the provisional graph's vertices that gives opposite colors to endpoints of every mandatory undirected edge; this is possible because those edges form a matching. Replace each optional directed arc $u\to v$ by a directed path from $u$ to $v$ of length at least $g$, choosing odd length if endpoints have opposite colors and even length otherwise, all internal vertices private. Length at most $g+1$ suffices. All arcs remain optional. At a private internal degree-two vertex, balanced orientation requires its incoming and outgoing arc indicators equal. It follows the path is selected all or nothing, exactly simulating the old optional arc. This also resolves any repeated underlying pair (single-occurrence variable) and preserves acyclicity of the optional arcs. The construction extends the provisional two-coloring along each path and is simple, bipartite, connected, maximum degree 3.
+
+Every cycle uses an optional directed path because the remaining mandatory edges form a matching. A cycle reaching any internal vertex of such a path must traverse the complete path (all internal vertices degree 2). Thus the new underlying girth is at least $g$. The size is $O(g)$ times the previous size, polynomial for fixed $g$.
+
+For later use, call this graph H. All its degree deficiencies from cubicity occur at private degree-two vertices, but we allow arbitrary deficiency slots $3-\operatorname{deg}(v)$ in the next lemma. Denote the total number of slots $t$. If $t=0$ the cubic hard instance has already been constructed. Otherwise label each slot by a distinct element of $[t]$; slot colors are those of their vertices.
+
+\section{Cubic Completion While Preserving Girth Using a High-Girth Cover}
+
+A graph cover of a base graph $B$ has a disjoint fiber of vertices for each base vertex, with each base edge replaced by a perfect matching of its two fibers; these are the edges of that \textbf{type}. We use a high-girth finite cover of the complete bipartite graph $B=K_{3,\allowbreak t}$. The three vertices on one side represent types of copies of $H$; each of the $t$ vertices on the other side represents one deficiency slot label. We prove a deterministic polynomial construction for fixed $g$, even when $t$ grows with the SAT input.
+
+\textbf{Cover lemma.} For any $t\ge 1$ and fixed $g\ge 3,\allowbreak K_{3,\allowbreak t}$ has a simple bipartite finite cover of girth at least $g$, constructible in time polynomial in $t$ (for fixed $g$). A connected cover may be chosen.
+
+\emph{Proof.} Let $D=\max (3,\allowbreak t),\allowbreak N=1+4\sum _{j=0}^{g+1}D^{j}$. Begin with $N$ disjoint copies of $B,$ a cover with $N$ vertices per fiber and maximum degree D. For each integer $\ell =3,\allowbreak 4,\allowbreak \cdots ,\allowbreak g-1$ in order, remove all $\ell$-cycles as follows, maintaining that there are no cycles of length less than $\ell$. Choose an edge $e=$uv on an $\ell$-cycle, with endpoints in fibers $U,\allowbreak V$ respectively. Among the $N$ edges of its type choose $e'=u'v$' with both endpoints at graph distance strictly greater than $g$ from both $u$ and $v$ (infinite distances allowed). The union of radius-$g$ balls around $u,\allowbreak v$ has at most $2\sum _{j=0}^{g} D^{j}$ vertices, and a vertex is incident to at most one edge of this particular type, so the bound on $N$ guarantees such $e'$. Replace $e,\allowbreak e$' by uv',$u'v$. The type is again a perfect matching; no parallel pair is added since the endpoints were far apart. Bipartiteness and the cover property persist.
+
+No cycle of length $\le \ell$ is created. Any new such cycle must contain one or both new edges. With one, the remaining path in the old graph would join vertices at distance $>g\ge \ell$, impossible. With both, remove the new edges from the cycle; its two paths in the unchanged graph either connect $u$ to $v$ and $u'$ to $v'$, or connect $u$ to $u'$ and $v$ to $v'$. The latter connects far vertices, impossible. In the former each path is an alternative to one of the removed edges: its length at least $\ell -1$ follows from the old girth $\ge \ell$. So the new cycle length is at least $2(\ell -1)+2=2\ell >\ell$, impossible. The selected old $\ell$-cycle is destroyed, and none of length $\le \ell$ appears. Therefore the number of $\ell$-cycles strictly decreases. Initially at each phase it is bounded by $|V($cover$)| D^{\ell} ,$ a polynomial in $t$ for fixed $g$; find one by exhaustive bounded-length walks or BFS and test candidate same-type edges by BFS. All switch operations and all phases take polynomial time in $t$. We obtain girth $\ge g$.
+
+Finally choose any connected component. Because $B$ is connected, each component of a cover projects onto all of $B$ (lift every path starting from a chosen fiber point), and for each base edge its type matching restricts to a bijection of the two component fibers (an edge endpoint stays in the same component). Thus this component is itself a connected cover of $B$ and every fiber nonempty. This proves the lemma.
+
+\textbf{Apply the cover.} For every vertex on the cover's 3-side, substitute a separate identical copy of H. Its incident edges in the cover correspond bijectively to the $t$ slot labels. For every vertex on the cover's $t$-side, retain a single new dummy vertex. It has three neighbors, one over each of the three base-copy types. Replace each incidence edge of slot label $r$ by an optional arc from slot r's vertex in the corresponding $H$ copy to that dummy vertex.
+
+All old degrees become 3 (one arc for each deficiency slot), each dummy has degree 3, and the mandatory matching is unchanged within copies. The graph is simple: a dummy has neighbors in three distinct copies, and different slot labels have different dummy fibers, so no repeated pair is introduced. Assign each dummy the opposite color to that of its common slot label's vertex in every copy; because copies have the same original two-coloring, all added arcs join opposite colors. Connectivity follows from connected cover and connected H. The optional arcs are acyclic because all newly added arcs end at sinks and the old optional DAGs were disjoint. Every new arc is necessarily unselected in an Eulerian sandwich: its dummy endpoint has no mandatory edge and no outgoing available arc, so zero incoming selected arcs by balance. Accordingly the completed graph has a feasible solution exactly when $H$ has a feasible solution (if $H$ is satisfiable use the same solution independently in each copy, omit all new arcs; in the reverse any solution restricts to a solution in each copy).
+
+The completed graph still has girth at least $g$. A cycle lying in a single copy has that length bound by Section 5. A cycle visiting any dummy uses distinct newly added edges; contracting every copy of $H$ to its corresponding cover vertex and deleting any zero-length internal passages yields a nonempty closed trail in the cover. It has distinct edges because all added edges correspond bijectively to cover edges and the original cycle is simple. Any nonempty closed trail in a simple graph contains a simple cycle of length at most its own length. The cover has girth $\ge g$, so the original cycle contains at least $g$ added edges and hence has length at least $g$.
+
+All transformations remain polynomial for fixed $g$ (the number of copies is bounded by $3N$ with $N$ polynomial in $t$; $t$ polynomial in SAT input size). This completes NP-hardness under the simultaneous restrictions claimed in Section 1, including connected, cubic, bipartite and arbitrary prescribed fixed girth.
+
+\section{Maximum Degree Two}
+
+Each connected component of the larger simple underlying graph is an isolated vertex, a path, or a cycle. In a selected balanced subgraph every selected vertex has even total selected degree, so the selected nonisolated components can only be cycles. A path component must therefore have no selected edges; this is possible exactly when no edge/arc there is mandatory. In a cycle component either omit everything (possible if and only if no mandatory edge/arc there) or select the whole cycle. The latter is Eulerian exactly when all prescribed directions of its directed arcs agree with one of the two possible cyclic orientations (undirected edges may take whichever consistent orientation). This check is linear. It includes the case where the selected subgraph is empty. Therefore degree two is polynomial, completing the sharp threshold.
+
+The host graph is connected. The definition of the sandwich problem used here requires a balanced orientation and allows the selected graph to be disconnected.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://pagesperso.g-scop.grenoble-inp.fr/~szigetiz/articles/SPO_DdGKNSz.pdf}.
+\bibitem{ref2} \url{https://journal-bcs.springeropen.com/counter/pdf/10.1007/s13173-012-0065-7}.
+\bibitem{ref3} \url{https://www.khoury.northeastern.edu/home/lieber/courses/csg260/f06/materials/papers/max-sat/p216-schaefer.pdf}.
+\bibitem{ref4} \url{https://www.sciencedirect.com/science/article/abs/pii/S0890540122001092}.
+\end{thebibliography}
+\end{document}

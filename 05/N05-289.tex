@@ -1,0 +1,126 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Clique Dimension over a Fixed Number of Rounds}{Clique Dimension over a Fixed Number of Rounds}
+\paperabstract{We prove Füredi’s uniform lower bound with absolute constant one quarter in the exponent. For each fixed number of rounds we identify the polynomial exponent.}{clique dimension, clique covering}
+
+\section{Introduction}
+
+In each of \(t\) rounds choose a family of subsets of the vertex set. The graph of that round joins a pair if it appears together in a chosen subset. The intersection of the round graphs must equal \(G\). Write \(cd_t(G)\) for the minimum total number of subsets, and \(cd_t(n)\) for the maximum over graphs of order \(n\). In {*Competition graphs and clique dimensions*, Problem 5.2}~\cite{ref1}, $Z$. Füredi asked for an absolute positive constant \(c\) yielding a lower bound of order \(n^{1+c^t}\). We prove the assertion with \(c=1/4\) uniformly in \(t\). For fixed \(t\), writing \(\alpha_t=2^t/(2^t-1)\), we obtain
+
+\[ \Omega((n/\log n)^{\alpha_t})\le cd_t(n)\le O_t(n^{\alpha_t}). \]
+
+The logarithmic gap remains. The two-round exponent follows already from Füredi'$s 1990$ result and {1998 upper construction}~\cite{ref2}.
+
+\section{Simultaneous Lower Bounds}
+
+Set \(L=\log_2 n\), \(C=500\), \(c_0=1/128\). With probability tending to one the uniform random labeled graph has the following properties. Its clique number is at most \(4L\), and every \(s\)-set with \(s\ge CL\) spans at least \(s^2/8\) edges. Indeed the first assertion follows by a union bound at size \(\lceil3L\rceil\); the second follows from the binomial lower-tail bound \(\exp(-s^2/96)\) summed over at most \(n^s\) candidates at each size.
+
+Moreover any representation of such an induced graph by \(M\) subsets of maximum size \(d\) satisfies \(Md\ge c_0s^2/L\). There are no empty rounds since the graph has edges. Use ordered lists with padding and one separator bit per set. For fixed parameters at most \(2^M(s+1)^{Md}\) graphs can be described. For a violating pair the binary logarithm is at most \(3c_0s^2\). Summing probabilities over choices of vertices and the at most \(n^4\) possible violating parameter pairs gives
+
+\[ \sum_{s\ge CL} n^{s+4}2^{3c_0s^2-\binom s2}=o(1). \]
+
+The separators already encode all possible round counts. On the whole vertex set a second encoding by characteristic vectors and separators shows \(M>n/3\) with high probability, since \((n+1)2^{(n+1)n/3}=o(2^{\binom n2})\).
+
+Fix a graph satisfying these conditions. We prove \(M\ge\eta(s/L)^{\alpha_t}\) for every such subset and every \(t\), with \(\eta=\min(1/64,c_0/C)\). In one round each set is a clique covering at most \(8L^2\) edges. For larger \(t\), if \(d<CL\), the encoding bound suffices. Otherwise restrict to a largest set and omit its round, which is complete there. With \(\alpha=\alpha_{t-1}\), induction and encoding give
+
+\[ M\ge\eta(d/L)^\alpha,\qquad M\ge\eta s^2/(dL). \]
+
+Eliminating \(d\) gives the claimed exponent \(2\alpha/(1+\alpha)=\alpha_t\) without diminishing the constant.
+
+If \(4^t\ge L\), then \(n^{4^{-t}}\le2\) and the linear bound suffices. Otherwise
+
+\[ (\alpha_t-1-4^{-t})L\ge 2^{-t-1}L\ge\sqrt L/2\ge\alpha_t\log_2 L \]
+
+for sufficiently large \(n\). Thus the single graph witnesses the desired uniform bound.
+
+\section{Recursive Upper Construction}
+
+Maintain also a partition into \(O_t(n^{\alpha_t/2})\) cliques in each round graph. For one round use the edges as sets and singletons as the partition. For the induction step let \(b=\lceil n^{(\alpha-1)/(\alpha+1)}\rceil\), and divide the vertices evenly into \(b\) blocks of size at most \(s=\lceil n/b\rceil\). In round one include every block and, for each vertex in each earlier block and each later block, include the vertex together with its neighbors there. This preserves precisely the desired cross edges at cost \(O(nb)\).
+
+Recursively represent each block in the remaining rounds. Within a given round pad the lists to equal length and unite corresponding sets across blocks. This costs \(O_t(s^\alpha)\). To ensure all cross pairs occur, label the cliques of each local partition by distinct field elements. Choose a prime field of order \(q=O_t(b+s^{\alpha/2})\) large enough for all labels and for distinct block identifiers \(z_i\), using Bertrand's postulate. For every affine map \(z\mapsto az+c\), unite the local cliques labeled \(az_i+c\), taking unused labels as empty. These \(q^2\) sets add no new intrablock edges and cover every cross pair by interpolation. Equal local labels across blocks now give a global clique partition. The costs \(nb,s^\alpha,q^2\) are all \(O_t(n^{\alpha_t})\) and both partition sizes meet the strengthened bound. Intersection gives exactly \(G\).
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://old.renyi.hu/~furedi/PUBS3/furedi_099_Competition-graphs-and-clique-dimensions.pdf#page=6}.
+\bibitem{ref2} \href{https://doi.org/10.1016/S0166-218X(97)00117-0}{doi:10.1016/S0166-218X(97)00117-0}.
+\end{thebibliography}
+\end{document}

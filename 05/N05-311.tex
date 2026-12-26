@@ -1,0 +1,140 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{When is Finite Directed Distance Dimension Defined?}{When is Finite Directed Distance Dimension Defined?}
+\paperabstract{We characterize the oriented graphs admitting a finite resolving vector at every vertex. The criterion uses the sink component and distinguishes the original definition from the convention allowing infinite distances.}{directed distance, metric dimension}
+
+\section{The Finite-Distance Convention}
+
+G. Chartrand, M. Raines and P. Zhang, \emph{The directed distance dimension of oriented graphs}, Mathematica Bohemica 125 (2000), 155--168~\cite{ref1}, require every distance from a vertex to a landmark to be finite. In a weakly connected oriented graph \(D\), an ordered set \(W\) of landmarks resolves the graph if the vectors \((d(v,w))_{w\in W}\) exist and distinguish all vertices \(v\). The authors ask on p.~157 when such a set exists. The question also appears in work of Simanjuntak and Pancahayani~\cite{ref2}. Allowing infinite coordinates would change the answer.
+
+We assume that \(D\) has at least two vertices. A singleton admits a resolving set under either convention on empty sets. The recognition criterion also applies to directed graphs without the orientation restriction.
+
+\section{Recognition Theorem}
+
+For nontrivial $D,\allowbreak \dim (D)$ defined iff:
+
+$(i)$ condensation of $D$ into strongly connected components has exactly one sink component $C$;
+
+$(ii)$ all vectors $f_{v}=(d(v,\allowbreak c))_{(c\in C)}$ are pairwise distinct.
+
+\emph{Proof.} a nonempty finite-distance landmark $w$ must be reachable from every vertex. In condensation DAG, w's component is reachable from every sink, and each sink can reach only itself; so unique sink $C$ and every admissible landmark belongs to C. Conversely unique sink implies every component has path to it (finite DAG), so all vertices reach every $c\in C$. A resolving subset of $C$ can only exist if distance vectors to entire $C$ distinct; if distinct, $C$ itself resolves. This is both directions and gives deterministic algorithm: SCC in $O(n+m)$, reverse BFS from each $c$ for all distances in $O(|C|(n+m))$, compare row vectors by radix sort on integer range $0,\allowbreak \cdots ,\allowbreak n-1$ in $O(|C| n)$, so $O(|C|(n+m))$. Gives explicit resolving set or duplicate-profile certificate or multiple-sink obstruction. Minimum dimension thereafter is finite set cover on sink coordinates (pairs separated), computable by enumerating $2^{|C|}$ subsets if needed; no polynomial minimum-dimension assertion.
+
+\section{Correction to the Vertex-Deletion Criterion}
+
+The unnumbered assertion following Figure 3 of Chartrand, Raines and Zhang~\cite{ref1}, p.~157, would imply that strong connectivity of \(D-v\) suffices. Take the directed triangle \(a\to b\to c\to a\) and add the arcs \(a\to z\) and \(b\to z\). Then \(D-z\) is strongly connected. Only \(z\) is reachable from every vertex, and both \(a\) and \(b\) are at distance one from \(z\). Thus no resolving set exists.
+
+The missing condition concerns reachability from the deleted vertex. If \(D-v\) is strongly connected and \(v\) can reach it, take all remaining vertices as landmarks. All distances are finite and each landmark has a unique zero coordinate, leaving only one vertex outside the landmark set. A sink requires the separate check above.
+
+\section{Complete Structural Parameterization (No Shortest-Path Assumption in Input)}
+
+Fix any nonempty strongly connected oriented core $H$ on $s$ vertices C. For each $c\in C$ prescribe $f_{c}=(d_{H}(c,\allowbreak z))_{(z\in C)}$. Choose any finite collection of distinct outside vectors $f_{x}\in Z_{>0}^{C}$; all also distinct from core vectors whose minimum0. Require inequalities $f_{x}(v)\le f_{x}(u)+1$ along each core arc $u\to v$. This is necessary for distance profiles and ensures admissibility.
+
+Set induced core $H$, no arcs from core to outside. Choose arbitrary outside outgoing arcs (to outside or core), with no loops/digons, subject to:
+
+$(A)$ each chosen arc $x\to y$ satisfies $f_{x}(z)\le 1+f_{y}(z)$ for every coordinate $z\in C$;
+
+$(B)$ for every outside $x$ and each $z\in C$ at least one of its chosen outgoing arcs is tight, $f_{x}(z)=1+f_{y}(z)$.
+
+Then resulting oriented graph is weakly connected and has unique sink $C$ and finite-distance dimension defined. To show actual shortest distances equal $f_{x}(z)$, inequality $(A)$ telescopes along any path to $z$ to give lower bound. Core arcs also satisfy inequality by shortest path triangle inequality. Starting from outside $x$, repeatedly choose a tight outgoing successor for $z$; the nonnegative integer coordinate decreases by one. Upon entering core choose shortest-$H$ path to $z$, of length its residual coordinate; or equivalently keep choosing tight successors inside $H$ until coordinate0, attained uniquely at core vertex $z$. This yields exact directed path length $f_{x}(z)$. Thus all outside reach core and all prescribed profiles distinct. Conversely every defined nontrivial oriented graph admits precisely this specification with $H$ its unique sink and $f$ actual distances; shortest first step to each $z$ supplies $(B)$. This parameterizes all such graphs and removes any circular reliance on selecting an unknown resolving set. A practical consequence: retaining one chosen tight outside arc per coordinate preserves all sink distance profiles, so there is a sparsification using $\le s$ arcs per outside vertex while retaining $H$.
+
+\section{\texorpdfstring{Exact Sharp Order for Fixed Sink $H$ and Radius $D$}{Exact Sharp Order for Fixed Sink H and Radius D}}
+
+Let $\mathcal{H} (H)$ be the finite set of integer vectors $h\colon C\to Z_{(\ge 0)}$ satisfying $\min  h=0$ and $h(v)\le h(u)+1$ on each $H$ arc $u\to v$. Write hcount$(H)=|\mathcal{H} (H)|$. Since core strongly connected, normalize at one minimum vertex $u$, along paths $h(v)\le d_{H}(u,\allowbreak v)\le \operatorname{diam}(H)$; hence this is finite.
+
+Given any dimension-defined oriented graph whose sink core is $H$ and whose maximum minimum distance to $C$ among outside vertices is at most $D\ge 0$, each outside profile $f$ has $t=\min  f$ with $1\le t\le D$, normalized $h=f-t\in \mathcal{H} (H)$. Distinctness implies
+
+$n\le s+D$ hcount$(H)$.
+
+This is \textbf{exact for every fixed $H$ and $D$}, with explicit graph achieving it. For $D=0$ simply H. For $D\ge 1$ take one outside vertex for every $f=t+h$ with $1\le t\le D,\allowbreak h\in \mathcal{H} (H)$. For $f$ define $g(z)=\max (1,\allowbreak f(z)-1)$. This is again admissible (truncating/decreasing by one preserves edge rise bound), minimum$=\max (1,\allowbreak t-1)$ in allowed range. Add arc $f\to g$ if they differ, and add arc $f\to c$ in core for every coordinate $c$ with $f(c)=1$. Outside-to-outside arcs strictly decrease max coordinate (unless $f\equiv 1$, then none), so no digons/loops. Arc $f\to g$ satisfies $(A)$ and tight for every coordinate $f(c)>1$; for any coordinate $c$ with $f(c)=1$, admissibility along directed paths in $H$ gives $f(z)\le 1+d_{H}(c,\allowbreak z)$, so arc $f\to c$ satisfies $(A)$ and tight at $c$. Thus $(A),(B)$ hold and realization theorem applies. Every core vertex must be selected as landmark in this extremal graph for $D\ge 1$: when $s\ge 2$ both $f\equiv 1$ and vector equal1 except coordinate $c=2$ are realized (admissibility obvious along arcs, min1), differing only at $c$. Thus $c$ is forced; when $s=1$ its single core vertex is necessarily landmark (nontrivial $D\ge 1$). Hence dim exactly $s$.
+
+Special case directed cycle $H=$directed $C_{s},\allowbreak s\ge 3$: admissible normalized profiles counted by nonnegative slacks $a_{i}=1+h_{i}-h_{(i+1)}$ around cycle, $\sum  a_{i}=s$. Conversely every such $s$-tuple uniquely gives $h$ up to additive constant and normalization min0 fixes it. Stars-and-bars gives hcount$=\binom{2s-1}{s-1}$, so exact $n=s+D \binom{2s-1}{s-1},\allowbreak \dim =s$. Single-vertex core hcount1, exact $n=1+D$ consistent with directed paths toward unique sink. We do not claim directed cycles maximize hcount among all fixed-order strongly connected cores; numerical sample suggest but no proof.
+
+\section{Verification}
+
+The supplementary program (Listing~1) compares the criterion with exhaustive enumeration of landmark sets on the $\sum_{n=1}^5 3^{\binom n2}=59\,809$ oriented graphs of order at most five. Of these, $16\,889$ admit a solution under the nonempty convention. For the cycle construction, reverse breadth-first searches check the distance profiles at $331\,108$ vertices for $3\le s\le9$ and $1\le D\le4$. The same calculation on $500$ strongly connected oriented graphs formed by adding chords to a directed cycle checks $140\,559$ vertices for $3\le s\le7$ and $1\le D\le3$.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://dml.cz/bitstream/handle/10338.dmlcz/125961/MathBohem_125-2000-2_5.pdf}.
+\bibitem{ref2} \url{https://rinosimanjuntak.net/wp-content/uploads/2013/11/mcccc-abstract-rino-simanjuntak.pdf}.
+\end{thebibliography}
+\end{document}

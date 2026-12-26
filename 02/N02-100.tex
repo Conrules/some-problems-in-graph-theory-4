@@ -1,0 +1,156 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Non-Universal Examples for Optimal-Time Planar Broadcasting}{Non-Universal Examples for Optimal-Time Planar Broadcasting}
+\paperabstract{We disprove the proposed universality assertion with planar networks having broadcast times six and seven.}{planar graph, broadcasting}
+
+\section{Introduction}
+
+We give counterexamples at $t=6$ and $7$ to Question~2 of Hell and Seyffarth. We also construct series-parallel broadcast graphs without a universal vertex for every $k\ge3$, answering a question of Evangelista, Harutyunyan and Khanlari. For $k$ not divisible by four we improve their lower bound for planar graphs.
+
+\section{Introduction}
+
+In telephone broadcasting, initially one vertex is informed, each round each informed vertex can call at most one currently uninformed adjacent vertex, and receivers can first act next round. The calls in each round are a matching between informed and uninformed vertices. A graph on $n$ vertices is a broadcast graph if every origin can inform all vertices in $\operatorname{ceil}($log$2 n$) rounds. The lower bound is the doubling argument.
+
+Hell and Seyffarth~\cite[Question~2]{ref1} asked whether a planar graph of broadcast time $t\ge6$ and order at least $2^{t-1}+2^{t-2}$ must have a universal vertex.
+
+D. Evangelista, H. A. Harutyunyan, A. Khanlari, \emph{Series-Parallel and Planar Graphs for Efficient Broadcasting}, arXiv:$2601.23104v1 (30$ Jan 2026; manuscript dated November 2023)~\cite{ref2}. Section 6 asks among others whether there are series-parallel broadcast graphs of roughly $2^{k-1}+2^{\lfloor \frac{k}{2}\rfloor }$ vertices lacking universal vertex; whether planar broadcast graphs exceed $2^{k-1}+2^{\lfloor 3k/4\rfloor -1}$; and repeats the 1998 question. Their Theorems 4.2 and 5.3 give these orders with a universal vertex, respectively.
+
+\section{Binomial Trees and Schedule Primitives}
+
+Let $T_{m}$ be the usual rooted binomial tree on $2^{m}$ vertices, $T_{0}$ one vertex. Label by bitstrings of length $m$ or integers 0..$2^{m}-1$, root 0. For $v>0$, its parent erases its highest set bit. Equivalently, each stage appends a fresh leaf at every old vertex; each vertex at some stage can subsequently grow a fresh $T_{r}$. The root's children have subtrees $T_{m-1},\allowbreak \cdots ,\allowbreak T_{0}$. The last child of root (label $2^{m-1}$) is a leaf. Root broadcasts in $m$ rounds by activating bits in increasing order. From any origin, $T_{m}$ broadcasts in $\le 2m-1$ rounds for $m\ge 1$: the tree has two equivalent roots (0 and 1), reached from any vertex in $\le m-1$ steps; then perform root's $m$-round broadcast. The symmetry XOR 1 swaps the two roots and preserves tree edges. If some vertices were informed early, simply skip calls to already-informed receivers; the prescribed schedule remains legal.
+
+If $m\ge r\ge 1$, partition $T_{m}$ into $2^{m-r}$ disjoint $T_{r}$ blocks by fixing the low $m-r$ bits, allowing the remaining $r$ high bits to vary. Their roots have all high bits zero. Given any one such $T_{r}$ block, its complement partitions into rooted binomial trees of dimensions $m-1,\allowbreak m-2,\allowbreak \cdots ,\allowbreak r$. For each first bit of disagreement with the chosen block, fix all earlier low bits and that opposite bit, leaving all higher bits free. This gives the stated partition by size; every root lies below $2^{m-r}$.
+
+\section{Shared Construction and Universal-Free Schedules}
+
+Let integers $k\ge 3,\allowbreak 1\le r\le k-1,\allowbreak m=k-1$, and start with a large $T_{m}$ rooted at $s$. Write $v0$ for the last-generated child leaf of $s$. Attach a second $T_{r}$ by identifying its root with $v0$; there are $2^{r}-1$ new vertices. Add a new apex $t$ adjacent to every vertex of the resulting tree \emph{except $v0$}. Thus the order is $N=2^{k-1}+2^{r}$, and $\operatorname{ceil}($log$2 N)=k$.
+
+We may retain the underlying binomial tree edges and add extra edges inside each of the large tree's disjoint $T_{r}$ blocks (as defined above) and inside the attached $T_{r}$ (including $v0$), provided all these local blocks have worst-case broadcast time $\le k-1$ without using $t$. The following proof applies to both unaccelerated and accelerated choices below. No local shortcut is needed for the non-originator chunks seeded by $t$.
+
+\textbf{Origin $v\ne t,\allowbreak v0$ in the large tree:} in round $1,\allowbreak v$ calls $t$. Beginning round $2,\allowbreak v$ broadcasts inside its own $T_{r}$ block using its local $\le k-1$-round schedule. The apex $t$ serves the complement of this $T_{r}$ block in the large tree, whose partition has dimensions $k-2,\allowbreak \cdots ,\allowbreak r$; it also serves the attached $T_{r}$ excluding its root $v0$, whose principal child subtrees have dimensions $r-1,\allowbreak \cdots ,\allowbreak 0$. These disjoint chunks exhaust the remaining vertices. In rounds $2,\allowbreak 3,\allowbreak \cdots ,\allowbreak k,\allowbreak t$ seeds one root of the chunk of dimension $k-i$ in round $i$, each subsequently completing a rooted tree broadcast in $k-i$ rounds. None of these roots is $v0$: large-complement block roots are below $2^{m-r}$ while $v0=2^{m-1}\ge 2^{m-r}$; small attached subtrees exclude $v0$. In either event $v0$ is informed inside its large-tree chunk. All schedules operate on disjoint vertices other than t's single outgoing call per round.
+
+\textbf{Origin $v$ in attached $T_{r}$ other than $v0$:} first $v$ calls $t$, then broadcasts in its attached $T_{r}$ using $\le k-1$ rounds. The complement is the large $T_{m}$ minus the leaf $v0$. This is a disjoint partition into its principal child subtrees $T_{m-1},\allowbreak T_{m-2},\allowbreak \cdots ,\allowbreak T_{1}$ and singleton $s$ (dimension 0). Apex seeds these roots in descending dimension in rounds 2..$k$. Again $v0$ is never a requested apex neighbor; it belongs to the local origin block.
+
+\textbf{Origin $t$:} in round $1 t$ calls any ordinary large-tree vertex other than $v0$; precisely the same state and future schedule as the first case after round 1.
+
+\textbf{Exceptional origin $v0$:} round $1 v0$ calls $s$. Round $2 s$ calls $t$; starting round $2,\allowbreak v0$ calls the child roots of its attached $T_{r}$ successively in descending dimensions $r-1,\allowbreak \cdots ,\allowbreak 0$; all these disjoint tree broadcasts finish by time $r+1\le k$. Meanwhile in the large $T_{m}$, other than the previously informed $s$ and $v0$, there remain the large tree $s$-child subtrees of dimensions $m-1,\allowbreak \cdots ,\allowbreak 1$. For round $i=3,\allowbreak \cdots ,\allowbreak k$, take its as-yet untreated largest such subtree $T_{k-i+1}$. Split $T_{k-i+1}$ into the two equal $T_{k-i}$ halves (first binary bit) linked at their roots. In that round $s$ informs the first half's root (its original direct child), and $t$ informs the second half's root (an ordinary vertex different from $v0$). The two halves independently finish by time $k$. The rest of s's children treated at later rounds are vertex-disjoint. Thus this exceptional origin also broadcasts all $N$ vertices by $k$. There is no conflict between $s,\allowbreak t,\allowbreak v0$ or any activated separate subtree.
+
+It follows that $b(G)=k$ exactly. No universal vertex: $t$ and $v0$ are nonadjacent; each other vertex lies strictly in one of the two tree portions (large or attached) and has no edge to a vertex strictly in the other portion. Both portions have vertices distinct from $v0$, and all permitted shortcuts stay inside the designated local blocks.
+
+\section{Series-Parallel Family}
+
+Set $r=\lfloor \frac{k}{2}\rfloor$ and add no local shortcuts. The plain $T_{r}$ bounds $2r-1\le k-1$ give all hypotheses of \S 3. The graph is series-parallel even in the two-terminal sense used by the 2026 source. For the tree rooted at $s$, the subnetwork below a vertex $u$ and terminal $t$ is a parallel composition of the direct edge ut (except omitted at $u=v0$) and, for each child $w$, the series composition of uw with the analogous child-to-$t$ subnetwork. At each terminal leaf the ut edge is present; at $v0$ there is at least one attached child $(r\ge 1)$, so even without $v0t$ its subnetwork is nonempty. Induction gives a two-terminal SP construction from $s$ to $t$. This directly answers the 2026 \S 6 question affirmatively at the exact order $2^{k-1}+2^{\lfloor \frac{k}{2}\rfloor }$ for every $k\ge 3 (k=1,\allowbreak 2$ are not needed for the large-order question; $C_{4}$ works for $k=2$). The total maximum possible SP order remains unknown.
+
+\section{Planar Accelerated Family}
+
+We require local graphs on the binomial tree vertices with broadcast time $\le \lfloor 4r/3\rfloor$, keeping the cone with $t$ planar.
+
+For $g=1,\allowbreak 2,\allowbreak 3$ form a gadget $F_{g}$ on the tree $T_{g}$ by joining its designated root to all its vertices; for $g=2$ add the one edge between the last root-child leaf and the deepest leaf (with labels 2 and 3). The root remains universally adjacent. Its original tree broadcast from root takes $g$ rounds. $F_{1}=K_{2}$ broadcasts in 1; $F_{2}$ contains a spanning $C_{4} (0,\allowbreak 1,\allowbreak 3,\allowbreak 2)$, hence broadcasts in 2; $F_{3}$ broadcasts in at most 4 because a nonroot first calls root, then root's 3-round schedule. The cone over each gadget with apex $t$ is planar: after removing its two adjacent universal vertices (root,$t$), the induced remaining graph is a linear forest ($g=3$: the other root-child subtrees $T_{2},\allowbreak T_{1},\allowbreak T_{0}$ are paths; $g=2$: the added edge produces a $3$-path; $g=1$ singleton). Embed its path components successively along a line between the two fans, and join the universal hubs outside; all edges can be drawn without crossings. Equivalently the linear forest subgraph of a path gives an immediate planar double-fan embedding.
+
+To accelerate a $T_{r}$, let $r=3q+a,\allowbreak a=0,\allowbreak 1,\allowbreak 2$. For $a>0$ start with $F_{a}$, then $q$ times append a copy of $F_{3}$ at every old vertex (identifying that old vertex with the new gadget root). For $a=0$ start $F_{3}$ and do $q-1$ such stages. This retains every underlying $T_{r}$ tree edge, by the binomial attachment definition. Its cone with apex $t$ is planar by repeated gluing of planar cones along the shared edge old-root$-t$. Gluing planar graphs along an edge is planar: choose the edge on the outer-face boundary of one component, insert it into a face incident to that edge of the other. The gluing has no other common vertices.
+
+Each stage of appending $F_{3}$ increases worst-case broadcast time by at most 4: if source lies among its new vertices, one round informs its old attachment root; otherwise no such round. Then perform the old graph's broadcast schedule starting at that root. Once all old roots are informed, run simultaneous independent 3-round rooted gadget broadcasts. Already informed vertices can be skipped. The recurrence with base bounds 1,2,4 yields $b\le \lfloor 4r/3\rfloor$. Note the first base gadget for $r\equiv 1,\allowbreak 2$ is exact optimal-time, saving a round compared with the previous $\lceil 4r/3\rceil$ estimate. This construction only accelerates the designated $T_{r}$ blocks; no interblock shortcut is assumed.
+
+In the shared construction of \S 3, accelerate separately each large-tree $T_{r}$ block and the attached $T_{r}$ in this way. Before deleting $t-v0$, the resulting graph remains planar: start from the cone over the low-bit skeleton $T_{m-r}$, glue the accelerated cones along root$-t$ edges at each skeleton vertex, then glue the attached accelerated $T_{r}$ cone along $v0-t$. Delete $t-v0$. Take
+
+$r=\lceil 3k/4\rceil -1$ .
+
+Then $\lfloor 4r/3\rfloor \le k-1$ (equivalently $r<3k/4$), proving all hypotheses of \S 3. We have constructed non-universal planar broadcast graphs on
+
+$N(k)=2^{k-1}+2^{\lceil 3k/4\rceil -1}$
+
+for every $k\ge 3$.
+
+This exceeds the 2026 Theorem 5.3 formula $2^{k-1}+2^{\lfloor 3k/4\rfloor -1}$ whenever $k$ is not divisible by 4. The additive exponential term doubles in those congruence classes. It also exceeds the 1998 lower bound $2^{k-1}+2^{\lfloor 2k/3\rfloor }+1$ whenever $\lceil 3k/4\rceil -1\ge \lfloor 2k/3\rfloor +1$, e.g. all sufficiently large $k$; small-$k$ comparison must not be overlooked.
+
+\textbf{1998 Question 2:} at $k=6$ one has $r=4$ and $N=32+16=48=2^{k-1}+2^{k-2}$; at $k=7$ one has $r=5$ and $N=64+32=96=2^{k-1}+2^{k-2}$. Both are planar, have optimal broadcast time $k$ and no universal vertex. Hence the original implication, stated in the section with $t\ge 6$, is false. Our result does NOT show counterexamples attaining its $\frac{3}{4}\cdot 2^{k}$ threshold at arbitrarily large $k$: for $k\ge 8$ our family is below that threshold.
+
+\section{Examples}
+
+The supplementary programs construct the graphs, test planarity and check the schedules for every source in the examples with $k=6,7$. They also check the degree-two elimination order for the series-parallel graphs.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://ajc.maths.uq.edu.au/pdf/17/ocr-ajc-v17-p309.pdf}.
+\bibitem{ref2} \href{https://arxiv.org/html/2601.23104v1}{arXiv:2601.23104v1}.
+\end{thebibliography}
+\end{document}

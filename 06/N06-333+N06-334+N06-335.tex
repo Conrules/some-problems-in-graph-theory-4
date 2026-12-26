@@ -1,0 +1,208 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{On Four Conjectures of Dong and Koh on Real Chromatic Roots}{On Four Conjectures of Dong and Koh on Real Chromatic Roots}
+\paperabstract{Let $\gamma_{n,d}$ be the maximum of the largest real chromatic root over all graphs of order $n$ with chromatic number at most $d$. We prove that $\gamma_{n,d}$ is strictly increasing in $d$ and that $\gamma_{n,d}/n$ tends to one whenever $d/n$ is bounded away from zero. We prove Conjecture~2 of Dong and Koh and disprove their other three conjectures. Our proof gives an asymptotic formula for the chromatic polynomial of a graph whose complement has $O(n)$ edges and maximum degree $o(n)$.}{chromatic polynomial, real root, independent set partition, complete multipartite graph}
+
+\section{Introduction}
+
+All graphs considered in this paper are finite and simple. Let $P(G,x)$ be the chromatic polynomial of a graph $G$ and let $\gamma(G)$ be its largest real root. For $1\le d\le n$, put
+\[
+ \gamma_{n,d}=\max\{\gamma(G): |V(G)|=n,\ \chi(G)\le d\}.
+\]
+Dong and Koh~\cite{DK} studied upper bounds on $\gamma(G)$ in terms of the order and chromatic number of $G$. They proposed four conjectures. We first prove their Conjecture~2.
+
+\begin{theorem}\label{inc}
+For every $n\ge2$, we have $0=\gamma_{n,1}<\gamma_{n,2}<\cdots<\gamma_{n,n}=n-1$.
+\end{theorem}
+
+Conjecture~1 of Dong and Koh asserts that $\gamma(G)\le n-2-k$ whenever $|V(G)|=n$, $\chi(G)\le n-2k$ and $1\le k\le\frac{n}{2}-1$. Their Conjecture~3 asserts that $\gamma_{n,d}\le\frac{n+d-3}{2}$ for $2\le d\le n-2$. We disprove both conjectures by the same graph. In fact, the difference between the maximum and the proposed bound can be linear in $n$.
+
+\begin{theorem}\label{dense}
+Let $1\le d_n\le n$ and $\liminf_{n\to\infty}d_n/n>0$. Then $\lim_{n\to\infty}\gamma_{n,d_n}/n=1$.
+\end{theorem}
+
+The last conjecture concerns complete bipartite graphs. We give counterexamples to each of its three parts in Section~\ref{bip}. The common observation in our proofs is that a proper coloring determines a partition into independent sets. Write $(x)_j=x(x-1)\cdots(x-j+1)$ and $(x)_0=1$. If $a_j(G)$ denotes the number of partitions of $V(G)$ into $j$ nonempty independent sets, then
+\begin{equation}\label{part}
+ P(G,x)=\sum_{j=1}^n a_j(G)(x)_j.
+\end{equation}
+Indeed, for every positive integer $x$ there are $(x)_j$ ways to assign distinct colors to the classes of such a partition. The two polynomials therefore agree identically.
+
+\section{Increasing the largest real root}
+
+\begin{proof}[Proof of Theorem~\ref{inc}]
+We prove a slightly stronger assertion. For every noncomplete graph $G$ there is a graph $H$ of the same order with $\chi(H)\le\chi(G)+1$ and $\gamma(H)>\gamma(G)$.
+
+Fix an optimal coloring of $G$ and choose two vertices $u,v$ of the same color. Let $F$ be obtained by identifying $u$ and $v$ and suppressing parallel edges. In particular, $\chi(F)\le\chi(G)$. According as $u$ and $v$ lie in different classes or in the same class, we have
+\[
+ P(G,x)=P(G+uv,x)+P(F,x).
+\]
+Put $r=\gamma(G)$. If $P(F,r)>0$, then $P(G+uv,r)<0$. Since $P(G+uv,x)$ is monic, it has a real root larger than $r$. Thus we may take $H=G+uv$, giving $u$ a new color if necessary.
+
+If $P(F,r)\le0$, then $P(F,x)$ has a real root $s\ge r$. Let $H$ be obtained from $F$ by adding a universal vertex. Then $|V(H)|=|V(G)|$, $\chi(H)=\chi(F)+1$ and $P(H,x)=xP(F,x-1)$. Hence $s+1$ is a root of $P(H,x)$.
+
+Applying the assertion to a graph attaining $\gamma_{n,d}$ gives the strict inequality for each $d<n$. The edgeless graph gives $\gamma_{n,1}=0$. By~\eqref{part}, $P(G,x)>0$ for $x>n-1$, and $P(K_n,n-1)=0$. This proves the theorem.
+\end{proof}
+
+\section{Graphs with few missing edges}
+
+The coefficients in~\eqref{part} near the leading term can be estimated by counting matchings in the complement. This allows us to treat graphs whose missing edges need not form a matching.
+
+\begin{lemma}\label{asym}
+Let $G_n$ be a graph of order $n$ and let $H_n=\overline{G_n}$. Suppose that $|E(H_n)|/n\to c<\infty$ and $\Delta(H_n)=o(n)$. If $x_n\in\mathbb Z+\frac12$ and $x_n/n\to\alpha$ for some $0<\alpha<1$, then
+\[
+ \lim_{n\to\infty}\frac{P(G_n,x_n)}{(x_n)_n}
+ =\exp\left(-\frac{c}{1-\alpha}\right).
+\]
+\end{lemma}
+
+\begin{proof}
+Put $m=|E(H_n)|$ and $\Delta=\Delta(H_n)$. Fix an ordering of the vertices. In each class of a partition counted by $a_{n-j}(G_n)$, join the first vertex to all other vertices of the class. This gives $j$ edges of $H_n$, and the components of the resulting spanning forest recover the partition. Conversely, each matching of size $j$ in $H_n$ gives a distinct such partition, with all classes of size at most two. Hence
+\[
+ \frac{1}{j!}\prod_{i=0}^{j-1}\max\{m-2i\Delta,0\}
+ \le a_{n-j}(G_n)\le \binom mj .
+\]
+Indeed, after choosing $i$ independent edges, at most $2i\Delta$ edges are incident with their endpoints. Thus for each fixed $j$ we have $a_{n-j}(G_n)/n^j\to c^j/j!$.
+
+Dividing~\eqref{part} by $(x_n)_n$, we obtain
+\[
+ \frac{P(G_n,x_n)}{(x_n)_n}
+ =\sum_{j=0}^{n-1}\frac{a_{n-j}(G_n)}
+ {\prod_{i=1}^j(x_n-n+i)}.
+\]
+Let $\beta=1-\alpha$ and $L=\lfloor\beta n/2\rfloor$. Choose a constant $C$ such that $m\le Cn$. For large $n$, the first $L$ factors in the denominator have absolute value at least $\beta n/3$. Thus for $j\le L$ the absolute value of the summand is at most $(3C/\beta)^j/j!$. Every other factor has absolute value at least $\frac12$. The sum of the absolute values for $j>L$ is therefore at most
+\[
+ 2^{m+n}\left(\frac{3}{\beta n}\right)^L=o(1),
+\]
+where we used $\sum_j\binom mj=2^m$. The first bound is summable in $j$, so taking the limit term by term gives $\sum_{j\ge0}(-c/\beta)^j/j!$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{dense}]
+Choose a fixed integer $b$ such that $1/b<\liminf d_n/n$. Let $G_n$ be a complete multipartite graph with all parts of size $b$, except possibly one smaller part. For large $n$, $\chi(G_n)=\lceil n/b\rceil\le d_n$. The complement has maximum degree at most $b-1$ and $\frac{b-1}{2}n+O(1)$ edges.
+
+Fix $0<\alpha<1$. Choose $x_n\in\mathbb Z+\frac12$ with $|x_n-\alpha n|\le 1$ and $\lfloor x_n\rfloor\equiv n\pmod 2$. For large $n$ the product $(x_n)_n$ has $n-1-\lfloor x_n\rfloor$ negative factors, an odd number. Lemma~\ref{asym} gives $P(G_n,x_n)<0$. Hence $\gamma_{n,d_n}\ge\gamma(G_n)>x_n$. Letting $\alpha$ tend to one and using Theorem~\ref{inc} completes the proof.
+\end{proof}
+
+For an explicit counterexample, let $G$ have twenty parts of size two, with all edges between distinct parts. Then $|V(G)|=40$ and $\chi(G)=20$. Choosing the $j$ parts whose vertices receive different colors in~\eqref{part} gives
+\[
+ P(G,x)=(x)_{20}Q(x-20),\qquad Q(y)=\sum_{j=0}^{20}\binom{20}{j}(y)_j.
+\]
+At $x=\frac{86}{3}$ the first factor is positive, whereas
+\[
+ 3^{20}Q\left(\frac{26}{3}\right)
+ =\sum_{j=0}^{20}\binom{20}{j}3^{20-j}\prod_{i=0}^{j-1}(26-3i)
+ =-25284827624622906539.
+\]
+Thus $\gamma(G)>\frac{86}{3}$. Conjectures~1 and~3 give the upper bounds $28$ and $\frac{57}{2}$, respectively, on taking $k=10$ and $d=20$. Both bounds fail.
+
+\section{Complete bipartite graphs}\label{bip}
+
+For $q\ge p$, put $e=\frac{1+(-1)^q}{2}$. In Conjecture~4, Dong and Koh~\cite{DK} proposed that $P(K_{p,q},x)>0$ above the thresholds $k+e$, $2k+e$ and $2k+2-e$ for $p=2k+1,4k,4k+2$, respectively. We show that each assertion fails.
+
+Let $S(p,j)$ be the number of partitions of a $p$-element set into $j$ nonempty classes. Partitioning just the first part into color classes leaves $x-j$ choices for each vertex in the second part. Thus
+\[
+ P(K_{p,q},x)=\sum_{j=1}^p S(p,j)(x)_j(x-j)^q .
+\]
+For $x=a/b$, define $T=b^{p+q}P(K_{p,q},a/b)$. To check the signs using integers, start with $S(0,0)=1$, put $S(p,j)=0$ for $j<0$ or $j>p$, and use $S(p,j)=jS(p-1,j)+S(p-1,j-1)$ for $p\ge1$. Substitution in
+\[
+ T=\sum_{j=1}^p S(p,j)b^{p-j}(a-bj)^q\prod_{i=0}^{j-1}(a-bi)
+\]
+gives the following values and bounds.
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$p$ & $q$ & $a/b$ & Proposed threshold & $T$\\
+\midrule
+5 & 5 & $5/2$ & 2 & $-47985$\\
+20 & 39 & $56/5$ & 10 & $-4\cdot10^{87}<T<-3\cdot10^{87}$\\
+18 & 40 & $61/6$ & 9 & $-2\cdot10^{89}<T<-10^{89}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In each case the monic polynomial has a real root greater than the test point.
+
+For the first part of the conjecture we also obtain infinitely many counterexamples for every $p=4h+1$ with $h\ge1$. Put $x=2h+\frac12$. The last term of the sum for $P(K_{p,q},x)$ has $(x)_p>0$ and $x-p<0$. Moreover, $|x-p|>|x-j|$ for every $1\le j<p$. Dividing by $|x-p|^q$ and letting $q$ tend to infinity through odd integers gives the negative limit $-(x)_p$. The proposed threshold is $2h$, so the assertion fails for all sufficiently large odd $q$.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{9}
+\bibitem{DK} F.~M. Dong and K.~M. Koh, On upper bounds for real roots of chromatic polynomials, \emph{Discrete Math.} \textbf{282} (2004), 95--101. \href{https://doi.org/10.1016/j.disc.2003.12.005}{doi:10.1016/j.disc.2003.12.005}.
+\end{thebibliography}
+\end{document}

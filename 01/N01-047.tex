@@ -1,0 +1,159 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{How Many Chordal Graphs Cover a Line Graph?}{How Many Chordal Graphs Cover a Line Graph?}
+\paperabstract{The chordal covering number of a line graph grows doubly logarithmically in the chromatic number of its root graph, matching the known upper bound in order.}{chordal cover, line graph}
+
+\section{Introduction}
+
+Rajendraprasad asked for the order of growth of the chordal covering number of a line graph in terms of the chromatic number of the original graph.
+
+\begin{theorem}
+For every graph $G$ with $\chi(G)\ge3$, we have $\operatorname{cc}(L(G))\ge\frac{1}{2}\left(\lceil\log_2\log_2\chi(G)\rceil+1\right)$.
+\end{theorem}
+
+Together with the known upper bounds, the theorem gives order $\Theta(\log\log\chi(G))$ for both the chordal covering number and the track number of $L(G)$ as $\chi(G)\to\infty$. The proof uses a perfect elimination ordering to construct two orientations.
+
+\section{Related Work}
+
+Rajendraprasad~\cite[Section~3]{ref1} conjectured that $\operatorname{cc}(L(G))=\Omega(\log\log\chi(G))$ for arbitrary graphs. His general lower bound uses a theorem of R\"odl.
+
+Esperet, Gimbel and King, in \emph{Covering line graphs with equivalence relations}, obtained the corresponding bounds for elbow coverings. Their results on orientations and suitable permutations give the known upper bound.
+
+Definitions: cc$(F)$ is the minimum number of chordal graphs whose union is $F$ (each may be assumed spanning by adding isolated vertices, each edge belongs only to $F$). $\tau (F)$ is the analogous minimum interval-graph edge cover (not the ordered vertex-color track-layout parameter). Since interval graphs are chordal, $cc\le \tau$. An orientation of $G$ covers an elbow at $v$ formed by distinct incident edges $e,\allowbreak f$ when both are directed towards $v$ or both away from $v$. elb$(G)$ is the least number of orientations covering every incident edge pair somewhere. A collection of disjoint cliques is an interval graph.
+
+\section{Main Lemma}
+
+Every chordal subgraph $H\subseteq L(G)$, with $G$ finite simple, has \textbf{two orientations of $G$} such that for every edge ef of $H$, the corresponding two $G$ edges form an elbow in at least one orientation.
+
+Assume $H$ spans $L(G)$ by adding isolated vertices. A chordal graph has a perfect elimination ordering $e1,\allowbreak \cdots$,em (each set of later neighbors of $e_{i}$ forms a clique). Process the original $G$ edges in reverse order. Assign each edge $e= uv$ two simultaneous orientation bits. At an endpoint $v$ define its local word to be the two-bit vector indicating which orientations direct $e$ towards $v$. At other endpoint $u$ the local word is its bitwise complement. Thus assigning any of the four local words at one endpoint is equivalent to assigning e's two directions.
+
+Invariant: every $H$-adjacent pair of already processed $G$ edges forms an elbow in at least one orientation. Equivalently, their local words at the shared endpoint are NOT bitwise complements, since for two binary vectors failure to agree in both coordinates is exactly complementation.
+
+When processing $e$:
+
+\entry{If there are at most two later neighbors in $H$, each imposes at most one forbidden assignment among the four words at a chosen endpoint of $e$. Indeed the constraint is simply to avoid the complement of that neighbor's local word at the common endpoint; transfer to the chosen endpoint by complementing if necessary. At least two assignments remain, so extend.}
+
+\entry{If there are at least three later neighbors, the clique consisting of $e$ and these neighbors contains at least four distinct pairwise incident edges of the simple original graph G. Such a family has a common endpoint $v$: two edges incident at $v$ have distinct other endpoints; any edge avoiding $v$ that meets both must join those two other endpoints, completing a triangle; no fourth distinct edge can meet all three unless it is already one of them. This proves the assertion. All neighbors share $v$ with $e$. Their local words at $v$ are pairwise noncomplementary because these neighbors are pairwise $H$-adjacent and the invariant applies. Copy the word of any one neighbor at $v$ to $e$. It is noncomplementary to each neighbor, including itself. Hence all new $H$ adjacencies are covered.}
+
+The reverse order finishes the two orientations. This argument includes all triangles of $G$ (the ordinary single-orientation triangle-free method fails exactly in the small-clique triangle case). It is constructive: given a chordal cover, a perfect elimination ordering can be found by standard linear-time chordal recognition/order algorithms; then two words per original edge suffice, examining only the $H$ later-neighbor constraints.
+
+\section{The lower bound}
+
+If cc$(L(G))=t$, apply the lemma to each of its $t$ factors, obtaining $r=2t$ orientations that cover every incident edge pair of G. At a fixed vertex $v$, consider all $r$-bit words of its incident edges (each bit indicates inward direction). The set contains no complementary pair because then the two distinct edges would fail to form an elbow in all $r$ orientations. The $r$-bit strings partition into $2^{(r-1)}$ complementary pairs. Extend the words at $v$ to a selector containing exactly one string from each complementary pair; if neither string occurs, choose one arbitrarily. There are at most $2^{(2^{(r-1)})}$ selectors. Adjacent vertices $u,\allowbreak v$ have different selectors, because their common edge has complementary local words at its two endpoints. Thus the selectors give a proper coloring, and
+
+\displaylineitem{$\chi (G) \le  2^{(2^{(2t-1)})}$.}
+
+Taking logs (base 2) twice and respecting integers yields $t\ge (\lceil \log _{2} \log _{2} \chi \rceil +1)/2$. This recovers the needed lower directly; it is also a consequence of the exact Esperet–Gimbel–King elbow theorem.
+
+\section{The upper bound}
+
+For completeness one can also replace the 3-suitable family upper bound by a simple middle-layer construction. Let $k=\chi (G)\ge 3$ and take any even $q\ge 2$ with $2^{(\binom{q}{\frac{q}{2}}/2)}\ge k$. The $\frac{q}{2}$-subsets of $[q]$ come in $\binom{q}{\frac{q}{2}}/2$ complement pairs. A selector chooses one set from each pair; each selector is intersecting, since two $\frac{q}{2}$-subsets of a $q$-set are disjoint if and only if complementary. Assign distinct such selectors to $k$ colors of any fixed proper vertex coloring of $G$.
+
+For each edge uv, the selectors of endpoint colors differ on some pair, so choose a set $S$ in u's selector whose complement belongs to v's. In factor $j$, anchor edge uv at $u$ if $j\in S$, and at $v$ otherwise. For each $j$, partition all vertices of $L(G)$ (the $G$ edges) into cliques by their selected anchor in G. This is a disjoint-clique interval graph subgraph of $L(G)$. Any two $G$ edges incident to $u$ received anchor sets in u's intersecting selector, so share an anchor at $u$ in at least one factor $j$. Thus the $q$ factors cover $L(G)$. Since $\binom{q}{\frac{q}{2}}$ is asymptotic to $2^{q} \operatorname{sqrt}(2/($pi $q)$), we can take $q\le \log _{2}\log _{2} k + (\frac{1}{2})\log _{2}\log _{2}\log _{2} k+O(1)$ (even rounding adds at most 2).
+
+Therefore
+
+\displaylineitem{$(\frac{1}{2}) \log _{2}\log _{2} \chi  + O(1) \le$ cc$(L(G)) \le  \tau (L(G))$}
+
+\displaylineitem{$\le  \log _{2}\log _{2} \chi  + (\frac{1}{2}) \log _{2}\log _{2}\log _{2} \chi  + O(1)$.}
+
+The bounds give the correct order of growth. Determining the optimal leading constant for arbitrary graphs remains open.
+
+\section{Explicit Chordal Graphs with Large Track Number (Ancillary Construction)}
+
+In \S $1.1,\allowbreak p749$, Rajendraprasad notes that the unbounded track number of chordal graphs can be proved by counting, but he does not have an explicit family. Here is an elementary explicit family with track number $\Theta (\sqrt{n})$, not a separate conjecture count.
+
+Take any projective plane of prime-power order $q\ge 2$ (for example PG$(2,\allowbreak q)$). Its $k=q^{2}+q+1$ points and $k$ lines have $q+1$ incidences at each point and line; two distinct lines share exactly one point. Form a split graph $F$ with the points a clique, the lines independent, and the point–line incidences as cross edges. It is chordal (any induced cycle of length $\ge 4$ in a split graph either has two nonconsecutive clique vertices giving a chord, or is impossible using the independent side). Therefore cc$(F)=1$.
+
+In any spanning interval subgraph $J$ of $F$, order the line vertices by their pairwise disjoint intervals; as they are independent even in $F$, intervals cannot intersect. Each point interval meets a consecutive block of this ordered list (possibly empty). A nonempty block of $\ell$ lines contributes $\ell$ incidences and contains $\ell -1$ consecutive pairs of line vertices. Since two distinct lines have only one common point, each of the $k-1$ consecutive pairs belongs to at most one block. Summing over all $k$ points, the number of incidences covered by $J$ is at most $k+(k-1)=2k-1$. The total incidence edge count in $F$ is $k(q+1)$, so
+
+\displaylineitem{$\tau (F) \ge  \lceil k(q+1)/(2k-1)\rceil  > (q+1)/2$.}
+
+For an upper bound, the $(q+1)$-regular bipartite incidence graph decomposes into $q+1$ perfect matchings by repeated application of Hall's theorem (regular bipartite graphs have perfect matchings, and deletion preserves regularity). Every matching is an interval graph, and one additional interval factor covers the point clique (all line vertices isolated). Hence $\tau (F)\le q+2$. For $n=2k$, this gives explicit chordal graphs with $cc=1$ and $\tau =\Theta (\sqrt{n})$.
+
+This strengthens the original counting observation by supplying a concrete family with certified asymptotic growth.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://arxiv.org/html/1612.08347v1\#S3}{arXiv:1612.08347v1}.
+\end{thebibliography}
+\end{document}

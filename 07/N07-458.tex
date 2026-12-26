@@ -1,0 +1,113 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Polyunsaturated Unit Interval Graphs with Large Cliques}{Polyunsaturated Unit Interval Graphs with Large Cliques}
+\paperabstract{A family of unit interval graphs exhibits polyunsaturation for arbitrarily large clique number.}{polyunsaturated graph, interval graph}
+
+\section{Introduction}
+
+D. B. West, {Parameters in partial orders and graphs}~\cite{ref1}, Section 4.2, asks for polyunsaturated interval graphs of unbounded clique number. We address the clique version. Write \(\alpha_t\) for the largest order of a $t$-colorable induced subgraph. A clique partition has norm \(\sum_Q\min(t,|Q|)\ge\alpha_t\), with equality defining saturation at $t$. We prevent simultaneous saturation at any two nonconsecutive positive indices below the clique number.
+
+\section{Component for Each Gap}
+
+Fix \(r\ge4\) and \(1\le k\le r-3\). Replace a four-vertex path by consecutive cliques $A,\allowbreak B,\allowbreak C,\allowbreak D$ of sizes
+
+\[  a=\lfloor(k+1)/2\rfloor,\quad b=\lceil r/2\rceil,\quad c=\lfloor r/2\rfloor,\quad d=\lceil(k+1)/2\rceil.  \]
+
+Copies of the closed intervals \([i,i+1]\) realize this as a unit interval graph. The largest clique has size $r$, and both \(a+b,c+d\) lie between \(k+2\) and $r$.
+
+Every partition block lies in AB, BC or $C$D. Assign it to one such position and merge within positions, which never increases a norm. Randomly assign $B$ as a whole to one of its two positions with probabilities given by the proportions currently assigned. Do the same independently for C. Position sizes retain their expectations. Concavity of truncation shows that every positive-probability outcome preserves any simultaneous minimum. The possible size lists are
+
+\[  F=(a+b,c+d),\qquad L=(a,b+c,d),  \]
+
+and the two lists splitting a block of F. At $k$ only $F$ attains the minimum \(2k\), since $L$ costs \(2k+1\) and either split strictly increases the cost. For \(k+2\le t<r\), $L$ costs \(t+k+1\). According as neither, one or both blocks of $F$ have size below $t,\allowbreak F$ costs \(2t\), at least \(t+k+2\), or \(r+k+1\). Thus no outcome minimizes both norms.
+
+For completeness \(\alpha_t=2t\) through \(t=k+1\). Take up to $t$ vertices in each end clique and fill both end pairs to $t$ from $B$ and $C$, using at most $t$ middle vertices since \(a+d=k+1\). For \(k+1\le t\le r\) use both ends and $t$ middle vertices, possible since \(\min(b,t-a)+\min(c,t-d)\ge t\) by \(b\ge d,c\ge a\). Each selection is $t$-colorable by giving consecutive cliques disjoint color sets. The two lists give matching upper bounds.
+
+\section{Assembly}
+
+Take the disjoint union over $k$, translating the interval models apart. Norms and optimum orders are additive. A simultaneous saturation at indices $k$ and $t$ with a gap of at least two would restrict to one on component $k$, which is impossible. The order is \(3r(r-3)/2\). For \(r\le3\) take a clique, as no such pair of indices exists.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.dwest.web.illinois.edu/pubs/graphord.pdf#page=14}.
+\end{thebibliography}
+\end{document}

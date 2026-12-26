@@ -1,0 +1,156 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Unbounded Priority-Queue Number on Triangular Cacti}{Unbounded Priority-Queue Number on Triangular Cacti}
+\paperabstract{We construct weighted triangular cacti requiring arbitrarily many priority queues. In particular, outerplanarity does not bound the parameter.}{priority queue, cactus}
+
+\section{Introduction}
+
+Di Giacomo, Didimo, F\"orster, Ueckerdt and Zink~\cite[Section~7(iii)]{ref1} asked whether outerplanar graphs have bounded priority-queue number. See also~\cite{ref2}. Their construction for graphs of treewidth two uses many common neighbors of adjacent vertices. We give an outerplanar construction in which every block is a triangle.
+
+\begin{theorem}
+For each integer $p\ge 1$, there exists a finite simple connected graph $G$ all of whose blocks are triangles, and a fixed integer edge weighting $w$, such that every vertex order contains a $p$-inversion. In particular $\operatorname{pqn}(G,w)\ge p$ and $\operatorname{pqn}(G)\ge p$. Hence priority-queue number is unbounded on triangular cactus graphs, and therefore on outerplanar graphs.
+\end{theorem}
+
+We use the induction in the proof of~\cite[Theorem~21]{ref1}, replacing the copies attached to a common edge by triangles with a common vertex. At the end we may replace all weights by their ranks, breaking ties arbitrarily, since every strict inequality is preserved.
+
+\section{Model and Finite Permutation Estimate}
+
+In a fixed vertex order, write $a_{e}<b_{e}$ for the endpoints of edge $e$. A $p$-inversion consists of $p$ edges with pairwise distinct right endpoints $b_{1}<\cdots <b_{p}$ and strictly decreasing weights $w_{1}>\cdots >w_{p}$, all left endpoints lying before $b_{1}$. By the definition of a priority queue, every two edges of a $p$-inversion conflict, even if they have the same left endpoint. Hence these edges require $p$ distinct pages.
+
+Fix $p\ge 2$ and write $k=p-1$. Call an order $p$-free if it contains no $p$-inversion. The property passes to any induced or noninduced subgraph with its restricted edge weighting and vertex order. Whenever $t$ distinct-right-endpoint edges are all active at some cut (all left endpoints earlier than the earliest right endpoint), their sequence in right-endpoint order must have longest strictly decreasing subsequence of length at most $k$ in a $p$-free order. This includes a star's edges directed away from its center. The number of permutations of $t$ distinct values with that property is at most $k^{2t}$. To see this, label each position by the length of a longest decreasing subsequence ending there, in $\{1,\allowbreak \cdots ,\allowbreak k\}$. Positions having a given label form an increasing subsequence, since appending a smaller value would increase the ending length. Given a partition into $k$ increasing subsequences, one can encode it by a choice of a color for each position and each rank, at most $k^{2t}$ possibilities. Each pair of assignments with equal counts per color uniquely specifies at most one permutation by matching positions to ranks in increasing order.
+
+\section{The Position of the Root}
+
+Let $W_{N}$ have root $r$ and $N$ disjoint pairs of leaves $(a_{i},\allowbreak b_{i})$; for each $i$ the vertices $r,\allowbreak a_{i},\allowbreak b_{i}$ form one triangle, with two spokes $ra_{i},\allowbreak rb_{i}$ and a base edge $a_{i} b_{i}$. Fix integer $t\ge \max (p^{2},\allowbreak 1024 k^{4}\cdot 3 k^{2}\cdot (32 k^{4})^{1024 k^{4}})$ and put $N=3t,\allowbreak C=\lfloor t/(1024 k^{4})\rfloor ,\allowbreak s=C+1$. In particular $C\ge k^{2}\ge 1,\allowbreak t\ge 64e k^{4}$. Assign the spokes a uniform random permutation of $1,\allowbreak \cdots ,\allowbreak 2N$, and independently assign the bases a uniform random permutation of $2N+1,\allowbreak \cdots ,\allowbreak 3$N. For any specified subset of spokes the relative weight order is uniform, and similarly for bases; the two relative orders are independent. We prove there exists an assignment such that \textbf{in every $p$-free order, at least $t+2$ of its triangles have both leaves preceding $r$}. This is a property only of the order restricted to $W_{N}$, so arbitrary other vertices may be interleaved without affecting it.
+
+Each triangle is fully before, mixed, or fully after $r$, according to its two leaves. It suffices to rule out a $p$-free order with $t$ mixed triangles, or $t$ fully-after triangles. Then each of the two latter kinds has at most $t-1$ triangles, leaving at least $N-2(t-1)=t+2$ fully before.
+
+\subsection{\texorpdfstring{No $t$ Mixed Triangles}{No t Mixed Triangles}}
+
+Choose $t$ triangle indices, and in each choose which leaf is after $r$; there are at most $8^{t}\cdot 2^{t}=16^{t}$ choices, since $\binom{3t}{t}\le 2^{3t}=8^{t}$. In a mixed triangle, the right leaf is the right endpoint of two edges, its spoke from $r$ and its base edge from the earlier leaf. All $t$ such spokes, and separately all $t$ such base edges, are active at the cut immediately after $r$. In each of the two lists the right endpoints are the same $t$ distinct vertices. The within-list rank permutations are independent uniform. Condition on the spoke ranks. An allowable common right-leaf order must make the spoke rank list have no decreasing subsequence longer than $k$; there are at most $k^{2t}$ such orders. For each one the independent base ranks have probability at most $k^{2t}/t$! to have the same necessary property. A union bound over choices and orders yields probability at most $16^{t} k^{4t}/t!\le (16e k^{4}/t)^{t}\le 4^{-t}$ that any $p$-free order with $t$ mixed triangles exists. We only compare edges WITHIN each family, so the common right endpoint between a spoke and a base of one particular triangle creates no issue.
+
+\subsection{\texorpdfstring{No $t$ fully-after triangles: low base cutwidth}{No t fully-after triangles: low base cutwidth}}
+
+Fix $t$ triangles whose leaves are all after $r$, and consider the order of just their $2t$ leaves. Every selected spoke is active immediately after $r$. Hence the entire spoke rank permutation in that order must have no decreasing subsequence longer than $k$. The $t$ bases form a matching on these $2t$ leaves. Define its open count at a cut in their order as the number of matching edges having exactly one endpoint already processed. If the maximum open count is at most $C$, the number of possible such orders is at most $2^{2t}(2t)^{t} C^{t}=(8t C)^{t}$: specify the pattern of $t$ opening and $t$ closing steps ($\le 2^{2t}$ patterns). At each opening choose any of at most $2t$ unprocessed vertices; at each closing choose the mate of one of at most $C$ currently open pairs. Any allowable order is encoded, and counting invalid choices only increases the bound. In each particular order, spoke compatibility has probability at most $k^{4t}/(2t)$!. Using $(2t)!\ge (2t/e)^{2t}$ and a union over subsets, the probability of any such low-open-count $p$-free order is at most
+
+$8^{t} (8t C)^{t} k^{4t}/(2t)! \le (16e^{2} k^{4} C/t)^{t} \le (\frac{9}{64})^{t}$,
+
+where $e<3$ and $C\le t/(1024k^{4})$. No probabilistic independence between different subsets or orders is needed.
+
+\subsection{\texorpdfstring{No $t$ fully-after triangles: high base cutwidth}{No t fully-after triangles: high base cutwidth}}
+
+Condition on all spoke ranks. For each particular $t$-subset there are now at most $k^{4t}$ possible compatible leaf orders, by the permutation estimate for length $2t$. Consider only such orders whose maximum matching open count is greater than C. Each matching edge toggles open count by one at its endpoints, so there exists a first cut where exactly $s=C+1$ matching edges are open. Select these $s$ edges deterministically from the order, independently of the base ranks. They have distinct right endpoints and are simultaneously active (in the full order as well, just after the last processed selected leaf). Their relative base ranks are independent uniform, even conditioned on the spoke ranks and the chosen order. Their decreasing-subsequence length must be $\le k$ to avoid a $p$-inversion. Thus the probability of existence of such an order over all $t$-subsets is at most
+
+$8^{t} k^{4t} k^{2s}/s! \le  (8k^{4})^{t} (e k^{2}/s)^{s}$.
+
+By choice of $t$ and $s>t/(1024k^{4})$, we have $s/(e k^{2})>(32k^{4})^{1024k^{4}}$, and therefore $(e k^{2}/s)^{s}\le (32k^{4})^{-t}$. The displayed probability is at most $4^{-t}$.
+
+Summing the three bounds gives at most $2\cdot 4^{-t}+(\frac{9}{64})^{t}<1$. Consequently a finite assignment exists for which all orders avoiding a $p$-inversion have at least $t+2$ fully-before triangles. Fix any such assignment for the rest of the construction. This proof is for arbitrary $p$; it is not exhaustive finite-order elimination. If desired the assignment can be found by exhaustive enumeration of finitely many spoke/base permutations and all windmill vertex orders, stopping at the first satisfying the certified property.
+
+\section{Anchored Inversion Recursion}
+
+Fix the $p$ and the successfully weighted $W_{N}$ from Section 2. For each $j\in \{1,\allowbreak \cdots ,\allowbreak p\}$, construct a rooted triangular cactus $H_{j}$, all of whose weights lie in any prescribed nonempty open interval I. The required property is:
+
+$(P_{j})$: in every vertex order of $H_{j}$ that contains no $p$-inversion, there is a $j$-inversion of its own edges whose rightmost right endpoint is its root $r$.
+
+For $j=1$, use just $W_{N}$ with its weighting affinely rescaled into I. If the order is $p$-free, the forcing lemma supplies earlier leaves, so some spoke ends at $r,\allowbreak a 1$-inversion as required.
+
+For $j>1$, take a copy of $W_{N}$ at root $r$ with all its weights affinely placed in the bottom third of I. Give its $2N$ leaves distinct fixed labels $1,\allowbreak \cdots ,\allowbreak 2N$ (unrelated to their eventual order). At EACH base leaf $v$ of label $i$, attach two copies of the rooted $H_{j-1}$, both rooted at $v$, otherwise vertex-disjoint from everything previously constructed. Place the weights of all these child gadgets strictly above all weights of the parent $W_{N}$ as follows. In the middle third of I choose $2N$ disjoint open intervals with strict gaps, increasing with label $i$. In the top third choose another $2N$ such intervals, decreasing with label $i$. The two copies rooted at $v$ are rescaled into its two designated intervals; recursively all their internal descendants lie within the same interval by construction. This is a finite graph whose blocks are all triangles: all gluing identifies one vertex only, so no new cycle traverses two pieces. In particular it is a cactus, simple and connected, with every vertex on an outer face in the standard inductive embedding formed by attaching triangles at their shared root vertex. All weights can be chosen distinct rational numbers (the parent weights distinct, disjoint child intervals with distinct recursive weights). Such intervals and affine scalings can always be rational; ultimately rank-compress them to positive distinct integers, preserving every comparison.
+
+Take any $p$-free order of $H_{j}$. Every induced restriction to a child or the parent windmill is also $p$-free. The parent supplies at least $t+2$ triangles whose leaves are both before $r$, hence at least $2t+4$ earlier leaves. Choose the earliest of these, $y$. There remain at least $2t+3$ later earlier-than-$r$ leaves, each with its distinct label. By the Erdős–Szekeres monotone subsequence theorem, since $t\ge p^{2}$, choose $j-1$ of them $v_{1}<\cdots <v_{j-1}$ in the order, with labels either strictly increasing or strictly decreasing. For completeness the elementary Erdős–Szekeres bound says that a sequence of $(s-1)^{2}+1$ distinct numbers has an increasing or decreasing subsequence of length $s$: assign to each entry the lengths of longest increasing and decreasing subsequences ending there, and no two entries share the same ordered pair. Apply with $s=j-1$ (when $s=1$ immediate).
+
+Select at each chosen $v$ its child copy from the band with weight intervals \textbf{decreasing} along the order $v_{1},\allowbreak \cdots ,\allowbreak v_{j-1}$. If the labels increase use the top band, if they decrease use the middle band. By induction each selected child has a $(j-1)$-inversion all of whose edges are in that child's own interval and whose rightmost right endpoint is $v$. Let $l_{v}$ be the earliest right endpoint of that inversion. Every one of its left endpoints precedes $l_{v}$, and all its right endpoints are $\le v<r$. There are two cases.
+
+\entry{If some $l_{v}$ is later than $y$, combine that entire $(j-1)$-inversion with the spoke yr. Its left endpoint $y$ is earlier than $l_{v}$; its right endpoint $r$ is later than every right endpoint of the existing inversion; its weight is strictly below every child weight. Thus all $j$ edges form a $j$-inversion ending at $r$.}
+
+\entry{Otherwise every $l_{v}$ precedes or equals $y$. In each chosen child take the unique edge from its inversion with right endpoint $v$; its left endpoint precedes $l_{v}\le y$. Take these $j-1$ edges and the spoke yr. Their distinct right endpoints are $v_{1}<\cdots <v_{j-1}<r$ and all left endpoints are at or before $y$, hence strictly earlier than $v_{1}$. Their weights strictly decrease in exactly that order because the child intervals were chosen to decrease, and every child interval lies above the parent spoke's weight. Thus these $j$ edges form a $j$-inversion ending at $r$.}
+
+This proves $P_{j}$. Notice that an earliest-right endpoint equal to $y$ would not cause a gap: the left endpoints still strictly precede it. Also no selected child inversion uses another base leaf as its root, and two selected children are disjoint except for their own distinct roots, so the edges are distinct.
+
+Taking $j=p,\allowbreak a p$-free order would contain a $p$-inversion, contradiction. Hence EVERY vertex order of this finite triangular cactus has a $p$-inversion. For $p=1$, one triangle suffices. This completes the theorem and the outerplanar question.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://arxiv.org/html/2506.23943v1}{arXiv:2506.23943v1}.
+\bibitem{ref2} \url{https://spupyrev.github.io/layoutproblems.html}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,153 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Maximal Shortest-Path Route Systems in Complete Multipartite Graphs}{Maximal Shortest-Path Route Systems in Complete Multipartite Graphs}
+\paperabstract{A complete tripartite example disproves the proposed equivalence with bipartiteness. We characterize maximality throughout the complete multipartite class.}{shortest path, complete multipartite graph}
+
+\section{Introduction}
+
+Ladislav Nebeský, “Route systems of a connected graph”, Mathematica Bohemica 119 (1994), no.4, 407–414, DOI 10.21136/MB.1994.126114. Primary full article~\cite{ref1}. The final conjecture $p414$ asserts that $S(G)$, the system of all shortest paths of a finite connected simple undirected graph $G$, is inclusion-maximal among route systems on $G$ exactly when $G$ is bipartite. Theorem 3 already proves bipartite sufficiency, and Theorem 4 proves necessity for geodetic (unique-shortest-path) graphs. We resolve its converse negatively by a structural infinite family.
+
+Exact quote (19 words): “Then $S(G)$ is a maximal route system on $G$ if and only if $G$ is bipartite.” ($p414$.)
+
+Source $p408$ axioms: a route system is a subset of simple paths, contains all edges, is closed under reversal and contiguous subpaths, and (IV) allows replacement of ANY subpath between two vertices by another route with the same endpoints, preserving membership; every vertex pair must be joined by at least one route. For extensions of $S(G)$ the edge/coverage axioms automatic. In particular, the substitution requirement does NOT apply only if the replacement is a simple path; rather it must be a member, so forcing a repeated vertex is a contradiction. This is critical.
+
+\section{Structural Theorem}
+
+\begin{theorem}
+Let $G$ be a connected complete multipartite graph with $r\ge2$ nonempty parts. Its system of shortest paths is maximal if and only if either $r=2$, or $r\ge3$ and at most one part is a singleton and at most two parts have size at most two.
+\end{theorem}
+
+\entry{The single-vertex graph is trivially maximal.}
+
+In particular, $K_{1,\allowbreak 2,\allowbreak 3}$ is a $6$-vertex nonbipartite graph with maximal S. More generally $K_{1,\allowbreak a,\allowbreak b},\allowbreak \min (a,\allowbreak b)\ge 2,\allowbreak \max (a,\allowbreak b)\ge 3$, are all counterexamples.
+
+\subsection{Reduction to a Triangle Detour}
+
+Suppose $R$ strictly contains $S$ and satisfies the route axioms. Choose a nonshortest route of minimum length. All proper contiguous subpaths are shortest. In a complete multipartite graph of diameter at most 2, its length is 2 or 3. If length 3, say $x-y-w-v$, geodesicity of both proper length 2 subpaths implies $x,\allowbreak w$ in one shore and $y,\allowbreak v$ in another. The vertices are distinct because every route is a simple path. Then $x-v-w$ is a shortest path. Substituting it into the first two edges of $x-y-w-v$ yields $x-v-w-v$, forbidden. Thus the added route of minimum length is a length 2 nonshortest route, necessarily $a-b-c$ with vertices from THREE DIFFERENT shores. For a bipartite complete multipartite graph there is no triangle detour, proving maximality directly.
+
+\subsection{Triangle Detour with a Large Endpoint Shore Impossible}
+
+Assume $a-b-c$ in $R$, where the shore A containing a has at least 3 vertices. The shore of $c$ differs from both A and that of $b$. For every a' in $A\setminus \{a\}$, the path $a'-c-a$ is short (length 2); replacing its last edge $c-a$ by $c-b-a$ forces $a'-c-b-a$. Hence $b-c-a$' is a route by reversing its first length 2 subpath $a'-c-b$.
+
+For every a'' in A choose a' in $A\setminus \{a,\allowbreak a''\}$, possible since $|A|\ge 3$. Substitute $b-c-a$' for the edge $b-a$' of shortest route $a''-b-a'$ (same-shore endpoints). The resulting route $a''-b-c-a$' contains $a''-b-c$. Thus every a'' in A admits middle-$b$ triangle detour to $c$.
+
+Choose a'' different from a in the preceding result; applying its first step with a itself now as a' forces $b-c-a$. Reverse to $a-c-b$. Substitute this into the initial $a-b-c$ in place of edge $a-b$. It forces $a-c-b-c$, contradicting simple paths.
+
+Consequently no triangle detour can have an endpoint in any shore of order at least 3.
+
+\subsection{Eliminate All Triangles under Condition}
+
+Assume at most one singleton shore overall and at most two shores have order $\le 2$. Any triangle $a-b-c$ includes a vertex in a shore of $size\ge 3$. If at an endpoint, II applies. Otherwise $b$ belongs to the large shore. At least one endpoint shore has order $\ge 2$ because there are not two singletons. Reverse so a belongs to that shore, take another a' in it, and replace $c-a$ in shortest path $a'-c-a$ by $c-b-a$. The prefix $a'-c-b$ is a triangle detour with large endpoint $b$, so II applies. Hence no extra routes.
+
+\subsection{\texorpdfstring{Two Singleton Shores Imply Nonmaximality $(r\ge 3)$}{Two Singleton Shores Imply Nonmaximality (rge 3)}}
+
+Let $u,\allowbreak v$ be two singleton (universal) vertices, $w$ in a third shore. Add $u-w-v$ and its reverse to $S$. A proper edge in this new route cannot be substituted by another new route since endpoint pair is different; its geodesic replacement is only the same edge. A shortest route can contain $u,\allowbreak v$ consecutively only if it is precisely the edge $u-v$: a length 2 geodesic in multipartite graph has both endpoints in the same nonsingleton shore, so neither universal $u$ nor $v$ can be an endpoint, and one middle position cannot contain both. Replacing its whole edge by new route is allowed. Replacing entire added route by geodesic $u-v$ or itself is allowed. All other axioms immediate. This is a strict route extension.
+
+\subsection{\texorpdfstring{Three Small Shores Imply Nonmaximality $(r\ge 3)$}{Three Small Shores Imply Nonmaximality (rge 3)}}
+
+Select three shores of orders 1 or 2. Use coordinates $A=\{0,\allowbreak 1\},\allowbreak B=\{2,\allowbreak 3\},\allowbreak C=\{4,\allowbreak 5\}$, deleting label1,3,5 respectively if the shore has only one vertex. Fix the abstract cycle (0,2,4,1,3,5,0). Add to $S$ all surviving consecutive cyclic paths of length 2 and length 3, in both directions, that contain only present vertices. A triangle 0-2-4 always survives. In that abstract cycle, vertices in the same shore are exactly antipodal; cyclic neighbors and distance-2 vertices are in different shores. Extra length 2 routes have endpoints at cyclic distance 2, with unique two-edge arc of the cycle; extra length 3 routes connect antipodal vertices, with exactly two possible three-edge arcs.
+
+Detailed closure under substitution, allowing arbitrary additional large shores in $G$:
+
+$1) S$ routes have length $\le 2$. If $S$-to-$S$ substitution, same length and geodesicity. If replace whole $S$ route by extra, the result is that extra, allowed. Otherwise $S$ length 2 with same-shore distinct endpoints, and one of its edges replaced by extra. A length 3 extra cannot replace an edge since endpoints have same shore. A length 2 extra replaces an edge whose endpoints are in selected shores; the remaining vertex of $S$ belongs to the same shore as the other endpoint, and the ENTIRE selected shore lies in the six-coordinate model. Hence the remaining vertex is precisely its antipode, present. Appending/prepending that antipode to the unique two-step cyclic arc gives a consecutive three-step cyclic arc, still surviving. This proves no fourth shore can enter such a route.
+
+2) Extra routes have length 2 or 3. Their individual edges are cyclic consecutive, so no extra shares the endpoints of such edge (extras endpoint cyclic distance 2 or 3). A shortest replacement of edge is only itself. A proper length 2 subpath of an extra length 3 route has cyclic distance 2 endpoints, in distinct shores. Its geodesic replacement is the direct edge, making the whole result a two-edge route joining distinct vertices in the same shore, hence a member of S. Its extra replacement is the unique original two-edge cyclic arc. Whole-route replacement by any allowed route with the same endpoints gives that route, allowed. No further cases.
+
+3) Reversals and subpaths obvious: the only shorter nontrivial subpaths are cyclic edges (members of $S$) or surviving extra paths.
+
+Thus this $R$ strictly extends $S$ and satisfies all original axioms even with arbitrarily many large additional shores. Combined with I-IV, exact if and only if classification.
+
+\section{Verification}
+
+We also check the small cases by a deterministic search. For any connected $n$-vertex graph, enumerate all oriented simple paths, obtain exact shortest distances, start with $S$ and each minimum-length-eligible candidate (nonshortest whose two maximal proper subpaths are shortest). Iteratively add reversals, subpaths, substitutions in both directions (new route as containing route or replacement route). If any required sequence is nonsimple, the candidate cannot occur in a route system; otherwise termination in a finite valid strict extension. If every candidate fails, $S$ maximal. Thus the small exhaustive scan also gives genuine finite-order minimality, if all $n\le 5$ checked.
+
+The computation is given in the supplementary material (Listing~1).
+
+Among all connected labeled graphs on at most six vertices, the least order of a counterexample is six. There are $240$ labeled examples of this order. The same computation checks all $58$ complete multipartite types of order at most eight.
+
+The computation is given in the supplementary material (Listing~2).
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://dml.cz/bitstream/handle/10338.dmlcz/126114/MathBohem_119-1994-4_9.pdf}.
+\end{thebibliography}
+\end{document}

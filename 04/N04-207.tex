@@ -1,0 +1,103 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Coloring Three-Uniform Hypertrees with a Star Host}{Coloring Three-Uniform Hypertrees with a Star Host}
+\paperabstract{A reduction from three-colorability proves NP-completeness of the lower-chromatic decision problem, even with a feasible coloring supplied.}{hypertree, star host}
+
+\section{Introduction}
+
+Cs. Bujtás, Zs. Tuza \& V. Voloshin, Color-bounded Hypergraphs, $V$: Host Graphs and Bounds on the Chromatic Number, DMGT 31 (2011) 223–238, \S 5 Problem $6 p236$, DOI10.7151/dmgt.1541~\cite{ref1}. It explicitly asks the complexity of determining lower chromatic number of COLORABLE 3-uniform color-bounded hypertrees. A color-bounded hyperedge requires $s(E)\le$ number of distinct colors $\le t(E)$; it need not be a mixed edge with $s\le 2$; \S 4.2 explicitly uses $s=t=3$ triples on a star. No restriction on host degree in original $P_{6}$.
+
+\begin{theorem}
+Deciding $\chi (H)\le 4$ for a guaranteed colorable 3-uniform color-bounded hypertree is NP-complete even if the host star and an explicit feasible coloring are given. Thus computing its minimum is NP-hard.
+\end{theorem}
+
+\emph{Proof.} Take an ordinary nonempty simple graph $Q$ with no isolated vertices for the NP-complete 3-COLORING decision problem (isolates can be deleted; an edgeless input is a trivial YES and mapped to $K_{2}$). Let $z$ be fresh. Host is star with center $z$ and leaf set $V(Q)$. For every edge xy of $Q$, create the triple $\{z,\allowbreak x,\allowbreak y\}$ with $s=t=3$. All triples induce connected host subgraphs and their vertices must have pairwise different colors. This is a valid 3-uniform ST hypertree and always colorable (give all vertices distinct colors). As $Q$ has no isolates, every leaf belongs to a triple and cannot have z's color; colors on leaves constitute a proper graph coloring of Q. Conversely every proper graph coloring of $Q$ extends using one new color on $z$. Hence $\chi (H)=\chi (Q)+1$ exactly, and $\chi (H)\le 4$ if and only if $\chi (Q)\le 3$. Polynomial reduction and verifiability of proper 4-coloring give NP-completeness.
+
+Bounded-degree contrast: if a host tree $T$ has $\Delta \le D$ and $\operatorname{rank}\le r$, the primal graph of $H$ (join two vertices cooccurring in any hyperedge) is a subgraph of $T^{r-1}$. Bags $B_{T}(v,\allowbreak r-1)$, indexed by $T$ itself, form a tree decomposition of the power graph: every power edge has both endpoints in a ball centered at one endpoint, and bags containing any given vertex are indexed by a connected ball of T. Bag size $\le  B(D,\allowbreak r-1)$. Each hyperedge is wholly contained in some bag (any vertex of the hyperedge is a center). By independent $P_{3}$ theorem every colorable instance has a coloring with at most $B(D,\allowbreak r-1)$ colors. Thus dynamic programming over these bags with each assignment to at most $B$ vertices, checking local constraints and gluing by agreement on bag intersections, computes $\chi$ or detects uncolorability in time polynomial for any fixed $D,\allowbreak r$. If no host tree provided but promised to exist, use classical polynomial-time fixed-treewidth decomposition algorithm on the primal graph first. Every hyperedge is a clique in the primal graph and therefore contained in a bag of ANY tree decomposition (pairwise intersecting vertex-occurrence subtrees have a common node).
+
+The computation is given in the supplementary material (Listing~1).
+
+\Needspace{21\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.dmgt.uz.zgora.pl/publish/pdf.php?doi=1541#page=14}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,136 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Sharp Height Thresholds for Two Intermezzo Problems}{Sharp Height Thresholds for Two Intermezzo Problems}
+\paperabstract{Height three suffices for NP-completeness in General Intermezzo on cs-trees and ordinary Intermezzo on arbitrary orders. We give polynomial algorithms below the threshold.}{Intermezzo, order height}
+
+\section{Introduction}
+
+Beisegel, Köhler, Ratajczak, Scheffler and Strehler, \emph{Graph Search Trees and the Intermezzo Problem}, MFCS 2024 article 22, DOI 10.4230/LIPIcs.MFCS.2024.22;~\cite{ref1} Section 5 explicitly leaves improving the height bounds open, highlighting ordinary Intermezzo's established height 36 upper threshold (Corollary 16). General Intermezzo was known NP-complete for cs-tree height 6 (Theorem 12). We prove sharp height 3 in both regimes: General with cs-tree and ordinary with arbitrary partial order. Ordinary fixed-height cs-tree is a different restriction, separately proved FPT(height) in our other report. This is not an assertion that $P$ differs from NP.
+
+Input ordinary Intermezzo: finite A, pairs $B$ requiring $u<v$, triples $C$ whose entries are distinct and whose vertex sets are pairwise disjoint, requiring $x<y<z$ or $y<z<x$. General Intermezzo permits overlapping triples and has only triples as input. $P$ is the transitive/reflexive closure of pairs $B$ where supplied and all $y<z$ from triples. A cs-tree has Hasse diagram a rooted tree with unique minimum. Height counts vertices of a longest chain. The paper attributes original ordinary NP-completeness to Guttmann–Maucher 2006.
+
+\section{General Intermezzo on cs-tree: sharp threshold 3}
+
+Reduce from the known NP-complete unrestricted ordinary Intermezzo instance $A,\allowbreak B$,C. Assume strict pairs use distinct elements; an input with a strict self-pair can be rejected immediately and mapped to a fixed negative instance, e.g. the two triples $(a,\allowbreak r,\allowbreak b),(b,\allowbreak r,\allowbreak a)$ on the three-node cs-star. Add fresh distinct $r,\allowbreak q,\allowbreak p$ and use the following triples:
+
+\entry{Retain each original triple in $C$.}
+
+\entry{For every original vertex $v$ add $(q,\allowbreak r,\allowbreak v)$.}
+
+\entry{For each original pair $(u,\allowbreak v)$ in $B$ add $(v,\allowbreak r,\allowbreak u)$.}
+
+\entry{Add $(p,\allowbreak r,\allowbreak q),(r,\allowbreak q,\allowbreak p)$.}
+
+The order $P$ generated by the second and third entries has $r$ below every original element and $q,\allowbreak q$ below $p$, and only the original $y<z$ comparisons among old elements. Those original comparisons are disjoint single arcs because ordinary triples are pairwise disjoint. Thus $P$ is a rooted cs-tree of height exactly 3, with $r$ root, each original $z$ a child of its unique $y$, other original vertices children of $r$, and $r$–$q$–$p$ a final branch.
+
+Every legal ordering extends $P$, so $r$ is first. The triple $(v,\allowbreak r,\allowbreak u)$ then forces $u<v$. All original triples retained; restriction to A gives the original legal order. Conversely prepend $r$ and append $q,\allowbreak p$ to any legal original order. Each added triple is then legal. This proves equivalence, polynomial construction and NP-hardness; membership is by total-order certificate.
+
+At cs-tree height 2 each triple $y<z$ must have $y$ the root and $z$ a child. The first item $x$ is distinct from $r$, so the triple reduces to the strict requirement $z<x$. These are simple additional precedence arcs: topological sort decides consistency in polynomial time. Height 1 is trivial. Therefore the exact NP-completeness height threshold for General Intermezzo on cs-trees is 3.
+
+\section{\texorpdfstring{Ordinary Intermezzo with arbitrary $P$: sharp threshold 3}{Ordinary Intermezzo with arbitrary P: sharp threshold 3}}
+
+We reduce from the 2-dicoloring problem of loopless digraphs: partition vertices into two sets each inducing an acyclic digraph. For completeness this is NP-hard by reduction from monotone NAE-3SAT (3 distinct variables in each clause). That problem is NP-complete: Porschen, Schmidt, Speckenmeyer, Wotzlaw, \emph{XSAT and NAE-SAT of linear CNF classes}, Discrete Applied Mathematics 167 (2014), 1–14, DOI 10.1016/j.dam.2013.10.030, Theorem 3 (see also the direct statement of monotone NAE-3SAT in the proof of Proposition 6 in~\cite{ref2}).
+
+Construct one directed 3-cycle of distinct occurrence vertices per clause. For each variable link consecutive occurrences by a length-two path through a private helper, replacing each of its two edges by opposite arcs (a directed 2-cycle). Every such bidirectional pair must have opposite colors in a valid dicoloring, hence both occurrences share a color. All link arcs are cross-color once this is true, so any monochromatic cycle lies entirely in one clause triangle. Thus the dicoloring condition is exactly that all occurrence colors are consistent and each clause uses both colors. Conversely any NAE assignment extends by taking the helper's opposite color. This establishes NP-hardness of 2-dicoloring with a polynomial reduction, allowing digons (both arcs between a pair).
+
+Given a digraph $D$, for each $v$ create distinct $x_{v},\allowbreak y_{v},\allowbreak z_{v}$ and one triple $(x_{v},\allowbreak y_{v},\allowbreak z_{v})$. Triples are disjoint. For every arc $i\to j$ of $D$ add the two strict pairs $y_{i}<x_{j}$ and $x_{i}<z_{j}$ to B. The associated $P$ is a partial order of height at most 3: all comparisons are between increasing layers $Y,\allowbreak X,\allowbreak Z$ (including the implicit $y_{v}<z_{v}$). In all cases height $\le 3$ suffices.
+
+A legal total order chooses exactly one of two modes for each vertex:
+
+\entry{$T$: $x_{v}<y_{v}<z_{v}$, obtained by adding $x_{v}\to y_{v}$ to the fixed comparison digraph.}
+
+\entry{$F$: $y_{v}<z_{v}<x_{v}$, obtained by adding $z_{v}\to x_{v}$.}
+
+The mode choices admit a legal order if and only if the augmented comparison digraph is acyclic (topological sort).
+
+Consider a directed cycle in that augmented digraph. If it includes $x_{i}$ of mode $F$, its next vertex must be $z_{j}$ via the comparison corresponding to an arc $i\to j$ in D. The only outgoing edge of a $z_{j}$ is its added edge $z_{j}\to x_{j}$ when $j$ has mode F. Thus the entire cycle alternates $F$-type $x$ and $z$ vertices, projecting to a cycle in $D[F]$. If the cycle contains no $x$ of mode $F$, it cannot use any $z$ vertex, since a $z$ with outgoing arc would lead to $x_{F}$, and no other arcs leave $z$. It can only alternate $x_{i}\to y_{i}\to x_{j}$ with $i,\allowbreak j$ of mode $T$, projecting to a cycle in $D[T]$. Conversely each directed cycle in $D[T]$ lifts via $x_{i}\to y_{i}\to x_{j}$, and each in $D[F]$ lifts via $x_{i}\to z_{j}\to x_{j}$. This argument uses the actual generating comparison digraph, not its transitive closure; acyclicity is equivalent for these purposes.
+
+Consequently the ordinary Intermezzo instance is feasible if and only if $D$ admits an acyclic two-color partition. The reduction proves NP-completeness at poset height at most 3, with disjoint triples. If the promised height must equal 3 rather than $\le 3$, append an independent three-element $B$-chain on fresh unused elements; it can be listed last and ensures height exactly 3 without changing feasibility.
+
+At height at most 2 in a valid $P$ every vertex is either minimal (possibly also maximal) or nonminimal maximal. For every triple $y<z,\allowbreak y$ is minimal, $z$ nonminimal maximal. List all minimal elements first, with $x$ before $y$ for each triple whose $x$ is minimal, then all nonminimal maximal elements with $z$ before $x$ for each triple whose $x$ is nonminimal. Each layer's new precedence pairs are disjoint since triples are disjoint; choose any order satisfying them. All original $P$ comparisons go between the two layers, and every triple is legal by construction. A cyclic $P$ can be rejected before the height promise is checked. Thus height $\le 2$ is polynomial, indeed any valid poset instance under that promise is YES. This establishes the sharp complexity threshold 3, improving the previously stated bound 36.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://arxiv.org/html/2404.18645v2}{arXiv:2404.18645v2}.
+\bibitem{ref2} \url{https://pmc.ncbi.nlm.nih.gov/articles/PMC10634191/}.
+\end{thebibliography}
+\end{document}

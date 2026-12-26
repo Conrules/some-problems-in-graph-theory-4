@@ -1,0 +1,118 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Strong Indexability of Line Graphs}{Strong Indexability of Line Graphs}
+\paperabstract{A six-edge example refutes the proposed line-graph assertion. We extend the obstruction to planar and bipartite families of bounded maximum degree.}{strong indexability, line graph}
+
+\section{Introduction}
+
+Let $G$ be a connected simple graph with $p$ vertices and $q$ edges. A strong indexer is a bijection from $V(G)$ to $\{0,\ldots,p-1\}$ such that the sums of the endpoint labels on its edges are exactly $1,\ldots,q$. Acharya and Germina~\cite{ref1} proved that $\sum_{v\in V(G)}d(v)^2\le6(q-1)$ is necessary for the line graph $L(G)$ to be strongly indexable. In Conjecture~2.2 they asked whether equality suffices. We give a negative answer.
+
+The printed line-graph size formula in the theorem proof misses a factor 1/2 on the sum of squares. The correct identity is $|E(L(G))| = \sum _{v} \operatorname{binom}(d(v),\allowbreak 2) = (\sum _{v} d(v)^{2})/2-q$. Since distinct sums of labels in $0,\allowbreak \cdots ,\allowbreak q-1$ have range $1,\allowbreak \cdots ,\allowbreak 2q-3$, the printed inequality itself is correct.
+
+\section{Proof and Examples}
+
+Suppose $G$ is connected, all its degrees are odd, its size $q$ is even, and the degree-square bound is attained. Every vertex of $L(G)$ corresponds to an edge xy of $G$ and has degree $d_{G}(x)+d_{G}(y)-2$, hence even. Thus for every integer vertex labeling $f$ of $L(G)$, the sum of endpoint sums over its edges is even. But the equality in the bound gives $|E(L(G))|=2q-3$. A strong indexer would give total
+
+$(2q-3)(2q-2)/2 = (2q-3)(q-1)$,
+
+which is odd since $q$ is even. Contradiction. Indeed no $k$-strong indexer exists: a consecutive list of this length within $1,\allowbreak \cdots ,\allowbreak 2q-3$ must start at 1. This is the parity obstruction of~\cite[Corollary~5.2]{ref1}.
+
+Take the triangle corona, a triangle on 0,1,2 and leaves 3,4,5 attached to them respectively. The six edges are 01,12,02,03,14,25. The degrees are 3,3,3,1,1,1, so $\Sigma d^{2}=30=6(6-1)$. This is exactly the graph $C_{3}^{+}$ singled out after Theorem 2.1 as attaining its numerical inequality. Its line graph has nine edges and even degrees (4,4,4,2,2,2), so the edge sums 1,...,9 would sum to 45. The conjecture therefore fails even for the source's example and for connected planar subcubic graphs.
+
+The inequality truly is sharp among positive examples: $G=K_{1},\allowbreak 3,\allowbreak q=3,\allowbreak \Sigma d^{2}=12=6(q-1),\allowbreak L(G)=K_{3}$ labeled 0,1,2 has sums 1,2,3.
+
+Infinite connected planar subcubic family: start with the triangle corona. Replace a cubic vertex $v$ with a triangle on three new vertices and reconnect its three distinct neighbors to distinct triangle vertices. This changes $q$ by $+3$, preserves simplicity, connectedness and planarity (perform within a small disk surrounding $v$), replaces one cubic vertex with three cubic vertices, and leaves all other degrees unchanged. The increase in $\Sigma d^{2}$ is therefore 18, so equality is preserved. Apply the operation twice per iteration; the size grows by 6 and remains even. For every $q=6,\allowbreak 12,\allowbreak 18,\allowbreak \cdots$ we obtain a counterexample of maximum degree three and exactly three leaves.
+
+Bipartite counterexample: use $A=\{0,\allowbreak 1,\allowbreak 2,\allowbreak 3\},\allowbreak B=\{4,\allowbreak 5,\allowbreak 6,\allowbreak 7,\allowbreak 8,\allowbreak 9\}$. Take $K_{4,\allowbreak 3}$ on A and $\{4,\allowbreak 5,\allowbreak 6\}$, remove edges 1–4,2–5,3–6, add 1–7,2–8,3–9. Then seven cubic vertices and three leaves, $q=12,\allowbreak \Sigma d^{2}=66=6(q-1)$. The graph is planar as well: delete the three leaves, suppress the three degree-two vertices of A, and obtain $K_{4}$. The line graph gives an even-degree contradiction. Infinite bipartite subcubic family follows by replacing a cubic vertex by $K_{2,\allowbreak 3}$, attaching each of its three old neighbors to a distinct degree-two vertex of this gadget. Each replacement increases $q$ by 6, increases $\Sigma d^{2}$ by 36, preserves bipartiteness, connectedness, simplicity and odd degrees. We make no claim that this particular gadget preserves planarity.
+
+\section{Related Work}
+
+The separate conjecture on triangular Husimi trees in \S 7 already follows in the negative from the literature. Although the friendship graph $F_t=tK_2\vee K_1$ has strong indexability if and only if $t=1$ or 4 (proof below), the broader assertion that $F_{t}$ is super-edge-magic only for $t=3,\allowbreak 4,\allowbreak 5,\allowbreak 7$ (with the trivial triangle exception) had already been established by Slamin, Bača, Lin, Miller and Simanjuntak, \emph{Edge-magic total labelings of wheels, fans and friendship graphs}~\cite{ref2}, and reported in Gallian's 2008 survey, Table 6. Consequently $F_{8}$ disproves the \S 7 conjecture by earlier work.
+
+For the short independent $k=1$ calculation, if $t>1$ and the center label is $c$, the total endpoint sum would be $2t(2t+1)+(2t-2)c=3t(3t+1)/2$, forcing $c=\frac{t}{4}$. For $t=4$, pair the eight noncentral labels as (0,2),(3,7),(5,6),(4,8) around center1. The spokes give 1,3,...,9, and pairs supply 2,10,11,12. For $t=8$, center2, edge sum1 must come from matching pair$0+1$, and edge sum4 cannot be a spoke or disjoint from that pair ($0+4$ or $1+3$ required). For every multiple $t\ge 12$ of 4, center $\ge 3$, the sums 1,2 would each require the noncentral matching to use label zero. All other $t>1$ fail integrality. $t=1$ is $K_{3}$.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://camo.ici.ro/journal/vol15/v15a1.pdf}.
+\bibitem{ref2} \url{https://www.researchgate.net/profile/Martin-Baca/publication/234058521_Edge-magic_total_labelings_of_wheels_fans_and_friendship_graphs/links/00b49538ec699f3297000000/Edge-magic-total-labelings-of-wheels-fans-and-friendship-graphs.pdf}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,122 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{A Counterexample for Forcing Domination}{A Counterexample for Forcing Domination}
+\paperabstract{The fifth Cartesian power of the eleven-cycle has forcing domination number three, refuting the predicted value five.}{forcing domination, dominating set}
+
+\section{Introduction}
+
+Mahmoodian~\cite{ref1} conjectured that the forcing domination number of the $k$-fold Cartesian power of $C_{2k+1}$ is $k$. The cases $k=2,3$ are known. The forcing number of a minimum dominating set is the least cardinality of a subset contained in no other minimum dominating set. The forcing domination number is the minimum of these numbers over all minimum dominating sets~\cite{ref2}.
+
+\section{Dominating Sets in the Fifth Power}
+
+\begin{theorem}
+The fifth Cartesian power of $C_{11}$ has forcing domination number three. Its minimum dominating sets are exactly the affine hyperplanes over $\mathbb F_{11}$ whose normal vectors contain one representative of each of the five pairs $\{i,-i\}$ with $1\le i\le5$. There are $384$ projective normal directions and $4224$ minimum dominating sets.
+\end{theorem}
+
+\section{Proof}
+
+Write $V=\mathbb F_{11}^{5}$ and $Q=\{0,\allowbreak \pm e_{1},\allowbreak \cdots ,\allowbreak \pm e_{5}\}$. Each closed neighborhood contains eleven vertices, so $\gamma \ge 11^{4}$. Let $a=(1,\allowbreak 2,\allowbreak 3,\allowbreak 4,\allowbreak 5)$. $D_{0}=\{x:a\cdot x=0\}$ attains the bound: for each $x$ there is precisely one $q$ in $Q$ with $a\cdot q=a\cdot x$ because those eleven residues are distinct. Thus every minimum dominating set $D$ has size $11^{4}$ and its closed neighborhoods partition $V$, equivalently $1_{D}*1_{Q}=1$.
+
+Let $\zeta$ be a primitive eleventh complex root of unity. At every nonzero character $\xi ,$ a nonzero Fourier coefficient of $1_{D}$ requires Fourier coefficient of $1_{Q}$ equal to zero. The latter is the evaluation at $\zeta$ of a polynomial of degree at most 10 with eleven nonnegative integer terms (exponents represented mod 11). By irreducibility of $\Phi _{11}$ it vanishes exactly when the polynomial is $\Phi _{11}$ itself: divisibility and coefficient sum eleven imply the scalar multiplier is 1. Hence all possible nonzero Fourier support has normals $\xi$ that are signed permutations of 1,2,3,4,5 mod 11. Multiplication by any nonzero scalar permutes the nonzero sign pairs and preserves this property.
+
+For any $v=e_{i}$ or $v=e_{i}\pm e_{j},\allowbreak i\ne j$, these allowable $\xi$ satisfy $\xi \cdot v\ne 0$. The Fourier transform of $x\mapsto \sum _{t} 1_{D}(x+tv)$ therefore has no nonconstant frequency (the character sum over the line is zero at every such $\xi$). Its constant value is $11|D|/11^{5}=1$. In particular each line parallel to $e_{5}$ contains exactly one code vertex, so $D$ is the graph of $f\colon F_{11}^{4}\to F_{11}$. Fix all coordinates except an $i$-th coordinate $t,\allowbreak i\le 4$. Then $g(t)=f(\cdots ,\allowbreak t,\allowbreak \cdots )$ has $g(t),\allowbreak g(t)+t$ and $g(t)-t$ each a permutation, by the line conditions in directions $e_{i},\allowbreak e_{i}-e_{5},\allowbreak e_{i}+e_{5}$. This is exactly a toroidal 11-queens permutation.
+
+Every such permutation is affine. To check this, assign $g(t)$ successively for $t=0,\ldots,10$. For each choice require all three values $g(t),g(t)+t,g(t)-t$ to be new in their respective lists. Every admissible permutation follows exactly one branch, since its value at each $t$ determines the next choice. The enumeration visits $27\,292$ nodes and gives $88$ permutations. The maps $t\mapsto at+b$ with $a\notin\{0,1,-1\}$ give $8\cdot11=88$ distinct admissible permutations, so they exhaust the list.
+
+Now $f$ is separately affine. For each $i\le 4$ its slope in $t$, given by $f(\cdots ,\allowbreak 1,\allowbreak \cdots )-f(\cdots ,\allowbreak 0,\allowbreak \cdots )$, is separately affine in the other variables and nowhere zero (each slice is a permutation). A nonconstant separately affine function has at least one nonconstant single-coordinate slice: otherwise it is constant by changing coordinates one at a time. Such a slice attains zero over the field. Consequently each slope is constant, and $f$ is globally affine. Each minimum code is therefore an affine hyperplane. Its normal must have the signed-pair property, by counting the distinct closed-neighborhood residues (or directly via its Fourier support). Conversely all these affine hyperplanes are minimum codes by the same residue argument as $D_{0}$. There are $5!\cdot 2^{5}/10=384$ distinct normal lines and 11 offsets per line. All codes are isomorphic under translations and signed coordinate permutations.
+
+\subsection{Three Markers Suffice}
+
+Take $S=\{0,(0,\allowbreak 0,\allowbreak 1,\allowbreak 5,\allowbreak 2),(1,\allowbreak 6,\allowbreak 3,\allowbreak 0,\allowbreak 0)\}$. These lie in $D_{0}$. Any minimum code containing 0 is homogeneous and may normalize its first normal coordinate to 1, since nonzero scalar multiplication permutes the five sign pairs. The condition from the third marker is $1+6b_{2}+3b_{3}=0$. With $b_{2},\allowbreak b_{3}$ distinct absolute classes other than 1, only (2,3),(5,8),(8,2) are possible. The two remaining coordinates $b_{4},\allowbreak b_{5}$ occupy the two remaining sign classes, in either order and with either sign. The second marker imposes $b_{3}+5b_{4}+2b_{5}=0$; inspection of those 24 choices leaves only $b=(1,\allowbreak 2,\allowbreak 3,\allowbreak 4,\allowbreak 5)$. Hence $S$ forces $D_{0}$. A second independent certificate from root is $S'=\{0,(0,\allowbreak 0,\allowbreak 0,\allowbreak 1,\allowbreak 8),(1,\allowbreak 2,\allowbreak 3,\allowbreak 0,\allowbreak 6)\}$; the verifier checks both.
+
+\subsection{Two Markers Never Suffice (Pure Structural Argument)}
+
+Normalize a minimum code and two chosen points to $D_{0}$ and $\{0,\allowbreak v\}$. If $v_{i}=0$, flipping sign of $a_{i}$ gives a different normal line still orthogonal to both. If $v_{i}=\pm v_{j}$, swap $a_{i},\allowbreak a_{j}$ with the appropriate signs; the dot product with $v$ is unchanged and the resulting normal is not proportional to a, as other coordinates are fixed. Otherwise $v$ has five nonzero different sign classes, so $v$ itself is an allowable normal and $v\cdot v=1^{2}+2^{2}+3^{2}+4^{2}+5^{2}=55=0$ mod 11. If $v$ is not proportional to a, this gives another normal line orthogonal to $v$. If $v=\lambda a$, use $b=(1,\allowbreak 2,\allowbreak 8,\allowbreak 6,\allowbreak 7)$, whose sign classes are 1,2,3,5,4 and $a\cdot b=88=0$ mod 11; it is not proportional to a. Thus any two distinct points of any minimum code also belong to another minimum code. Empty and singleton subsets can be extended to pairs in that code. Therefore $f\ge 3$, giving equality.
+
+The computation is given in the supplementary material (Listing~1).
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://webspace.maths.qmul.ac.uk/p.j.cameron/bcc/bccp19.pdf}.
+\bibitem{ref2} \url{https://combinatorialpress.com/article/jcmcc/Volume%20025/vol-25-paper%2013.pdf}.
+\end{thebibliography}
+\end{document}

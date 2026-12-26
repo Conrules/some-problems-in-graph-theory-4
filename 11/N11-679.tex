@@ -1,0 +1,182 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Chain Partitions of Partially Ordered Sets with Label Constraints}{Chain Partitions of Partially Ordered Sets with Label Constraints}
+\paperabstract{We prove NP-completeness for the label-constrained chain partition problem and determine the effect of bounding width and height.}{chain partition, partially ordered set}
+
+\section{Introduction}
+
+Jayme L. Szwarcfiter, “Some Poset Problems”, \S 3.8 item 3, printed $p19$, in A. Brandstädt, S. Olariu, J. P. Spinrad (eds.), \emph{Graph Decompositions and Algorithmic Applications}, Dagstuhl Seminar 99231 (6–11 June 1999), Report 241, pp1–20.
+For the original statement, see~\cite{ref1}.For the original statement, see~\cite{ref2}.For the original statement, see~\cite{ref3}.
+Each element of a poset $P$ comes with a subset of a finite set of labels. The question is the existence of a chain decomposition in which each label appears in at most two different chains. It allows several labels per element, has no bound or minimality requirement on the number of chains, and asks existence. A chain decomposition is a partition of all elements into chains. We answer its complexity: NP-complete. This also gives the more general fixed upper limit $r$ version, where "at most two" is replaced by "at most $r$".
+
+\section{Results}
+
+\entry{For fixed $r=1$, the label-constrained chain decomposition problem is polynomial.}
+
+\entry{For every fixed $r\ge 2$, it is NP-complete even for weak orders $P$ made of a sequence of antichains of size $r+1$, with every earlier layer below every later layer, and every label on exactly $r+1$ elements. In these hard instances every feasible decomposition has exactly $r+1$ chains. This is a sharp width threshold: for any poset of width $\le r$ the answer is always YES by Dilworth.}
+
+\entry{On posets of height at most two, the problem is polynomial for $r\le 2$ but NP-complete for every fixed $r\ge 3$, even with every label on exactly $r+1$ elements. The original $r=2$ height2 branch admits an explicit reduction to 2SAT.}
+
+Membership in NP is immediate: certify the chain-ID of each element; check pairwise comparability within chains and count distinct IDs carrying each label. We use explicit labels as their occurrence subsets; the equivalent per-element label lists are obtained by transposition of incidence.
+
+For the NP-hardness source in Part I, monotone NAE-3-SAT on triples of distinct variables is NP-complete, even with linear clause hypergraph: S. Porschen, T. Schmidt, E. Speckenmeyer, A. Wotzlaw, \emph{XSAT and NAE-SAT of linear CNF classes}, Discrete Applied Mathematics 167 (2014), 1–14, Theorem 3~\cite{ref4}. We only need the unrestricted positive triple version (equivalently 2-colorability of a $3$-uniform hypergraph).
+
+\section{Hardness on posets of width three}
+
+Given a monotone NAE-3-SAT instance, create an anchor layer $A,\allowbreak B,\allowbreak C$ of pairwise incomparable poset elements. For every variable $x$ create another antichain $x1,\allowbreak x2,\allowbreak x3$. Order the layers arbitrarily and declare all elements of an earlier layer below all elements of a later layer. The only incomparabilities are within one layer.
+
+For each variable add three different labels having respective occurrence sets
+
+\displaylineitem{$\{x1,\allowbreak A,\allowbreak B\},\allowbreak \{x2,\allowbreak B,\allowbreak C\},\allowbreak \{x3,\allowbreak C,\allowbreak A\}$.}
+
+For each clause on distinct variables $(x,\allowbreak y,\allowbreak z)$, choose an arbitrary order of those variables and add a new label on $\{x1,\allowbreak y2,\allowbreak z3\}$. Every label occurs at exactly three elements.
+
+In any valid chain decomposition, anchor elements belong to distinct chains, which are named $A,\allowbreak B$, C. Because the label on $\{x1,\allowbreak A,\allowbreak B\}$ can occupy at most two chains, $x1$ belongs to either chain A or chain B. Likewise $x2$ has domain $B,\allowbreak C$ and $x3 C$,A. The three variable elements are incomparable and must belong to different chains. Exactly two assignments to their chain IDs are possible:
+
+\displaylineitem{$x=$false: $(A,\allowbreak B,\allowbreak C)$;}
+
+\displaylineitem{$x=$true:  $(B,\allowbreak C,\allowbreak A)$.}
+
+To prove this directly, if $x1=A$ then $x3 must=C$, then $x2=B$; if $x1=B$ then $x2=C$, then $x3=$A. Thus every element belongs to one of the three anchor chains.
+
+The clause label $\{x1,\allowbreak y2,\allowbreak z3\}$ occupies all three chains when $x,\allowbreak y,\allowbreak z$ are all false $(A,\allowbreak B,\allowbreak C)$ or all true $(B,\allowbreak C,\allowbreak A)$. For each of the six mixed Boolean assignments there is a repeated chain ID. For example changing exactly $x$ from all-false duplicates $B$; changing exactly $y$ duplicates $C$; changing exactly $z$ duplicates A; changing exactly one variable from all-true analogously duplicates its old predecessor. Hence it respects the at-most-two requirement exactly for NAE satisfaction.
+
+Conversely any satisfying assignment defines three chains by these ID rules: every layer contributes exactly one element to each ID, and different layers are fully comparable. The labels all meet at most two chains. This proves the polynomial reduction, exact NP-completeness, and the stronger "exactly three chains" assertion.
+
+\section{\texorpdfstring{Uniform Fixed $r$ and Sharp Width Threshold}{Uniform Fixed r and Sharp Width Threshold}}
+
+For $r=1$, any pair of elements bearing the same label must be in a common chain. Take the equivalence classes generated by the relation “share a label”; each such equivalence class must itself be a chain. If it is, make each class one chain; otherwise no decomposition exists. This gives polynomial time by union-find and comparability checks. For $r=0$ (if allowed), any nonempty label occurrence immediately fails.
+
+For any fixed $r\ge 2$, augment every layer in Part I by $r-2$ extra elements. The extra anchor elements are $D_{1},\allowbreak \cdots ,\allowbreak D_{r-2}$; in each variable layer add corresponding dummy elements $d1,\allowbreak \cdots ,\allowbreak d_{r-2}$. Every layer is an antichain of size $r+1$.
+
+Force $d_{j}$ to lie in anchor chain $D_{j}$ by the following labels: for every anchor a other than $D_{j}$, make a fresh label on $d_{j}$ together with all anchor elements except a (i.e. $r$ distinct anchors and the dummy, $r+1$ elements). Such a label forces $d_{j}$ onto one of those $r$ anchor chains. Taking all undesired a forces its unique anchor to be $D_{j}$. In particular the variable layer's dummy elements occupy all extra anchor chains, so none of its three role elements can use them.
+
+Augment each original label of Part I by all $r-2$ extra anchor elements $D_{1},\allowbreak \cdots ,\allowbreak D_{r-2}$. These already contribute $r-2$ distinct chain IDs. The domain labels now force the same two original possibilities for the three role elements (no extra anchor possible due to the dummy incomparabilities), and the clause label meets at most $r$ chains if and only if the original occupies at most two. The NAE proof is unchanged. Every label contains exactly $r+1$ elements, every valid decomposition uses the $r+1$ anchor chains, and all layers have width $r+1$. Output size polynomial for fixed $r$.
+
+This width bound cannot be lowered: if width $\le r$, Dilworth gives a chain partition into $\le r$ chains regardless of labels. And if every label occurs $\le r$ elements, every decomposition automatically meets the label requirement.
+
+\section{Exact Height-Two Classification}
+
+A poset of height $\le 2$ has a bipartite comparability graph, because nontrivial comparabilities join minimal and maximal elements (isolates can go either shore). Each chain has size at most two. Chain decompositions therefore correspond exactly to matchings $E'$ in the comparability graph: every selected edge is a two-element chain, all unmatched elements are singleton chains.
+
+For a label's occurrence set $S$,
+
+\displaylineitem{number of distinct chains meeting $S = |S| - |E'\cap E(S)|$.}
+
+Indeed a matched pair decreases number of chains meeting $S$ by one only when both endpoints belong to $S$.
+
+\subsection{\texorpdfstring{A reduction to $2$-SAT for $r=2$}{A reduction to 2-SAT}}
+
+Introduce a Boolean variable for each comparability edge $e$, signifying selected in the matching. For every pair of incident edges add the clause forbidding simultaneous selection; all are binary.
+
+Labels $size\le 2$ impose no condition. A label $size\ge 5$ is impossible (matching can only save $\lfloor |S|/2\rfloor$ chains). For size 3, require some internal selected edge. The induced bipartite graph on three vertices has at most two edges, so this is a clause of $size\le 2$, possibly empty (infeasible). For size $4,$ a perfect matching of its induced bipartite graph is required. If its shore sizes are not 2 and 2, impossible; otherwise every vertex must be matched by an edge inside S. Each vertex has at most two incident candidate edges, so these are four clauses of $size\le 2$. The global matching constraints ensure that such four covering conditions really form two independent edges in $S$.
+
+The resulting 2CNF is satisfiable exactly when the instance is. It has a polynomial number of clauses (at most quadratic in edges for matching constraints plus $O($number of label incidences)). This solves the original height-two restriction.
+
+\subsection{\texorpdfstring{Hardness at height two for $r\ge3$}{Hardness at height two}}
+
+First $r=3$. Reduce ordinary 3-SAT with exactly three distinct literals per clause, each formed over a distinct variable (standard NP-complete problem).
+
+For each \emph{occurrence} $i$ of a variable in a clause create a bottom element $c_{i}$ and two top elements $t_{i},\allowbreak f_{i}$, with comparability edges $c_{i}$–$t_{i}$ and $c_{i}$–$f_{i}$. Add a label on $\{c_{i},\allowbreak t_{i},\allowbreak f_{i},\allowbreak d\}$, where $d$ is a single isolated element. Because the label has four elements, it meets $\le 3$ chains if and only if it contains at least one selected matching edge. The only possibilities are the two edges just defined. Thus exactly one is selected. Interpret true as selecting $c_{i}$–$f_{i}$, leaving $t_{i}$ available; false as selecting $c_{i}$–$t_{i}$, leaving $f_{i}$ available.
+
+To tie together consecutive occurrences $i,\allowbreak j$ of the same variable (in any order), add labels on
+
+\displaylineitem{$\{c_{i},\allowbreak t_{i},\allowbreak c_{j},\allowbreak f_{j}\},\allowbreak \{c_{i},\allowbreak f_{i},\allowbreak c_{j},\allowbreak t_{j}\}$.}
+
+The first has only the candidate internal comparability edges $c_{i}$–$t_{i}$ and $c_{j}$–$f_{j}$, and so requires ($i$ false or $j$ true). The second requires ($i$ true or $j$ false). Together they force equal truth values. A chain of these pair ties suffices for all occurrences of a variable.
+
+For each clause, make another bottom element $q$ and connect it to exactly the three literal ports $p_{i}$ of that clause: $p_{i}=t_{i}$ if occurrence $i$ is positive, $p_{i}=f_{i}$ if negative. Add a label on $\{q,\allowbreak p_{i},\allowbreak p_{j},\allowbreak p_{k}\}$. Its only internal edges are the three clause edges. At least one must be selected, which is possible only if the corresponding port was not occupied by its occurrence's variable-center edge. This port is free if and only if that literal is satisfied. Distinct clauses have distinct occurrence vertices, so their selected edges do not conflict.
+
+All prescribed comparabilities go from bottom to top, hence define a height-two poset (no further transitivity edges). Isolated $d$ is incomparable to everyone. The only internal comparability edges of each label are the ones described: occurrence centers connect only to their own two ports, and clause centers appear only in their clause label. Hence any successful matching yields a consistent satisfying assignment. Conversely, for a satisfying assignment select the variable edges specified above, then for each clause choose a satisfied literal's available port and its clause-center edge; no conflicts arise across clauses. The matching meets every label constraint. All labels have exactly four elements.
+
+For fixed $r>3$, add $r-3$ common isolated elements and append them to every label. Each label now has $r+1$ elements; by the formula at the start of Part III it still requires at least one internal matching edge, with exactly the old candidates. Thus hardness holds for all fixed $r\ge 3$.
+
+This establishes a full $r$-threshold for height two, independently of the sharp width threshold in Part II.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.4230/DagSemRep.241}{doi:10.4230/DagSemRep.241}.
+\bibitem{ref2} \url{https://drops.dagstuhl.de/entities/document/10.4230/DagSemRep.241}.
+\bibitem{ref3} \url{https://d-nb.info/1367261015/34#page=19}.
+\bibitem{ref4} \href{https://doi.org/10.1016/j.dam.2013.10.030}{doi:10.1016/j.dam.2013.10.030}.
+\end{thebibliography}
+\end{document}

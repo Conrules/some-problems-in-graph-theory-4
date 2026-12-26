@@ -1,0 +1,149 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Interval Edge Coloring of Complete Split Graphs with Three Clique Vertices}{Interval Edge Coloring of Complete Split Graphs with Three Clique Vertices}
+\paperabstract{For a clique of order three joined to an independent set of order $n$ an interval edge coloring exists exactly when $n$ is one modulo three. We identify both possible palette sizes.}{interval edge coloring, split graph}
+
+\section{Introduction}
+
+Zehui Shao, Zepeng Li, Bo Wang, Shaohui Wang, Xiujun Zhang, “Interval edge-coloring: A model of curriculum scheduling”, AKCE International Journal of Graphs and Combinatorics 17(3), 725–729 (2020), DOI 10.1016/j.akcej.2019.09.003.~\cite{ref1};~\cite{ref2}. Theorem 6 proves sufficiency; immediately following it, Conjecture 5 asks whether $K_{1,\allowbreak 1,\allowbreak 1,\allowbreak n}$ admits an interval $t$-coloring exactly when $n\equiv 1$ mod 3 and $t\in \{n+2,\allowbreak n+3\}$. Here $n$ is a positive integer. An interval $t$-coloring is a proper edge coloring with every color $[1,\allowbreak t]$ used and each vertex's incident colors forming a consecutive interval.
+
+\section{Main Result}
+
+The conjecture holds for every $n\ge 1$ and every positive $t$. A short elementary necessity proof uses congruence of incident color counts modulo 2 and local restrictions at the first and last colors. Sufficiency is the source Theorem 6; we also give an explicit inductive coloring so the whole proof is self-contained.
+
+\subsection{\texorpdfstring{Necessity: $n\equiv 1$ mod 3}{Necessity: nequiv 1 mod 3}}
+
+Write $G=K_{3}\vee I_{n}$, with centers forming a triangle $A,\allowbreak B,\allowbreak C$ and $n$ satellites forming an independent set. The centers have degree $m=n+2$, the satellites degree 3. Every edge is incident to a center. For each residue $i$ modulo $m$, the number of edge incidences of colors in residue $i$ among the three centers is exactly three: each center has $m$ consecutive distinct colors. This counts each center-center edge twice and each center-satellite edge once. Therefore the number of satellite-edge incidences in residue $i$ is odd.
+
+Let $x_{i}\in F_{2}$ be the parity of the number of satellites whose three consecutive colors start in residue $i$. The odd incidence equation is $x_{i}+x_{i-1}+x_{i-2}=1$ on $Z/m$Z. Subtract consecutive equations to obtain $x_{i}=x_{i-3}$. If $3\nmid m$, all $x_{i}$ are equal and the equation forces all to equal 1. This requires at least $m$ satellites, contradicting $n=m-2$. Hence $3|m$, or $n\equiv 1$ mod 3. In that case the solution is 3-periodic, and each period has either one or three $1's$. The latter is impossible since $n<m$. Consequently exactly one residue class modulo 3 of starts has odd parity.
+
+\subsection{\texorpdfstring{Necessity: $t\le n+3$}{Necessity: tle n+3}}
+
+All colors including 1 and $t$ occur at a center (every edge touches one). Relabel centers so their interval starts are $1\le a\le b$, respectively for $A,\allowbreak B$,C. Their common interval length is $m$; thus their maximum endpoint is $t=m+b-1$. We prove $b\le 2$.
+
+Suppose first $b\ge 4$. A's edge of color 1 cannot meet a satellite, because a satellite containing 1 would have its three colors 1,2,3, and its edge to $C$ could not be colored in that interval. It also cannot meet $C$, so it is AB, forcing $a=1$. Now A and $B$ each have an edge of color 2. Neither is a triangle edge (AB already has color 1 and $C$ does not admit color 2), so these edges meet distinct satellites (a proper coloring cannot use color 2 twice at one vertex). If $b\ge 5$, such a satellite cannot meet $C$ because the largest color in an interval of length 3 containing 2 is 4. If $b=4$, both satellites must use interval [2,4], with their $C$ edges both colored 4, contradicting properness at C. Thus $b\le 3$.
+
+Now suppose $b=3$. If $a=1$, only $C$ admits the largest color $m+2$. The edge of that color cannot be in the triangle, since both A and $B$ end at $m$. Nor can it meet a satellite: the satellite would have colors $m,\allowbreak m+1,\allowbreak m+2$, but A and $B$ cannot supply $m+1$. This is a contradiction. If $a=3$, reverse all colors $c\mapsto t+1-c$ and interchange center names. The new ordered starts become 1,1,3, just excluded.
+
+The only remaining possibility is ordered starts (1,2,3). Color 1 belongs to A alone, so its edge meets a satellite with starting color 1; exactly one satellite has that starting color. Likewise color $m+2$ belongs only to $C$, forcing exactly one satellite with starting color $m$. All satellite starts are between 1 and $m$ (because $t=m+2$). Hence $x_{1}=x_{m}=1$ in the parity system above. But $m$ is divisible by 3, and precisely one of its residue classes modulo 3 has odd start parity; the indices 1 and $m$ lie in different classes. Contradiction.
+
+We have $b\le 2$, so $m\le t\le m+1$, i.e., $t\in \{n+2,\allowbreak n+3\}$. This closes every necessity branch.
+
+\subsection{Independent Explicit Sufficiency}
+
+For $n=1$ the graph is $K_{4}$, with center labels 0,1,2 and independent vertex 3. For $t=3$ use the three perfect matchings, giving colors $(01,\allowbreak 02,\allowbreak 03,\allowbreak 12,\allowbreak 13,\allowbreak 23)=(1,\allowbreak 2,\allowbreak 3,\allowbreak 3,\allowbreak 2,\allowbreak 1)$. For $t=4$ use colors (1,2,3,3,2,4). Both are proper interval colorings. In the first case the centers all start at 1 and end at $m=3$. In the second case the center starts are (1,1,2), with ends $(m,\allowbreak m,\allowbreak m+1)$.
+
+Inductively add three satellites, preserving all old colors. When the previous $m=n+2$, assign the three new columns, in rows $A/B/C$, by
+
+\entry{first case: $(m+1,\allowbreak m+2,\allowbreak m+3), (m+2,\allowbreak m+3,\allowbreak m+1), (m+3,\allowbreak m+1,\allowbreak m+2)$;}
+
+\entry{second case: same first two rows, third row $(m+3,\allowbreak m+4,\allowbreak m+2)$.}
+
+Every new column has three consecutive distinct colors, and every center appends exactly three consecutive colors to its old interval. No old color conflicts. Thus both $t=m$ and $t=m+1$ colorings exist for each $n\equiv 1$ mod $3,\allowbreak n\ge 1$. This also proves they use all colors.
+
+\section{A Generalization}
+
+Let $k$ be odd, $n\ge 1,\allowbreak H=K_{k}\vee I_{n}$ and $m=n+k-1$. Every proper interval coloring implies satellite start parity $x_{i}+x_{i-1}+\cdots +x_{i-k+1}=1$ modulo $m$, because there are $k$ center incidences per residue and all clique edges are double counted. Thus $x_{i}=x_{i-k}$; it is periodic modulo $g=\gcd (m,\allowbreak k)$, with at least one 1 in each $g$-period. Since $k$ is odd, $k/g$ is odd, so the $g$-period has odd weight. In particular $n\ge m/g$, and $\gcd (k,\allowbreak n-1)>1$ is necessary whenever $k>1$. When $k$ is odd prime $p$, this forces $p|n-1$. Conversely for any odd $k$ and $n\equiv 1$ mod $k$, one can start with 1-factorization of even $K_{k+1}$, assign $k$ colors to its $k$ perfect matchings, and extend by batches of $k$ independent vertices. A batch is $K_{k,\allowbreak k}$, edge-colored with the next $k$ colors by a cyclic Latin square. The centers append $k$ consecutive colors, the independent vertices each have $k$ consecutive colors. Hence for odd prime $k$ the interval-colorable split graphs have the exact condition $n\equiv 1$ mod $k$, and admit $t=m$.
+
+For arbitrary odd $k,\allowbreak t=m$ is possible exactly when $n\equiv 1$ mod $k$. Indeed, when $t=m$ all center intervals $[1,\allowbreak m]$ coincide. Let $x_{j}$ be the parity of starts of satellites, zero outside $1\le j\le m-k+1=n$. The unwrapped convolution equation $x_{i}+\cdots +x_{i-k+1}=1$ holds for $1\le i\le m$ and implies $x_{1}=1,\allowbreak x_{2}=\cdots =x_{k}=0$ up to length $m$, and $x_{i}=x_{i-k}$ for $2\le i\le m$ with outside-zero convention. The last color $m$ forces a satellite starting at $m-k+1=n$, and thus $x_{n}=1$ (the only possible $x$ in the sum for $i=m$). Necessarily $n\equiv 1$ mod $k$. Sufficiency already proved. The $k$-composite, $t>m$ case is not classified here.
+
+For related results on complete tripartite graphs, see~\cite{ref3}.
+
+\section{Verification}
+
+Both programs use exact integer arithmetic. The first checks all possible interval starts and triangle colors for $n\le 12$ and $t=m,\allowbreak m+1,\allowbreak m+2,\allowbreak m+3$, then enumerates assignments to satellite columns via exact cover on color occurrences. Satellite labels can be ignored by repeatedly taking the smallest remaining A color; all solutions have one column containing it, and recursion enumerates every possible $B/C$ partner. Every global color necessarily appears at a center and centers' intervals are overlapping pairwise through triangle edges, so no gap. The masks fit within 32 bits for tested $n,\allowbreak t$. The second constructs and checks both positive colorings for $n=1,\allowbreak 4,\allowbreak \cdots ,\allowbreak 1000$. Neither substitutes for the all-order structural proof.
+
+\subsection{Verify.Js}
+
+The computation is given in the supplementary material (Listing~1).
+
+\subsection{Construct.Js}
+
+The computation is given in the supplementary material (Listing~2).
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.tandfonline.com/doi/full/10.1016/j.akcej.2019.09.003}.
+\bibitem{ref2} \url{https://www.tandfonline.com/doi/pdf/10.1016/j.akcej.2019.09.003#page=6}.
+\bibitem{ref3} \href{https://arxiv.org/abs/2312.14881}{arXiv:2312.14881}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,170 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Magic Strength of Almost All Connected Graphs}{Magic Strength of Almost All Connected Graphs}
+\paperabstract{At every fixed edge probability strictly between zero and one, a random graph has magic strength two with probability tending to one. This disproves the conjectured rarity of magic graphs.}{magic strength, random graph}
+
+\section{Introduction}
+
+M. C. Kong, S.-M. Lee, H. S. H. Sun, \emph{On Magic Strength of Graph}, Ars Combinatoria \textbf{45} (1997), 193–200.~\cite{ref1}. At p.$193,$ a magic assignment is an assignment of \textbf{positive integers to edges, not required to be distinct}, making each vertex's incident sum identical. Its strength is the maximum edge label; the graph's magic strength $m(G)$ minimizes that maximum (0 if no magic assignment). Section 5 p.198 states the conjecture: “Almost all connected graphs are not magic.” (Issue pagination confirmed from PDF; the article spans pp.193–200 including references.)
+
+Joseph A. Gallian, \emph{A Dynamic Survey of Graph Labeling}, EJC DS6, 29th edition (2026), {p.156}~\cite{ref2}, still records exactly this conjecture and the same edge-magic strength invariant (distinguished from bijective vertex-and-edge magic, modular magic, and distinct-edge pseudo-magic).
+
+\begin{theorem}
+For every fixed $p$ with $0<p<1$, if $G$ is the independent-edge random graph $G(n,\allowbreak p)$, then with probability $1-o(1),\allowbreak m(G)=2$. In particular, among uniformly random labeled connected graphs and among uniformly random \textbf{unlabeled} connected graphs, the proportion with strength 2 tends to 1.
+\end{theorem}
+
+We use Tutte's classical $f$-factor theorem in its standard form. A graph contains a spanning subgraph $F$ with prescribed vertex degrees $f(v)$, nonnegative integers, if and only if for every pair of disjoint vertex subsets $S,\allowbreak T$,
+
+\[ f(S)+\sum_{v\in T}\bigl(d_{G-S}(v)-f(v)\bigr)\ge q(S,T), \]
+
+where $f(S)=\sum _{v\in S}f(v)$, and $q$ is the number of components $C$ of $G-S-T$ for which $f(V(C))+e_{G}(C,\allowbreak T)$ is odd. (See W. T. Tutte, \emph{The factors of graphs}, Canadian J. Math. 4 (1952), 314–328, DOI 10.4153/CJM-1952-028-2.) No restriction to regular factors is needed.
+
+With probability $1-o(1),\allowbreak G(n,\allowbreak p)$ has concurrently:
+
+$(i)$ every degree $d(v)=pn+o(n^{\frac{2}{3}}) ($e.g. deviation $\le  n^{\frac{3}{5}}$);
+
+$(ii)$ every pair of distinct vertices has at least $p^{2}\frac{n}{2}$ common neighbors;
+
+(iii) every vertex subset $X$ with $|X|\ge pn/8$ has $e(X)\ge p |X|^{2}/4$.
+
+For $(i),(ii)$, Chernoff plus a union over $n$ or $n^{2}$ events suffices; for (iii) each violation has probability $\exp (-\Omega _{p}(n^{2}))$ by Chernoff for Binomial($|X|$ choose $2,\allowbreak p$) and there are $\le 2^{n}$ subsets. In particular $G$ is connected for large $n$.
+
+Choose an integer $D$ within 2 of pn$+n^{\frac{2}{3}}$ such that nD is even. Let $f(v)=D-d(v)$. Then $f(V)$ is even because $\sum  d=2e$; and for all vertices,
+
+\[ 0.9n^{2/3}\le f(v)\le 1.1n^{2/3}, \]
+
+when $n$ is large enough. We verify all Tutte inequalities for such a $G$.
+
+Write $s=|S|,\allowbreak t=|T|$. Always $q\le n$. If $s\le pn/4$, each vertex in $T$ has $d_{G-S}(v)\ge pn/2$ for sufficiently large $n$ by $(i)$, so the left side is at least
+
+\[ 0.9n^{2/3}s+\frac{pn}{3}t. \]
+
+If $s+t\ge \sqrt{n}$, this exceeds $n$ for sufficiently large $n$. If $s+t<\sqrt{n}, (ii)$ implies any pair of remaining vertices retains a common neighbor, so $G-S-T$ is connected, $q\le 1$. If $S$ or $T$ nonempty, the displayed bound exceeds 1; if both empty, $q=0$ because $G$ connected and $\sum  f$ even. Thus all inequalities hold in this case.
+
+If $s>$pn/4 and $t\le \frac{s}{2}$, the left side is at least $f(S)-f(T)\ge 0.35 n^{\frac{2}{3}}s$, exceeding $n$ for large $n$.
+
+Finally if $s>$pn/4 and $t>\frac{s}{2}$, then $t>$pn/8. Since $T$ is disjoint from $S,\allowbreak \sum _{v\in T}d_{G-S}(v)\ge 2e(T)\ge p t^{2}/2$ by (iii). Hence the left side is at least $p t^{2}/2-1.1 n^{\frac{2}{3}}t$, exceeding $n$ for large $n$. This completes the check.
+
+Obtain $F$ with prescribed degrees. Label its edges 2, all other $G$ edges 1. Each vertex sums to $d_{G}(v)+d_{F}(v)=$D. Thus $m(G)\le 2$. Further $G$ is nonregular with probability $1-o(1)$: regularity implies $d(1)=d(2)$, which requires two independent Binomial$(n-2,\allowbreak p)$ variables to be equal (the potential edge 12 cancels), and the maximal atom of this distribution is $O_{p}(n^{-\frac{1}{2}})$ by Stirling. Nonregularity rules out all edge labels 1. Therefore $m(G)=2$ a.a.$s$.
+
+\subsection{Unlabeled Graphs}
+
+For $p=\frac{1}{2}$, use Burnside to transfer the asymptotic. A permutation moving $k\ge 2$ vertices fixes no unordered vertex pair except pairs of fixed points and at most $\frac{k}{2}$ swapped pairs. Consequently it moves $\ge k(n-k)+k(k-1)/2-\frac{k}{2}$ unordered pairs. Each orbit of length $\ge 2$ loses at least half its length in independent edge choices. Its invariant-graph probability is at most $2^{-k(2n-k-2)/4} \le 2^{-k(n-2)/4}$. There are $\le n^{k}$ permutations of support size $k$. Thus the sum of invariant-graph probabilities over nonidentity permutations is $o(1)$, by a geometric series.
+
+For an isomorphism-invariant exceptional property bad whose labeled probability is $o(1)$, Burnside bounds the number of unlabeled bad graphs by
+
+\[ \frac{2^{\binom n2}}{n!}\bigl(\Pr_{\mathrm{labeled}}(\text{bad})+o(1)\bigr)=o\left(\frac{2^{\binom n2}}{n!}\right). \]
+
+Total unlabeled graphs are asymptotic to $2^{\binom{n}{2}}/n$!, using the same formula. This applies both to disconnected graphs and to strength $\ne 2$. Conditioning on connectedness in either model therefore preserves the assertion.
+
+\section{Sharper labeled probability: precise rare nonmagic event}
+
+For fixed $p\in (0,\allowbreak 1)$, putting $q=1-p$ (not the component count), among labeled $G(n,\allowbreak p)$ conditional on connected,
+
+\[ \Pr[G\text{ is not magic}\mid G\text{ is connected}]\sim n(n-1)pq^{n-2}. \]
+
+In particular the probability is exponentially small. This second assertion addresses \emph{nonexistence} of a positive magic assignment, not failure of strength two, and is not asserted for the uniform unlabeled rare-event scale.
+
+First, in a connected graph $G$ on $n\ge 3$ vertices a leaf prevents any positive magic assignment: its incident edge equals the common vertex sum, but its neighbor has at least one additional positive incident label.
+
+Conversely the following sufficient graph property has a direct Hall proof:
+
+\[ |N_G(I)|>|I|\quad\text{for every nonempty independent set }I. \]
+
+Indeed, if some nonempty proper subset $S$ of vertices satisfies $|N_{G}(S)|\le |S|$, take $I=S\setminus N_{G}(S)$. Here $N$ means the union of ordinary open neighborhoods, and can include members of S. If I empty then $N(S)=S$, violating connectedness. Otherwise I is independent, and its neighbors all lie in $N(S)\setminus S$. Thus $|N(I)|\le |N(S)|-|N(S)\cap S|\le |I|$, contradiction. Therefore all nonempty proper $S$ obey strict Hall.
+
+Take the bipartite double cover $B$, with each vertex's left copy connected to right copies of all its neighbors. For each edge $x_{L} y_{R}$, remove its endpoints. Every nonempty subset of remaining left copies corresponds to a proper $S$ with $|N_{G}(S)|\ge |S|+1$. Deleting $y_{R}$ loses at most one neighbor, so Hall supplies a perfect matching of the remaining B. Hence every edge of $B$ lies in a perfect matching of B. Sum one matching containing each edge, with multiplicities, giving a nonnegative integer matrix A supported on directed adjacency, strictly positive there, with every row and column sum equal to a common K. Now assign a label $A_{xy}+A_{yx}$ to each undirected edge $\{x,\allowbreak y\}$. The labels are positive integers and vertex sums equal 2K. Magic follows.
+
+Thus a connected graph with no leaf can fail only if there is an independent set I of size $k\ge 2$ whose neighborhood has size $\le k$. For $2\le k\le \frac{n}{2}$, enlarge its neighborhood to a prescribed $k$-subset disjoint from I. There are at most $\binom{n}{k}\binom{n-k}{k}$ choices for I and enlarged neighborhood. All edges inside I and between I and the other $n-2k$ vertices must be absent, so union bound gives
+
+\[ U_k\le n^{2k}q^{k(n-2k)+\binom{k}{2}}. \]
+
+For $k=2$ this is $O_{p}(n^{4} q^{2n})$. For $3\le k\le \frac{n}{8}$ and sufficiently large $n$, exponent $k(n-(\frac{3}{2})k-\frac{1}{2})\ge (\frac{4}{5})$kn. Writing $a=n^{2}q^{4n/5}$, the sum $\le  a^{3}/(1-a) = O(n^{6} q^{12n/5})$, negligible against $n^{4}q^{2n}$. For $\frac{n}{8}\le k\le \frac{n}{2}$, use the binomial coefficients $\le 4^{n}$ and exponent at least $k(\frac{n}{4}-\frac{1}{2})=\Omega (n^{2})$; the sum is $\exp (-\Omega _{p}(n^{2}))$. For $k>\frac{n}{2}$, the union bound on the independent-set event alone yields $\exp (-\Omega _{p}(n^{2}))$. Hence the probability of a $size\ge 2$ violation is $O_{p}(n^{4} q^{2n})$.
+
+Let $E_{v}$ be the event $d(v)=1$. Its probability is $(n-1)p q^{n-2}$. For distinct $u,\allowbreak v$, either they are adjacent (edge uv is sole neighbor, probability $p q^{2(n-2)}$) or not adjacent (at most $(n-2)^{2}$ possible choices of their outer neighbors, probability $\le (n-2)^{2}p^{2} q^{2n-5}$ each union; edges incident to $u,\allowbreak v$ are otherwise distinct). Summing pair overlaps yields $O_{p}(n^{4}q^{2n})$, so Pr[some leaf$]\sim n(n-1)p q^{n-2}$. Conditional on any fixed vertex being a leaf with any specified neighbor, the graph on the other $n-1$ vertices remains exactly $G(n-1,\allowbreak p)$, connected with probability $1-o(1)$ (elementary cut union bound). Thus Pr[some leaf AND disconnected$]\le o(1)\sum _{v}$ Pr$[E_{v}]$, negligible on the same scale. Since Pr[connected$]\to 1$, the two bounds prove the sharp conditional estimate.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://combinatorialpress.com/article/ars/Volume%20045/volume-45-paper-14.pdf}.
+\bibitem{ref2} \url{https://www.combinatorics.org/files/Surveys/ds6/ds6v29-2026.pdf#page=156}.
+\end{thebibliography}
+\end{document}

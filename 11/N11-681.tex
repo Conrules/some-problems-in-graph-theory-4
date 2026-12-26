@@ -1,0 +1,211 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Star Coloring Near Cluster and Co-Cluster Graphs}{Star Coloring Near Cluster and Co-Cluster Graphs}
+\paperabstract{We prove $W[1]$-hardness and membership in XP for distance to cluster graphs. For distance to co-cluster graphs we give a fixed-parameter algorithm.}{star coloring, cluster graph}
+
+\section{Introduction}
+
+Bhyravarapu and Reddy~\cite[Section~6, Open Problem~1]{ref1} asked about the parameterized complexity of Star Coloring with respect to the distance to a cluster graph and the distance to a co-cluster graph. We settle both cases.
+
+\begin{theorem}
+Star Coloring is $\mathrm W[1]$-hard when parameterized by the distance to a cluster graph and fixed-parameter tractable when parameterized by the distance to a co-cluster graph.
+\end{theorem}
+
+Our source problem is Unary Bin Packing parameterized by the number $k$ of bins. Its $W[1]$-hardness is established in Jansen, Kratsch, Marx, Schlotter, \emph{Bin packing with fixed number of bins revisited}, JCSS 79 (2013), 39–49~\cite{ref2};~\cite{ref3}. Items and capacity are positive integer unary sizes. We may assume $k\ge 2$, nonempty items $a_{i}\le B$, and $k\le m$ (all exceptional inputs are readily decided). This ensures polynomial encoding and parameter preservation.
+
+\section{Safety Lemma}
+
+In a proper coloring, an edge uv is safe at $u$ when v's color occurs exactly once among the neighbors of $u$. A proper coloring is a star coloring if and only if every edge is safe at one endpoint. Indeed, if both endpoints unsafe there exist $x\ne v$ neighboring $u$ with color$(v)$ and $y\ne u$ neighboring $v$ with color$(u)$. Since the colors differ, $x,\allowbreak u,\allowbreak v,\allowbreak y$ are distinct, giving a bichromatic four-vertex path. Conversely the central edge of every such path is unsafe at both endpoints.
+
+\section{Reduction}
+
+Let $m$ items have sizes $a_{i},\allowbreak k$ bins have capacity B. Put
+
+$L=(k-1)(m+1)+1$,
+
+$s_{i}=L a_{i}$,
+
+$B*=$LB,
+
+$R=k \max _{i} s_{i}$,
+
+$M=B*+R$.
+
+Create a clique $X=\{x_{1},\allowbreak \cdots ,\allowbreak x_{k}\}$, and outside $X$ the following disjoint cliques:
+
+\entry{Item clique $C_{i}$ of size $M+1$. It contains $k$ groups $V_{i}^{j}$ each of size $s_{i}$. Every vertex in $V_{i}^{j}$ is adjacent to $x_{j}$ and to no other vertex of X. The remaining $M+1-ks_{i}\ge 1$ padding vertices have no $X$ adjacency.}
+
+\entry{For each bin $j,$ a reserve clique $Q_{j}$ of size $R$, all its vertices adjacent only to $x_{j}$ in $X$.}
+
+Ask whether this graph admits a star coloring with $q=M+k$ colors. Deleting $X$ gives a cluster graph. The construction is polynomial in the unary input, since the number of vertices is $k+m(M+1)+$kR and all sizes are polynomial therein (the capacity can also be capped by total item size). Distance to cluster is at most $k$.
+
+\subsection{Forward Direction}
+
+Given a packing, use $k$ different colors on $X$ and divide $M$ additional colors into $D (B*$ colors) and $O (R$ colors).
+
+For item $i$ assigned bin $j$, use existing color $j$ on one padding vertex. Give its $j$-group $s_{i}$ colors from $D$, disjoint across all items assigned bin $j$ (capacity ensures enough). Give its other groups pairwise distinct colors from $O ((k-1)s_{i}\le R)$. Fill its remaining padding with every unused new color, once each. $Q_{j}$ receives all $O$ colors bijectively. This is proper.
+
+By the safety lemma:
+
+\entry{Edges inside $X$ are safe: all outside occurrences of existing colors are on nonadjacent padding.}
+
+\entry{Every internal outside-clique edge has a fresh-colored endpoint. The other endpoint sees that fresh color only once, since no fresh color is on $X$ and clique coloring is injective.}
+
+\entry{On a cross edge $x_{j} u$, if the item containing $u$ chose a different bin or $u$ lies in reserve $Q_{j}$, then label $j$ is absent from u's clique and $x_{j}$ is its only $X$ neighbor: safe at $u$. If its item chose $j,\allowbreak u$ has a $D$-color unique among neighbors of $x_{j}$: the assigned $j$-groups are disjoint in $D$, other $j$-groups and reserve use $O$, and padding has no $X$ adjacency. Hence safe at $x_{j}$.}
+
+\subsection{Reverse Direction}
+
+Take any star coloring with at most $q$ colors; the clique $X$ uses $k$ distinct existing labels and there are at most $M$ fresh labels.
+
+Each item clique $C_{i}$ has $M+1$ vertices and therefore uses some existing label $j$. Choose one such $j$ and assign the item to bin $j$ (even if it uses several existing labels). Its $j$-group cannot use $j$ by propriety. Since the clique uses each label at most once, at least $s_{i}-(k-1)$ vertices $u$ in this group have fresh labels. The vertex $u$ sees color $j$ at $x_{j}$ and at a clique vertex of that label. Thus the edge $x_{j} u$ is unsafe at $u$, and must be safe at $x_{j}$. Its fresh label occurs on no other neighbor of $x_{j}$.
+
+All these counted labels over the items assigned to $j$ are distinct, and are disjoint from all fresh labels used in reserve $Q_{j}$. That reserve cannot use label $j$ and has at most $k-1$ remaining existing labels; it contributes at least $R-(k-1)$ distinct fresh labels. Consequently for every $j$,
+
+$\sum _{i assigned j} (s_{i}-(k-1)) + R-(k-1) \le  M$.
+
+It follows that $L \sum _{i assigned j} a_{i} \le$ LB$+(k-1)(m+1)<L(B+1)$. Integrality gives $\sum  a_{i}\le B$. Thus there is a packing. This argument also covers empty bins, unused fresh labels, and several existing labels in one item clique.
+
+We have a parameterized reduction. Star Coloring is $W[1]$-hard with distance to cluster as the sole parameter, even when the deletion set is supplied and forms a clique, and every outside vertex has at most one neighbor in it.
+
+\section{Optional Upper Bound XP (Constructive)}
+
+Let $X$ be a supplied deletion set of size $t$ (or find one by the standard branching on induced $P_{3},\allowbreak 3^{t}$ times polynomial). Guess a proper partition of $X$ into existing colors. Call every outside-clique vertex's $X$-neighborhood $N$ its type, $N\subseteq X$. Each clique uses at most one vertex of each existing color. Guess globally, for every $x\in X$ and existing color a, the total number of neighbors of $x$ of color a, capped at 2. These quantities govern the safety of edges within $X$ and edges to existing-colored outside vertices.
+
+For each clique, choose which existing colors it uses and the type $N$ of each such vertex. Proper constraints and safety of edges with both endpoints existing-colored can now be checked (for each endpoint, counts of opposing color in its clique and $X$ are known; at $x$ use guessed global counts). The remaining vertices require fresh labels.
+
+For a fresh vertex $u$ of type $N$, define $D\subseteq N$ to be those $x$ where $u$ sees the existing color of $x$ at least twice. This depends only on $N$, the $X$ coloring and the existing labels used in its clique. If $D$ is nonempty, a fresh color occurring on $u$ cannot occur at any other neighbor of any $x\in D$. Thus for a given fresh label, its occurrences with nonempty $D$ number at most $t$. Their $(N,\allowbreak D)$ pairs satisfy mutual compatibility $D_{i}\cap N_{j}=\varnothing$ for $i\ne j$. All occurrences with $D=\varnothing$ have $N$ disjoint from the union of dangerous sets of the label. This characterizes safety for edges involving a fresh label: internal clique edges involving one are automatically safe at the endpoint opposite it; cross edges use the definition of $D$.
+
+A finite signature (depending only on $t$) specifies the collection of a fresh label's dangerous $(N,\allowbreak D)$ slots. The empty signature is allowed. Guess counts $k_{s}\in [0,\allowbreak n]$ of colors of each signature with $\sum \le q-$number of existing labels. For each clique independently enumerate assignments of its remaining type multiplicities into dangerous slots or compatible ordinary slots of signatures. Require at most $k_{s}$ total vertices assigned to any signature in that clique. Globally require each dangerous slot to have exactly $k_{s}$ occurrences; ordinary slots have no global upper limit. Also accumulate guessed capped existing-color neighborhood counts, starting with $X$ contributions. All constraints are enforced by a DP over cliques with state consisting of these finitely many aggregate counts (each at most $n$, or capped at 2). Local enumerations and state-space size are $n^{f(t)}$, thus XP.
+
+For realization of every signature $s$ form the bipartite multigraph of clique nodes versus its slot nodes, each assigned vertex as an edge. Dangerous slots have degree $k_{s}$. Split ordinary slot nodes into copies with degree at most $k_{s}$. Clique degrees are at most $k_{s}$. A proper $k_{s}$-edge-coloring of this bipartite multigraph exists by König's line-coloring theorem (also constructive via matching). Use these colors as fresh labels of signature $s$. Different signatures have disjoint palettes. Each clique has distinct such labels and every dangerous slot has exactly one occurrence of every label, so compatibility gives all cross-edge safety. Combined with existing-color checks, this is a star coloring. Conversely any star coloring induces the recorded signatures and local assignments. Hence the XP bound is exact in the sense of decision, not a $W[1]$-complete classification.
+
+\section{Distance to a Co-Cluster Graph}
+
+Given a graph $G$, an integer $k$, and a set $X$ of $t$ vertices such that $G-X$ is complete multipartite, deciding whether $G$ admits a star $k$-coloring is solvable in time $f(t)\cdot \operatorname{poly}(|G|)$. The same holds when only the distance parameter is given: in the complement, find a cluster vertex deletion set using a standard induced-$P_{3}$ branching algorithm (one of its three vertices must be deleted), trying depths up to the parameter.
+
+We allow at most $k$ colors. When $k\le n$, splitting color classes until all $k$ colors are used preserves properness and cannot create a bicolored $P_4$.
+
+\section{Structural Observation and Bounded Guesses}
+
+Let the independent parts of $G-X$ be $P_{1},\allowbreak \cdots ,\allowbreak P_{m}$. In any proper coloring a color used on one part cannot be used on another part. In any star coloring, at most one part can contain a repeated color, since two repeated colors in different parts produce a $2$-colored path of four distinct vertices by alternating between those parts. Choose that part $S$ (or any part if all parts have distinct colors). There are at most $n$ choices, harmless for FPT. Let $R=(G-X)-$S. All vertices in $R$ have globally distinct colors among themselves, and no $R$ color is allowed in S. If $G-X$ is empty, just solve the $t$-vertex input by enumeration.
+
+Enumerate the proper color partition of $X$, using $r\le t$ abstract labels (existing colors). Among $R$ vertices at most $r$ reuse these labels. Guess which labels are reused in $R$, and for each such label guess the $X$-neighborhood type $T\subseteq X$ and the membership in a group of labels assigned to one $R$ part. This is a function only of $t$ possibilities. Match groups to distinct actual parts of $R$: a group can be assigned to a part if and only if that part has enough vertices of each required $X$-neighborhood type to receive the group's labels. This is a bipartite matching feasibility test and can also choose concrete vertices. Every possible actual coloring with this guessed shape yields such a matching. Conversely any matching realizes the same adjacency-type pattern on the reused vertices, even though the unused part vertices may differ.
+
+Let $K$ be $X$ together with the selected $R$ vertices, colored by the guessed labels. Reject if this partial coloring is not a proper star coloring on K. Every remaining $R$ vertex must have a fresh globally unique color absent $X,\allowbreak S$, and all other $R$ vertices. These colors cost exactly $|R|-($\#selected $R$ vertices). They cannot appear in an alternating $P_{4}$, since both colors in such a path must occur at least twice. Therefore we may ignore those vertices for the star constraint and restore them with unique colors at the end.
+
+\section{\texorpdfstring{Assigning Existing Colors Within $S$}{Assigning Existing Colors Within S}}
+
+Only existing $X$ labels not used in $R$ are allowed in S. Vertices in $S$ are independent, and their adjacency to all vertices of $K$ is determined by their $X$-neighborhood type (they are adjacent to every selected $R$ vertex). For each of at most $2^{t}$ types $T$ and each allowable existing label $i$, guess whether the number assigned is 0, 1, or at least 2. The total number of guesses is a function only of $t$. Check the required minimum total per type doesn'$t$ exceed its vertex count. Check local propriety and star feasibility using $K$ and exactly 1 or 2 representative copies of each nonzero guessed type-label class. This is a bounded-size graph: any alternating simple $P_{4}$ can contain at most two $S$ vertices because $S$ is independent, so 2 copies suffice to represent all witnesses. Any expansion of a guessed class of size at least 2 to more vertices of the same type and label therefore preserves feasibility.
+
+Consequently, if there is an 'at least 2' label for a type, assign every otherwise-unassigned vertex of that type to one such label. This realizes the chosen category pattern, leaving no fresh-color demand of that type, and cannot increase the number of colors. If there is no such category, the existing-label counts are fixed by the guess. Let $b_{T}\ge 0$ be the number of remaining vertices of type T. This choice loses no solution: any original solution with the guessed pattern can be modified in the specified way, since potential alternating paths with existing colors are still covered by the bounded check; as shown below, fresh-color constraints depend only on the types of remaining vertices and are monotone under deleting remaining vertices.
+
+\section{\texorpdfstring{Fresh Colors in $S$ Reduce to Bounded Neighborhood Diversity Coloring}{Fresh Colors in S Reduce to Bounded Neighborhood Diversity Coloring}}
+
+These fresh colors are disjoint from those in $X$ and in R. An alternating $P_{4}$ involving such a color must have both its occurrences in S. In the path positions 1 and 3 or 2 and 4, the other two vertices are necessarily outside $S$ by the independence of $S$, and must have the same existing color in $K$: fresh $R$ colors have only one global occurrence. Thus this constraint is independent of all $S$ vertices assigned any different color, including those assigned existing labels.
+
+Make a conflict graph $J$ on the remaining vertices of $S$: join distinct $u,\allowbreak v$ if giving them a common fresh color, together with the fixed coloring of $K$, would create an alternating $P_{4}$. A fresh coloring of $S$ extends the partial star coloring exactly when it properly colors J. For each pair of $X$-neighborhood types the conflict is determined solely by those two types and the fixed colored K. So the corresponding type classes in $J$ are either complete or independent, and intertype joins are complete or absent. The number of types is at most $2^{t}$.
+
+To compute the minimum number of fresh colors, retain demand $d_{T}=b_{T}$ for clique types and $d_{T}=1$ (if $b_{T}>0$) for independent types. In a proper coloring of $J$ one may merge every independent type's vertices to one color used by that type, because all have the same external neighbors and no mutual edges. Distinct types may share a color if and only if they are nonadjacent in the type-conflict graph. For every nonempty independent subset I of the positive-demand types introduce a nonnegative integer variable $z_{I}$, the number of fresh colors of exactly that support. Solve the fixed-dimensional integer program
+
+\[   \min\sum_I z_I,\qquad  \sum_{I\ni T} z_I=d_T\quad(\text{every positive-demand type }T).  \]
+
+An actual coloring follows by using distinct colors for distinct vertices of a clique type, and a single shared color for an independent type. Conversely any proper coloring of $J$, after merging independent types, gives such a support multiplicity vector. The number of variables at most $2^{2^{t}}$ is a function only of $t$, hence Lenstra's fixed-dimension ILP theorem gives FPT time with binary-encoded demands.
+
+\section{Total Complexity and Correctness}
+
+For every permissible choice above compute the total colors
+
+$r + |R| - ($\# selected $R$ vertices) + min $\sum _{I} z_{I}$.
+
+Accept if and only if some total is at most $k$. Every star coloring can be represented by the guesses: choose its potential repeated part, $X$ partition, exact grouping of reused $R$ vertices, and type-label count categories in S. The grouping matching may choose other vertices/parts with the same types and intergroup adjacencies, yielding the same colored $K$ and leaving exactly the same number of unique fresh $R$ colors. The category enlargement of existing $S$ label classes is safe and only deletes vertices from the fresh conflict problem. Conversely, a feasible guess and proper $J$ coloring explicitly construct a star coloring: combine fixed $K$, validated existing-color $S$ vertices, fresh-color $S$ vertices avoiding all pair conflicts, and unique-color remaining $R$ vertices. No other alternating path can occur by the preceding case distinction.
+
+The number of $S$ choices is polynomial in $n$; all other guesses depend only on $t$; matching, type counts, conflict construction and fixed-dimension ILP are FPT. This proves the theorem. The construction also gives an exact optimization algorithm, since the minimum over successful totals is the star chromatic number.
+
+The \textbf{cluster deletion parameter} is different ($G-X$ disjoint cliques); it is not closed in this report, nor is the distance-to-clique polynomial-kernel question.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://arxiv.org/abs/2211.12226}{arXiv:2211.12226}.
+\bibitem{ref2} \href{https://doi.org/10.1016/j.jcss.2012.04.004}{doi:10.1016/j.jcss.2012.04.004}.
+\bibitem{ref3} \url{https://www.cs.bme.hu/~dmarx/papers/jansen-binpacking-algo.pdf}.
+\end{thebibliography}
+\end{document}

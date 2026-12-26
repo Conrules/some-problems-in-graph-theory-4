@@ -1,0 +1,141 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Exponential Support in Graph Polynomial Identities}{Exponential Support in Graph Polynomial Identities}
+\paperabstract{We give exponential lower bounds on the number of terms needed in two families of exact expansions of graph polynomials using cliques and clique covers.}{graph polynomial, polynomial identity}
+
+\section{Introduction}
+
+For a graph $G$ with a fixed orientation of its edges, put $p_G(x)=\prod_{uv\in E(G)}(x_u-x_v)$, where the order of the ends of each edge agrees with the orientation. Changing the orientation changes at most the sign of $p_G$. We consider identities
+\begin{equation}\label{eq:sum}
+ p_G=\sum_{i=1}^N q_i p_{H_i},
+\end{equation}
+where each $H_i$ has the same vertex set as $G$ and the $q_i$ are arbitrary polynomials over the reals. Following Li and Li~\cite{ref3} and Lov\'asz~\cite{ref2}, we consider two conditions on the graphs $H_i$. In the first, each $H_i$ contains a clique of order $\chi(G)$. In the second, its vertices can be covered by at most $\alpha(G)$ cliques. Godsil~\cite[Question~13.2]{ref1} asked whether the number of terms required can be exponential.
+
+\begin{theorem}
+Let $t\ge1$ be an integer. If $G$ is the join of $t$ copies of $C_5$ and every $H_i$ contains a clique of order $3t$, then $N\ge(5/3)^{t-1}$. If $G$ is the disjoint union of $t$ copies of $C_5$ and every $H_i$ has a vertex cover by at most $2t$ cliques, then
+\[
+ N\ge\left(\frac{25}{21}\right)^{\lceil(t-1-\lfloor2t/3\rfloor)/2\rceil}.
+\]
+\end{theorem}
+
+The two bounds are exponential in $|V(G)|=5t$. We use the following observation in both proofs.
+
+\begin{lemma}\label{lem:derivative}
+Suppose that a random assignment of real numbers to the vertices satisfies the following conditions for a fixed vertex $u$. Exactly one edge of $G$ has ends of equal value, and this edge is incident with $u$. Every $H_i$ has an edge with ends of equal value. If for each $i$ the probability that $H_i$ has exactly one such edge and that this edge is incident with $u$ is at most $p$, then $Np\ge1$.
+\end{lemma}
+
+\begin{proof}
+At every assignment under consideration, $\partial p_G/\partial x_u$ is nonzero since differentiating the unique vanishing factor leaves a product of nonzero factors. For each $i$ we have $p_{H_i}=0$, so the derivative of $q_i p_{H_i}$ can be nonzero only when $p_{H_i}$ has a unique vanishing factor involving $x_u$. Differentiating~\eqref{eq:sum}, we see that at least one of these events must occur. The union bound gives $1\le Np$.
+\end{proof}
+
+\section{Graphs Containing a Large Clique}
+
+Let $G$ be the join of $t$ copies of $C_5$, so $\chi(G)=3t$. Fix an edge $uv$ of the first cycle. Alternate two colors along the path obtained by deleting $uv$. This gives $u$ and $v$ the same color. On each remaining cycle independently choose a uniformly random proper coloring from a palette of three colors. Use disjoint palettes for different cycles and identify the colors with distinct real numbers. Thus $uv$ is the unique monochromatic edge of $G$.
+
+Fix a clique $K$ of order $3t$ in $H_i$. Only $3t-1$ colors are available, so $K$ has a monochromatic edge. If $H_i$ has only one monochromatic edge and it is incident with $u$, the repeated color in $K$ belongs to the first palette. Every other color occurs exactly once in $K$. In particular, $K$ meets each remaining cycle in three vertices of distinct colors.
+
+There are $2^5-2=30$ proper colorings of a $5$-cycle from three labeled colors. For three prescribed vertices to have distinct colors, there are six choices of their colors. If the three vertices are consecutive, the two remaining vertices can be colored in three ways. Otherwise, each remaining vertex has two differently colored neighbors and hence is forced. The probability is therefore at most $18/30=3/5$. Independence gives an upper bound of $(3/5)^{t-1}$ for the event in Lemma~\ref{lem:derivative}, proving the first assertion.
+
+\section{Graphs Covered by Few Cliques}
+
+Let $G$ be the disjoint union of $t$ copies of $C_5$, so $\alpha(G)=2t$. In the first cycle choose three vertices inducing exactly one edge $uv$. In each remaining cycle independently choose one of its five independent pairs uniformly at random. Give all $2t+1$ chosen vertices value zero and the other vertices distinct nonzero values. The only edge of $G$ with equally valued ends is $uv$.
+
+For each $H_i$, fix a partition of its vertices into at most $2t$ cliques, obtained by assigning each vertex to a clique covering it. Give the vertices of each class a common label, distinct for different classes. Two chosen vertices must have the same label and hence be adjacent in $H_i$. In the event of Lemma~\ref{lem:derivative}, no two chosen vertices outside the first cycle can have the same label, since neither would be $u$.
+
+Consider the $t-1$ cycles other than the first. Suppose $b$ of them contain a nonadjacent pair with a common label. In each of these cycles, fix such a pair. The probability that the chosen pair is this pair is $1/5$. In each of the other $g=t-1-b$ cycles, at least three labels occur, since vertices with a common label form a clique in the cycle.
+
+Form a graph on these $g$ cycles by joining two cycles when they share a label. Take a maximal matching of size $s$. The unmatched cycles have pairwise disjoint label sets, so $g-2s\le\lfloor2t/3\rfloor$. For each matched pair of cycles, fix one vertex of each cycle bearing a common label. Each fixed vertex is chosen with probability $2/5$, so both are chosen with probability $4/25$.
+
+The $b+s$ events just described are independent, since they involve disjoint sets of cycles. Each has probability at least $4/25$, and none can occur if $H_i$ has a unique monochromatic edge incident with $u$. Since $b+2s\ge t-1-\lfloor2t/3\rfloor$, we obtain
+\[
+ b+s\ge\left\lceil\frac{t-1-\lfloor2t/3\rfloor}{2}\right\rceil.
+\]
+The probability in Lemma~\ref{lem:derivative} is at most $(21/25)^{b+s}$. This proves the second assertion.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.37236/1224}{doi:10.37236/1224}.
+\bibitem{ref2} \url{https://lovasz.web.elte.hu//morepapers/malta}.
+\bibitem{ref3} \url{https://www.math.ucdavis.edu/~deloera/MISC/LA-BIBLIO/trunk/LiandLi2.pdf}.
+\bibitem{ref4} \url{https://www.kurims.kyoto-u.ac.jp/EMIS/journals/EJC/Volume_2/PDFFiles/v2i1f1.pdf}.
+\end{thebibliography}
+\end{document}

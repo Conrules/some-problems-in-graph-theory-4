@@ -1,0 +1,158 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Neighborhoods and Gradual Partitions into Cliques}{Neighborhoods and Gradual Partitions into Cliques}
+\paperabstract{Let $G_a$ be the subgraph induced by the open neighborhood of a vertex $a$ in $G$. We prove that if all $G_a$ have gradual partition depth one, then $G$ has depth two. For every $n\ge2$, we construct connected graphs in which $G$ and all $G_a$ have depth $n$. This answers a question of Vold\v rich.}{vertex neighborhood, clique partition}
+
+\section{Introduction}
+
+Vold\v rich~\cite[Problem~2.13]{ref1} asked whether $\operatorname{dp}(G)=n+1$ follows from $\operatorname{dp}(G_a)=n\ge1$ for every vertex $a$, where $G_a$ is the subgraph induced by the open neighborhood of $a$. We answer this question for every $n$.
+
+\begin{theorem}
+If $G$ is nonempty and $\operatorname{dp}(G_a)=1$ for each $a\in V(G)$, then $\operatorname{dp}(G)=2$. For every $n\ge2$ and every integer $m\ge12\lceil n/2\rceil$, there is a connected graph $G$ of order $m$ with $\operatorname{dp}(G)=\operatorname{dp}(G_a)=n$ for each $a\in V(G)$.
+\end{theorem}
+
+\section{Gradual Partitions}
+
+We use the recursive description of the depth of a gradual partition into complete graphs given in~\cite[Remark~2.3]{ref1}. A complete graph has depth zero. For a noncomplete graph $G$, consider all pairs of proper induced subgraphs $X,Y$ with $G=X\cup Y$. Equivalently, $V(X)\setminus V(Y)$ and $V(Y)\setminus V(X)$ are nonempty and anticomplete, and $V(X)\cup V(Y)=V(G)$. Then
+
+\[ \operatorname{dp}(G)=\min_{X,Y}\max\{\operatorname{dp}(X),\operatorname{dp}(Y),1+\operatorname{dp}(X\cap Y)\}. \]
+
+By~\cite[Proposition~2.4 and Theorems~2.5 and~2.7]{ref1}, a graph has depth at most one if and only if it is chordal, depth is monotone under taking induced subgraphs, and $\operatorname{dp}(G\vee H)=\operatorname{dp}(G)+\operatorname{dp}(H)$.
+
+Suppose each $G_a$ has depth one. Then $G$ has no simplicial vertex, so $G$ is not chordal. To prove the reverse bound, we show by induction on the order that every induced subgraph $H$ of $G$ has depth at most two. If $H$ is not complete, choose a nonuniversal vertex $a$ of $H$. Both $H[N_H[a]]$ and $H-a$ are proper induced subgraphs of $H$. Their intersection $H_a$ is an induced subgraph of $G_a$ and hence has depth at most one. The recurrence and induction give $\operatorname{dp}(H)\le2$, as desired.
+
+\section{A Graph of Order Twelve}
+
+Let $A$ be the graph on $\{0,\ldots,7\}$ in which the sets of neighbors, in order, are encoded by $(248,244,202,85,171,83,47,23)$. Here the integer encoding a set $S$ is $\sum_{i\in S}2^i$. To see that $A$ has depth at most two, apply the recurrence to the following three induced subgraphs. Each entry denotes the vertex set of the indicated graph.
+
+\[
+\begin{array}{rrrr}\toprule
+ H& X& Y& X\cap Y\\\midrule
+255&127&151&23\\127&111&59&43\\111&99&79&67\\\bottomrule
+\end{array}
+\]
+
+The adjacency sets show that $X\setminus Y$ and $Y\setminus X$ are anticomplete in each row. All intersections and the remaining subgraphs are chordal, as witnessed by the following perfect elimination orderings. In each ordering the later neighbors of each vertex form a clique.
+
+\[
+\begin{array}{rllrll}
+23 &(0,2,1,4)&&151 &(0,2,1,4,7)\\
+43 &(1,3,0,5)&&59 &(1,3,0,4,5)\\
+67 &(0,1,6)&&99 &(0,1,5,6)\\
+79 &(0,1,2,3,6)
+\end{array}
+\]
+
+Reading the first table from the last row to the first now gives $\operatorname{dp}(A)\le2$.
+
+Let $C=A[\{1,2,3,5,6,7\}]$. The ordering $(3,5,6,1,2,7)$ shows that $C$ is chordal. The permutations $p=(1\,2)(3\,5)$ and $q=(2\,6)(5\,7)$ are automorphisms of $C$, as can be checked from the adjacency sets. Take two more copies of $A$ and identify their copies of $C$ with $C$ via $p$ and $q$, respectively. Label the copies of $0,4$ by $8,9$ in the first copy and by $10,11$ in the second. Add no other edges. Since in each union the intersection is $C$, the resulting graph $G$ has depth at most two. In order, its adjacency sets are encoded by
+
+\[ (248,2292,1738,3925,171,3923,303,3863,744,428,2220,1194). \]
+
+For each $a$, the following table gives a chordless cycle of length at least four in $G_a$, with its vertices listed in cyclic order.
+
+\[
+\begin{array}{rlrlrl}\toprule
+a&\text{Cycle}&a&\text{Cycle}&a&\text{Cycle}\\\midrule
+0&(3,4,5,6)&4&(0,5,1,7)&8&(3,6,5,9)\\
+1&(2,6,5,11,7)&5&(0,4,1,6)&9&(2,3,8,7)\\
+2&(3,9,7,10)&6&(1,2,3,8,5)&10&(2,3,11,7)\\
+3&(2,6,8,9)&7&(1,2,10,11)&11&(1,5,10,7)\\\bottomrule
+\end{array}
+\]
+
+Thus $2\le\operatorname{dp}(G_a)\le\operatorname{dp}(G)\le2$ for each $a$.
+
+\section{An Extension of the Construction}
+
+Suppose that $\operatorname{dp}(H)=\operatorname{dp}(H_a)=d\ge2$ for each $a\in V(H)$. Choose two nonadjacent vertices $x,y$ of $H$ and put $B=H\vee I_2$, where $I_2$ consists of two nonadjacent vertices $u,v$. Since $\operatorname{dp}(I_2)=1$, the join identity gives $\operatorname{dp}(B)=d+1$ and $\operatorname{dp}(B_a)=\operatorname{dp}(H_a\vee I_2)=d+1$ for each $a\in V(H)$.
+
+Take two copies of $B$ and identify the vertices $u,v,x,y$ of one copy with $x,y,u,v$ of the other, respectively. The two copies intersect in an induced $4$-cycle of depth two. Let $F$ be their union. By the recurrence, $\operatorname{dp}(F)\le\max\{d+1,3\}=d+1$. Every vertex $a$ of $F$ belongs to the copy of $H$ in at least one of the two copies of $B$. Thus $F_a$ contains an induced subgraph of depth $d+1$, and consequently $\operatorname{dp}(F_a)=\operatorname{dp}(F)=d+1$. Also, $F$ is connected and $|V(F)|=2|V(H)|$.
+
+Applying this construction to the graph of order twelve gives a graph of order twenty-four and depth three. The join of two graphs each having the same depth as all its open neighborhoods also has this property. Indeed, for $a\in V(X)$, we have $(X\vee Y)_a=X_a\vee Y$, and the join identity applies. For even $n$ take the join of $n/2$ copies of the graph of depth two. For odd $n\ge3$ take the join of the graph of depth three and $(n-3)/2$ copies of the graph of depth two. The resulting connected graph has order $12\lceil n/2\rceil$. Joining it to a clique of any order preserves both its depth and the depths of its open neighborhoods, completing the proof.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://dml.cz/manakin/handle/10338.dmlcz/117965}.
+\bibitem{ref2} \url{https://dml.cz/manakin/bitstream/handle/10338.dmlcz/117965/CasPestMat_103-1978-1_2.pdf#page=10}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,144 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Radio Labeling on Cographs with a Fixed Number of Preassigned Frequencies}{Radio Labeling on Cographs with a Fixed Number of Preassigned Frequencies}
+\paperabstract{For every fixed $\ell$, we give a polynomial-time algorithm to extend at most $\ell$ preassigned frequencies on a cograph to an injective radio labeling of minimum span. The algorithm also applies when a bounded-width clique-width expression of the complement is given.}{radio labeling, cograph, clique-width, path forest}
+
+\section{Introduction}
+
+A radio labeling of a graph $G$ is an injective assignment of positive integers to its vertices such that the labels of adjacent vertices differ by at least two. Its span is the largest label used. Bodlaender et al.~\cite{ref1,ref2} asked whether, for fixed $\ell$, the minimum span of a radio labeling extending at most $\ell$ preassigned labels can be computed in polynomial time on cographs. See also Broersma~\cite{ref3}. We answer this question in the affirmative.
+
+\begin{theorem}
+For fixed positive integers $k$ and $\ell$, given a $k$-expression of $\overline G$ and at most $\ell$ preassigned labels, we can construct an extension of minimum span or determine that none exists in polynomial time. In particular, for fixed $\ell$ the problem is polynomial-time solvable on cographs.
+\end{theorem}
+
+\section{Path forests between preassigned labels}
+
+Let $H=\overline G$. To test a span bound $K$, first check that the preassigned labels are distinct and belong to $[1,K]$. Write them in increasing order $p_1<\cdots<p_r$, with $r\le\ell$, and set $p_0=0$, $p_{r+1}=K+1$. The gap between $p_i$ and $p_{i+1}$ has $g_i=p_{i+1}-p_i-1$ available positions. We call the vertices at its ends the anchors, omitting the artificial ends $0$ and $K+1$. A preassigned vertex serves as an anchor of both neighboring gaps.
+
+Assign each remaining vertex to one gap. For a gap with $m$ assigned vertices, consider a spanning forest of paths in $H$ on these vertices and its anchors. Single vertices are allowed as paths. Require each anchor to be an endpoint and, if both anchors lie on the same path, require this to be the only path in the forest.
+
+\begin{lemma}
+A labeling of span at most $K$ exists if and only if there is such an assignment and a choice of forests for which every gap with $P$ paths satisfies $g_i\ge\max\{0,m+P-1\}$.
+\end{lemma}
+\begin{proof}
+Group the occupied positions of a gap, including its anchors, into maximal runs of consecutive positions. Consecutively labeled vertices must be adjacent in $H$, so each run is a path. Distinct runs require a vacant position between them, giving the inequality.
+
+Conversely, orient and order the paths so that the left anchor comes first and the right anchor last whenever they are present. This is possible by the condition on a path containing both anchors. Place the paths in order, leaving one vacant position between successive paths. Any remaining positions may be left vacant at an unanchored end or inserted between successive vertices when both ends are anchored. Increasing the distance between labels preserves the constraints. Across two successive gaps only the predecessor and successor of their common anchor can receive labels differing from its label by one, and these pairs have already been checked in their respective gaps.
+\end{proof}
+
+\section{The algorithm}
+
+A $k$-expression builds $H$ by introducing vertices with labels from $[k]$, taking disjoint unions, changing one label to another, and joining all vertices of one label to all vertices of a different label. We distinguish these expression labels from the frequencies assigned by the radio labeling.
+
+At a node of the expression, record for each gap the number $m$ of its assigned vertices and the multiplicity of each unordered pair describing the endpoints of a path. A free endpoint is described by its current expression label. An endpoint fixed at the left or right anchor is marked $L$ or $R$, respectively. A singleton of label $i$ has pair $(i,i)$ if it is unassigned a frequency and $(L,i)$ or $(R,i)$ if it is an anchor. Thus a singleton anchor can acquire one incident edge, and a path with pair $(L,R)$ cannot be extended.
+
+When a vertex is introduced, choose a gap for it and insert its singleton path. For a preassigned vertex insert an anchor singleton in each neighboring gap without changing $m$. At a disjoint union add the two sets of counts in each gap. A relabeling changes the labels of free endpoints only.
+
+When labels $i,j$ are joined, keep all previous states and repeatedly apply the following operation in each gap. Choose two distinct paths having free endpoints labeled $i$ and $j$, respectively. If their endpoint pairs coincide, their multiplicity must be at least two. Remove the two pairs and insert the pair consisting of their remaining endpoints. The new edge exists because the join is complete. The operation concatenates two disjoint paths and hence creates no cycle. Since each operation decreases the number of paths, the process terminates.
+
+Conversely, given a forest after the join, delete its edges newly supplied by the join. This gives a forest before the join. Restoring those edges in any order always joins distinct components, since the final graph is a forest. The recorded pairs therefore suffice to realize every possible forest. The choices in neighboring gaps are independent because an anchor permits one edge on each side. At the root, discard states having a pair $(L,R)$ together with any other path in that gap, and apply the lemma.
+
+There are at most $(k+2)(k+3)/2$ endpoint pairs. Each count is at most $n+2$ for $n=|V(G)|$, giving at most
+\[
+ (n+3)^{(\ell+1)(1+(k+2)(k+3)/2)}
+\]
+states per node. Trying pairs of states at union nodes and computing the closure under concatenation at join nodes takes polynomial time for fixed $k,\ell$. Storing a predecessor for each state reconstructs the paths, and hence the labeling.
+
+The counts are independent of $K$. The capacities can be compared using binary arithmetic. Reject inconsistent preassignments, including adjacent vertices with consecutive frequencies. Otherwise, placing the remaining vertices after the largest preassigned frequency with spacing two gives an upper bound $p_r+2n$, using $p_0=0$ when $r=0$. Binary search gives the minimum span. The empty graph has span zero.
+
+\section{A smaller table for cographs}
+
+Cographs are closed under complementation and can be obtained from singletons by disjoint unions and complete joins. A decomposition of $H$ is found recursively by taking the components of $H$ or of its complement. This gives a $2$-expression. Keep all vertices of each completed subexpression labeled $1$. For a complete join, change the right child's label to $2$, take the union, join labels $1,2$ and change $2$ back to $1$. Thus the preceding algorithm proves the theorem.
+
+Alternatively, at each node of the decomposition we need only record, in each gap, $m$, the number of paths without anchors and the partition of the anchors present according to their paths. There are five possibilities for the anchor data, so the number of states is $O(5^{\ell+1}(n+1)^{2(\ell+1)})$.
+
+At a union combine the counts and anchor partitions. At a complete join of two graphs $A,B$, cutting a resulting path at all edges between $A$ and $B$ gives alternating paths from the two children. Conversely every such sequence can be concatenated, since all edges between the children are present. A path containing both anchors remains unchanged. For the at most two paths containing a single anchor, try keeping them in separate paths or using them as ends of the same path. For each resulting anchored path choose the number of unanchored paths taken from each child.
+
+Including the anchored paths in the counts, a sequence starting on side $A$ with no prescribed final side needs either equal counts or one more path from $A$. When both ends are prescribed, equal sides require one more path on that side and opposite sides require equal counts. These conditions suffice by alternation. If $a,b$ unanchored paths remain, they give any number of paths from $\max\{|a-b|,1\}$ through $a+b$ when $a+b>0$, and zero otherwise. Indeed, for unequal counts one alternating sequence uses all paths of the smaller side and one more of the larger, leaving only single paths. For equal positive counts use one alternating sequence. Splitting sequences gives all intermediate numbers. Trying the four counts for anchored paths and the final number of unanchored paths requires $O(n^5)$ choices per gap. The capacity test is unchanged.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} H. L. Bodlaender, H. Broersma, F. V. Fomin, A. Pyatkin and G. J. Woeginger, \href{https://doi.org/10.1137/S1052623402410181}{Radio labeling with preassigned frequencies}, \emph{SIAM J. Optim.}
+\bibitem{ref2} H. L. Bodlaender, H. Broersma, F. V. Fomin, A. Pyatkin and G. J. Woeginger, \href{https://ics-archive.science.uu.nl/research/techreps/repo/CS-2002/2002-026.pdf}{Radio labeling with preassigned frequencies}, Technical Report UU-CS-2002-026, Utrecht University, 2002.
+\bibitem{ref3} H. Broersma, \href{https://ris.utwente.nl/ws/files/5111357/1704.pdf}{A general framework for coloring problems}, 2003.
+\end{thebibliography}
+\end{document}

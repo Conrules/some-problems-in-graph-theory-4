@@ -1,0 +1,184 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Upper Integer Domination Need Not Increase}{Upper Integer Domination Need Not Increase}
+\paperabstract{We prove the initial inequalities and show that from parameter three onwards the ratio of successive terms has infimum zero.}{integer domination, upper domination}
+
+\section{Introduction}
+
+Stephen T. Hedetniemi's public 1998 list \emph{Problems on Domination, Irredundance and Independence in Graphs}, question 18, attributes this to Laskar, Domke and Hedetniemi (1988).~\cite{ref1} (Question 18, lines209–212). It asks whether the upper $K$-domination number of $G$ is at most its upper $(K+1)$-domination number. The paragraph references the function definition from Question 17, not $k$-tuple sets or ordinary distance-$k$ domination.
+
+For finite simple graph $G,\allowbreak a k$-dominating integer function $f\colon V\to \{0,\allowbreak \ldots ,\allowbreak k\}$ satisfies $f(N[v])\ge k$ for every vertex. It is minimal coordinatewise if and only if every vertex $u$ with $f(u)>0$ lies in some tight closed neighborhood $N[v]$ with $f(N[v])=k$. Denote by $\Gamma _{k}(G)$ the maximum total weight over minimal such functions. These are the exact original definitions. Early publication: G. S. Domke, S. T. Hedetniemi, R. C. Laskar, G. H. Fricke, \emph{Relationships between integer and fractional parameters of graphs}, in Graph Theory, Combinatorics, and Applications, Wiley 1991, pp.371–387 (original proceedings full text not obtained). David Erwin 1995 thesis \emph{Parameters related to fractional domination in graphs}, Chapter2, pp.53–60 provides the same definitions and discusses known monotonicity of lower integer domination and upper packing, not upper $\Gamma _{k}$:~\cite{ref2}; original 1998 list is unambiguous.
+
+\section{Main Result}
+
+For nonempty finite simple graphs:
+
+\entry{$\Gamma _{2}\ge 2\Gamma _{1}$ and $\Gamma _{3}\ge \Gamma _{2}+1$ universally.}
+
+\entry{For every fixed $k\ge 3$, counterexamples to $\Gamma _{k}\le \Gamma _{(k+1)}$ exist among connected finite simple graphs.}
+
+\entry{In fact for each fixed $k\ge 3$, inf over connected graphs of $\Gamma _{(k+1)}/\Gamma _{k}$ is zero.}
+
+\entry{Explicit 127-vertex graph has $\Gamma _{3}\ge 45$ and $\Gamma _{4}\le 44$. Independent finite profile audit for this small witness is below; arbitrarily large family has a purely structural proof.}
+
+Thus $k=3$ is the earliest possible failure, and failure can be arbitrarily strong for every larger $k$.
+
+\section{Early Positive Steps}
+
+Scaling a minimal 1-function by 2 yields minimal 2-function, hence $\Gamma _{2}\ge 2\Gamma _{1}$. For any minimal 2-function $f$, let $A=\{v$:$f(v)=2\},\allowbreak B=\{v$:$f(v)=1\}$. Define auxiliary graph on $B$, joining $x,\allowbreak y$ if and only if some tight closed neighborhood has those two vertices as its only positive vertices. Every vertex in $B$ has some such partner by minimality, so no isolates. Choose maximal independent I in this auxiliary graph. Define $g$: $A\to 3,\allowbreak B$ minus $I\to 2,\allowbreak I\to 1$, all other vertices$\to 0$. Previously slack neighborhoods have $\sum \ge 3$ and no coordinate decreases. Previously tight neighborhoods either contain exactly one A point (sum now3), or exactly two $B$ points; not both lie in I, so their new $\sum \ge 3$. Every A point keeps its witness. Each outside-I point has a neighbor in I by maximality, and every I point has a neighbor outside I by independence and no isolates; therefore every positive $B$ point has a tight new sum3 witness. Thus $g$ is minimal 3-function. Nonempty $G$ has A or $B$ nonempty, and if $B$ nonempty then $B$ minus I nonempty; hence g's weight exceeds f's. Taking optimal $f$ proves $\Gamma _{3}\ge \Gamma _{2}+1$.
+
+\section{Explicit Connected Graph Family}
+
+Fix $k\ge 3,\allowbreak h\ge k$ and even $s\ge 4$. Pair the group indices 0..$s-1$ by $g\leftrightarrow g$ xor 1; denote partner by bar$(g)$.
+
+Make clique $X$ on:
+
+\entry{$h$ anchors $a_{1},\allowbreak \ldots ,\allowbreak a_{h}$;}
+
+\entry{one auxiliary variable $x_{(A,\allowbreak g)}$ for every $(k-1)$-subset A of anchors and every $g$;}
+
+\entry{one spare $z$.}
+
+For each $g$, make a clique $W_{g}$ containing:
+
+\entry{a row $t_{(B,\allowbreak g)}$ for every $k$-subset $B$ of anchors;}
+
+\entry{a row $r_{(A,\allowbreak g)}$ for each $(k-1)$-subset A.}
+
+Complete edges between distinct $W_{g},\allowbreak W_{j}$ unless $j=$bar$(g)$; between partner groups no edges. Create an extra vertex $R*$, with no edges to any $W_{g}$. Between $X$ and $W$ vertices add precisely:
+
+\entry{$t_{(B,\allowbreak g)}$ adjacent to all anchors in $B$;}
+
+\entry{$r_{(A,\allowbreak g)}$ adjacent to all anchors in A and $x_{(A,\allowbreak g)}$;}
+
+\entry{$R*$ adjacent to every auxiliary variable $x$ and to $z$, but no anchor.}
+
+This is an ordinary finite simple connected graph because $X$ is a clique and every other vertex has neighbor in X. Order $= h+s C(h,\allowbreak k-1)+1+s[C(h,\allowbreak k)+C(h,\allowbreak k-1)]+1$. The term auxiliary variables is not a degree claim; they are in clique $X$.
+
+\subsection{Lower Bounds}
+
+At demand $k$, give weight1 to every anchor and auxiliary variable, all other points0. Total $= h+s C(h,\allowbreak k-1)$. $X$ vertices are all dominated by clique $X$; every $t$-row has $\sum  k$, every $r$-row $\sum  k$; $R*$ is dominated by the auxiliary-variable mass. Every positive variable has a tight row witness (anchors occur in $k$-subsets and each auxiliary variable has its own row). Therefore $\Gamma _{k}\ge h+s C(h,\allowbreak k-1)$.
+
+At demand $K=k+1$, give weight1 to all anchors; choose two partner groups $W_{0},\allowbreak W_{1}$ and place weight1 on one $t$-row in each. Assign auxiliary-variable weight1 in groups 0,1 only, zero in all other groups. $X$ has large weight, and $R*$ sees $2 C(h,\allowbreak k-1)\ge k+1$. Each $W$ row in either selected group receives $W$-neighborhood contribution1, every other row receives2. A selected-group $t$-row has total $k+1,$ a selected-group $r$-row has $(k-1)+1+1=k+1$; all other $t/r$ rows $\ge  k+1$. The two positive $W$ points even witness themselves, and all positive $X$ points have tight witnesses. Hence $\Gamma _{(k+1)}\ge h+2 C(h,\allowbreak k-1)+2$.
+
+\subsection{\texorpdfstring{Uniform Upper Analysis for Arbitrary Demand $K$}{Uniform Upper Analysis for Arbitrary Demand K}}
+
+Let $f$ be minimal $K$-function on this graph. Denote $t=f(X),\allowbreak w_{g}=f(W_{g}),\allowbreak w=\sum  w_{g},\allowbreak p=f(R*)$. Every individually assigned weight is $\le K$ by definition. Write $u_{g}=w-w_{bar}(g)$; within each $W_{g}$ the closed neighborhood restricted to all $W$ groups is identical and has total $u_{g}$.
+
+Case I: $t\le K$. $N[z]$ consists of $X$ plus $R*$, so $p\ge K-t$. For any positive ordinary $r$-row $r_{(A,\allowbreak g)}$, its own private auxiliary variable $x_{(A,\allowbreak g)}$ cannot be a tight witness: $f(N[x])=t+p+f(r)> K$. No other auxiliary variable is adjacent to that row; $t$-rows have no such neighbors. $z$ and $R*$ have no ordinary $W$ adjacency. Thus every positive ordinary $W$ vertex has a tight witness either an anchor or an ordinary $W$ row. All weights witnessed by tight anchors total $\le hK$ (sum over their tight closed neighborhoods). The remaining positive ordinary $W$ weights, witnessed by some tight ordinary $W$ rows, are covered by at most $s$ of them: choose one tight row per group containing such a witness, since row neighborhoods restricted to $W$ are identical within groups. Their $\sum \le s$K. Consequently total $f(V)\le K(h+s+2)$, including $t\le K$ and $p\le K$. This counting uses a union bound on nonnegative weights, so overlaps do not harm.
+
+Case II: $t> K$. All vertices in $X$ have slack neighborhoods. Every positive $W$ vertex needs a tight ordinary $W$ row witness ($R*$ has no $W$ adjacency). For each positive group $W_{g}$ choose any positive vertex; its witness row's closed neighborhood includes all of $W_{g}$, so $w_{g}\le K$. Zero groups satisfy this too, giving $w\le s$K. If $R*$ is tight, then $p+f(z)+\sum  f(x)=K$, hence $t+p\le hK$$+K$ and total $\le K(h+s+1)$. If $R*$ is not tight, both $p$ and $f(z)$ must be zero: their only possible tight witness is $R*$ itself (all $X$ neighborhoods slack). Each positive auxiliary variable $x_{(A,\allowbreak g)}$ then has its unique $r$-row as tight witness. The domination inequality at $r$-row, together with this minimality for positive $x$, gives exactly
+
+$f(x_{(A,\allowbreak g)})=\max (0,\allowbreak d_{g}-\sum _{i\in A} f(a_{i})),\allowbreak d_{g}=K-u_{g}$.
+
+The $t$-row domination inequalities give $\sum _{i\in B} f(a_{i})\ge D$:$=\max _{g} d_{g}$ for EVERY $k$-subset B. Thus sort anchor values $a_{1}\le \ldots \le a_{h}$ (using symmetry of all subset rows); the kth smallest obeys $a_{k}\ge \lceil D/k\rceil$ when $D\ge 1$.
+
+Let $C=C(h,\allowbreak k-1),\allowbreak C'=C(h-k+1,\allowbreak k-1)$. At most $C-C'=O_{k}(h^{(k-2)})$ subsets A meet one of the first $k-1$ anchors; all other subsets consist of anchors $\ge a_{k}$. For each group and each of the former subsets, the auxiliary weight is at most K. Their total across groups $\le$ Ks$(C-C')$. Anchor and $W$ weights total at most $K(h+s)$.
+
+At $K=k$, if $D\le 0$ all variables are zero; if $1\le D\le k$ then $a_{k}\ge 1$, so each high-only subset has weight at most 1 in any group, and in fact zero when $d_{g}\le k-1$. Thus $\Gamma _{k}\le$ sC'$+k[s(C-C')+h+s+2]$, also dominating the exceptional Case $I/$II bounds. The extra $+2$ is merely to combine branches.
+
+At $K=k+1,\allowbreak D\le k+1$. If $D=k+1$, then $a_{k}\ge 2$, and every high-only subset contributes $\max (0,\allowbreak k+1-2(k-1))=0$ because $k\ge 3$. If $1\le D\le k-1$, then $a_{k}\ge 1$ and again zero; if $D\le 0$ trivially zero. If $D=k$, then $\min _{g} u_{g}=1$, so $w\ge 2 (w=1$ would give offset0 in the partner of the unique occupied group), and $d_{g}=k$ if and only if $w_{bar}(g)=w-1$. At most $\lfloor w/(w-1)\rfloor \le 2$ such groups exist. High-only subsets contribute $\le 1$ in at most those two groups and zero in others. Thus
+
+$\Gamma _{(k+1)} \le  2C'+(k+1)[s(C-C')+h+s+2]$.
+
+For fixed $k\ge 3$ and fixed even $s\ge 4,\allowbreak C\sim h^{(k-1)}/(k-1)$! and $C-C'=O_{k}(h^{(k-2)})$, whereas $h=o(h^{(k-1)})$. Combining lower and upper bounds yields $\Gamma _{k}\sim$sC, $\Gamma _{(k+1)}\sim 2C$, and ratio$\to 2/s$. Letting $s$ range through even integers proves infimum zero for every $k\ge 3$. This is an arbitrary-order proof, not an inference from finite computation.
+
+\section{\texorpdfstring{Exact Small Witness $h=5,\allowbreak k=3,\allowbreak s=4$}{Exact Small Witness h=5, k=3, s=4}}
+
+Graph order 127. The lower assignment gives $\Gamma _{3}\ge 45$. For $\Gamma _{4}$, Case I upper bound$4(h+s+2)=44$; Case II with $R*$ tight gives40. Remaining Case II is bounded by the exact reduced profile maximum
+
+$\sum _{i} a_{i} + \sum _{g} w_{g} + \sum _{g,\allowbreak A,|A|=2} \max (0,\allowbreak 4-\sum _{j} w_{j}+w_{bar}(g)-\sum _{i\in A} a_{i})$,
+
+over five anchor integer weights $a_{i}\in \{0,\allowbreak 1,\allowbreak 2,\allowbreak 3,\allowbreak 4\}$ and four group totals $w_{g}\in \{0,\allowbreak 1,\allowbreak 2,\allowbreak 3,\allowbreak 4\}$, subject only to the necessary constraints every anchor triple $\sum \ge \max _{g}(4-\sum _{j} w_{j}+w_{bar}(g))$. This is a relaxation, so an upper bound suffices. Exhaust $5^{9}=1,\allowbreak 953,\allowbreak 125$ profiles. The largest possible value is 40; the exact verification gives 1,825,148 feasible relaxed profiles. Therefore $\Gamma _{4}\le 44<45$.
+
+\section{Verification}
+
+Explicit graph construction and neighborhood verification of both lower assignments, and exhaustive relaxed profile upper for 127-point witness:
+
+The two computations are given in Listing~1 and Listing~2 of the supplementary material.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://people.computing.clemson.edu/~hedet/domination.html}.
+\bibitem{ref2} \url{https://researchspace.ukzn.ac.za/server/api/core/bitstreams/8cc77a2f-c8bb-4b2a-8f0d-df6825b6001a/content}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,165 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{An Edge Bound for Graphs with Priority Queues}{An Edge Bound for Graphs with Priority Queues}
+\paperabstract{A layout with $k$ priority queues on $n$ vertices has fewer than $8k^{2}n$ edges. A refined estimate improves the leading coefficient to $e$ asymptotically.}{priority queue, edge bound}
+
+\section{Introduction}
+
+Di Giacomo, Didimo, Förster, Ueckerdt, Zink, \emph{Linear Layouts of Graphs with Priority Queues}, WADS 2025, LIPIcs 349, 29:1–29:17, DOI {10.4230/LIPIcs.WADS.2025.29}~\cite{ref1}, full version~\cite{ref2}, Section 7, open question $(iv)$, asks whether the density of $G$ is bounded as a function of pqn$(G)$. Pupyrev's maintained open-problem list, updated July 21 2026~\cite{ref3} explicitly lists the problem in this form: existence of $f$ with $|E(G)|\le f(k)|V(G)|$ for all graphs with pqn$(G)\le k$. We answer yes, for arbitrary finite simple undirected graphs and every $k\ge 1$:
+
+\begin{theorem}
+If pqn$(G)\le k$ then $|E(G)|<8k^{2}|V(G)|$ for nonempty $V(G)$. Moreover the leading constant 8 in this upper bound can be replaced asymptotically by $e+o(1)$ as $k\to \infty$, i.e. for every $\varepsilon >0, |E(G)|<(e+\varepsilon )k^{2}|V(G)|$ whenever $k$ is sufficiently large depending only on $\varepsilon$.
+\end{theorem}
+
+The proof is probabilistic but establishes the all-order deterministic existence statement. It uses the original universal weighting quantifier, not a fixed supplied weight function. In fact a uniform random ordering of the integer edge weights $1,\allowbreak \ldots ,\allowbreak m$ forces a stronger obstruction, with probability exponentially close to 1 at density $\ge 8k^{2}$: every vertex order has a vertex with $k+1$ outgoing edges whose weights decrease in increasing endpoint order. The result completely answers the existence question $(iv)$. The sharp growth rate in $k$ (linear lower bound vs quadratic upper) and other \S 7 questions are not claimed solved.
+
+\section{Model and Local Obstruction}
+
+Use exactly the paper's Section 2, condition $F$.1. For a vertex order, edge uv has left endpoint $u$ and right endpoint $v$ when $u<v$. Two edges assigned to the same page with left endpoints $u,\allowbreak u$' and right endpoints $v<v$' cannot have $u,\allowbreak u'<v<v$' and $w(uv)>w(u'v')$. In particular $u=u$' is permitted in the forbidden pattern (the paper explicitly calls this pseudo-nesting, Fig. $2b$). This follows because both edges are inserted simultaneously at $u$ and are still present just before $v$ is processed; the heavier cannot be pulled earlier than the lighter. Conversely distinct edges with common right endpoint are not forbidden for this reason. We only use the common-left-endpoint obstruction.
+
+Thus, for each vertex $v$, list all its later neighbors $x_{1}<\cdots <x_{t}$ in the layout order. If a $k$-page layout exists, the sequence $w(vx_{1}),\allowbreak \cdots ,\allowbreak w(vx_{t})$ is partitionable into $k$ increasing subsequences whenever all weights are distinct. A necessary condition for this is enough; we never claim all such local conditions imply a global PQ-layout.
+
+Choose the weights by assigning a uniform random permutation of $\{1,\allowbreak \cdots ,\allowbreak m\}$ to the edges. For any fixed partition of the edge set into disjoint lists, the relative weight orders within those lists are independent uniformly random permutations: every combination of local permutations occurs in exactly $m!/\prod  t_{i}$! global permutations, by the multinomial interleaving count. For any list of length $t$, the number of relative permutations partitionable into $k$ increasing subsequences is $\le k^{2t}$. Indeed choose a color in $\{1,\allowbreak \cdots ,\allowbreak k\}$ for each of the $t$ positions, and separately a color for each of the $t$ ranks. For each color with equal counts of positions and ranks, the ranks must match positions in increasing order, determining at most one permutation. Consequently the probability is at most $k^{2t}/t$!, with the $t=0$ convention $0\ne 1$.
+
+\section{Compressing the Set of Vertex Orders}
+
+We need a union bound over all vertex orders. Counting $n$! directly is insufficient. The following observation handles even graphs with highly unequal degrees.
+
+\textbf{Acyclic-orientation counting lemma.} An undirected graph $J$ has at most $\prod _{(x\in V)}(1+\operatorname{deg}_{J}(x))$ acyclic orientations. Indeed two different acyclic orientations with the same outdegree vector cannot exist. In the first orientation, retain those edges on which they disagree. At each vertex the number of retained outgoing edges equals the number of retained incoming edges (because reversing them preserves outdegree). A nonempty finite balanced digraph contains a directed cycle: start at a retained edge and keep following outgoing edges, which exist at any reached vertex. This contradicts acyclicity. Therefore the outdegree vector is injective on acyclic orientations, and each entry has at most $\operatorname{deg}_{J}(x)+1$ possible values.
+
+Let $D$ be the acyclic orientation of $G$ obtained by directing edges from earlier to later vertices in an order, and write $t_{v}=$outdeg$_{D}(v),\allowbreak s_{v}=$indeg$_{D}(v)$. These obey $\sum t_{v}=\sum s_{v}=m$. For fixed $D$ define an auxiliary simple graph $J_{D}$ on $V$ joining distinct $x,\allowbreak y$ precisely when they are both outneighbors of some vertex $v$ in D. Each possible linear order induces an acyclic orientation of $J_{D}$. The pair ($D$, orientation of $J_{D}$) fixes the ordered list of later neighbors of every vertex, since every such list is a clique of $J_{D}$ and the orientation of every pair is fixed. Hence the local necessary condition from Section 1 depends only on the pair. For fixed $D$, outgoing edge lists of distinct tails are disjoint; independence and the permutation estimate give probability $\le k^{2m}/\prod _{v} t_{v}$! for each realizable pair. There is no need to count extensions of this pair to total orders, and unrealizable orientations can be included harmlessly in the count.
+
+\section{Bounding the Number of Compressed Orders in Each Orientation}
+
+Write $d=m/n$ and assume $d\ge 2$; we only need larger $d$. Set $M_{x}=\max (1,\allowbreak \max _{v\to x} t_{v})$, with $M_{x}=1$ if there is no incoming arc. A neighbor of $x$ in $J_{D}$ lies among the other outneighbors of some predecessor $v$ of $x$. Thus
+
+$1+\operatorname{deg}_{(J_{D})}(x) \le  1+\sum _{(v\to x)}(t_{v}-1) \le  (1+s_{x}) M_{x}$.
+
+Taking natural logarithms and using concavity of log,
+
+log \#acyclic orientations of $J_{D} \le  \sum _{x} \log (1+s_{x})+\sum _{x} \log  M_{x} \le  n \log (1+d)+\sum _{x} \log  M_{x}$.
+
+At every $x$ with incoming arcs, mark exactly one incoming arc $v\to x$ with $t_{v}=M_{x}$. At most $n$ arcs are marked. At a tail $v$, let $u_{v}$ be the number of unmarked outgoing arcs $(0\le u_{v}\le t_{v})$. Then
+
+$\sum _{v} t_{v} \log  t_{v}-\sum _{x} \log  M_{x} = \sum _{v} u_{v} \log  t_{v} \ge  \sum _{v} u_{v} \log  u_{v}$.
+
+Here 0 log 0:$=0$; if $u_{v}=0$ the summand is zero. Since $U=\sum _{v} u_{v}\ge m-n$ and $z\mapsto z \log  z$ is convex on [$0,\allowbreak \infty$), the right side is at least $U \log (U/n)\ge (m-n)\log (d-1)$. The last function is nondecreasing for $U\ge n$, and $d\ge 2$ ensures that range. This charging argument is the crucial reason no maximum-degree or regularity hypothesis is needed: one large common-predecessor clique can consume its entire ordering cost on one marked arc per vertex, leaving all the other outgoing arcs available for the probability penalty.
+
+Use $t!\ge (t/e)^{t}$ (with the same zero convention), obtained from $\sum _{i=1}^{t} \log  i \ge \int _{1}^{t} \log  x dx=t \log  t-t+1$ for $t\ge 1$. Combining the estimates, for each fixed $D$ the probability of existence of a suitable local-order class is at most
+
+$\exp ( m \log (e k^{2})+n \log (1+d)-(m-n)\log (d-1) )$.
+
+The first counting lemma applied directly to $G$, followed by concavity, bounds its acyclic orientations by $\prod _{x}(1+\operatorname{deg}_{G}(x))\le (1+2d)^{n}$. A final union bound shows that the probability $p$ of ANY order with the necessary local condition satisfies
+
+$p \le  \exp ( m \log (e k^{2})+n \log ((1+d)(1+2d))-(m-n)\log (d-1) )$.       (*)
+
+This is an upper bound, not an equality, and may exceed 1 at small densities.
+
+\section{Explicit Uniform Constant, and Asymptotic Improvement}
+
+For real $d\ge 8$, using $\log (1+x)\le x$ for $x\ge 0$ and $\log (d/(d-1))\le 1/(d-1)$,
+
+$(1-1/d) \log (d-1)-(\log (1+d)+\log (1+2d))/d$
+
+$\ge  \log  d-(3 \log  d+$log $2+1+3/(2d))/d$.
+
+Write $\varepsilon (d)=(3 \log  d+$log $2+1+3/(2d))/d$. This is decreasing for $d\ge 8$: its derivative multiplied by $d^{2}$ is $2-3 \log  d-$log $2-3/d<0$. Moreover $\varepsilon (8)<$log $8-1$, since this inequality is equivalent to 14 log $2>\frac{147}{16}$, and log $2>\frac{2}{3}$ by integrating $1/x$ on [1,2] and strict convexity (the chord-midpoint Jensen lower bound is 2/3). Consequently if $d\ge 8k^{2}$ with $k\ge 1$,
+
+$\log  d-\varepsilon (d) > \log  d-$log$8+1 \ge  \log (e k^{2})$.
+
+Hence the exponent in (*) is strictly negative. A positive fraction of the finite weight permutations admit no suitable local order at all. Such a weighting admits no $k$-page PQ-layout, so pqn$(G)>k$. This proves the contrapositive and the theorem. For the nonempty edgeless graph pqn$(G)=0$, handled trivially; the empty graph satisfies the non-strict bound.
+
+Since $\varepsilon (d)\to 0$, for any $\varepsilon >0$ and $d\ge (e+\varepsilon ) k^{2}$, the lower bound $\log  d-\varepsilon (d)$ exceeds $\log (e k^{2})$ for all sufficiently large $k$. This gives the asymptotic coefficient $e+o(1)$. For example the explicit result also implies every nonempty subgraph $H$ of a graph with pqn$(G)\le k$ has average degree $<16 k^{2}$, since pqn is monotone under subgraphs (extend any weighting arbitrarily and restrict a layout). Hence the graphs are $(16 k^{2}-1)$-degenerate and admit a greedy vertex coloring with at most $16 k^{2}$ colors, independently of their weightings. This is a consequence rather than the original question.
+
+\section{Related Results}
+
+The open problem is recent (2025), but directly concerns graph algorithms with scheduling/switchyard applications, as requested in this research round.
+
+\texttt{verify.py} independently checks the orientation-vector injectivity, local-order compression, charging identity and probability combinatorics by finite exhaustive examples and random tests; verification.log includes actual counts. The proofs above are self-contained and not reliant on finite testing. Run \texttt{python verify.py} after extraction. Check SHA256SUMS. A linear-in-$k$ density bound, its optimal growth, and the remaining \S 7 questions are still open in this note.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.4230/LIPIcs.WADS.2025.29}{doi:10.4230/LIPIcs.WADS.2025.29}.
+\bibitem{ref2} \href{https://arxiv.org/html/2506.23943v1}{arXiv:2506.23943v1}.
+\bibitem{ref3} \url{https://spupyrev.github.io/layoutproblems.html#density-of-priority-queue-graphs}.
+\end{thebibliography}
+\end{document}

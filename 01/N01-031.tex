@@ -1,0 +1,138 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{A Smaller Upper Bound for Optimal Sum Labels}{A Smaller Upper Bound for Optimal Sum Labels}
+\paperabstract{For the optimal sum number the maximum necessary label is little-$o$ of four to the power of the order, under either convention for the vertex count.}{sum graph, sum labeling}
+
+\section{Introduction}
+
+Kratochv\'il, Miller and Nguyen~\cite{ref1} studied upper bounds on the largest label of a sum graph. Fernau and Gajjar~\cite[Appendix~A]{ref2} formulated the question of whether the bound $4^n$ can be replaced by a uniform $o(4^n)$ bound while retaining the minimum number of added isolated vertices. See also~\cite{ref3,ref4,ref5} and the results for maximum degree two in~\cite{ref6}. We consider both the order of the resulting sum graph and the order before the addition of isolated vertices. A bound on the largest positive label also bounds the range of the labels.
+
+\section{Definitions}
+
+A finite simple graph $H$ is a sum graph if there exists an injective map $f:V(H)\to\mathbb Z_{>0}$ such that for all distinct $u,v\in V(H)$,
+
+$uv\in E(H)$ if and only if $f(u)+f(v)$ belongs to $f(V(H))$.
+
+The witness is necessarily distinct from $u,\allowbreak v$ by positivity, and unique by injection. For any graph $G,\allowbreak \sigma (G)$ is the minimum number of \textbf{extra} isolated vertices to make $H=G\sqcup \sigma (G)K_{1}$ a sum graph. Original isolated vertices remain among the original $n$ vertices, and are never removed in the compression. Size of $f$ is $\max  f(V(H))$.
+
+\section{A bound in terms of the order of the sum graph}
+
+Every positive-sum graph $H$ on $N\ge 1$ vertices has a sum labeling with maximum label at most $N\cdot 3^{(N-1)/2}$. This gives $o(4^{N})$ with no additional isolated vertices. In fact each original incidence relation $x_{i}+x_{j}=x_{k}$ can be preserved.
+
+\emph{Proof.} Choose one existing positive integer labeling $x*$. Build a real polyhedron in $R^{N}$. Require $x_{i}\ge 1$. For every pair $i,\allowbreak j$ orient the inequality $x_{i}-x_{j}$ or $x_{j}-x_{i}$ to agree with $x*$, and impose that difference $\ge 1$. For every edge ij, let $k$ be its original witness and impose $x_{i}+x_{j}-x_{k}=0$. For every nonedge ij and every $k$, the signed linear form $\pm (x_{i}+x_{j}-x_{k})$ positive at $x*$ is constrained to be $\ge 1$. Here $i\ne j$, and if $k$ is an endpoint the cancelled coefficient leaves simply the other coordinate. All constraint normals have Euclidean $norm\le \sqrt{3}$.
+
+The resulting polyhedron $P$ is nonempty, containing $x*$. Minimize $\sum  x_{i}$. The sublevel set at $x*$ is compact because every $x_{i}\ge 1$; a minimiser exists. The minimum face is nonempty and compact, hence has an extreme point, which is also a vertex of $P$: any segment in $P$ whose interior lies on the minimum face must have endpoints on that face. At a vertex choose $N$ linearly independent active rows, obtaining $Bx=b$. Every $b_{i}$ is 0 or 1. Cramer's rule implies for each coordinate that multiplying $x$ by |det $B|$ gives a positive integer of absolute magnitude |det $B_{i}|$, where $B_{i}$ is $B$ with its ith column replaced by $b$. Expand that determinant along the replaced column. Each of at most $N$ cofactors has all row norms $\le \sqrt{3}$; Hadamard's inequality bounds it by $3^{(N-1)/2}$. Thus max |det $B_{i}|\le N\cdot 3^{(N-1)/2}$. Multiplication by the positive integer |det $B|$ preserves all homogeneous equalities and strict signs, positivity and injection, and hence gives precisely the same graph H. This proof is elementary exact linear algebra and LP existence, not an enumerative conjecture.
+
+\section{A bound in terms of the original order}
+
+For every graph $G$ on $n\ge 1$ vertices, if $N=n+\sigma (G)$, there is a sum labeling of $G\sqcup \sigma (G)K_{1}$ with maximum label at most
+
+$2^{n} n \cdot  (1 + C(N,\allowbreak 2)(N+1)) \le  O(n^{7} 2^{n})$.
+
+In particular the optimum $\sigma (G)$ is realized with $o(4^{n})$ label size as measured in the \textbf{original} graph order $n$. This strictly strengthens the original Problem 1 under either reading of $n$.
+
+\emph{Proof.} First $\sigma (G)\le |E(G)|$. For example assign original vertices $M+2^{i} (i$ from 0 to $n-1$), and one added isolated label $2M+2^{i}+2^{j}$ for every edge ij, with $M=3\cdot 2^{n}$. By unique pair sums of distinct powers of 2 and separation of the original vs added intervals, precisely G's edges are represented and no edge is incident to an added isolate.
+
+Now fix ANY positive sum labeling $x*$ of $H$ achieving the optimum $\sigma$. Each extra isolated vertex $w$ must serve as the label witness of some edge ij: otherwise deleting $w$ would preserve all edges, all nonedges and all original vertices, contradicting minimality. Such endpoints $i,\allowbreak j$ are old, since an isolate cannot lie on an edge. Choose one witness pair for each extra isolate, and write every vertex label as a linear form $L_{v}(x)$ in the $n$ original variables: $L_{v}=x_{i}$ for an original vertex $i$; $L_{v}=x_{i}+x_{j}$ for an extra isolate with chosen pair ij. These forms are distinct because they take distinct values at $x*$. Original isolated vertices are not exceptional: they are among the $n$ coordinate forms, whether or not they serve as witnesses. For each original edge ij with original witness $w$, impose $x_{i}+x_{j}-L_{w}(x)=0$. Collect all these rows into integer matrix A. These rows have $norm\le 2$ (the positive pair and negative pair each have distinct indices; if the witness is old instead, $norm\le \sqrt{3}$; cancellations only decrease the norm).
+
+Let $C=\{x\ge 0$: $Ax=0\}$. It is a pointed polyhedral cone containing the strictly positive original point $x*$. Its linear span is $\operatorname{ker}(A)$: for every $z$ in $\operatorname{ker}(A)$, the vectors $x*$ and $x*+\varepsilon  z$ belong to $C$ for all sufficiently small positive $\varepsilon$, so $z$ lies in $\operatorname{span}(C)$. The cone is generated by its extreme rays: intersect with the hyperplane $\sum x_{i}=1$ to obtain a compact polytope, and every nonzero point is a positive scalar times a convex combination of its vertices. At any extreme ray, $n-1$ independent active homogeneous constraints may be chosen from equality rows of A and zero coordinate constraints (their rank cannot reach $n$ since the ray contains a nonzero vector; if rank$<n-1$, the point on the ray can be moved slightly in two directions in their nullspace while preserving all strict positive coordinates, contradicting extremality). Their signed maximal minors furnish an integral generator $r\ge 0$ of the ray. All selected row norms $\le 2$, so Hadamard gives each component $\le 2^{n-1}$. Choose a linearly independent set of $d\le n$ such generators $r_{1},\allowbreak \cdots ,\allowbreak r_{d}$ spanning $\operatorname{ker}(A)$.
+
+Form the finite forbidden list $F$ consisting of $L_{u}-L_{v}$ for all unordered pairs of different vertices and $L_{u}+L_{v}-L_{w}$ for all nonedges uv with distinct endpoints and all potential witnesses $w$. At most $K=C(N,\allowbreak 2)(N+1)$ forms occur. Every one is nonzero at $x*$, hence nonzero as a form restricted to the span of our rays. We seek $x=\sum  c_{i} r_{i}$ with positive integer coefficients $c_{i}\le K+1$. For $h\in F$, define $j(h)=$max$\{i$:$h(r_{i})\ne 0\}$. Assign coefficients in order $i=1,\allowbreak \cdots ,\allowbreak d$. When choosing $c_{i}$, each $h$ with $j(h)=i$ excludes at most one integer choice: the single root, if any, of $\sum _{j<i}h(r_{j})c_{j}+h(r_{i})c_{i}$. Since there are at most $K$ such forms in all, at least one choice from $1,\allowbreak \cdots ,\allowbreak K+1$ remains. All later terms vanish for $h$. At completion every forbidden form is nonzero, all edge equalities are retained, and $x$ is strictly positive (each coordinate must be positive in at least one generator, because the generators span the strictly positive $x*$). All $x_{i}$ are integral, bounded above by $n(K+1)2^{n-1}$; all new labels are sums of two such variables, so the overall bound is $n(K+1)2^{n}$. They give exactly $H$ because every edge retains its witness, all nonedge witnesses remain excluded, and labels remain distinct.
+
+Finally $N\le n+C(n,\allowbreak 2)\le n^{2} (n\ge 1)$, so $K=O(n^{6})$, proving the announced result. The case $n=1$ has $\sigma =0$ and is included (empty row matrices have rank0 and their empty determinant is 1). The empty graph $n=0$ may be treated vacuously. No computationally efficient determination of $\sigma$ is claimed; the bound concerns optimal labelings once the existence is known. Indeed the proof works for ANY working-isolate labeling in which each added isolate witnesses an edge, not merely an optimum.
+
+\section{Verification}
+
+The supplementary program applies the construction to all $3301$ nonempty subsets of $\{1,\ldots,12\}$ of size at most seven. It checks the resulting labels and all pairwise adjacency relations using integer arithmetic.
+
+The computation is given in the supplementary material (Listing~1).
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://kam.mff.cuni.cz/~honza/publ.html}.
+\bibitem{ref2} \url{https://link.springer.com/article/10.1007/s00224-023-10130-2}.
+\bibitem{ref3} \url{https://eccc.weizmann.ac.il/report/2021/114/revision/1/download/}.
+\bibitem{ref4} \url{https://cstar.iiit.ac.in/events/theory-seminar/how_to_store_a_graph/slides.pdf#page=20}.
+\bibitem{ref5} \url{https://www.combinatorics.org/files/Surveys/ds6/ds6v27-2024.pdf#page=266}.
+\bibitem{ref6} \href{https://doi.org/10.1016/j.disc.2024.113893}{doi:10.1016/j.disc.2024.113893}.
+\end{thebibliography}
+\end{document}

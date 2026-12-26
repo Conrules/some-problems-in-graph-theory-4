@@ -1,0 +1,184 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Star-Perfection and Cycles of Length Divisible by Three}{Star-Perfection and Cycles of Length Divisible by Three}
+\paperabstract{For every positive integer $r$, we construct a bipartite graph of girth $6r$ in which every induced cycle has length $6r$. Its domination number exceeds its packing number by one, whereas the two numbers are equal on every proper induced subgraph. This disproves the proposed characterizations of induced and non-induced star-perfect graphs. The same graphs satisfy the product inequality for induced stars on every induced subgraph.}{star-perfect graph, domination, packing, induced cycle}
+
+\section{Introduction}
+
+All graphs considered in this paper are finite and simple. We regard a single vertex as a star. Let $\theta_F(G)$ be the minimum number of parts in a partition of $V(G)$ into induced stars, and let $\alpha_F(G)$ be the maximum size of a set of vertices meeting each induced star in at most one vertex. The graph $G$ is \emph{induced star-perfect} if $\theta_F(H)=\alpha_F(H)$ for every induced subgraph $H$ of $G$. Allowing stars which are not necessarily induced gives the definition of a \emph{non-induced star-perfect} graph.
+
+Let $\gamma(G)$ be the domination number of $G$ and let $\rho(G)$ be the maximum number of pairwise disjoint closed neighborhoods in $G$. We call a set of vertices with pairwise disjoint closed neighborhoods a \emph{packing}. For arbitrary stars the two parameters in the definition are $\gamma(G)$ and $\rho(G)$, respectively. Indeed, the centers of the stars dominate $G$, and given a dominating set, we may assign each remaining vertex to an adjacent member of the set. Moreover, two vertices belong to a common star if and only if their closed neighborhoods intersect. If $G$ is triangle-free, every star in $G$ is induced, and hence $\theta_F(G)=\gamma(G)$ and $\alpha_F(G)=\rho(G)$.
+
+Ravindra, Ghosh, Kureethara and Abraham~\cite[Theorem~2.1 and Corollary~2.2]{RGKA} and Alex and Caccetta~\cite[Theorem~4.17]{AC2} asserted that a graph is induced star-perfect if and only if it is triangle-free and every induced cycle has length divisible by three. In particular, for bipartite graphs the condition is that every induced cycle has length divisible by six.
+
+For non-induced stars, Ravindra conjectured that it suffices to exclude induced cycles of lengths $3j+1$ and $3j+2$ for $j\ge1$, together with a family of graphs obtained from a complete graph of odd order $p\ge3$~\cite[Conjecture~1]{AC1}, \cite[Conjecture~1.2]{AC2}. In the latter construction, one fixes a Hamilton cycle of $K_p$ and adds a path between the ends of each edge of the cycle. The paths have distinct new internal vertices, and each path together with the corresponding edge forms a cycle of length divisible by three.
+
+We give a common counterexample to both assertions. Let $k\ge2$ and let $t_0,t_1,t_2$ be nonnegative integers. Start with the cycle $C=0,1,\ldots,3k-1,0$. For $i=0,1,2$, add a path of length $3t_i+2$ from $i$ to $i+1$, keeping the edge $i(i+1)$. All internal vertices of the three paths are new and distinct. Denote the resulting graph by $G$ and put $t=t_0+t_1+t_2$.
+
+\begin{theorem}\label{thm:stars}
+We have $\gamma(G)=k+t+1$ and $\rho(G)=k+t$. Moreover, $\gamma(H)=\rho(H)$ for every proper induced subgraph $H$ of $G$.
+\end{theorem}
+
+Every induced cycle of $G$ is either $C$ or one of the three cycles formed by an added path and its corresponding edge. Indeed, a cycle containing an internal vertex of an added path must contain the whole path, and the edge joining its ends is a chord unless it completes the cycle. Also, every triangle contains a vertex of degree two. Thus $G$ contains none of the graphs constructed from $K_p$, even as a subgraph, since each vertex of the complete graph has degree at least $p+1$ in the construction.
+
+Taking $k=2$ and $t=0$ gives a nine-vertex counterexample to Ravindra's conjecture. Taking $k=2r$ and $t_0=t_1=t_2=2r-1$ gives the following result, since the original cycle is even and each added path has odd length.
+
+\begin{corollary}\label{cor:stars}
+For every positive integer $r$ there is a bipartite graph $G_r$ of order $24r-6$ in which all induced cycles have length $6r$, with
+\[
+ \gamma(G_r)=8r-2,\qquad \rho(G_r)=8r-3.
+\]
+Every proper induced subgraph of $G_r$ is both induced and non-induced star-perfect.
+\end{corollary}
+
+\section{Domination and packing}
+
+We first give two operations which preserve the difference between the two parameters.
+
+\begin{lemma}\label{lem:three}
+Replacing an edge by a path of length four or attaching a path of length three at a vertex increases both $\gamma$ and $\rho$ by one.
+\end{lemma}
+
+\begin{proof}
+First replace $uv$ by $uabc v$. Given a dominating set of the original graph, add $b$ if it contains both or neither of $u,v$. If it contains only $u$ of the two, add $c$, and if it contains only $v$, add $a$. Conversely, a dominating set of the new graph contains at least one of $a,b,c$ to dominate $b$. If it contains only $a$ of the three, it contains $v$ to dominate $c$, so we may delete $a$ upon restoring $uv$. The case of $c$ is symmetric, and if only $b$ is chosen, we simply delete it. If at least two are chosen, replace all the chosen internal vertices by $u$, which dominates both ends after restoration.
+
+A packing of the original graph containing neither end can be extended by $b$. If it contains $u$, add $c$, since every other member has distance at least two from $v$. The case of $v$ is symmetric. Conversely, a packing of the new graph contains at most one of $a,b,c$. If it contains $b$, neither end is chosen, and we may delete $b$. If it contains $a$, neither $u$ nor any other neighbor of $u$ is chosen. Thus after deleting $a$, restoring $uv$ creates no conflict, even if $v$ is chosen. The case of $c$ is symmetric. If no internal vertex is chosen, every new conflict involves a chosen end. When both ends are chosen, the only new conflict is between them, since neither has another chosen neighbor. Thus at most one deletion suffices.
+
+Now attach $vabc$ at $v$. A dominating set extends by $b$ and a packing extends by $c$. Conversely, a dominating set must contain $b$ or $c$. Delete these vertices and replace $a$ by $v$ if $a$ is chosen. A packing contains at most one of $a,b,c$, and deleting them does not affect distances between the old vertices.
+\end{proof}
+
+For a family $\mathcal A$ of nonempty sets, let $\tau(\mathcal A)$ be the minimum size of a set meeting every member, and let $\nu(\mathcal A)$ be the maximum number of pairwise disjoint members.
+
+\begin{lemma}\label{lem:trace}
+Let $J$ be obtained from a graph $Q$ by adding independent vertices $w$ with nonempty neighborhoods $K_w$ that are cliques of $Q$, and attaching $s$ paths $b_jy_jz_j$ at vertices $b_j$ of $Q$. The new vertices are all distinct. Let $B=\{b_j:1\le j\le s\}$ and
+\[
+ \mathcal A=\{N_Q[v]:v\in V(Q)\setminus B\}\cup\{K_w:w\text{ is an added independent vertex}\}.
+\]
+Then $\gamma(J)=s+\tau(\mathcal A)$ and $\rho(J)=s+\nu(\mathcal A)$.
+\end{lemma}
+
+\begin{proof}
+We may replace every chosen $w$ in a dominating set by any member of $K_w$, since it dominates $N_J[w]$. For each $j$ we must choose $y_j$ or $z_j$, and choosing $y_j$ alone suffices for this pair. These choices also dominate $B$. The remaining vertices are dominated precisely when the chosen vertices of $Q$ meet every member of $\mathcal A$.
+
+The only vertices other than $z_j$ at distance at most two from $z_j$ are $y_j$ and $b_j$. A packing contains at most one of $b_j,y_j,z_j$. Thus we may replace $b_j$ or $y_j$ by $z_j$, or add $z_j$ if none of the three is chosen. Hence a maximum packing may be chosen to contain all $z_j$. The remaining candidates are the vertices of $Q-B$ and the vertices $w$. Their closed neighborhoods intersect $V(Q)$ in the members of $\mathcal A$. Two such neighborhoods intersect if and only if they intersect in $V(Q)$. Indeed, if both contain $w$, their centers lie in the clique $K_w\cup\{w\}$ and both neighborhoods contain a vertex of $K_w$ in common. A vertex $y_j$ or $z_j$ cannot be common to two candidates. This proves the second equality.
+\end{proof}
+
+For example, if $Q$ is a cycle of odd length $q\ge9$ divisible by three and one vertex $w$ is added on each edge with its ends as neighbors, the edges alone determine both parameters in Lemma~\ref{lem:trace}. Each closed neighborhood contains an edge. Hence $\gamma=\lceil\frac q2\rceil$ and $\rho=\lfloor\frac q2\rfloor$ by the vertex cover and matching numbers of the cycle. The same forbidden subgraphs as in the introduction are absent. In Theorem~\ref{thm:stars}, only three consecutive edges are needed.
+
+\section{Proof of Theorem~\ref{thm:stars}}
+
+\begin{proof}
+By Lemma~\ref{lem:three}, we may first take all $t_i=0$. In Lemma~\ref{lem:trace}, the family then consists of all consecutive triples on $C$ and the three pairs $\{i,i+1\}$ for $i=0,1,2$. A set of $k$ vertices meeting all the triples must consist of every third vertex, since consecutive chosen vertices are at distance at most three along the cycle. Each of the three residue classes modulo three misses exactly one of the three pairs. Adding an endpoint of the missed pair suffices, so $\tau=k+1$. There are $k$ disjoint triples. A disjoint family of $k+1$ members would require all three pairs, since $3(k+1)-2>3k$. This is impossible as the pairs are not disjoint. Thus $\nu=k$. Restoring the original paths increases both parameters by $t$.
+
+It remains to prove equality on every proper induced subgraph. Both parameters are additive over components, so let $H$ be a connected proper induced subgraph. If $H$ misses $C$, then it is a path. Otherwise $Q=H[V(C)\cap V(H)]$ is a path, possibly a single vertex, or the whole cycle. Indeed, a detour along an added path between vertices of $C$ can be replaced by the edge joining its ends. Each added path is either present in full or contributes only paths attached at one end to $Q$, since $H$ is connected.
+
+By Lemma~\ref{lem:three}, we may shorten each fully retained added path to length two and each path attached at one end to length zero, one or two, according to its length modulo three. This preserves $\gamma(H)-\rho(H)$. In Lemma~\ref{lem:trace}, a fully retained path now gives a pair, a path of length one gives a singleton, and a path of length two removes the requirement to meet the closed neighborhood of its attachment vertex.
+
+If $Q$ is a path, all members of $\mathcal A$ are intervals. For intervals we have $\tau=\nu$. Indeed, choose an interval with smallest right endpoint, take that point and discard all intervals containing it. Every remaining interval lies strictly to its right. Repetition gives a transversal and a disjoint family of the same size. This also proves the assertion when $H$ itself is a path. If $Q=C$ and $\mathcal A$ contains a singleton, choose its point and discard the members containing it. The remaining sets are intervals on the path obtained by deleting that point, so again $\tau=\nu$.
+
+Suppose finally that $Q=C$ and there is no singleton. Since $H$ is proper, at most two of the three pairs remain. Some residue class modulo three meets all the remaining pairs, and it meets every triple. Hence $\tau\le k$. The only triples that can be absent are those centered at $0,1,2,3$, since these are the only possible attachment vertices. If a pair remains, it is contained in $\{0,1,2\}$ or $\{1,2,3\}$. In the first case we can take the pair together with the $k-1$ disjoint triples centered at $4,7,\ldots,3k-2$. In the second case take the triples centered at $5,8,\ldots,3k-1$. Thus $\nu\ge k$.
+
+If no pair remains and all triples centered in some residue class are present, these $k$ triples are disjoint. Otherwise the missing centers meet all three residue classes and hence include $0,1,2$ or $1,2,3$. In either case all remaining centers lie in a segment of $3k-3$ consecutive vertices. Partition this segment into triples and take their middle vertices. These $k-1$ vertices meet all remaining members of $\mathcal A$. The triples centered at $4,7,\ldots,3k-2$ are still present, so $\nu=\tau=k-1$. This completes the proof.
+\end{proof}
+
+\section{The product inequality for induced stars}
+
+Let $\omega_F(H)$ denote the maximum order of an induced star in $H$. Alex and Caccetta~\cite[Theorem~4.4]{AC2} asserted that $G$ is induced star-perfect if and only if $\alpha_F(H)\omega_F(H)\ge |V(H)|$ for every nonempty induced subgraph $H$ of $G$. Necessity follows by counting the vertices in a minimum star partition.
+
+By Corollary~\ref{cor:stars}, this counting argument applies to every proper induced subgraph of $G_r$. Since $G_r$ is bipartite and has maximum degree four, we have
+\[
+ \alpha_F(G_r)\omega_F(G_r)=5(8r-3)>24r-6=|V(G_r)|.
+\]
+Yet $\theta_F(G_r)>\alpha_F(G_r)$, disproving sufficiency. Moreover, $G_r$ is induced star-critical, since every proper induced subgraph is induced star-perfect. Its vertices have degrees two, three and four, and the product above is neither $|V(G_r)|-1$ nor $|V(G_r)|-2$. Thus these graphs also contradict Theorem~4.14 and Corollary~4.16 of~\cite{AC2}.
+
+We finally point out a difficulty with the extension argument in~\cite[Lemma~4.2]{AC2}. Consider the tree with edges $uv,uw,wx,wy$. The parts $\{u,v\}$ and $\{w,x,y\}$ form a minimum star partition, since the tree has no universal vertex. The only maximal induced star containing $u,v$ has vertex set $\{u,v,w\}$. Its removal leaves two isolated vertices, so any partition containing this star has at least three parts. Thus the extension need not preserve minimum cardinality. If minimality is understood with respect to inclusion, every partition into nonempty sets is minimal, but the remaining part in this argument still need not be a star or empty.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{AC1}
+J. Alex and L. Caccetta, Some classes of non-induced star-perfect graphs, \emph{Commun. Comb. Optim.} \textbf{12} (2027), 669--688. \href{https://doi.org/10.22049/cco.2025.29860.2196}{doi:10.22049/cco.2025.29860.2196}.
+\bibitem{AC2}
+J. Alex and L. Caccetta, On the validity of Lov\'asz's inequality for induced star-perfect graphs, \emph{J. Inequal. Appl.} (2026), Paper No.~48. \href{https://doi.org/10.1186/s13660-026-03451-6}{doi:10.1186/s13660-026-03451-6}.
+\bibitem{RGKA}
+G. Ravindra, S. Ghosh, J. V. Kureethara and V. M. Abraham, A characterization of star-perfect graphs, \emph{AKCE Int. J. Graphs Comb.} \textbf{21} (2024), 189--197. \href{https://doi.org/10.1080/09728600.2024.2329927}{doi:10.1080/09728600.2024.2329927}.
+\end{thebibliography}
+\end{document}

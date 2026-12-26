@@ -1,0 +1,113 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{A Sharp Fractional Transversal Example for Intersecting Two-Intervals}{A Sharp Fractional Transversal Example for Intersecting Two-Intervals}
+\paperabstract{Twelve pairwise intersecting two-intervals have fractional matching, fractional transversal and integral transversal numbers all equal to three.}{fractional transversal, intersecting family}
+
+\section{Intersecting Two-Intervals}
+
+Gyárfás's question in \emph{The combinatorics of intervals} (2009), p. 45, is restated after Conjecture 1.4 in Aharoni, Kaiser and Zerbib~\cite{ref1}. It asks whether every intersecting family of two-intervals has fractional transversal number strictly below three. The two component intervals here lie on a common line with no separation requirement.
+
+Take the following twelve unions of pairs of closed intervals, numbered in order from zero.
+
+[0,3] and [24,33], [0,9] and [34,37], [0,11] and [40,41].
+
+[0,1] and [12,23], [2,13] and [38,39], [4,5] and [20,31].
+
+[6,7] and [14,25], [8,19] and [26,27], [10,15] and [28,35].
+
+[16,17] and [30,41], [18,21] and [32,41], [22,29] and [36,41].
+
+\section{Matching and Transversal Certificates}
+
+For the successive segments \([2t,2t+1]\), \(0\le t\le20\), the four covering labels, with A and $B$ denoting ten and eleven, are
+
+$0123,\allowbreak 0124,\allowbreak 1245,\allowbreak 1246,\allowbreak 1247,\allowbreak 2478,\allowbreak 3478,\allowbreak 3678,\allowbreak 3679,\allowbreak 367A,\allowbreak 356A,\allowbreak 356B,\allowbreak 056B,\allowbreak 057B,\allowbreak 058B,\allowbreak 0589,\allowbreak 089A,\allowbreak 189A,\allowbreak 19$AB, 49AB, 29AB.
+
+Every transition introduces three new unordered pairs involving the entering label. With the six initial pairs this gives all 66 pairs. No open gap between successive segments has more than three covering sets. Thus the family is intersecting and has depth four.
+
+Put weight one quarter on each set. Every point sees total weight at most one, yielding a fractional matching of weight three. Conversely points 8, 22 and 32 cover respectively the groups $1247,\allowbreak 356B$ and 089A. By weak duality the fractional matching number, fractional transversal number and ordinary transversal number all equal three.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://arxiv.org/abs/1402.2064}{arXiv:1402.2064}.
+\end{thebibliography}
+\end{document}

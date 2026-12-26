@@ -1,0 +1,233 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Gaps in the Chromatic Spectra of Hypergraphs and Their Hosts}{Gaps in the Chromatic Spectra of Hypergraphs and Their Hosts}
+\paperabstract{For every $q\ge2$, we construct interval $(A,B)$- and $(T,B)$-hypergraphs with feasible set $\{q,q+2\}$. For every $q\ge3$, we obtain the same feasible set for interval $(S,A)$-hypergraphs and circular $(S,T)$-hypergraphs. These constructions answer questions of Bujt\'as and Tuza on gaps in the chromatic spectrum. We also show that the paths are precisely the connected graphs $G$ for which every colorable $(S,T)$-hypergraph hosted by a subdivision of $G$ has a gap-free chromatic spectrum.}{host graph, stably bounded hypergraph, interval hypergraph, circular hypergraph, chromatic spectrum}
+
+\section{Introduction}
+
+For an edge $E$ of a hypergraph $H$ and a coloring of $V(H)$, let $d(E)$ be the number of colors on $E$ and let $\mu(E)$ be the maximum number of vertices of $E$ receiving the same color. In a \emph{stably bounded hypergraph}, a coloring is feasible if
+\[
+ s(E)\le d(E)\le t(E)\qquad\text{and}\qquad a(E)\le\mu(E)\le b(E)
+\]
+for every edge $E$. The letters $S,T,A,B$ denote the four bounds in this order. For instance, in an $(S,A)$-hypergraph only the two lower bounds are prescribed. Unspecified lower and upper bounds are $1$ and $|E|$, respectively. The \emph{feasible set} $\Phi(H)$ consists of the numbers of colors used by feasible colorings of $H$. An integer strictly between $\min\Phi(H)$ and $\max\Phi(H)$ that does not belong to $\Phi(H)$ is a \emph{gap} in the chromatic spectrum of $H$.
+
+A hypergraph is \emph{interval} or \emph{circular} if its vertices admit a linear or cyclic order, respectively, in which every edge consists of consecutive vertices. Bujt\'as and Tuza~\cite{BT2} proved that the chromatic spectrum of every colorable interval $(S,T)$-hypergraph is gap-free. They asked whether a gap can occur if the order is cyclic~\cite[Problem~6]{BT2}, or if the order is linear and the bounds are $S,A$, $T,B$ or $A,B$~\cite[Problem~6]{BT4}. Tuza~\cite[Problem~1.2]{T} asked the latter three questions again. We answer all four questions in the affirmative.
+
+\begin{theorem}\label{thm:gaps}
+For every integer $q\ge2$, there are an interval $(A,B)$-hypergraph and an interval $(T,B)$-hypergraph with feasible set $\{q,q+2\}$. For every integer $q\ge3$, there are an interval $(S,A)$-hypergraph and a circular $(S,T)$-hypergraph with feasible set $\{q,q+2\}$.
+\end{theorem}
+
+A hypertree is a hypergraph whose vertices admit a tree on which each edge induces a subtree. Since the underlying order of an interval hypergraph gives such a path, the case $q=2$ also answers two parts of Problem~7 in~\cite{BT4}.
+
+\begin{corollary}
+There are $2$-colorable $(A,B)$- and $(T,B)$-hypertrees whose chromatic spectra have a gap at $3$.
+\end{corollary}
+
+A \emph{host} of a hypergraph $H$ is a graph on $V(H)$ in which every edge of $H$ induces a connected subgraph. Bujt\'as, Tuza and Voloshin~\cite[Problem~4]{BTV} asked which graphs have the property that all their subdivisions guarantee gap-free chromatic spectra for $(S,T)$-hypergraphs. We use the connected-host convention of~\cite[Section~4.1]{BTV}.
+
+\begin{theorem}\label{thm:hosts}
+Let $G$ be a nonempty connected multigraph, possibly with loops. Every colorable $(S,T)$-hypergraph having a subdivision of $G$ as a host has a gap-free chromatic spectrum if and only if $G$ is a path, possibly on one vertex.
+\end{theorem}
+
+In our constructions, the vertices are partitioned into consecutive blocks. We force a block of size $w$ to be monochromatic by prescribing $a=w$ or $t=1$ on it, according to the available bounds. We refer to $w$ as its weight. Thus a coloring is given by a word $x_0\cdots x_{m-1}$ of block colors. We write $[i,j]$ for the union of blocks $i$ through $j$, and write $d[i,j]$ and $\mu[i,j]$ for the corresponding values. In the cyclic order, $[i,j]$ passes through $0$ if $i>j$. All counts of vertices include the block weights.
+
+\section{Upper bounds on color multiplicities}
+
+\begin{lemma}\label{lem:shiftB}
+Let $H$ be an interval $(A,B)$- or $(T,B)$-hypergraph on $n$ vertices. For every positive integer $r$, there is an interval hypergraph of the same type with feasible set $\{k+r:k\in\Phi(H)\}$.
+\end{lemma}
+
+\begin{proof}
+Append $r$ monochromatic blocks of size $n$ and prescribe $b=n$ on the whole vertex set. The blocks must receive distinct colors, none of which can occur on $V(H)$. Conversely, any feasible coloring of $H$ extends by assigning a new color to each block.
+\end{proof}
+
+We first give two constructions for $(A,B)$. The first uses only four constraints in addition to the block constraints. Take six blocks $A,B,C,D,E,F$ of weights $2,3,2,1,1,4$, respectively. Denote the union of consecutive blocks by juxtaposition and prescribe
+\[
+ \mu(ABCDE)=5,\quad 6\le\mu(BCDEF)\le8,\quad
+ 5\le\mu(CDEF)\le6,\quad \mu(DE)=1.
+\]
+Since $D$ and $E$ have different colors and $CDE$ has weight four, the color of $F$ occurs on exactly one of $C,D,E$. If it occurs on $C$, then $B$ cannot receive this color, as $BCF$ has weight nine. To attain five on $ABCDE$, $A$ and $B$ must have the same color, distinct from the colors of $C,D,E$. If $F$ has the color of $D$, then $B$ must have this color to attain six on $BCDEF$. Now $A,C,E$ must have the same color to attain five on $ABCDE$. The case in which $F$ has the color of $E$ is symmetric. The words $001231$ and $010011$ satisfy all four constraints. Thus the feasible set is $\{2,4\}$.
+
+We next obtain the same feasible set on nine vertices of weight one. Prescribe $\mu[i,j]$ by the following table.
+\[
+\begin{array}{c|cccccc}
+[i,j]&[0,2]&[0,5]&[0,8]&[1,3]&[1,4]&[2,3]\\
+\hline
+\mu[i,j]&2&2\text{ or }3&5&2&2&1\\[2pt]
+[i,j]&[2,8]&[3,4]&[3,7]&[5,6]&[7,8]&\\
+\hline
+\mu[i,j]&4&1&3&2&2&
+\end{array}
+\]
+Put $u=x_5=x_6$ and $v=x_7=x_8$. If $u=v$, this color is absent from $[2,4]$ since $\mu[2,8]=4$. As $x_3\ne x_4$, only $u$ can occur five times, so it occurs exactly once on $[0,1]$. We have $x_1\ne u$ since $x_2\ne x_3$ and $\mu[1,3]=2$. Hence $x_0=u$ and $x_1=x_2$ by $\mu[0,2]=2$. Now $x_4$ differs from $x_1$ by $\mu[1,4]=2$, and the word is $011230000$ up to a permutation of colors.
+
+Suppose that $u\ne v$. A color occurring five times must occur at least three times on $[0,4]$. Since $\mu[1,4]=2$, it occurs at $0$ and exactly twice on $[1,4]$. It cannot be $u$ by $\mu[0,5]\le3$, so it is $v$. By $\mu[3,7]=3$ and $x_3\ne x_4$, one of $x_3,x_4$ is $u$. The other is $v$, since $x_1=x_2=v$ would contradict $\mu[0,2]=2$. Exactly one of $x_1,x_2$ is $v$. Since $x_2\ne x_3$ and $\mu[1,3]=2$, we have $x_1=x_3$. If $x_3=v$, then $x_2=u$ is necessary to attain four on $[2,8]$. Hence the only possible words are $001011100$ and $010101100$. Direct substitution verifies all three words.
+
+For $(T,B)$, take seven blocks of weights $4,2,2,2,1,2,3$. The entries in the second row give $(t,b)$.
+\[
+ \begin{array}{c|cccccc}
+ [i,j]&[0,3]&[0,6]&[1,3]&[2,5]&[2,6]&[4,6]\\
+ \hline
+ (t,b)&(2,6)&(4,8)&(2,4)&(2,4)&(3,6)&(2,4)
+ \end{array}
+\]
+The four blocks in $[2,5]$ use at most two colors. No three can have the same color since their total weight is at least five. Hence they split into two pairs. If $x_2\ne x_3$, both $[2,3]$ and $[4,5]$ use both colors. The bounds on $d[0,3]$ and $d[4,6]$ exclude every other color.
+
+If $x_2=x_3$, then $x_4=x_5$. Block $6$ has neither color by the bounds on $\mu[2,6]$ and $\mu[4,6]$. Also $x_1\ne x_2$ by $\mu[1,3]\le4$. The bounds on $[0,3]$ now force $x_0=x_1$, since blocks $0,2,3$ have weight eight. Blocks $0,1$ together have weight six, so $\mu[0,6]\le8$ prevents their color from occurring on any of the three remaining classes, of weights four, three and three. Thus exactly four colors occur. Both $0110101$ and $0011223$ are feasible. Lemma~\ref{lem:shiftB} completes the proof of the first assertion of Theorem~\ref{thm:gaps}.
+
+\section{Lower bounds on the number of colors}
+
+We use the following observation in both remaining constructions. If an interval $I$ contains exactly $k$ colors and we insert $r$ vertices in or next to $I$, then the enlarged interval contains at least $k+r$ colors if and only if the new vertices have pairwise distinct colors absent from $I$. Applying this observation to several intervals at the same position allows us to exclude all the original colors.
+
+\begin{proof}[Proof of the second assertion of Theorem~\ref{thm:gaps}]
+For $(S,A)$, take nine blocks of weights $11,3,1,1,7,8,7,13,14$. Require $d[i,i+2]\ge3$ for $0\le i\le3$. On the following intervals prescribe $s=3$ and the indicated values of $a$.
+\[
+\begin{array}{c|rrrrrrr}
+ [i,j]&[0,6]&[0,8]&[1,6]&[1,7]&[2,6]&[4,7]&[4,8]\\
+ \hline
+ a&19&26&10&16&9&15&21
+\end{array}
+\]
+Write $x_0x_1x_2=012$. Then $x_3=0$ or, up to renaming, $x_3=3$. On $[0,6]$, a color other than $0$ has weight at most $3+8+7=18$, since it occurs on at most one block of each of $[1,2]$ and $[3,5]$. Hence color $0$ must have weight at least $19$.
+
+If $x_3=0$, then $x_4,x_5\ne0$, so $x_6=0$. To attain nine on $[2,6]$, we need $x_5=2$, since $x_4$ differs from $x_2$ and $x_5$. To attain ten on $[1,6]$, we then need $x_4=1$. As $[4,6]$ has three colors of weights seven, eight and seven, the bound on $\mu[4,7]$ forces $x_7\in\{0,1,2\}$. If $x_7=0$, then $\mu[4,7]=20$ and $\mu[4,8]\ge21$ excludes a new color at $8$. Otherwise $\mu[0,7]\le23$ and $\mu[0,8]\ge26$ excludes a new color there.
+
+If $x_3=3$, suppose first that $x_4=0$. Then $x_5\ne0$ and $x_6=0$ to attain nineteen on $[0,6]$. Since $d[4,7]\ge3$, block $7$ has a new color on this interval, giving $\mu[4,7]=14$, a contradiction. Hence $x_4\ne0$ and $x_5=0$. Now $x_2,x_3,x_4,x_5$ are distinct, so $\mu[2,6]\ge9$ forces $x_6\in\{x_4,x_5\}$. The same argument on $[4,7]$ excludes $x_6=x_4$. Thus $x_6=0$, and $x_7$ differs from $0$ and $x_4$. On $[1,7]$, color $0$ has weight fifteen. For another color to have weight at least sixteen, block $7$ must share the color of block $1$. Hence $x_7=1$ and $x_4$ is a fifth color. Since $\mu[4,7]=15$, the bound on $\mu[4,8]$ excludes a new color at $8$.
+
+The words $012012022$ and $012340014$ satisfy all the bounds. In either case every color occurs on $[0,5]$. To obtain $q=3+r$ for $r\ge1$, double all block weights and all the bounds in the table, and insert $r$ single vertices between blocks $2$ and $3$. Enlarge each of the four intervals $[i,i+2]$ to include the new vertices and require at least $3+r$ colors on it. In the table, include the new vertices precisely in those intervals that cross the insertion position, keeping $s=3$.
+
+The four enlarged intervals force the new vertices to have distinct colors absent from $[0,5]$. On deleting these vertices and halving the block weights we recover a feasible coloring of the original construction. Indeed, each interval in the table crossing the insertion position contains one of the original triples, and a color of original weight less than $a$ now has weight at most $2(a-1)+1<2a$. Thus all original colors occur on $[0,5]$, and exactly $r$ additional colors are used. Conversely, assigning $r$ fresh colors to the inserted vertices extends every original coloring.
+
+For circular $(S,T)$-hypergraphs, take eight vertices in cyclic order, each of weight one. Prescribe
+\[
+\begin{aligned}
+ d[0,2]&=3,\qquad d[i,i+2]=2\quad(1\le i\le6),\\
+ d[1,5]&=d[2,6]=d[2,7]=d[4,0]=d[6,1]=3,
+\end{aligned}
+\]
+where subscripts are taken modulo eight. Write $x_0x_1x_2=012$. Then $x_3\in\{1,2\}$. Since $d[6,0]=2$ and $d[6,1]=3$, neither $x_6$ nor $x_7$ is $1$.
+
+If $x_3=1$, then $x_4\in\{1,2\}$ and $x_5$ is a color $u\notin\{1,2\}$ by $d[1,5]=3$. Now $d[3,5]=2$ forces $x_4=1$, and $d[4,6]=2$ forces $x_6=u$. If $u\ne0$, then $d[2,7]=3$ excludes $x_7=0$, so $d[6,0]=2$ gives $x_7=u$, contrary to $d[5,7]=2$. Thus $u=0$ and $x_7=2$.
+
+If $x_3=2$, then $x_4=u\notin\{1,2\}$ by $d[2,4]=2$ and $d[1,5]=3$, since $x_5\in\{2,x_4\}$. Now $d[2,6]=3$ gives $x_6=v\notin\{2,u\}$, so $d[4,6]=2$ forces $x_5=u$. Thus $x_7\in\{u,v\}$ and $d[4,0]=3$ gives $0\notin\{u,v\}$. Hence $d[6,0]=2$ forces $x_7=v$. Since $v\ne1$, exactly five colors occur. The two words $01211002$ and $01223344$ are feasible.
+
+Finally, insert $r\ge1$ vertices between $0$ and $1$. Keep $d[1,5]=3$ and $d[6,0]=2$, and also prescribe $3+r$ and $2+r$ colors, respectively, on their extensions by the new vertices. These two intervals partition the old vertices. Thus the inserted vertices receive distinct colors absent from the whole original coloring. Increase both bounds by $r$ on each of the two original edges crossing the insertion position, namely $[0,2]$ and $[6,1]$. All other bounds remain unchanged. Deleting the inserted vertices recovers a feasible coloring, and every original coloring extends by $r$ new colors. This gives the feasible set $\{3+r,5+r\}$ as required.
+\end{proof}
+
+\section{Subdivisions of a connected host}
+
+\begin{lemma}\label{lem:hostblocks}
+Let $F$ be a host of an $(S,T)$-hypergraph $H$. If a connected graph $J$ contains a subdivision of $F$, then $J$ is a host of an $(S,T)$-hypergraph with feasible set $\Phi(H)$.
+\end{lemma}
+
+\begin{proof}
+Starting with the vertices corresponding to $V(F)$, form a connected block $B_v$ for each $v\in V(F)$ by assigning all internal vertices of each subdivided edge to one of its endpoints. As $J$ is connected, we may add the remaining vertices one at a time, each to a block to which it is adjacent. Whenever $uv\in E(F)$, there is an edge joining $B_u$ and $B_v$. Thus for every edge $E$ of $H$, the set $\bigcup_{v\in E}B_v$ induces a connected subgraph of $J$. Prescribe the bounds of $E$ on this union and require each block to be monochromatic. Assigning to $B_v$ the color of $v$ gives a bijection between the feasible colorings that preserves the number of colors.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:hosts}]
+If $G$ is a path, then every subdivision of $G$ is a path. The assertion follows from the theorem of Bujt\'as and Tuza on interval $(S,T)$-hypergraphs~\cite{BT2}. If $G$ has a cycle, including a loop or two parallel edges, some subdivision of $G$ contains a subdivision of $C_8$. The circular construction for $q=3$ in Theorem~\ref{thm:gaps} and Lemma~\ref{lem:hostblocks} give a hypergraph with feasible set $\{3,5\}$.
+
+It remains to consider a tree $G$ with a vertex of degree at least three. Some subdivision of $G$ contains the tree $F$ with edge set $\{01,12,03,34,05,56,67\}$. We construct an $(S,T)$-hypergraph hosted by $F$ with feasible set $\{5,7\}$. Denoting a set of vertices by juxtaposition, let
+\[
+ A=01345,\qquad B=01256,\qquad C=03567.
+\]
+Take the following nine edges and require $d(E)=|E|-1$ on each of them.
+\[
+\begin{array}{lll}
+ A,& A\cup\{2\},& A\cup\{6\},\\
+ B,& B\cup\{3\},& B\cup\{7\},\\
+ C,& C\cup\{1\},& C\cup\{4\}.
+\end{array}
+\]
+Also require $5\le d(V(F))\le7$. Each edge induces a subtree of $F$.
+
+Each of $A,B,C$ contains exactly one pair of vertices of the same color. Since adding any of the two indicated vertices increases the number of colors by one, neither vertex has a color occurring on the corresponding set. Thus $2,6$ differ in color from every vertex of $A$, $3,7$ from every vertex of $B$, and $1,4$ from every vertex of $C$. As $A$ contains $1,4$, $B$ contains $2,6$, and $C$ contains $3,7$, the only pairs that can have the same color are $05,14,26,37$. If $0$ and $5$ have the same color, they form the unique such pair in all three sets. Otherwise $14,26,37$ must all be monochromatic. The words $01234056$ and $01231423$ realize the two cases, respectively. The result now follows from Lemma~\ref{lem:hostblocks}.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{BT2} C. Bujt\'as and Z. Tuza, \href{https://doi.org/10.1016/j.disc.2008.10.023}{Color-bounded hypergraphs, II: Interval hypergraphs and hypertrees}, \emph{Discrete Math.} \textbf{309} (2009), 6391--6401.
+\bibitem{BT4} C. Bujt\'as and Z. Tuza, \href{https://doi.org/10.1016/j.disc.2009.07.014}{Color-bounded hypergraphs, IV: Stable colorings of hypertrees}, \emph{Discrete Math.} \textbf{310} (2010), 1463--1474.
+\bibitem{BTV} C. Bujt\'as, Z. Tuza and V. Voloshin, \href{https://doi.org/10.7151/dmgt.1541}{Color-bounded hypergraphs, V: Host graphs and subdivisions}, \emph{Discuss. Math. Graph Theory} \textbf{31} (2011), 223--238.
+\bibitem{T} Z. Tuza, \href{https://doi.org/10.26493/2590-9770.1234.37b}{Mixed hypergraphs and beyond}, \emph{Art Discrete Appl. Math.} \textbf{1} (2018), \#P2.05.
+\end{thebibliography}
+\end{document}

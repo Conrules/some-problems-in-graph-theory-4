@@ -1,0 +1,204 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Circular Dimension and Degeneracy}{Circular Dimension and Degeneracy}
+\paperabstract{We bound circular dimension linearly in the degeneracy, giving the proposed linear bound in maximum degree as a consequence.}{circular dimension, degeneracy}
+
+\section{Introduction}
+
+We give an alternative proof of the asymptotic bound on circular dimension in terms of the order of a graph. We then bound this parameter in terms of maximum degree and degeneracy.
+
+For a finite simple graph $G$, cd$(G)$ is the least number of circular-arc graphs on $V(G)$ whose edge-set intersection is $E(G)$. Every factor must preserve every edge of $G$, and each nonedge must be absent from at least one factor.
+
+The corresponding maximum functions are
+
+$F(n)=\max _{|V(G)|=n}$ cd$(G),\allowbreak D(d)=sup_{\Delta (G)\le d}$ cd$(G)$.
+
+\textbf{Theorem.} $F(n)=\Theta (n/\log  n)$ as $n$ tends to infinity and $D(d)=\Theta (d)$ as $d$ tends to infinity.
+
+Historical sources:
+
+\entry{W. T. Trotter, \emph{A characterization of Roberts' inequality for boxicity}, Discrete Math. 28 (1979), 303–313, closing paragraph p.313~\cite{ref1}. After explaining the failure of Feinberg's extremal conjecture, Trotter asks about the accuracy of the upper bound $\lfloor \frac{n}{2}\rfloor$. Shearer, \emph{A note on circular dimension}, Discrete Math. 29 (1980), 103, establishes $\Omega (n/\log  n)$.}
+
+\entry{L. Esperet and V. Wiechert, \emph{Boxicity, poset dimension, and excluded minors}, EJC $25(4) (2018) P_{4}$.51, p.9 Questions 10 and 11~\cite{ref2}, explicitly asks for the maximum circular dimension of $n$-vertex graphs and graphs of maximum degree $\Delta$. Louis Esperet's open problem list~\cite{ref3} repeats both, including the known lower/upper gaps.}
+
+\entry{N. R. Aravind and C. R. Subramanian, \emph{Intersection dimension and graph invariants}, Discussiones Mathematicae Graph Theory 41 (2021), 153–166 (received 2017, revised and accepted 2018), DOI 10.7151/dmgt.2173:~\cite{ref4} \S 6 p.165 explicitly conjectures the maximum-degree bound $O(\Delta )$, improving their $O(\Delta$ log $\Delta /$loglog $\Delta$).}
+
+We give an independent matching-order upper-bound proof and prove Aravind–Subramanian's proposed linear degree bound. Exact leading constants and finite maximum functions are not determined.
+
+\section{Near-Semicircle Coding of Interval-Shaped Missing Edges}
+
+\textbf{Lemma 1 (parallel interval deletion).} Suppose the vertices are partitioned into disjoint parts $V_{j}=A_{j}$ union $B_{j},\allowbreak j=0,\allowbreak \cdots ,\allowbreak g-1$. Give $A_{j}$ a linear order. For every $b$ in $B_{j}$ specify an interval of ranks $[p_{b},\allowbreak q_{b}]$ in the ordering of $A_{j}$, possibly empty. There is a circular-arc graph on all vertices whose only nonedges are exactly the pairs ab with a in the specified rank interval of $b$, within a single $V_{j}$.
+
+\emph{Proof.} Work on $R/Z$ with circumference 1, use $c_{j}=j/(2g)$ and $\eta =1/(100g)$. For $A_{j}$ of size $a>0$, set
+
+$l_{i}=\frac{1}{4}+\eta (i/(a+1)-\frac{1}{2}),\allowbreak r_{i}=\frac{1}{4}-\eta (i/(a+1)-\frac{1}{2}),\allowbreak i=0,\allowbreak \cdots ,\allowbreak a+1$.
+
+The vertex at rank $i=1,\allowbreak \cdots ,\allowbreak a$ has closed arc $[c_{j}-l_{i},\allowbreak c_{j}+r_{i}]$, interpreted positively around the circle. Every such arc contains $c_{j}$ and has length exactly 1/2.
+
+For $b$ in $B_{j}$ with nonempty missing rank interval $[p,\allowbreak q]$, set $L=(l_{q}+l_{q+1})/2$ and $R=(r_{p}+r_{p-1})/2$. Assign $b$ the complementary closed arc $[c_{j}+R,\allowbreak c_{j}+1-L]$. Its missing open gap around $c_{j}$ is $(c_{j}-L,\allowbreak c_{j}+R)$. The A arc is disjoint from $b$ exactly when it is strictly contained in this open gap, i.e. $l_{i}<L$ and $r_{i}< R$. Since $l_{i}$ is strictly increasing and $r_{i}$ strictly decreasing, this is precisely $p\le i\le q$. If empty, choose $L=(l_{0}+l_{1})/2$ and $R=\frac{1}{4}$, ensuring no A arc is contained. All $B$ arcs contain $c_{j}+\frac{1}{2}$, and hence form a clique. For an empty $A_{j}$ assign every $B_{j}$ vertex just the half-circle centered at $c_{j}+\frac{1}{2}$.
+
+All assigned arcs contain a concentric arc of radius at least $\frac{1}{4}-\eta$ around their respective centers $c_{j} (A_{j})$ or $c_{j}+\frac{1}{2} (B_{j})$. For different $j,\allowbreak k$ these centers are at circular distance at most $\frac{1}{2}-1/(2g)$, because $c_{j}$ are spaced modulo 1/2 by $1/(2g)$. The sum of the guaranteed radii is $\frac{1}{2}-2\eta$, strictly larger. Thus arcs of any pair from different parts intersect. No other nonedges occur. \hfill\(\square\)
+
+The lemma's essential feature is that an arbitrary number of disjoint factors of this restricted type can be combined in one coordinate by using tiny perturbations of semicircles with distinct rotations.
+
+\section{A Permutation-Run Cover}
+
+\textbf{Lemma 2.} Let A be an $m$-element set carrying a family of at most $m$ arbitrary subsets $S_{b}$ (possibly empty). There exists a sequence of $O(m/\log  m)$ permutations of A such that each $S_{b}$ is the union of one contiguous block (possibly empty) in each permutation. All blocks for $b$ must lie within $S_{b}$.
+
+\emph{Proof.} We may suppose $m$ very large (say $u=\ln  m\ge 128$); bounded smaller $m$ cost $\le m$ using singleton blocks. Put $J=\lceil \log _{2} u\rceil$. We successively reduce the uncovered residual set of each $b$ from size $\le \frac{m}{2^{j}}$ to $\le \frac{m}{2^{j+1}},\allowbreak j=0,\allowbreak \cdots ,\allowbreak J-1$. In stage $j$ use
+
+$\ell_{j}=$floor[$u/(8(j+3)$ ln$2)]\ge u/[16(j+3$) ln2],
+
+$R_{j}=$ceil$[m/(2^{j+1} \ell_{j})]$
+
+independent uniformly random permutations. The lower bound on ell follows from $u\ge 128,\allowbreak J\le \log _{2} u+1$, hence $u/[8(\ln  u+3$ln$2)]\ge 2$ (increasing thereafter).
+
+Before each permutation, the residual sets depend only on earlier permutations. For $b$ with residual $S$ of size $s>\frac{m}{2^{j+1}}$, test the first $h=\lfloor s/(2 \ell_{j})\rfloor$ blocks of length $\ell_{j}$ in the new permutation. They are consecutive, nonoverlapping. After exposing any previous blocks, at most $\frac{s}{2}$ members of $S$ have been exposed. Since $s\ge m/(2u)\gg \ell_{j}$, at every draw in the next block at least $\frac{s}{4}$ available members of $S$ remain even after its earlier draws. Therefore, conditionally on all previous blocks, probability that the next block lies entirely in $S$ is $\ge (s/(4m))^{\ell_{j}}\ge 2^{-(j+3)\ell_{j}}\ge m^{-\frac{1}{8}}$. Thus failure to find such a block has probability at most
+
+$(1-m^{-\frac{1}{8}})^{h} \le\exp[-m^{\frac{7}{8}}/(8u^{2})]$.
+
+Here $h\ge s/(4\ell_{j})\ge m/(8u^{2})$ since $\ell_{j}\le u$ and $s\ge m/(2u)$. If a block is found use it and delete these $\ell_{j}$ residual elements; if already below target use empty. Abort on failure. The estimates are conditional on any prior successful choices; no independence between different $b$ is needed.
+
+The total planned number of permutations is
+
+$\sum _{j} R_{j} \le  (8 m$ ln$2/u) \sum _{j\ge 0}(j+3)2^{-j}+J$
+
+\displaylineitem{$=64$ ln$2 m/u+J$.}
+
+For $u\ge 128$ this is smaller than $m$, so fewer than $m^{2}$ possible failure checks occur. For $u\ge 128$ the expression $m^{\frac{7}{8}}/(8u^{2})>3u ($e.g. $e^{112}>24\cdot 128^{3}$ and the quotient $e^{7u/8}/u^{3}$ increases). Thus the union bound is $<m^{2}\cdot m^{-3}<1$. A successful choice exists. Each stage uses enough rounds to reduce every remaining residual to the next threshold. Finally residuals have size $\le \frac{m}{2^{J}}\le m/u$; use $\lceil m/u\rceil$ further permutations, arbitrarily ordered, assigning each $b$ a singleton from its current residual in each coordinate as needed. No extra elements are covered. This proves the claimed $O(m/\log  m)$ bound. All estimates are uniform over the family. \hfill\(\square\)
+
+\section{Sharp Growth in the Vertex Count}
+
+Recursively split $V(G)$ into two near-equal shores; at each current node $V_{j}$ choose the larger shore $A_{j}$ so $|B_{j}|\le |A_{j}|$. For each $b$ in $B_{j}$ take its nonneighbors in $A_{j}$ as $S_{b}$. Lemma 2 expresses these exactly as the union of contiguous blocks across $O(|A_{j}|/$log$|A_{j}|$) coordinates (use $\le |A_{j}|$ for bounded sizes, zero for trivial cuts). Use Lemma 1 simultaneously for all nodes of the same recursion level, padding shorter sequences with empty deletion blocks. Thus all nonedges whose endpoints first separate at the current level are deleted, while all other edges are kept. Every nonedge separates at some level, all original edges are preserved throughout.
+
+The number of factors per level is $O(t/\log  t)$ for maximum current part size $t$, including trivial small sizes with a fixed universal constant; the largest parts halve, up to rounding. Sum is $O(n/\log  n)$: for the first $\lfloor (\log _{2} n)/2\rfloor$ levels, $\log  t$ is at least half $\log  n$ before rounding, and sum of $t$ is $O(n)$; later levels use at most $O(t)$ each and $\sum  O(\sqrt{n}+\log  n)$. Therefore $F(n)=O(n/\log  n)$.
+
+For lower bound, count labeled graphs. A circular-arc graph on $n$ vertices is described by the circular order (with possible endpoint ties) of $2n$ labeled endpoints and choices identifying full/degenerate arcs. There are at most $(2n)^{2n}\cdot 4^{n}$ such data, hence at most $2^{O(n \log  n)}$ graphs. Intersection of $d$ factors gives at most $2^{O(d n \log  n)}$ graphs. Since there are $2^{n(n-1)/2}$ labeled graphs, some require $\Omega (n/\log  n)$ factors (indeed almost every graph does). This reproduces the order of Shearer's lower bound, and together proves the first assertion.
+
+\section{Sharp Growth in Maximum Degree}
+
+\textbf{Lemma 3 (local cut).} A graph of maximum degree at most $d$ admits a partition into two shores, each inducing maximum degree at most $\lfloor \frac{d}{2}\rfloor$.
+
+\emph{Proof.} Take a cut locally maximal under single-vertex moves, found by repeatedly moving a vertex whenever the number of crossing edges strictly increases. At most $|E|$ moves occur. Each vertex has at most as many neighbors in its own shore as in the other shore, since otherwise moving it would improve the cut. Hence its same-shore degree is at most half its total degree, as required. \hfill\(\square\)
+
+At this bisection each $b$ in $B$ has at most $d$ neighbors in A. Its nonneighbors in any ordering of A form at most $d+1$ consecutive runs. Lemma 1 with these runs covers all cross nonedges using $d+1$ coordinates. Recursively bisect both shores using Lemma 3, and at each level combine all such restricted circular factors from disjoint nodes in parallel via Lemma 1. The degree bound halves exactly: $d_{i}=\lfloor \Delta /2^{i}\rfloor$. For $\Delta \ge 1$, stop after $L=\lfloor \log _{2} \Delta \rfloor +1$ levels, so $d_{L}=0$. Every remaining leaf part is an independent set.
+
+Cross nonedges have now been represented in at most
+
+$\sum _{i=0}^{L-1}(\lfloor \Delta /2^{i}\rfloor +1) \le  2\Delta +L$
+
+coordinates. Each leaf uses a single additional ordinary interval factor: assign its vertices distinct singleton points and all outside vertices one interval spanning all these points. This deletes exactly the internal nonedges of that leaf, preserving all other pairs in this coordinate. There are at most $2^{L}\le 2\Delta$ leaves, so
+
+cd$(G) \le  4\Delta +\lfloor \log _{2} \Delta \rfloor +1$.
+
+The edgeless case requires only one coordinate. The construction is deterministic polynomial time: each local cut requires at most $|E|$ strictly improving moves, and all rank-interval geometry is rational with polynomially bounded denominators; the number of levels is logarithmic in $\Delta$ and output polynomial in $n$. No balanced sizes or probabilistic partition theorem is needed.
+
+For lower bound with unbounded $n$, choose positive integers $d,\allowbreak m$ with $m\ge d^{2}$ and $n=2$dm. Partition each side of a bipartite graph into $d$ groups of $m$ vertices. Independently put a perfect matching between each of the $d^{2}$ pairs of opposite groups. This yields exactly $(m!)^{d^{2}}$ distinct labeled $d$-regular graphs. Its logarithm is $\Omega (d^{2} m \log  m)=\Omega (d n \log  n)$ for $m\ge d^{2},\allowbreak m\ge 2$. The endpoint-order counting bound of \S 4 implies that some require $\Omega (d)$ factors. Hence $D(d)=\Theta (d)$, proving the explicit Aravind–Subramanian conjecture and giving sharp growth order for EJC Questions 10–11.
+
+\section{Stronger Degeneracy Theorem and Excluded-Minor Corollary}
+
+In fact, cd$(G) \le  6k+2 \lfloor \log _{2} k\rfloor +2$ for any graph of degeneracy $k\ge 1$, even if maximum degree is unbounded.
+
+Fix a degeneracy order: every vertex has at most $k$ neighbors later in the order. Greedily visit vertices in reverse order and assign them to one of two shores, choosing a shore with at most $\lfloor \frac{k}{2}\rfloor$ of its later neighbors already assigned there. Both induced shores inherit a degeneracy order of bound $\lfloor \frac{k}{2}\rfloor$.
+
+In the crossing phase, first handle pairs $b\in B$ earlier than $a\in A$. The relevant A vertices form a suffix in the inherited order. Nonneighbors of $b$ in that suffix form at most $k+1$ consecutive runs, since at most $k$ later vertices are neighbors. Each run is also an interval of the full A ordering. By Lemma 1 these cross nonedges can be deleted using $k+1$ coordinates. Handle the other direction (a earlier than $b$) by exchanging the roles of $A,\allowbreak B$, again at most $k+1$ coordinates. Both groups of operations preserve all edges and only delete requested nonedges.
+
+As before, combine disjoint recursion nodes in parallel, stop at depth $L=\lfloor \log _{2} k\rfloor +1$ when all induced parts are independent, and represent internal nonedges with one interval factor per part. Cost:
+
+$2 \sum _{i<L}(\lfloor \frac{k}{2^{i}}\rfloor +1)+2^{L} \le 6k+2L$.
+
+The construction is deterministic polynomial time (a degeneracy order is found by minimum-degree deletion; all later partitions and rank runs are explicit). The lower bound in \S 5 also gives $\Theta (k)$ for the worst $k$-degenerate graphs.
+
+By the classical Kostochka–Thomason complete-minor extremal theorem (every $K_{t}$-minor-free graph has average degree $O(t \sqrt{\log  t})$), every induced subgraph has a vertex of degree at most $O(t \sqrt{\log  t})$, i.e. the degeneracy has this bound. Therefore $K_{t}$-minor-free graphs have cd$(G)=O(t \sqrt{\log  t})$. This improves the $O(t^{2})$ excluded-minor bound of Esperet–Wiechert 2018 Theorem 2, and answers the circular-dimension side of the improvement question on Esperet's open problems page. It does not determine a sharp minor-dependent bound. This is a consequence of the stronger degeneracy theorem, not an independent primary proof.
+
+\section{Verification}
+
+The supplementary program checks the arc representations and the recurrence for the degree bounds on small graphs.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://trotter.math.gatech.edu/papers/23.pdf#page=11}.
+\bibitem{ref2} \url{https://www.combinatorics.org/ojs/index.php/eljc/article/download/v25i4p51/pdf/#page=9}.
+\bibitem{ref3} \url{https://oc.g-scop.grenoble-inp.fr/esperet/problems/}.
+\bibitem{ref4} \url{https://bibliotekanauki.pl/articles/32083820.pdf}.
+\end{thebibliography}
+\end{document}

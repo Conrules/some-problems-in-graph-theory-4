@@ -1,0 +1,195 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Maximal Unique List Assignments Need Not Guarantee Choosability}{Maximal Unique List Assignments Need Not Guarantee Choosability}
+\paperabstract{A six-vertex bicyclic graph answers the list-size question negatively. Further constructions treat infinite classes of $\theta$ graphs.}{unique list coloring, choosability}
+
+\section{Introduction}
+
+We answer the vertex-list question by constructing a bipartite counterexample and extending it by odd subdivisions.
+
+\section{The Question of Akbari, Mirrokni and Sadjad}
+
+S. Akbari, V. S. Mirrokni, B. S. Sadjad, BCC18.13(2), proposed at the 18th British Combinatorial Conference (Sussex, July2001), published as Problem 404(2), P. J. Cameron (ed.), "Research problems from the 18th British Combinatorial Conference", Discrete Mathematics 266 (2003), 441–451, p.447. Public OCR~\cite{ref1}; Cameron list p.53~\cite{ref2}. Paraphrase: if there exists a unique proper list coloring for lists of sizes $f(v)$, and no coordinatewise larger list-size profile (at least one strictly larger) admits ANY unique proper list coloring, does it follow that every assignment of lists of sizes $f(v)$ has a proper coloring?
+
+\section{General Algebraic Maximality Lemma}
+
+Let $G$ be any finite simple bipartite graph with $n$ vertices and $m$ edges. Suppose there is a list assignment $L$ with exactly one proper list coloring. Write $d_{v}=|L(v)|-1$. Then $\Sigma d_{v}\le m$. Moreover, if every $d_{v}\ge 1$, then $\Sigma d_{v}\le m-1$.
+
+\emph{Proof.} Orient each graph-polynomial factor across the bipartition,
+
+$P(X)=\prod _{uv\in E(G),\allowbreak u\in A,\allowbreak v\in B}(X_{u}-X_{v})$.
+
+Assign an algebraically independent indeterminate $t_{c}$ to each color symbol $c$ appearing in any list, and work in the rational function field $Q(t_{c}$:$c$ in palette). Each list is now a set $S_{v}$ of distinct field elements.
+
+The coefficient formula for a polynomial of total degree at most $D=\Sigma d_{v}$ is
+
+$[X^{d}]P = \sum _{x\in \prod S_{v}} P(x) / \prod _{v} \prod_\{s\in S_{v}\setminus \{x_{v}\}\} (x_{v}-s)$.
+
+For completeness, in one variable with $|S|=d+1$ this linear functional equals 0 on powers $X^{j}$ for $j<d$ and 1 for $j=d$, by leading coefficients of the Lagrange interpolation identity. Apply the product of these linear functionals on monomials. Any other monomial of total degree $\le D$ has at least one exponent below its $d_{v}$; it vanishes regardless of higher exponents elsewhere. This proves the formula.
+
+If $D\ge m$, only the unique proper coloring contributes a nonzero summand: $P(x)$ is nonzero exactly for a proper coloring. Consequently the indicated coefficient is nonzero. If $D>m$ this contradicts total degree $m$. If $D=m$, by the same formula the nonzero integer coefficient equals the quotient of numerator and denominator products of linear differences $t_{c}-t_{b}$. Since it is a constant in $Q$ and every linear difference is irreducible in $Q[t_{c}]$, unique factorization shows that all numerator and denominator factors match up to sign (same multiplicity for each unordered pair); hence the coefficient is $\pm 1$.
+
+Now expand the bipartite polynomial. Each monomial $X^{d}$ chooses one endpoint of each edge. All choices for a given monomial have the SAME sign, namely $(-1)^{\sum _{v\in B}d_{v}}$. Their number equals the number of orientations with outdegree sequence $d$ (selected endpoint is the tail). If each $d_{v}\ge 1$, every such orientation contains a directed cycle, as repeated forward steps in a finite digraph must eventually repeat a vertex. Reversing all edges of that directed simple cycle yields a distinct orientation with exactly the same outdegrees. So the nonzero coefficient has absolute value at least 2, contradicting $\pm 1$. This proves the lemma, including arbitrary palette/list sizes and no assumptions on the unique coloring.
+
+\begin{corollary}
+If $G$ is bipartite bicyclic $(m=n+1)$ and admits some unique coloring from 2-lists, the profile $f\equiv 2$ is maximal: enlarging any list while keeping all sizes $\ge 2$ requires $\Sigma d_{v}\ge n+1=m$, which is impossible by the lemma.
+\end{corollary}
+
+\section{Explicit 8-Vertex Counterexample}
+
+Use $\theta (3,\allowbreak 3,\allowbreak 3)$: two hubs $a,\allowbreak b$ joined by three internally vertex-disjoint length 3 paths $a-u_{i}-v_{i}-b (i=1,\allowbreak 2,\allowbreak 3)$, no other edges. This is bipartite, $n=8,\allowbreak m=9$.
+
+The following lists have \emph{exactly one} proper coloring:
+
+\entry{$L(a)=\{0,\allowbreak 1\},\allowbreak L(b)=\{0,\allowbreak 2\}$.}
+
+\entry{$(L(u1),\allowbreak L(v1))=(\{0,\allowbreak 1\},\allowbreak \{1,\allowbreak 2\})$.}
+
+\entry{$(L(u2),\allowbreak L(v2))=(\{0,\allowbreak 1\},\allowbreak \{0,\allowbreak 2\})$.}
+
+\entry{$(L(u3),\allowbreak L(v3))=(\{1,\allowbreak 2\},\allowbreak \{0,\allowbreak 2\})$.}
+
+When $a=b=0$, all $u_{i}$ are forced1 and all $v_{i}$ forced2: $u1,\allowbreak u2$ forced$1,\allowbreak v2,\allowbreak v3$ forced2, then $v1$ forced2 and $u3$ forced1. If $(a,\allowbreak b)=(0,\allowbreak 2),\allowbreak u1,\allowbreak v1$ both forced1 (impossible). If $(1,\allowbreak 0),\allowbreak u3,\allowbreak v3$ both forced2 (impossible). If $(1,\allowbreak 2),\allowbreak u2,\allowbreak v2$ both forced0 (impossible). Thus uniqueness proved.
+
+But $G$ is NOT 2-choosable: give both hubs list $\{0,\allowbreak 1\}$; give first path both internal lists $\{0,\allowbreak 1\}$, second path $\{0,\allowbreak 2\},\allowbreak \{1,\allowbreak 2\}$, and third path $\{1,\allowbreak 2\},\allowbreak \{0,\allowbreak 2\}$. The odd first path forbids equal hub colors; second path forbids (0,1) (both internals forced2); third forbids (1,0). Thus no coloring.
+
+By the algebraic lemma $f\equiv 2$ is maximal, while not choosable. This disproves the precise original conjecture. No finite search is needed to prove maximality; a finite search is supplied only to verify the two lists and coefficients.
+
+\section{\texorpdfstring{Infinite extension: all odd $\theta$ lengths at least three}{Infinite extension: all odd theta lengths at least three}}
+
+Replace each selected edge $a-u1,\allowbreak a-u2$ and $v3-b$ by an arbitrary odd-length path (length 1 allowed), using disjoint new internal vertices. In the unique assignment above the endpoint lists on each selected edge coincide; both are $\{0,\allowbreak 1\}$ on the first two and both $\{0,\allowbreak 2\}$ on the third. Give the new internal vertices the same common list. An odd path with identical 2-lists realizes exactly the inequality between original endpoints and uniquely determines all internal colors whenever they differ. So the unique-list coloring remains unique.
+
+In the noncolorable assignment, on the first edge repeat $L(u1)$ on new internals, on the second repeat $L(u2)$, on the third repeat $L(v3)$. More generally, for an odd path replacing xy where $y$ has the repeated list $S$ of size 2 and all new internal vertices have $S$, the extension relation between endpoints is exactly $x\ne y$ in color: if the color of $x$ lies in $S$, alternation forces the opposite color at $y$, and if it lies outside $S$, either color at $y$ extends by alternating backwards. Therefore no-colorability is preserved. Resulting graphs are bipartite and $m=n+1$ remains true (each subdivision increases both by the same amount). The maximality corollary applies to every resulting graph.
+
+Thus $\theta (2p+1,\allowbreak 2q+1,\allowbreak 2r+1)$ for all $p,\allowbreak q,\allowbreak r\ge 1$ is a connected simple bipartite counterfamily, with unbounded order and constant maximal profile2. It is not claimed that this class exhausts all counterexamples.
+
+\section{Verification}
+
+The supplementary program checks the two base assignments, all $2^9$ orientations for the coefficient calculation and the $27$ subdivisions with increments chosen from $\{0,2,4\}$.
+
+The two computations are given in Listing~1 and Listing~2 of the supplementary material.
+
+\section{\texorpdfstring{Smaller 6-Vertex Witness and Complete $\Theta$-Class Strengthening}{Smaller 6-Vertex Witness and Complete Theta-Class Strengthening}}
+
+The 8-vertex example above is not minimal among exhibited counterexamples. The following 6-vertex $\theta (1,\allowbreak 3,\allowbreak 3)$ (two squares sharing one edge) works. Hubs $a,\allowbreak b$ have an edge and two length 3 internally disjoint paths $a-u_{i}-v_{i}-b$. Lists:
+
+\entry{a: $\{0,\allowbreak 2\}$; $b$:$\{1,\allowbreak 2\}$}
+
+\entry{$(u1,\allowbreak v1)$: $(\{0,\allowbreak 1\},\allowbreak \{1,\allowbreak 2\})$}
+
+\entry{$(u2,\allowbreak v2)$: $(\{0,\allowbreak 2\},\allowbreak \{0,\allowbreak 1\})$}
+
+The unique coloring in order $(a,\allowbreak b,\allowbreak u1,\allowbreak v1,\allowbreak u2,\allowbreak v2)$ is (0,1,1,2,2,0). Endpoint pair (0,2) is blocked by path1, pair (2,1) by path2, pair (2,2) by the hub edge; for (0,1) the colors are forced as above. Bad assignment: both hubs $\{0,\allowbreak 1\}$, path1 interior $\{0,\allowbreak 2\},\allowbreak \{1,\allowbreak 2\}$, path2 interior $\{1,\allowbreak 2\},\allowbreak \{0,\allowbreak 2\}$. Direct edge forbids equal endpoint colors, the others forbid the two opposite assignments. Thus $\theta (1,\allowbreak 3,\allowbreak 3),\allowbreak n6,\allowbreak m7$, is maximal uniquely 2-list-colorable but not 2-choosable by the general lemma.
+
+A stronger odd subdivision observation: when replacing ANY edge xy by an odd-length path (with $2s$ new vertices), assign every new vertex the original list $L(x)$ (of size 2). For every fixed color of $x$ in $L(x)$, all intermediate colors alternate and are uniquely forced. The last new vertex has color equal to $x$ (its distance from $x$ is even). Therefore compatibility with $y$ is exactly the original inequality, regardless of whether y's list equals $L(x)$. Each proper original coloring extends UNIQUELY and no other original coloring extends. This proves preservation of both unique and bad assignments under arbitrary even subdivisions of all edges. It strengthens the previous special equal-list argument.
+
+For even lengths, take $\theta (2,\allowbreak 4,\allowbreak 4)$, hubs $a,\allowbreak b$, length 2 path with internal $w$, length 4 paths $a-u_{i}-v_{i}-z_{i}-b$. Unique assignment in order $a,\allowbreak b,\allowbreak w,\allowbreak u1,\allowbreak v1,\allowbreak z1,\allowbreak u2,\allowbreak v2,\allowbreak z2$:
+
+[01,12,02,01,01,12,01,02,12], where e.g. 01 means $\{0,\allowbreak 1\}$.
+
+Unique colors [0,1,2,1,0,2,1,0,2]. The endpoint choices (0,2), (1,1), (1,2) are blocked by respectively $w$, second long path, first long path; for (0,1), each internal color forced by alternation or an adjacent singleton.
+
+Bad assignment: both hubs 01, length 2 middle 01, first length 4 internals 02,23,03, second length 4 internals 12,23,13. The length 2 path forces equal hub colors. For both0, first long path forces its outside internals 2 and 3, blocking middle $\{2,\allowbreak 3\}$; for both1, second long path does the same.
+
+By the subdivision observation all simple bipartite $\theta$ graphs with all path lengths odd (at most one may equal1 in a simple graph) are counterexamples, and all even $\theta$ graphs having at most one path of length 2 are counterexamples. The remaining even $\theta$ graphs $\theta (2,\allowbreak 2,\allowbreak 2m)$ are 2-choosable by the classical Erdős–Rubin–Taylor 1979 characterization (as quoted in the UCSD problem page~\cite{ref3} and original "Choosability in graphs", Congressus Numerantium 26, 125–157). These cannot be counterexamples with profile $f\equiv 2$. This gives an exact characterization of counterexamples within all simple bipartite $\theta$ graphs with $f$ constant2. It is NOT a classification of all graphs or all profiles, or a proof that $n6$ is globally minimum.
+
+The computation is given in the supplementary material (Listing~3).
+
+The $n6$ example is in fact minimum among bipartite graphs with profile $f\equiv 2$: every bipartite graph on at most 5 vertices is a subgraph of a star or $K_{2,\allowbreak 3}$ (allowing isolated vertices), both of which are 2-choosable ($K_{2,\allowbreak 3}$ is $\theta (2,\allowbreak 2,\allowbreak 2)$ from the ERT criterion). No statement about general nonconstant profiles or nonbipartite smaller graphs is made.
+
+\section{\texorpdfstring{Exact Classification Throughout the Connected Bipartite Bicyclic Class $(m=n+1)$}{Exact Classification Throughout the Connected Bipartite Bicyclic Class (m=n+1)}}
+
+In fact the above $\theta$ classification extends to \emph{all connected bipartite bicyclic graphs}, profile $f\equiv 2$. Such a graph is a counterexample to the maximality conjecture if and only if its 2-core is a bipartite $\theta$ other than $\theta (2,\allowbreak 2,\allowbreak 2m)$, with arbitrary trees attached.
+
+\emph{Proof.} Removing a leaf preserves both 2-choosability and existence of a unique 2-list coloring: any coloring of the rest extends over a leaf (at most one color prohibited) and hence a unique coloring of the full graph requires a unique coloring of the rest. Conversely a unique coloring of the rest can be extended uniquely by giving the leaf a list containing its parent's color and one other color. A bad assignment on the rest extends arbitrarily and remains bad. Induct on peeled leaves.
+
+The connected 2-core still has $m=n+1$ and min degree $\ge 2$. Summing degree excess over2 gives exactly 2. Thus either one vertex degree 4 and others2, or two vertices degree 3 and others2. Suppress maximal paths of degree 2 interior vertices to obtain a connected multigraph on the high-degree vertices. The first case is two loops at its unique vertex, hence two cycles sharing a vertex. The second case is either three parallel edges ($\theta$ core), or one edge joining the two degree 3 vertices and one loop at each (two vertex-disjoint cycles joined by a path). This exhausts the core possibilities; loops and parallel edges are just a convenient description of suppression, not loops or parallel edges in the original simple graph.
+
+The two non-$\theta$ possibilities are cacti, and connected bipartite cacti cannot have unique 2-list coloring. Indeed choose an end cycle meeting the remaining graph only in cut vertex $v (a$ standalone cycle is excluded directly by the bipartite lemma since $m=n$). If a full coloring were unique, the given color at $v$ would have exactly one extension on the end cycle. The other color in its 2-list must have some extension on the cycle: otherwise the cycle's 2-list assignment would itself have exactly one coloring, again impossible by the lemma. Hence either $v$-color can extend to the cycle, and removing the cycle except $v$ preserves uniqueness in the remaining graph. Remove leaves similarly. Inducting on the number of blocks reaches a single vertex with a $2$-list or a standalone cycle, neither uniquely 2-list-colorable. This proves the exclusion. For $\theta$ cores, the two explicit constructions and the ERT positive exceptional family give exactly the classification in \S 6. Maximality for every graph in the positive counterexample class follows from $m=n+1$ and the general algebraic lemma in \S 2.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.academia.edu/58379096/Research_problems_from_the_18th_British_Combinatorial_Conference}.
+\bibitem{ref2} \url{https://maths.qmul.ac.uk/~pjc/bcc/allprobs.pdf#page=53}.
+\bibitem{ref3} \url{https://mathweb.ucsd.edu/~erdosproblems/erdos/newproblems/ListColoringBipartite.html}.
+\end{thebibliography}
+\end{document}

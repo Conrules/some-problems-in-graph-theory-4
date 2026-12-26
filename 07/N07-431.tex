@@ -1,0 +1,170 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Critical Groups of Cographs and Spectral Grouping}{Critical Groups of Cographs and Spectral Grouping}
+\paperabstract{Two minimal examples of order six disprove the spectral grouping conjecture for cograph critical groups. Equal-part complete multipartite graphs give an infinite obstruction.}{critical group, cograph}
+
+\section{Introduction}
+
+H. Christianson and V. Reiner, \emph{The critical group of a threshold graph}, Linear Algebra and Its Applications 349 (2002), 233–244, DOI 10.1016/S0024-3795(02)00252-5, published paper p.243 Conjecture 15, freely accessible author manuscript p.10 at~\cite{ref1}. The question concerns connected \textbf{decomposable graphs}, meaning cographs ($P_{4}$-free; smallest class containing $K_{1}$ and closed under disjoint union and complementation), not arbitrary Laplacian-integral graphs.
+
+For a connected cograph $G$ on $n$ vertices let its Laplacian eigenvalues be $n=\lambda 1\ge \lambda 2\ge \cdots \ge \lambda n-1>\lambda n=0$. The conjecture asserted a partition of the indices $2,\allowbreak \cdots ,\allowbreak n-1$ into blocks $B_{j}$ such that the critical group (torsion cokernel of its Laplacian, equivalently cokernel of any reduced Laplacian) satisfies
+
+\displaylineitem{$K(G) \cong  \oplus _{j} Z/(\prod _{i\in B_{j}} \lambda _{i})Z$.}
+
+The equality of cardinalities is known from Kirchhoff's matrix-tree theorem. The claim concerns the full group structure, not just the product. The authors noted the $C_{4}$ counterexample to prescribing a particular grouping, but $C_{4}$ \textbf{is not} a counterexample to Conjecture 15 because the two eigenvalues 2 can be grouped into 4.
+
+\section{A Six-Vertex Counterexample, Independently Checkable}
+
+Take $G=K_{(2,\allowbreak 2,\allowbreak 2)}$, the octahedral graph. It is connected and a cograph, being the complement of $3K_{2}$. Its Laplacian eigenvalue multiset is (6,6,4,4,4,0): constant-on-parts vectors of total sum zero give eigenvalue 6 twice, internal difference vectors within each part give eigenvalue 4 three times, and the constant vector gives 0.
+
+Delete one vertex in the last part to obtain the reduced Laplacian
+
+\displaylineitem{[ 4  0 -1 -1 -1 ]}
+
+\displaylineitem{[ 0  4 -1 -1 -1 ]}
+
+\displaylineitem{[-1 -1  4  0 -1 ]}
+
+\displaylineitem{[-1 -1  0  4 -1 ]}
+
+\displaylineitem{[-1 -1 -1 -1  4 ].}
+
+The determinantal divisors (gcd of all r×r minors, $r=1,\allowbreak \cdots ,\allowbreak 5$) are 1,1,2,16,384. Thus exact Smith factors are (1,1,2,8,24), and $K(G)\cong \frac{Z}{2}\oplus \frac{Z}{8}\oplus \frac{Z}{24}$. The independent verify.py enumerates all of these small integer minors using expansion by the first row, without calling Smith normal form for that calculation.
+
+If the conjecture held, one would partition the multiset $\{6,\allowbreak 4,\allowbreak 4,\allowbreak 4\}$ into blocks. At prime 2, the valuations are $\{1,\allowbreak 2,\allowbreak 2,\allowbreak 2\}$, while the actual nonzero cyclic exponents are $\{1,\allowbreak 3,\allowbreak 3\}$. In a grouped product, valuation 3 must consume the unique input valuation 1 and one input valuation 2. It cannot occur twice. The primary cyclic exponent multiset of a finite abelian group is invariant, so the required partition does not exist. This alone refutes the original Conjecture 15.
+
+\section{Entire Infinite Family Fails}
+
+The following is stronger: every complete multipartite graph with $k\ge 3$ parts of equal size $s\ge 2$ refutes Conjecture 15.
+
+The graph is a connected cograph. Put $R=k-1$. Its nonzero Laplacian eigenvalues are ks repeated $k-1$ and Rs repeated $k(s-1)$. After removing the largest eigenvalue once, the input multiset is
+
+\displaylineitem{ks [$k-2$ times],  Rs [$k(s-1)$ times].}
+
+Jacobson, Niedermaier and Reiner, \emph{Critical groups for complete multipartite graphs and Cartesian products of complete graphs}, JGT44 (2003), 231–250, DOI 10.1002/jgt.10139, Corollary 5 (author PDF p.9~\cite{ref2}) proves
+
+\displaylineitem{$K(G) \cong  Z/R  \oplus   (Z/($Rs$))^{k(s-2)}$}
+
+\displaylineitem{$\oplus  Z/(Rs^{2})  \oplus   (Z/(kRs^{2}))^{k-2}$.}
+
+We now show that no partition of the given spectrum realizes this known group, for any $k\ge 3$ and $s\ge 2$.
+
+\textbf{Case A: $\gcd (R,\allowbreak s)>1$.} Choose prime $p$ dividing both, and write $a=v_{p}(R)>0$ and $b=v_{p}(s)>0$. As $\gcd (k,\allowbreak R)=1$, the two input valuation types are $b$ (exactly $k-2$ copies, from ks) and $a+b$. The group formula contains $k-1$ cyclic $p$-primary factors of exponent $a+2b$ (one from $Rs^{2}$ and $k-2$ from $kRs^{2}$). Any block producing this exponent must consume at least one ks input: without it the exponent would be a nonnegative multiple of $a+b$, whereas $a+b<a+2b<2(a+b)$. There are only $k-2$ such inputs, contradiction.
+
+\textbf{Case $B$: $\gcd (R,\allowbreak s)=1$.} Choose prime $q|R$, and any prime $p|s$. They are distinct, and $q$ does not divide ks. At $q$ the group formula has no positive exponent exceeding $v_{q}(R)$, so no block of a hypothetical partition can contain two Rs inputs. At $p$ write $b=v_{p}(s)>0,\allowbreak c=v_{p}(k)\ge 0$. Each Rs input has exponent $b$, and ks input exponent $b+c$. The group formula has $k-1$ factors of $p$-exponent strictly greater than $b$ (one with $2b$ and $k-2$ with $2b+c$). Because each block may contain at most one Rs input, each of these $k-1$ blocks must contain a ks input. Again only $k-2$ are available. Contradiction.
+
+This establishes the all-parameter infinite refuting family. The only possible need for nontrivial computation is the independent tiny minimality audit; the infinite theorem is pure number theory applied to the known group formula.
+
+\section{Smallest Order and the Two Witnesses at Order Six}
+
+Exhaustive enumeration by canonical alternating cotrees, and an independent enumeration of all simple unlabeled graphs in the Read–Wilson Graph Atlas with literal induced-$P_{4}$ exclusion, agree:
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}{>{\raggedright\arraybackslash}p{0.1711\linewidth}>{\raggedright\arraybackslash}p{0.3986\linewidth}>{\raggedright\arraybackslash}p{0.3103\linewidth}}\toprule
+n & connected cographs & failure count\\\midrule\endhead
+2 & 1 & 0\\
+3 & 2 & 0\\
+4 & 5 & 0\\
+5 & 12 & 0\\
+6 & 33 & 2\\
+\bottomrule\end{longtable}}
+
+The two order-six counterexamples, each up to isomorphism, are $K_{(2,\allowbreak 2,\allowbreak 2)}$ and the join of an independent pair with two disjoint edges, $I_{2} \vee  (2K_{2})$. The latter has spectrum (6,4,4,4,2,0) and group $\frac{Z}{2}\oplus \frac{Z}{8}\oplus \frac{Z}{8}$, yielding the same prime-2 obstruction. For each graph the audit uses exact integer Smith normal form and all set partitions of the eigenvalue multiset, comparing prime-primary signatures; the independent atlas program obtains eigenvalues directly from the Laplacian over the integers rather than the cotree recursion. This finite calculation is needed only for minimality, not to disprove the conjecture.
+
+\section{Related Work}
+
+\entry{Jacobson's thesis~\cite{ref3}, theorem 4 and note immediately thereafter, explicitly refutes the \emph{stronger specific grouping conjecture for threshold graphs} (Conjecture 7 in the 2002 paper). It computes threshold critical groups via block cokernels, and does not answer the weaker cograph grouping question.}
+
+\entry{Jacobson–Niedermaier–Reiner 2003 Corollary5 gives the equal-part group formula used above; the paper has no reference to the word “conjecture” in the accessible author PDF, and does not state the grouping obstruction. Credit this paper for the group calculation; our main new contribution here is applying cyclic valuation incompatibility to Conjecture 15 uniformly and exact smallest-order checking.}
+
+“critical group” “cograph” global 30 mostly same AIRR and unrelated references, grouped zero.
+
+\section{Verification}
+
+Requires Python with SymPy and NetworkX. Run ./verification.sh. Search.py uses canonical cotree enumeration; verify.py independently checks atlas, minor gcds, and equal-part group formula on actual graph Laplacians, plus all-parameter arithmetic sanity grid. The short proof in sections1–2 is independent of finite computation.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www-users.cse.umn.edu/~reiner/REU/threshold.pdf#page=10}.
+\bibitem{ref2} \url{https://www-users.cse.umn.edu/~reiner/Papers/CritComplete.pdf#page=9}.
+\bibitem{ref3} \url{https://www-users.cse.umn.edu/~reiner/HonorsTheses/Jacobson_thesis.pdf}.
+\end{thebibliography}
+\end{document}

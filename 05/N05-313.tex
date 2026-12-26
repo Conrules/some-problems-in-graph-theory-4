@@ -1,0 +1,154 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{The Second Extreme Edge-Magic Constants of Even Cycles}{The Second Extreme Edge-Magic Constants of Even Cycles}
+\paperabstract{For cycles of order four times a positive integer we determine the second smallest and second largest magic constants, answering Chen’s 2017 conjecture.}{edge-magic labeling, even cycle}
+
+\section{Introduction}
+
+R. Godbold and P. J. Slater, All cycles are edge-magic, Bulletin of the Institute of Combinatorics and its Applications 22 (1998), 93–97. The recent Gallian Dynamic Survey of Graph Labeling, 29th edition, Nov 6 2026, p.168, reference [1280], records the complete magic spectrum conjecture still unresolved:~\cite{ref1}. (The survey text says 1988 but its bibliography clearly dates the original to 1998.) The later published CMB paper A Problem on Edge-magic Labelings of Cycles, DOI 10.4153/CMB-2013-036-1, and Lopez–Muntaner-Batle–Prabu 2019 discussion also explicitly identify the broad problem and provide partial valence constructions.
+
+Let $S(C_n)$ be the set of edge-magic total labeling constants of $C_n$. Chen~\cite[Conjecture~1]{ref2} proposed the following assertion.
+
+\begin{theorem}
+For every integer $t\ge1$, if $n=4t$, then $\frac{5n+6}{2}\in S(C_n)$.
+\end{theorem}
+
+Chen also established the analogous extremes for odd $n\ne5$ and for $n\equiv2\pmod4$.
+
+Exact Godbold Slater, Godbold, Godbod, edgeMagic, EdgeMagicLabeling, edgeMagicTotal, edge-magic total, Kotzig Rosa magic valuations all had zero results. Thus no exact or stronger relevant mother formalization found.
+
+\section{Theorem}
+
+For every integer $m\ge 1$, the cycle $C_{(4m)}$ admits an edge-magic total labeling with constant $10m+3$. Its labels are all integers $1,\allowbreak \cdots ,\allowbreak 8m$ each used once on a vertex or edge. Replacing every label $x$ by $8m+1-x$ gives constant $14m$, so the second largest is attained too. The theoretical minimum and maximum for $n=4m$ are $10m+2$ and $14m+1$, respectively, as follows by summing $n$ edge equations and bounding the sum of $n$ distinct vertex labels; existence of both extreme values is known.
+
+\section{\texorpdfstring{Uniform Affine Construction for Every $m\ge 13$}{Uniform Affine Construction for Every mge 13}}
+
+Put $h=2m-2$. Begin with a polygon on $L=4m-3$ vertices labeled $1,\allowbreak \cdots ,\allowbreak L$ in cyclic order
+
+$1,\allowbreak h+2,\allowbreak 2,\allowbreak h+3,\allowbreak \cdots ,\allowbreak h,\allowbreak 2h+1,\allowbreak h+1$.
+
+Its adjacent sums are exactly the consecutive integers $[2m,\allowbreak 6m-4]$ (even/odd cross sums interleave, and the closing edge has sum $2m$). Add the three new isolated vertices $H=\{6m-6,\allowbreak 6m,\allowbreak 6m+3\}$. Our final graph will be a single cycle on this vertex-label set, so the edge-label set must be $T=[4m-2,\allowbreak 8m]$ minus H. With $K=10m+3$, the required adjacent sums are
+
+$K-T = [2m+3,\allowbreak 6m+5]$ minus $\{4m,\allowbreak 4m+3,\allowbreak 4m+9\}$.
+
+Compared with the original adjacent sums, this deletes
+
+$D=\{2m,\allowbreak 2m+1,\allowbreak 2m+2,\allowbreak 4m,\allowbreak 4m+3,\allowbreak 4m+9\}$
+
+and adds the nine numbers $B=[6m-3,\allowbreak 6m+5]$.
+
+All these formulas have the indicated interval membership for $m\ge 13$.
+
+A fixed 16-edge trade now realizes exactly that sum alteration. To display affine expressions compactly, read each integer $z$ in the following lists as a code for $q*m+(z-100q)$, where $q$ is the nearest integer to $\frac{z}{100}$. This is unambiguous for these codes, e.g. 299 means $3m-1$ and 202 means $2m+2$, not a constant 299 or 202. The notation is chosen to provide direct machine-readable affine certificates, NOT a construction only at order 400.
+
+Remove the 16 unordered vertex pairs listed in REMOVE, and insert the 19 unordered pairs in ADD. The exact lists (and the finite seeds) appear in the standalone code below. I lists the zero-based indices of the removed edges in the base polygon, encoded identically as affine expressions. For even index $2j$ the ordered edge is $(j+1,\allowbreak 2m+j)$; for odd index $2j+1$ it is $(2m+j,\allowbreak j+2)$, except the closing edge index $4m-4$, which is $(2m-1,\allowbreak 1)$.
+
+Verification consists of four finite identities/checks on these affine expressions, valid for all $m\ge 13$:
+
+1. The 16 removed indices are strictly increasing and within $[0,\allowbreak 4m-4]$, with even slope, so their parity and edge formulas are correct at every $m$. The symbolic endpoint pairs agree with REMOVE.
+
+2. The multiset of endpoints of ADD is the multiset of endpoints of REMOVE together with two copies of each of the three new labels. Every old vertex retains degree 2, and each new vertex obtains degree 2. Distinct support labels remain distinct for every $m\ge 13$. All support labels represent actual vertices of the base polygon or $H$.
+
+3. The multiset of sums of ADDED edge endpoint labels together with $D$ equals the multiset of sums of REMOVED edges together with B. Verify by summing (slope,intercept) pairs and comparing multisets; this is an identity of affine functions. Hence the new adjacent sums are exactly $K-T$, every one once.
+
+4. The modified graph is connected. Contract each nonempty retained path between consecutive deleted edges of the original polygon into one edge, leaving the endpoints distinct. For consecutive deleted indices of difference 1 the end and next start coincide, so no retained path is present. The wrap-around uses old length L. The gap sign and the equality-vs-strict-gap tests are affine inequalities for $m\ge 13$. The compressed graph consists of exactly one 25-vertex cycle; in the same codes a cyclic ordering is
+
+1,603,2,594,4,202,199,200,397,304,104,303,103,302,300,299,301,101,102,105,100,203,201,3,600.
+
+All internal vertices of retained paths are disjoint and outside their endpoint support. Expanding the paths yields the claimed connected 2-regular graph on $4m$ vertices. Alternatively, since all endpoint sums are distinct, there cannot be parallel edges or a repeated actual edge. The code checks the compressed graph directly, including degree 2 and connectivity.
+
+The proof certificate checks positivity for an affine function $a*m+b$ by checking $a\ge 0$ and $13a+b>0$, and equality by matching both coefficients. Therefore there is no large-order extrapolation from numerical tests. Assign each resulting edge uv the label $K-u-v$. The adjacent sum identity gives exactly $T$, and each edge equation holds. This proves the result.
+
+\section{\texorpdfstring{Finite Exceptions $m=1,\allowbreak \cdots ,\allowbreak 12$}{Finite Exceptions m=1, cdots , 12}}
+
+The code contains a cyclic vertex order for each of these twelve parameters. For every one, take edge labels $K-u-v$ and directly check their union with the vertices sorts to $1,\allowbreak \cdots ,\allowbreak 8m$. No claim of exhaustive graph enumeration is needed for this existence problem.
+
+\section{Verification}
+
+The affine certificate uses $25$ support edges and $25$ compressed edges. The supplementary program (Listing~1) checks its identities symbolically and verifies the initial cases $1\le m\le12$. As a separate check, it reconstructs the $188$ families with $13\le m\le200$, comprising $80\,088$ vertices.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.combinatorics.org/files/Surveys/ds6/ds6v29-2026.pdf}.
+\bibitem{ref2} \url{https://twsf.ntsec.gov.tw/activity/race-2/2017/pdf/010023.pdf#page=46}.
+\end{thebibliography}
+\end{document}

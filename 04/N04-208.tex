@@ -1,0 +1,113 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{An Eventual Two-Color Bound for Uniform Mixed Hypergraphs}{An Eventual Two-Color Bound for Uniform Mixed Hypergraphs}
+\paperabstract{On subdivisions of a fixed host, sufficiently large uniform edge size forces a lower chromatic number at most two. The bound is sharp.}{mixed hypergraph, uniform hypergraph}
+
+\section{Introduction}
+
+We prove that no such base graph $G_0$ exists when every edge has exactly $r$ vertices. The argument uses uniformity.
+
+Cs. Bujtás, Zs. Tuza \& V. Voloshin, Color-bounded Hypergraphs, $V$: Host Graphs and Bounds on the Chromatic Number, Discussiones Mathematicae Graph Theory 31 (2011), 223–238, DOI10.7151/dmgt.1541, \S 5 Problem $7 p236$~\cite{ref1}. Original explicitly asks inclusion-wise minimal $G_{0}$ for which maximum lower chromatic number of $r$-uniform mixed hypergraphs derived from $G_{0}$ grows unbounded as $r\to \infty$ and smallest such $G_{0}$. In mixed hypergraphs, each $C$-edge needs some equal-colored pair and each $D$-edge needs some unequal-colored pair. A host is a subdivision $G$ of $G_{0}$ and all hyperedges induce connected subgraphs of $G$. A common edge can be both types; ours satisfies both.
+
+\begin{theorem}
+Let fixed finite base graph $G_{0}$ have $p$ vertices. For every $r>\max (p,\allowbreak 2)$, ALL $r$-uniform mixed hypergraphs hosted by subdivisions $G$ of $G_{0}$ admit a $2$-coloring (not only those promised colorable). If $G_{0}$ contains at least one edge, the maximum possible lower chromatic number is exactly 2 for every such $r$; if $G_{0}$ has no edges, no nontrivial connected $r$-edge exists and every instance has lower number $\le 1$.
+\end{theorem}
+
+\emph{Proof.} Color all original base vertices 1. Along each subdivision path replacing a base edge, both endpoints therefore have color1. If its length is 1 (unsubdivided), leave it. If its length $L$ is even, alternate 1,0,1,...,0,1, so every interior point next to an original end has color0. If $L\ge 3$ is odd, put the first two internal points both color0 and then alternate 1,0,1,... to the final endpoint color1. In either case both interior points adjacent to original ends are 0; monochromatic runs entirely in a subdivision interior have length at most 2. This works also for loops, where endpoints are the same original vertex, and parallel edges; no compatibility condition at endpoints beyond fixed color1.
+
+Consequently each monochromatic connected component of the host either consists entirely of original vertices (size at most $p$, connected only by unsubdivided edges), or lies inside a single subdivision path (size at most 2). A connected hyperedge of $r>\max (p,\allowbreak 2)$ vertices cannot be monochromatic, hence all $D$ requirements hold. As $r\ge 3$ and only two colors are used, every $C$-edge has equal-colored pair by pigeonhole principle. This proves colorability and the bound 2. To achieve $\chi =2$ whenever $G_{0}$ has an edge, subdivide that edge to contain at least $r$ consecutive vertices strictly in its interior, take one connected interval of exactly $r$ such vertices as a $D$-edge, and leave other vertices without constraints. This hypergraph is $r$-uniform, nonmonochromatically colorable with two colors, and cannot be 1-colored.
+
+Thus no $G_{0}$ exists for which maximum lower chromatic number of $r$-uniform mixed hypergraphs tends to infinity with $r$. In fact the exact function is eventually constant 2 (for fixed nonempty-edge base). The 2011 statement literally says \textbf{uniform}, so this does NOT decide the analogous rank-$\le r$ question nor general nonuniform Petersoid $P_{9}$.
+
+A weaker direct observation: any proper host coloring with at most $\max (\chi (G_{0}),\allowbreak 3)$ colors automatically satisfies all mixed $C$-edges when $r$ exceeds that number, as well as all nonmonochromatic $D$-edges. The proof above achieves exact eventual 2, including high chromatic base graphs with unsubdivided edges.
+
+\section{Verification}
+
+The script generates every simple base graph through four vertices with absent or subdivided edge lengths1..4, and extra loop/parallel cases. It constructs the coloring above and checks all monochromatic connected components have $size\le \max (p,\allowbreak 2)$, implying every sufficiently large connected uniform edge satisfies $D$; $C$ follows by pigeonhole. The proof holds all orders independently of verification.
+
+The computation is given in the supplementary material (Listing~1).
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.dmgt.uz.zgora.pl/publish/pdf.php?doi=1541#page=14}.
+\end{thebibliography}
+\end{document}

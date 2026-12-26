@@ -1,0 +1,140 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Realizing Local Exchange Sequences for Domination}{Realizing Local Exchange Sequences for Domination}
+\paperabstract{Every admissible monotone sequence is realized by a connected graph. Nested cliques give an explicit bound on the number of vertices.}{domination, local exchange}
+
+\section{Introduction}
+
+A dominating set is \emph{$j$-minimal} if replacing any $\ell\le j$ of its vertices by $\ell-1$ vertices never produces another dominating set. Let $\Gamma_j(G)$ be the largest size of a $j$-minimal dominating set of $G$. Cockayne and Mynhardt~\cite{ref1} asked which sequences $m_1\ge\cdots\ge m_k\ge m_{k+1}=k$ are realized by a graph $G$ with domination number $k$ and $\Gamma_i(G)=m_i$ for $1\le i\le k$.
+
+They gave sufficient conditions involving additional restrictions on the differences of successive terms~\cite[Theorem~4]{ref1}. We show that these restrictions can be dropped.
+
+\begin{theorem}
+Let $k\ge1$ and let $m_1\ge\cdots\ge m_k\ge m_{k+1}=k$ be integers. There exists a connected simple graph $G$ on at most $k(m_1+1)$ vertices such that
+\[
+ \gamma(G)=k,\qquad \Gamma_j(G)=m_j\quad(1\le j\le k),\qquad \Gamma_j(G)=k\quad(j\ge k+1).
+\]
+\end{theorem}
+
+\section{The Construction}
+
+Write $d_{i}=m_{i}-m_{i+1}$ for $i=1,\allowbreak \cdots ,\allowbreak k$. Take $k$ disjoint row cliques
+
+$R_{r}=\{v_{r,\allowbreak 0},\allowbreak v_{r,\allowbreak 1},\allowbreak \cdots ,\allowbreak v_{r,\allowbreak k}\},\allowbreak r=1,\allowbreak \cdots ,\allowbreak k$.
+
+Connect their top vertices $v_{r,\allowbreak k}$ into one clique. For each $i$, attach $d_{i}$ mutually disjoint ordinary cliques $C_{i,\allowbreak h} (1\le h\le d_{i})$ of order $i$, with vertices $w_{i,\allowbreak h,\allowbreak r}$ for $r=1,\allowbreak \cdots ,\allowbreak i$. The ONLY additional edges from each $w_{i,\allowbreak h,\allowbreak r}$ go to $v_{r,\allowbreak l}$ in row $r$ for all levels $i\le l\le k$. There are no edges between different ordinary cliques and no further edges. The top clique connects every row and every ordinary clique has a neighbor in a row, so $G$ is connected, including $k=1$ and all $d_{i}=0$. Its order is $k(k+1)+\sum  i d_{i}\le k(k+1)+k(m_{1}-k)=k(m_{1}+1)$.
+
+\subsection{Exact Description of Minimal Dominating Sets}
+
+Every dominating set contains at least one vertex of every row $R_{r}$: the level-0 vertex has all its neighbors inside $R_{r}$, since $k\ge 1$. Within a row, closed neighborhoods are nested in increasing level (the top has the additional cross-row edges). A minimal dominating set $D$ therefore contains exactly one vertex $v_{r,\allowbreak l_{r}}$ per row: if it contained two, the lower one's closed neighborhood would be covered by the higher one, allowing deletion.
+
+These $k$ chosen row vertices dominate all row vertices. An ordinary clique of order $i$ is entirely dominated by the selected row points exactly when $l_{r}\ge i$ for all $r=1,\allowbreak \cdots ,\allowbreak i$. Say it is covered. If it is not covered, some vertex has no selected row neighbor and no other ordinary clique can dominate it. Consequently at least one point in this clique must be selected. Conversely one point suffices because it is a clique. Any second selected point would be redundant: every row vertex is already dominated, this clique is dominated by the first point, and there are no outside edges to other ordinary cliques.
+
+It follows that the minimal dominating sets are exactly the following: choose one level in each row, choose one arbitrary point in every uncovered ordinary clique, and no points in covered ordinary cliques. Such a set is minimal because its selected row point is necessary for level 0, and its selected ordinary point is necessary for an uncovered point. In particular all top row points alone dominate, and $\gamma =k$. With the notation
+
+$b_{i}=|\{r$: $1\le r\le i,\allowbreak l_{r}<i\}|$,
+
+the size of $D$ is $k+\sum _{i:b_{i}>0}d_{i}$.
+
+\subsection{Exact Exchange Radius}
+
+A minimal dominating set $D$ as above is $j$-minimal if and only if every $i$ with $d_{i}>0$ and $b_{i}>0$ satisfies $b_{i}\ge j$.
+
+If $0<b_{i}<j$ and $d_{i}>0$, replace the $b_{i}$ row choices in the deficient rows by their top vertices and erase the chosen vertex of one ordinary clique of type $i$. Exactly $b_{i}+1\le j$ vertices are removed and $b_{i}$ are added. Raising row levels cannot lose domination formerly supplied by row points, and the erased ordinary clique becomes fully covered. Hence $D$ is not $j$-minimal.
+
+Conversely, suppose every uncovered nonempty type has $b_{i}\ge j$. If a dominating set $D'$ obtained by removing $l\le j$ vertices and adding $l-1$ arbitrary vertices had smaller cardinality, it would still have at least $k$ row vertices (one per row). Therefore at least one originally uncovered ordinary clique in which $D$ chose a point has no point at all in $D'$. Indeed if every such clique retained some point, then $|D'|\ge k+$the number of such cliques$=|D|$. For this formerly uncovered type $i$, each of its $b_{i}$ deficient rows must now contain a new vertex of level $\ge i$, since only those row vertices can dominate the corresponding clique vertex from outside. These new vertices in distinct rows require at least $b_{i}\ge j$ additions, contradicting at most $l-1\le j-1$. This argument even permits $D'$ to be nonminimal and to contain multiple row vertices. It handles the original definition where replacements need not be disjoint from retained vertices.
+
+\subsection{\texorpdfstring{Computing $\Gamma$}{Computing Gamma}}
+
+Every $j$-minimal $D$ is minimal (the $l=1$ condition), so types $i<j$ with $d_{i}>0$ must be covered by the exchange criterion since $b_{i}\le i<j$. Hence
+
+$|D|\le k+\sum _{i=j}^{k} d_{i}=m_{j}$.
+
+For each $j=1,\allowbreak \cdots ,\allowbreak k$, choose all row levels equal $j-1$. Types $i<j$ are covered and every type $i\ge j$ has $b_{i}=i\ge j$. Choose one point in every uncovered clique. The resulting set is $j$-minimal and has size $m_{j}$. For $j\ge k+1$ all nonempty types must be covered, giving size $k$, attained by the top choices.
+
+Finally for any graph $\gamma =k$, the $\Gamma _{j}$ are nonincreasing and $\ge k$. If a dominating set $S$ has size $>k$, take a minimum dominating set $X$ of size $k$ and any $k+1$ distinct points of $S$, remove them, then add X. The result dominates, so $S$ is not $(k+1)$-minimal. Thus $\Gamma _{j}=k$ for all $j>k$. This is also original Proposition 2. Together with the construction this yields a full characterization.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://combinatorialpress.com/article/ars/Volume%20033/volume-33-paper-24.pdf}.
+\end{thebibliography}
+\end{document}

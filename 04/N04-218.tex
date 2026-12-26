@@ -1,0 +1,110 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{An Entropy Bound for Sparse Superuniversal Graphs}{An Entropy Bound for Sparse Superuniversal Graphs}
+\paperabstract{An entropy inequality gives a vertex of linear degree in the sparse case and extends a known result to parameter four.}{superuniversal graph, entropy}
+
+\section{Introduction}
+
+P. Erdős, S. H. Hechler and P. C. Kainen, \emph{On finite superuniversal graphs}, Discrete Mathematics 24 (1978), 235–249, DOI 10.1016/0012-365X(78)90095-X. Primary source {Corollary 2.20, p.243}~\cite{ref1}: for every family of $k$-superuniversal graphs with $k\ge 5$ and $e(G)\le c n \log  n$, some vertex has degree at least $d n$ for a family-dependent positive constant $d$. {Section 4, p.248}~\cite{ref2} explicitly asks whether the corollary holds at $k=4$. This is a separate open question from adding a vertex. We prove it for arbitrary finite simple graphs, with an explicit information-theoretic inequality.
+
+\textbf{Theorem.} Let $G$ be 3-existentially closed (equivalently 4-superuniversal), of order $n$ and maximum degree $\Delta$. Write $h(p)=-p \log  p-(1-p)\log (1-p)$, using natural logs and 0log$0=0$. Then
+
+\displaylineitem{$n \log (n-1) \le  \sum _{w in V} d(w) h((d(w)-1)/(n-1))$.                       (1)}
+
+In particular, if $\Delta \le (n-1)/2$, then
+
+\displaylineitem{$e(G) \ge  n \log (n-1) / [2 h((\Delta -1)/(n-1))]$.                               (2)}
+
+\emph{Proof.} Fix $v$. For each $j\ne v$ form the binary row $x(j)$ indexed by $w\in N(v)$, with $x(j)_{w}=1$ if and only if wj is an edge. These $n-1$ rows are distinct: for any different $j,\allowbreak k$ not $v,\allowbreak 3$-existential closure supplies $w$ outside $\{v,\allowbreak j,\allowbreak k\}$ adjacent to $v$ and $j$ but not $k$, distinguishing the corresponding rows. For $J$ uniformly distributed on $V\setminus \{v\}$, the random row $X$ has entropy $\log (n-1)$. Its coordinate at $w$ has probability $(d(w)-1)/(n-1)$ of being 1: the removed vertex $v$ was adjacent to $w$. By the chain rule and conditioning (or subadditivity of entropy),
+
+\displaylineitem{$\log (n-1) = H(X) \le  \sum _{w\in N(v)} h((d(w)-1)/(n-1))$.}
+
+Sum over $v$; a vertex $w$ occurs $d(w)$ times on the right. This proves (1). Binary entropy is increasing on [0,1/2], hence (2) follows immediately if $\Delta \le (n-1)/2$.
+
+Suppose now $e(G)\le c n \log  n$. For $n\ge 3,\allowbreak \log (n-1)/\log  n\ge \frac{1}{2}$. Either $\Delta >(n-1)/2>\frac{n}{4}$, or (2) implies $h((\Delta -1)/(n-1))\ge 1/(4c)$. Since $h(p)\to 0$ as $p\downarrow 0$, choose a fixed $a=a(c)>0$ with $a<\frac{1}{2}$ and $h(a)<1/(4c)$. Then $\Delta -1\ge a(n-1)$, hence $\Delta \ge a n$ (since $a<1$). This proves exactly Corollary 2.20 for $k=4$ and extends it to inequality (1). Equivalently any sequence of $3-e$.$c$. graphs with $\Delta =o(n)$ has $e(G)=\omega (n \log  n)$.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.renyi.hu/~p_erdos/1978-20.pdf#page=9}.
+\bibitem{ref2} \url{https://www.renyi.hu/~p_erdos/1978-20.pdf#page=14}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,229 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Augmenting Acyclic Digraphs to Vertex Connectivity}{Augmenting Acyclic Digraphs to Vertex Connectivity}
+\paperabstract{The deficiency bound is exact for connectivity two. For every larger target we construct counterexamples of minimum order and determine the order of the worst additive gap.}{digraph augmentation, vertex connectivity}
+
+\section{Introduction}
+
+Let $D$ be a simple acyclic digraph of order $n$, and let $1\le k\le n-1$. A digraph is $k$-strong if it remains strongly connected after the deletion of fewer than $k$ vertices. Let $a_k(D)$ be the minimum number of arcs to be added on the same vertex set to obtain a $k$-strong digraph. Write $x_+=\max\{x,0\}$ and put
+
+\[
+ D^-=\sum_{v\in V(D)}(k-d^-(v))_+,\qquad
+ D^+=\sum_{v\in V(D)}(k-d^+(v))_+,\qquad
+ M_k(D)=\max\{D^-,D^+\}.
+\]
+
+Every vertex of a $k$-strong digraph has indegree and outdegree at least $k$. Each new arc reduces each deficiency sum by at most one. Thus $a_k(D)\ge M_k(D)$. Frank~\cite{ref1} conjectured equality for $2\le k\le n-2$. See also Schrijver~\cite{ref2} and Bang-Jensen and Gutin~\cite{ref3}.
+
+\begin{theorem}
+For a fixed $k\ge1$, the equality $a_k(D)=M_k(D)$ holds for all simple acyclic digraphs $D$ of order at least $k+1$ if and only if $k\le2$. For every $k\ge3$ there is a weakly connected counterexample of order $k+2$ with $D^-=D^+$. The maximum difference $a_k(D)-M_k(D)$ over all such acyclic digraphs is $\Theta(k^2)$ as $k\to\infty$.
+\end{theorem}
+
+\section{Augmentation to connectivity \texorpdfstring{$n-2$}{n minus two}}
+
+For any simple digraph on $n\ge 3$ vertices, $(n-2)$-vertex-connectivity is equivalent to minimum indegree and outdegree both $\ge n-2$.
+
+Necessity: if $v$ has $\le n-3$ outneighbors, delete them all; $v$ then cannot reach another surviving vertex. Incoming case dual. Sufficiency: such a graph misses at most one incoming and at most one outgoing arc per vertex (loops excluded). Every 3-vertex induced subdigraph therefore has minimum indegree and outdegree $\ge 1$; it must be strongly connected (otherwise its distinct source and sink strong components each need at least two vertices). Every surviving set after $\le n-3$ deletions has at least three vertices, and any two of them can be included in such a triple. Thus surviving digraph is strongly connected.
+
+Let Abar be all absent ordered nonloop arcs of the given digraph. A matching in its tail/head bipartite representation is exactly a subset of absent arcs with $\le 1$ outgoing and $\le 1$ incoming at every vertex. The preceding equivalence yields the exact optimization formula, for \textbf{any} simple digraph:
+
+$a_{(n-2)}(D) = |$Abar$| - \nu (B($Abar)),
+
+where $B($Abar) is the bipartite graph of absent arcs and $\nu$ its maximum matching number. This gives a polynomial algorithm by ordinary bipartite matching, including asymmetric arc costs by maximum-weight matching if wanted. It is used here as a transparent proof, not a claim that this elementary algorithmic observation is historically new.
+
+For a DAG, the reverse of any topological ordering yields a directed Hamilton path in the absent-arc graph, hence $\nu \ge n-1$. Therefore the absolute gap at $k=n-2$ is at most 1: $M=|$Abar$|-n+\max (z_{in},\allowbreak z_{out})$, where $z_{in}$ and $z_{out}$ count vertices of missing indegree or outdegree zero (each $\le 1$ in a DAG). If $\nu =n$ then both z's are zero; if $\nu =n-1$ then gap is either 0 or 1. In particular, it suffices to find a DAG where both z's vanish and the absent-arc graph has no cycle factor.
+
+\section{Counterexamples of minimum order}
+
+For each integer $k\ge 3$ let $n=k+2$. Start with the transitive tournament on vertices $0,\allowbreak 1,\allowbreak \cdots ,\allowbreak n-1$, where all arcs go from smaller to larger index. Remove the arcs $0\to 1$ and $n-2\to n-1$. Equivalently this is a complete layered acyclic digraph whose ordered layer sizes are 2, followed by $k-2$ singleton layers, followed by 2. Every vertex in a lower layer has an arc to every vertex in a higher layer, none inside a layer. Denote this graph $D_{k}$.
+
+The indegrees of the first two vertices are 0, the middle vertices have indegrees $2,\allowbreak 3,\allowbreak \cdots ,\allowbreak k-1$, and the final two each have indegree $k$. Outdegrees are reversed. Thus
+
+$M_{k}(D_{k})=2k+(k-2)(k-1)/2=\binom{k+1}{2}+1$.
+
+The total missing-arc count is $\binom{k+2}{2}+2=M+n$. In the missing-arc digraph, all cross-layer arcs go backwards, and both directions within an endpoint layer are absent. Hence every directed cycle lies within one layer. Since at least one singleton middle layer exists, no cycle factor covers every vertex. Therefore $\nu (B($Abar$))<n$. The decreasing-index Hamilton path gives $\nu \ge n-1$, so equality holds and
+
+$a_{k}(D_{k})=M_{k}(D_{k})+1$.
+
+This refutes the conjecture for \textbf{every $k\ge 3$}, not merely $k=3$. At $n=k+1$ any $k$-strong simple digraph must be complete bidirected, so the conjecture holds (both degree sums are exactly the number of missing ordered arcs). Thus $n=k+2$ is the smallest order of a counterexample for each $k\ge 3$.
+
+Concrete $k=3,\allowbreak n=5$: initial arcs are $0,\allowbreak 1\to 2,\allowbreak 3,\allowbreak 4$ and $2\to 3,\allowbreak 4$. In/out degree deficiencies both 7. The 8-arc augmentation
+
+$\{0\to 1,\allowbreak 2\to 0,\allowbreak 3\to 0,\allowbreak 3\to 1,\allowbreak 3\to 4,\allowbreak 4\to 0,\allowbreak 4\to 1,\allowbreak 4\to 2\}$
+
+leaves absent only $4\to 3,\allowbreak 3\to 2,\allowbreak 2\to 1,\allowbreak 1\to 0$, and is 3-strong. Direct lower bound independent of matching: vertices 0,1 originally have indegree zero, demanding at least 6 incoming arcs altogether. After deleting 0,1, each of 3 and 4 must acquire an outgoing arc to another vertex in $\{2,\allowbreak 3,\allowbreak 4\}$; these two arcs are disjoint from arcs entering 0 or 1. Hence $\ge 8$.
+
+As a second direct certificate for this smallest example, the independent one-way pairs $(T,\allowbreak H)$ are
+
+$(\{4\},\allowbreak \{2,\allowbreak 3\}), (\{3\},\allowbreak \{2,\allowbreak 4\}), (\{0,\allowbreak 2,\allowbreak 3,\allowbreak 4\},\allowbreak \{1\}), (\{1,\allowbreak 2,\allowbreak 3,\allowbreak 4\},\allowbreak \{0\})$.
+
+Their forbidden directed rectangles are disjoint; separator sizes 2,2,0,0 yield deficiencies 1,1,3,3, total8. Any $k$-strong augmentation must meet each rectangle at least its deficiency many times.
+
+The case $k=1$ follows from the strong augmentation theorem of Eswaran and Tarjan, since the two deficiencies count the sources and sinks. We prove the case $k=2$ below using the dual characterization of Frank and Jordán~\cite{ref4,ref5} and a check of $4\,896$ configurations.
+
+\section{The maximum difference}
+
+The preceding construction gives a difference of one. To determine how large the difference can be, put
+
+\[ G(k)=\max\{a_k(D)-M_k(D):D\text{ is acyclic and }|V(D)|\ge k+1\}. \]
+
+Lemmas~9 and~10 of Frank and Jordán~\cite{ref4} imply that any positive gap has $a_{k}\le 2k^{2}-2$. Their Corollary~2 splits a maximum-deficiency independent family into two subpartition-type families; each family's value on a DAG is at most its corresponding degree-deficiency sum by choosing a sink in each disjoint tail or source in each disjoint head, hence $a_{k}\le 2M$. Consequently $G(k)\le k^{2}-1$ for $k\ge 2$.
+
+For a lower bound, choose integers $p\ge 1,\allowbreak a=k-p\ge 2,\allowbreak p\le a-1$. Take $n=k+a$ and a complete layered DAG with layer sizes a, then $p$ singletons, then a. Every arc strictly increases layer. Initial degree deficiencies satisfy
+
+\[ M=ak+\frac{p(p+1)}2 \]
+
+on both sides: the first layer requires $k$ incoming arcs each and the $i$-th singleton $(i=1,\allowbreak \cdots ,\allowbreak p)$ requires $p-i+1$ incoming; reverse for outgoing. Each first-layer vertex already has outdegree $k$, so adding any arc from it is an outdegree excess.
+
+Let an arbitrary $k$-strong augmentation add $M+E$ arcs. Its total outdegree excess over the original required outdegree additions is exactly $E$, all excesses nonnegative. Each of the first a vertices originally has indegree0 and exactly $k$ vertices outside that layer. Let $Z$ be the number of arcs from those outside vertices into first-layer vertices that remain absent after augmentation. To achieve indegree $\ge k$ at every first-layer vertex, at least $Z$ new arcs must go from first layer to first layer. All these contribute to $E$, because first-layer original outdegree already equals $k$.
+
+The $i$-th singleton originally has outdegree $k-i$, so its required outdegree increase is $i$. If $z_{i}$ of its a potential arcs to first layer remain absent, then it gained at least $a-z_{i}$ outgoing arcs and contributes excess at least $a-z_{i}-i$ (this inequality holds even if RHS negative). Moreover $\sum _{i} z_{i}\le Z$. Summing the first-layer and singleton excesses gives
+
+$E\ge Z + \sum _{i=1}^{p} (a-z_{i}-i) \ge$ pa$-p(p+1)/2$.
+
+Select $p$ as the nearest integer to $(k-\frac{1}{2})/3$ for sufficiently large $k$; it satisfies the specified domain. Then
+
+$G(k) \ge  k^{2}/6 - O(k)$.
+
+Together with the upper bound, this gives $G(k)=\Theta(k^2)$.
+
+\section{The Case of Two-Connectivity}
+
+We now prove that $a_2(D)=M_2(D)$ for every acyclic digraph of order at least three. For the reduction below we retain the parameter $k$ and write $M=M_k(D)$.
+
+We use Theorem~1 and Lemmas~6--10 of Frank and Jordán~\cite{ref4,ref5}. Among all families of maximum deficiency, choose one of minimum cardinality and, subject to this, of minimum total rectangle area. Their theorem gives equality whenever the optimum is at least $2k^2-1$.
+
+\subsection{The dual characterization}
+
+A one-way pair $(T,\allowbreak H)$ consists of disjoint, nonempty vertex subsets with no $T\to H$ arc. Write $C=V\setminus (T\cup H)$, deficiency $k-|C|$ (only positive ones matter). A family is independent if for any two pairs the tails or the heads are disjoint, equivalently their directed rectangles T×H are disjoint. By Frank–Jordán Theorem $1,\allowbreak a_{k}$ is the maximum total positive deficiency of an independent family.
+
+Choose a family $F$ attaining this maximum, then minimizing number $r$ of pairs, then minimizing $\Sigma |T_{i}||H_{i}|$. We use Frank–Jordán Lemmas 6–10:
+
+\entry{$(L_{6})$ Overlapping tails imply $|V\setminus (T_{i}\cup T_{j})|\le k-1$, likewise heads.}
+
+\entry{$(L_{7})$ All small tails $(|T_{i}|\le |H_{i}|)$ pairwise disjoint, likewise small heads $(|H_{i}|\le |T_{i}|)$.}
+
+\entry{$(L_{8})$ If at least $k+1$ pairs have pairwise disjoint tails, all tails are disjoint; likewise heads.}
+
+\entry{$(L_{9})$ If total deficiency $\ge 2k^{2}-1$, all tails or all heads are pairwise disjoint.}
+
+\entry{$(L_{10})$ For a DAG, an optimal family with pairwise disjoint tails gives $a_{k}=D^{+}$, and the head case gives $a_{k}=D^{-}$. Indeed each $D[T_{i}]$ has a sink whose outneighbors lie in $C_{i}$; their distinct outdegree deficits bound the summed deficiencies. The semidegree lower bound supplies equality.}
+
+Consequently a counterexample must have a family with both a tail overlap and a head overlap, $r\le 2k$ (by $L_{7}$ and $L_{8}$ every pair has a small side, and each side's small sets number at most $k$), and $a_{k}\le 2k^{2}-2$.
+
+\subsection{Bounding the order of a counterexample}
+
+Fix a topological ordering of $D$, add every possible forward arc except those in any forbidden rectangle $T_{i}$×H$_{i}$. This preserves $F$ and never increases $M$; hence the saturated DAG remains a counterexample if $D$ was one.
+
+A vertex outside all $C_{i}$ is ordinary. It has profile $S\subseteq [r]$ of membership in $T_{i}$, with all other coordinates $H_{i}$. For distinct present ordinary types $S,\allowbreak U$ independence gives $|S\setminus U|\le 1$ and $|U\setminus S|\le 1$: otherwise two pairs' rectangles contain the same ordered pair of actual vertices. This is independent of topological ordering.
+
+There are $\le r+1$ such types: sizes differ by at most one. If two sizes $s,\allowbreak s+1$, every small type lies in every large type. If at least two small types, their union has size $s+1$, so there is one large type and $\le s+1$ small ones. Otherwise there is one small and $\le r-s$ large types. If all types same size $s$, choose distinct types $A,\allowbreak B$ and put $K=A\cap B,\allowbreak U=A\cup B$. Any type either contains $K$ or lies in $U$ (missing a member of $K$ and including a point outside $U$ forces a difference $\ge 2$ from A or $B$). A type containing $K$ but not inside $U$ cannot coexist with a type inside $U$ not containing $K$ (again difference $\ge 2$). Thus either all contain $K$ or all lie in $U$, so at most $r-s+1$ or $s+1$ types. Singleton cases trivial.
+
+Retain all separator vertices $\cup C_{i}$, and only first $k$ and last $k$ occurrences of each ordinary type in the fixed topological ordering (if $\le 2k$, keep all). The induced subdigraph is still saturated relative to its retained ordering. Every removed vertex had $k$ predecessors and $k$ successors of its own type; these arcs are allowed. For a retained vertex $v$, if it loses an allowed predecessor of ordinary type $S$, the first $k$ of that type all survive, precede $v$, and are allowed predecessors. Thus $\min (k,\allowbreak d^{-}(v)$) remains unchanged; dual for outdegree. Removed vertices have no degree deficiency. Hence $M$ stays fixed. The pairs restricted to the retained vertices remain nonempty, independent and one-way; every $C_{i}$ retained, so total dual deficiency unchanged. A deletion leaves at least $2k$ vertices of one type, so $n'\ge k+1$ remains true (otherwise no deletion and original $n\ge k+1$).
+
+We have at most $r(k-1)$ separator vertices and $2k(r+1)$ ordinary vertices. Hence $n'\le r(3k-1)+2k\le 6k^{2}$. \textbf{For each fixed $k$, it suffices to prove the conjecture on DAGs of order $\le 6k^{2}$.} This is a theorem about arbitrary order, not just an ad hoc finite check; it does not by itself settle all $k$.
+
+\subsection{The case \texorpdfstring{$k=2$}{k = 2}}
+
+$D^{-}$ and $D^{+}$ are each at least 3 by the first two or last two vertices of a topological order. If $M\ge 6,\allowbreak L_{9}$ forces equality (any strictly larger optimum $\ge 7$). If $M=3$, then every vertex after the second has indegree $\ge 2$; the second has indegree1; the reverse holds for outdegree. Let the ordering be $v1,\allowbreak \cdots$,vn. Add vn$\to v1$, vn$\to v2,\allowbreak v_{(n-1)}\to v1$. They are distinct backward arcs since $n\ge 3$. Upon deletion of any vertex, the original surviving DAG has unique source (first survivor) and unique sink (last survivor) because other vertices had $\ge 2$ respective neighbors or are the surviving originally second/penultimate with its first/last neighbor still present. One added arc connects the surviving sink to the surviving source; every vertex is reachable from that source and reaches that sink, so the digraph is strongly connected. With no deletion the same property holds. Thus $a2=3$.
+
+For $M=4$ or 5 we can use the same finite reduction specialized to $r\le 4,\allowbreak m=a2\le 6,\allowbreak m>$M. Hence necessary $r\in \{3,\allowbreak 4\},\allowbreak m\in \{5,\allowbreak 6\}$. Each pair has $C$ size 0 or 1. Sort coordinates so the first $c=2r-m$ have separator size 1; other coordinates size 0. Partition these $c$ positions into blocks of equal separator vertex, each block yields a unique separator profile with $C$ at those coordinates, and arbitrary $H/T$ elsewhere. Ordinary profiles are all binary strings of length $r$ with $\le 4$ copies each after reduction.
+
+To test possible profiles we do not need actual DAG or topological order. For each possible separator partition and assignment, test independence between any two profiles $x,\allowbreak y$: the number of coordinates $x=T,\allowbreak y=H$ must be $\le 1$ and vice versa. Enumerate all pairwise compatible subsets of ordinary profiles compatible with separator profiles. Ensure every pair has a head and tail. Require both some tail overlap and some head overlap. For $L_{6}$, for every pair of coordinates with a common tail (respectively head), there may be at most one vertex whose profile has neither coordinate tail (respectively head). Discard support if $>1$ such types, or restrict that type to multiplicity1 if exactly one. Every remaining ordinary type takes multiplicity 1..4; each separator type occurs exactly once. $L_{7}$ can further discard if two overlapping small tails/heads. All these tests are necessary.
+
+If profile $x$ has multiplicity $s_{x}$, define $e_{in}(x)=\sum _{y\ne x,\allowbreak y\to x allowed} s_{y}$ and $e_{out}(x)=\sum _{y\ne x,\allowbreak x\to y allowed} s_{y}$. In any DAG on these profiles, the $j$-th vertex of type $x$ in topological order has at most $j-1$ same-type in-neighbors. Hence
+
+$D^{-} \ge  \sum _{x} \sum _{i=0}^{s_{x}-1} \max (0,\allowbreak 2-e_{in}(x)-i)$.
+
+The reverse ordering gives the corresponding outdegree bound. This remains true irrespective of the existence of a topological ordering satisfying all those external allowed arcs.
+
+The accompanying exact enumerator evaluates all such configurations. \textbf{All have at least one semidegree-deficiency lower bound $\ge m$} (see verification: cases $m=5$ use threshold 4; $m=6$ use threshold 5). This contradicts $M<m$. The original arbitrary-order $k=2$ conjecture follows by compression, not by enumerating small DAGs alone.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://andrasfrank.web.elte.hu/pub/ARBOR.ps.gz}.
+\bibitem{ref2} \url{https://homepages.cwi.nl/~lex/files/spqc.pdf}.
+\bibitem{ref3} \url{https://www.math.ucdavis.edu/~saito/data/digraphs/bang-jensen-gutin_digraph-book.pdf}.
+\bibitem{ref4} \href{https://doi.org/10.1007/s10107990071b}{doi:10.1007/s10107990071b}.
+\bibitem{ref5} \url{https://www.academia.edu/74483472/Directed_vertex_connectivity_augmentation}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,122 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Partitioning Triangulations into Two Independent Sets and a Forest}{Partitioning Triangulations into Two Independent Sets and a Forest}
+\paperabstract{Recognition is NP-complete even for maximal planar graphs. A triangulated patch enforces the required boundary states.}{triangulation, vertex partition, induced forest}
+
+\section{The Decision Problem}
+
+We prove NP-completeness of partitioning a maximal planar graph into two independent sets and an induced forest. This is the question of Hakimi, Schmeichel and Weinstein (1990), restated as Conjecture 80 by Borowiecki et al. See~\cite{ref1} and~\cite{ref2}. We reduce from their NP-hard planar problem. Verification of a partition is polynomial.
+
+\section{Universally Extendible Quadrangle}
+
+With boundary 0123, take triangular faces
+
+236, 218, 718, 459, 759, 489, 789, 624, 824, 356, 456, 305, 015, 715.
+
+There are 23 edges. Each boundary edge occurs once, every other edge twice. Reading opposite edges of faces at each vertex gives a path at boundary vertices and a cycle elsewhere. The complex is connected with one boundary component and Euler characteristic one, hence is a disc. It has no boundary diagonal.
+
+Write 0 and 1 for independent colors and 2 for forest vertices. The following words give boundary/interior colors in vertex order.
+
+2010/212220, 2020/012212, 2220/012012, 0101/122220, 0201/122120.
+
+2201/202212, 2021/120120, 0121/120220, 0221/120102, 0102/221021.
+
+0202/212210, 2202/212210, 2012/210220, 0212/210202, 2022/210210.
+
+0122/021021, 0222/210210.
+
+Including the exchange of zero and one covers all 34 boundary words with no repeated independent color on an edge and not identically two. The finite checks on each row are as follows. Form distinct edges from the listed faces. No edge repeats color zero or one. Identify all boundary vertices of color two and discard old boundary edges. For each remaining edge with both endpoints of color two, unite its endpoint classes. No union has endpoints already in one class. Thus each added tree attaches to at most one old forest vertex, which permits simultaneous insertion.
+
+\section{Triangulation}
+
+Complete any planar instance of order at least three to a maximal planar graph on its vertex set by greedily adding edges while preserving planarity. Subdivide every added edge once. Each new vertex takes a missing independent color if possible and otherwise takes color two, in which case neither neighbor has that color.
+
+Every face now has length three to six. In each pentagon and hexagon add a center adjacent to boundary positions zero, two and four. This leaves only triangles and quadrangles. Give the center a missing independent color when available, otherwise color two, with at most one forest neighbor. Fill all quadrangles by the disc above.
+
+The resulting simple triangulation contains the input as an induced subgraph. Every solution extends and every solution restricts. The construction adds only linearly many vertices and takes polynomial time.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.math.fau.edu/combinatorics/previous-years/21st-cgtc-entire-program-booklet.pdf#page=31}.
+\bibitem{ref2} \url{https://www.dmgt.uz.zgora.pl/publish/pdf.php?doi=1037#page=40}.
+\end{thebibliography}
+\end{document}

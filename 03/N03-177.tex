@@ -1,0 +1,118 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Subquadratic Even-Adjacency Splitting of Trees}{Subquadratic Even-Adjacency Splitting of Trees}
+\paperabstract{We compute all feasible side sizes and recover a witness in deterministic time within a polylogarithmic factor of linear in the bit model.}{tree, even adjacency}
+
+\section{Introduction}
+
+Cheston, Hedetniemi, Liestman and Stehman asked for a faster algorithm than their quadratic one for trees in \emph{The even adjacency split problem for graphs}, pp. 186–188~\cite{ref1}. A related all-sizes problem appears in~\cite{ref2}. We compute every possible size of one class of a two-coloring in which every vertex has a neighbor of the other color. This is equivalent to partitioning into two dominating sets.
+
+\section{Balanced Recursion}
+
+A connected induced subtree \(U\) has at most two designated boundary vertices, including all vertices with external neighbors. Start with the whole tree and empty boundary. Choose a centroid \(c\) of \(U\) and use it as separator \(p\), except that with two boundary vertices we project it onto their unique connecting path. Each component \(C\) after removing \(p\) has boundary consisting of inherited boundary vertices and the unique neighbor \(q_C\) of \(p\) in \(C\). There are at most two.
+
+When \(p=c\) each child has at most half the vertices. Otherwise every child except the one containing \(c\) lies within the component of \(U-c\) containing \(p\). The exceptional child contains neither old boundary vertex and next uses an ordinary centroid. Thus size halves within two steps and depth is logarithmic.
+
+\section{States and Recurrence}
+
+For each boundary vertex record its color and whether it already has an opposite-colored neighbor inside \(U\). For each such state store the set of attainable counts of color one, requiring every nonboundary vertex to be satisfied internally.
+
+Fix the color of \(p\). For each child update the flag at \(q_C\) by taking its disjunction with the test that \(q_C\) and \(p\) differ in color. Require the updated flag if \(q_C\) is no longer a boundary vertex, then forget it. Retain the inherited labels and the bit indicating whether this child satisfies \(p\). Combine child groups by union of their disjoint labels, disjunction of their bits and Minkowski sum of their attainable counts. Union counts for identical outcomes. The empty product has count zero and false bit. Finally add the color of \(p\) to each count, recording its label if it is on the old boundary and otherwise requiring its satisfaction. Union over the two choices of separator color.
+
+Only \(p\) and \(q_C\) are affected by the joining edge and distinct children have no edges between them. The recurrence is therefore exact in both directions by restriction and gluing, including the singleton case. The root has no boundary.
+
+\section{Bit Complexity and Reconstruction}
+
+For a sum of count sets multiply their indicator polynomials. The nonzero coefficients give the exact sum set. Pack coefficients in base a power of two greater than \(n+1\) so that multiplication has no carries across coefficient positions. At combined weight \(s\) the integers have \(O(s\log n)\) bits. Schönhage–Strassen multiplication costs \(O(s\log^2 n\log\log n)\) bit operations. The number of state pairs is bounded by an absolute constant.
+
+At each separator merge child tables in Huffman order with weights \(t_i=|C_i|\). If \(s=|U|\), the total merged weights are at most
+
+\[ \sum_i t_i(\log_2(s/t_i)+1) \]
+
+by the prefix code with lengths \(\lceil\log_2((s-1)/t_i)\rceil\) and Huffman optimality. Charge the expression to individual vertices down the recursion. The logarithms telescope and the additive units sum to logarithmic depth. Thus total weight is \(O(n\log n)\) and bit complexity is \(O(n\log^3 n\log\log n)\). Tree scans and priority queues fit this bound. Store intermediate supports and recover a witness by scanning compatible state pairs and splits of the requested sum at each chosen merge. This adds only linear work per merge weight up to address costs.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.1016/S0166-218X(99)00183-3}{doi:10.1016/S0166-218X(99)00183-3}.
+\bibitem{ref2} \href{https://doi.org/10.1016/j.disopt.2016.10.003}{doi:10.1016/j.disopt.2016.10.003}.
+\end{thebibliography}
+\end{document}

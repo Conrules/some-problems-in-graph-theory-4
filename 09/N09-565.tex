@@ -1,0 +1,112 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Forcibly Connected Sequences with Prescribed Degree Sum}{Forcibly Connected Sequences with Prescribed Degree Sum}
+\paperabstract{For every positive even degree sum we determine the least possible largest entry among all forcibly connected sequences. A near-regular construction reaches the exact threshold.}{degree sequence, forcible connectivity}
+
+\section{The Exact Threshold at Fixed Sum}
+
+K. Wang, {An efficient algorithm to determine whether a graphical degree sequence is forcibly connected}~\cite{ref1}, Section 4.3, Question 6, asks about the least maximum entry $m(N)$ among positive graphical sequences of even sum $N$ whose every realization is connected.
+
+\begin{theorem}
+For every positive even integer $N$, we have
+\[   m(N)=1+\left\lfloor\frac{\sqrt{1+2N}-1}{2}\right\rfloor.  \]
+\end{theorem}
+
+\section{Splitting a Large Sum}
+
+A positive sequence bounded by $D$ and of even sum \(S\ge D(D+1)\) is graphical. In the Erdős–Gallai inequality at \(p\le D\), use \(\min(p,x)\ge px/D\) and bound the first $p$ entries by $p$D. The slack is at least \(pS/D-p(D+1)\). Larger $p$ are automatic.
+
+If \(N\ge2D(D+1)\) we can split the sequence into two nonempty graphical sequences. If $D$ occurs at least $D+1$ times take a clique of order $D+1$ and apply the preceding test to the remainder. Otherwise $D$ is at least two and entries below $D$ have total at least \(D^2+2D\). Take their shortest prefix with sum at least \(D^2-1\), in any ordering. It has sum at most \(D^2+D-3\). If odd, discard one odd entry. This leaves even sum at least \(D(D-1)\), with complementary sum at least \(D(D+1)\). Both pieces pass the test. Thus forced connectivity requires strict inequality.
+
+\section{Constructions}
+
+Choose \(D\ge1\) with \(2D(D-1)\le N<2D(D+1)\). At $D=1$ use a single edge. For \(D\ge2\) we first use near-regular graphs with $\frac{N}{2}$ edges. Such a graph exists for any feasible order by minimizing the sum of squared degrees. If two degrees differ by at least two, moving one edge from the higher to the lower decreases the sum.
+
+For \(N\le2D^2-D\) take order $2D-1$. Every degree is $D-1$ or $D$, forcing every component to have at least $D$ vertices. Up to \(2D^2\) in the next interval use order 2D. One component has order at least $D+1$ and every other has order at least D. For \(2D^2<N\le2D^2+D\) use order $2D+1$. Fewer than $D$ vertices have degree $D-1$ and every other vertex has degree D. Every component must contain a degree-$D$ vertex. In each case a disconnected realization is impossible.
+
+In the final interval put \(n=2D+2\) and \(L=nD-N\). Then $L$ is positive even and at most $D-1$. Start with the circulant of degree $D$ having steps 1 through \(h=\lfloor D/2\rfloor\) in both directions and the antipodal step if $D$ is odd. At zero pair the neighbors $i$ and \(-(h+1-i)\) for \(1\le i\le h\). Each pair is a nonedge. For $\frac{L}{2}$ pairs replace the two incident edges at zero by the pair edge. The degrees are $D$ except for one vertex of degree $D-L$. A disconnected realization would require two components of order $D+1$, with $D$ universal vertices in the component of the exceptional vertex. Those neighbors would force it also to have degree D. This completes the construction.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://arxiv.org/pdf/1803.00673\#page=18}{arXiv:1803.00673}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,113 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{MaxCut on Graphs of Bounded Co-Degeneracy}{MaxCut on Graphs of Bounded Co-Degeneracy}
+\paperabstract{MaxCut is polynomial when the complement is a forest and NP-complete already when the complement is bipartite and two-degenerate. The co-planar case is equivalent to planar minimum bisection under Turing reductions.}{maximum cut, degeneracy}
+
+\section{Complement Cuts}
+
+G. L. Duarte, M. de Oliveira Oliveira and U. S. Souza ask about MaxCut parameterized by co-degeneracy in {Co-Degeneracy and Co-Treewidth}~\cite{ref1}, Section 5. For a graph $G$ of even order $N$ with complement $H$, write $c$ for cut size. Then
+
+\[   N^2/4-c_H(S)=(|S|-N/2)^2+c_G(S).  \]
+
+We force balanced cuts among a specified set of centers while keeping the complement of the MaxCut instance sparse.
+
+\section{The Exact Degeneracy Threshold}
+
+Reduce from Minimum Bisection on a graph $F$ of even order $n$ and size $m$ with budget $b$ between zero and $m$. This source is NP-hard by adjoining $n$ isolated vertices to an $n$-vertex MaxCut instance and complementing. Every cut extends to a bisection, with complemented size equal to \(n^2\) minus the old cut size.
+
+Form $G$ by attaching \(L-1\) private leaves at each original vertex, where \(L=m+b+\lfloor\sqrt b\rfloor+2\). Subdivide each original edge once and add $m$ isolates. This is bipartite and two-degenerate by deleting isolates, leaves, subdivision vertices and then centers. Its order is \(N=nL+2m\). Ask for a cut of size at least \(N^2/4-b\) in its complement.
+
+Given a feasible bisection, keep each star intact and put each subdivision vertex with an endpoint. The resulting cost is the original cut size. The isolates allow exactly $m$ extra vertices on each side. Conversely a qualifying complement cut has cost in $G$ at most $b$ and imbalance at most \(\lfloor\sqrt b\rfloor\). If $s$ centers lie on one side, at most $b$ leaves differ from their center and the extra vertices contribute imbalance at most $m$. Thus \(L|s-n/2|\le b+m+\lfloor\sqrt b\rfloor<L\). The centers bisect $F$ and each crossing original edge costs at least one distinct crossing in G. This proves NP-hardness and the cut itself is an NP witness.
+
+If $G$ is a forest, root each tree. Tabulate for each subtree the least number of crossing edges at each selected cardinality and each side of its root. Initialize a leaf with zero cost at the two compatible states. To merge a child, add the two cardinalities, the two costs and the indicator of unequal root sides, minimizing for each new state. Combine trees by the same convolution without an edge charge. From the resulting minima $C(t)$, maximize \(t(N-t)-C(t)\). This is polynomial for both parities.
+
+\section{The Planar Complement Question}
+
+For a planar source use the same stars, now with \(L=b+\lfloor\sqrt b\rfloor+2\), retaining original edges and omitting subdivisions and isolates. The same imbalance proof reduces planar Minimum Bisection to co-planar MaxCut.
+
+Conversely for planar $G$ and prescribed \(k\le n/2\), attach stars of order \(L=b+1\) at the original vertices and adjoin a disjoint star of order \(L(n-2k)\) if positive. A $k$-side cut of cost at most $b$ becomes a bisection with the extra star on that side. Conversely at most $b$ leaves can be separated from their centers. Returning them to their centers changes the side size by less than $L$, and the corrected imbalance is divisible by L. Thus balance is preserved, yielding a $k$-side cut of cost at most $b$ among the original centers. Binary search for each $k$ supplies all $C(k)$. This proves Turing equivalence without an absolute hardness claim for planar bisection.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.4230/LIPIcs.MFCS.2021.42}{doi:10.4230/LIPIcs.MFCS.2021.42}.
+\end{thebibliography}
+\end{document}

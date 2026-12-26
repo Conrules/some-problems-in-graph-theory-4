@@ -1,0 +1,131 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Two-Equitable Labelings of Wheels}{Two-Equitable Labelings of Wheels}
+\paperabstract{A four-vertex extension establishes the wheel conjecture for every rim of length at least four. The triangular rim is exceptional.}{equitable labeling, wheel}
+
+\section{Introduction}
+
+In the Bloom/Barrientos sense, the wheel $W_{n}=C_{n}\vee K_{1}$ is 2-equitable if and only if $n\ge 4 (n$ counts rim vertices). This completes the missing $n\equiv 3$ (mod $4),\allowbreak n\ge 7$ branch. The proof uses a four-vertex rim splice, not a finite extrapolation. In fact every $n=4t+7$ admits such a labeling with all vertex labels in $[0,\allowbreak 2n]$.
+
+\section{Related Work}
+
+Barrientos and Hevia conjectured that $W_n=C_n+K_1$ is $2$-equitable for $n\equiv3\pmod4$ with $n>3$. The other residue classes are known. See the surveys of Gallian~\cite{ref1,ref2}. We use the definition of Barrientos~\cite{ref3}. The vertex labels are distinct integers, and each absolute difference occurring on an edge occurs exactly twice. A common translation makes all labels nonnegative.
+
+\section{Extending an equitable labeling}
+
+A Bloom 2-equitable labeling is an injection $f\colon V(G)\to Z$ such that each positive integer induced as an edge difference $|f(u)-f(v)|$ occurs on exactly two edges. Unused differences are allowed.
+
+Fix any 2-equitable wheel with hub label 0 (translate all labels), and choose any rim edge whose endpoints in cyclic order have labels $x,\allowbreak y$. They are distinct and nonzero. Choose A a sufficiently large positive integer and set $B=A+y-x$. Replace the rim edge $x--y$ by the five-edge path
+
+\displaylineitem{$x -- A -- (-B) -- (-A) -- B -- y$}
+
+and attach the four new vertices to the hub. This is $W_{n+4}$. The labels are distinct since $A,\allowbreak B$ positive, beyond all old magnitudes, and $A\ne B$. The four new spokes have weights $A,\allowbreak A,\allowbreak B$,B. The five new rim edges have weights, exactly in their displayed order,
+
+\displaylineitem{$A-x,\allowbreak A+B, |x-y|,\allowbreak A+B,\allowbreak A-x$.}
+
+The old removed weight $|x-y|$ is restored once. The other four weights $A,\allowbreak B,\allowbreak A+B,\allowbreak A-x$ occur in pairs. For sufficiently large A they all exceed every old weight; they are pairwise distinct because $x\ne 0$ implies $A-x\ne A,\allowbreak y\ne 0$ implies $A-x\ne B,\allowbreak x\ne y$ implies $A\ne B$, and $A+B$ exceeds the other three once A and $B$ are large. Thus this splice preserves 2-equitability and extends any $n$ by four.
+
+Take $W_{7}$ with hub 0 and rim labels
+
+\displaylineitem{$-5, -4, -2,\allowbreak 4,\allowbreak 5, -3,\allowbreak 3$.}
+
+Spokes: 5,4,2,4,5,3,3. Rim: 1,2,6,1,8,6,8. Combined every member of $\{1,\allowbreak 2,\allowbreak 3,\allowbreak 4,\allowbreak 5,\allowbreak 6,\allowbreak 8\}$ occurs exactly twice. This establishes all $n=7+4t$ by induction, proving the conjecture.
+
+For a self-contained full-wheel classification the other residue bases are $W_{4}$ rim $[-3,-2,\allowbreak 3,\allowbreak 2],\allowbreak W_{5} [-4,-3,\allowbreak 2,-2,\allowbreak 1],\allowbreak W_{6} [-4,-1,\allowbreak 4,-2,-3,\allowbreak 2]$, hub 0 in each. Combined spoke/rim weights are readily checked to occur twice, and the same splice covers every $n\ge 4$. $W_{3}=K_{4}$ cannot be 2-equitable, since among four distinct integer labels the largest difference (from unique minimum to unique maximum) belongs to exactly one edge. This proves the full iff.
+
+\section{Explicit Bounded-Label Strengthening for the Missing Residue}
+
+Let $n=7+4t$. For $t=0$ use the $W_{7}$ base. Always start at the oriented rim edge $x_{0}=-5,\allowbreak y_{0}=-4$. Put $L=\max (9,\allowbreak 2t+2)$, and for $j=1,\allowbreak \cdots ,\allowbreak t$ set
+
+\displaylineitem{$A_{j}=L+2(j-1)+2\cdot 1[j\ge 3],\allowbreak B_{j}=A_{j}+1$.}
+
+At stage $j$ apply the same splice to the designated edge; the next designated edge is its middle edge $x_{j}=-B_{j},\allowbreak y_{j}=-A_{j}$. Its oriented difference remains $+1$, so each stage indeed uses $B_{j}=A_{j}+y_{j-1}-x_{j-1}=A_{j}+1$. The old weight 1 is transported intact. New weights are $A_{j},\allowbreak B_{j}$ and $U_{j}=A_{j}+B_{j}=2A_{j}+1$, plus $V_{1}=L+5$ for the first stage or $V_{j}=A_{j}+B_{j-1}$ for $j\ge 2$. All $A_{j},\allowbreak B_{j}$ are disjoint pairs (there is a deliberate skip of pair $L+4,\allowbreak L+5$), ensuring $V_{1}=L+5$ is distinct from all of them. Every low weight $A_{j},\allowbreak B_{j},\allowbreak V_{1}$ is less than $2L+1$ since $B_{t}\le L+2t+1<2L+1$ and $L\ge 9$. Every high weight $U_{j},\allowbreak V_{j}$ for $j\ge 2$ is at least $2L+1$, and they interleave strictly because $U_{j-1}<V_{j}<U_{j}$. $L\ge 9$ separates all these weights from the $W_{7}$ base maximum 8. All inductive vertex labels are new because $A_{j},\allowbreak B_{j}$ strictly increase. This directly proves the counts simultaneously, even though next $A_{j}$ need not exceed all previous edge weights. The maximum magnitude is $B_{t}\le L+2t+1$; for $t\ge 4,\allowbreak L=2t+2$ and $\operatorname{span}\le 8t+6<2n$. For $t=1,\allowbreak 2,\allowbreak 3$ the exact spans are 20,24,32 respectively, all $\le 2n=22,\allowbreak 30,\allowbreak 38$. The base span $10\le 14$. Translation by $B_{t}$ (or 5 for $t=0$) therefore gives a certificate with vertex labels in $[0,\allowbreak 2n]$, as claimed.
+
+The computation is given in the supplementary material (Listing~1).
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.combinatorics.org/files/Surveys/ds6/ds6v6-2001.pdf}.
+\bibitem{ref2} \url{https://www.combinatorics.org/files/Surveys/ds6/ds6v29-2026.pdf#page=122}.
+\bibitem{ref3} \url{https://combinatorialpress.com/article/jcmcc/Volume%20041/vol-041-paper%2010.pdf#page=1}.
+\end{thebibliography}
+\end{document}

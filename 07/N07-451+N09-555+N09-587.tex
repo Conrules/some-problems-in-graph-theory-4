@@ -1,0 +1,182 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Coordinates of Cycle Bases and the Lifting of Minimum Bases}{Coordinates of Cycle Bases and the Lifting of Minimum Bases}
+\paperabstract{We prove that a cycle basis is strictly fundamental if and only if every circulation with entries in $\{0,\pm1\}$ has all its coordinates in $\{0,\pm1\}$. The proof gives a representation of each integral coordinate by a minimum number of signed edge evaluations. We distinguish two notions of a zero-one cycle basis and give counterexamples concerning the contraction of a zero-weight edge and the deletion of a parallel edge.}{cycle basis, circulation, total unimodularity, spanning forest}
+
+\section{Introduction}
+
+Fix an orientation of a finite loopless graph $G$. Parallel edges are allowed. A circulation is a real vector on the edges satisfying flow conservation at each vertex. Its support is the set of edges on which it is nonzero. We call a circulation \emph{ternary} if its entries belong to $\{0,1,-1\}$. In particular, an oriented circuit gives a ternary circulation, with the signs determined by the fixed orientation. Let $B=(C_1,\ldots,C_\nu)$ be a basis of the circulation space consisting of ternary circulations, and write $\lambda_i(z)$ for the coefficient of $C_i$ in $z$.
+
+A basis is \emph{strictly fundamental} if its members are the fundamental circuits of one spanning forest, up to orientation. Reich~\cite[Section~5.2.2]{R} considered the condition that every ternary circulation have ternary coordinates, called S-TUM. We characterize the bases satisfying this condition.
+
+\begin{theorem}\label{fund}
+A basis $B$ is strictly fundamental if and only if $\lambda_i(z)\in\{0,\pm1\}$ for every ternary circulation $z$ and every $1\le i\le\nu$.
+\end{theorem}
+
+Two weaker requirements arise if we restrict the supports or allow the orientation to be chosen. Kavitha et al.~\cite[Open Problem~3]{K} asked whether it suffices to test simple cycles when one seeks a ternary representation of some Eulerian orientation of each even subgraph. In Section~\ref{zero} we give a negative answer. In Section~\ref{weight} we examine how a change of the edge set affects a basis of minimum weight.
+
+\section{Representing a coordinate by edges}
+
+\begin{lemma}\label{eval}
+Let $\lambda$ be a linear functional on the circulation space that is integral on integral circulations. The least number of terms in a representation of $\lambda(z)$ as a sum of signed edge entries $\pm z_e$, with repetition allowed, is
+\[
+ \max\{\lambda(z):z\text{ is a ternary circulation}\}.
+\]
+\end{lemma}
+
+\begin{proof}
+Each term contributes at most one to the maximum. To prove the reverse inequality, choose a spanning forest and orient the fundamental circuit $f_e$ of each chord $e$ positively on $e$. Put $w_e=\lambda(f_e)$ for the chords and $w_e=0$ on the forest. Since $z=\sum_e z_e f_e$ with the sum taken over all chords, we have $\lambda(z)=\sum_e w_ez_e$, and $w$ is integral.
+
+Let $z$ attain the maximum. For each edge $e=uv$ oriented from $u$ to $v$, include an arc $uv$ of length $w_e$ if $z_e<1$ and an arc $vu$ of length $-w_e$ if $z_e>-1$. There is no directed cycle of positive length. Indeed, adding one unit along such a cycle would preserve flow conservation and the bounds on each entry, and would increase $\lambda(z)$.
+
+Add a new source with an arc of length zero to every vertex. Let $p_v$ be the maximum length of a walk from the source to $v$. This integer is well defined since deleting a closed subwalk cannot decrease the length. Set $w'_e=w_e+p_u-p_v$ for each $e=uv$. If $z_e<1$, the arc $uv$ gives $w'_e\le0$. If $z_e>-1$, the arc $vu$ gives $w'_e\ge0$. Consequently $w'_ez_e=|w'_e|$ for every edge. By flow conservation, $w'$ and $w$ agree as functionals on all circulations. Hence $\sum_e|w'_e|=\lambda(z)$, and the integer coefficients $w'_e$ give the required representation.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{fund}]
+In a strictly fundamental basis, the coordinate corresponding to each chord is its signed entry. Conversely, suppose that the stated condition holds. Each fundamental circuit of an arbitrary spanning forest is ternary. As these circuits generate all integral circulations over the integers, $\lambda_i$ is integral on integral circulations. Its maximum over ternary circulations is one, attained at $C_i$. Lemma~\ref{eval} gives $\lambda_i(z)=\pm z_{e_i}$ for some edge $e_i$.
+
+Evaluating at $C_j$ shows that $e_i$ lies in the support of $C_i$ and in no other basis support. In particular the edges $e_i$ are distinct. Deleting them leaves no circuit, since all coordinates of a circulation on the remaining edges vanish. As exactly $\nu$ edges were deleted, the remaining graph is a spanning forest. The unique chord of $C_i$ is $e_i$, so $C_i$ is its fundamental circuit up to sign.
+\end{proof}
+
+\section{Two definitions of a zero-one cycle basis}\label{zero}
+
+\begin{theorem}
+There are arbitrarily large $2$-connected graphs with an integral cycle basis in which every oriented simple cycle has ternary coordinates, but some even subgraph has no Eulerian orientation with ternary coordinates.
+\end{theorem}
+
+\begin{proof}
+Orient the edges $01,02,03,05,12,14,15,23,34,45$ from the smaller end to the larger end. In cyclic order take
+\[
+ C_1=(02345),\quad C_2=(015),\quad C_3=(0215),\quad
+ C_4=(01543),\quad C_5=(023415).
+\]
+The following five functionals evaluate to the rows of the identity matrix on these columns.
+\[
+ z_{23}+z_{14},\qquad z_{01}+z_{03},\qquad -z_{12},\qquad -z_{03},\qquad -z_{14}.
+\]
+Since the cycle rank is five, these are the coordinate functionals. They are integral, so the columns form an integral basis and their reductions modulo two form a binary cycle basis.
+
+For an oriented simple cycle the last three entries are ternary. So is the second, since a cycle through $0$ enters and leaves it once. If the first entry is two, then the cycle traverses both $23$ and $14$ forwards. Its remaining arcs give vertex-disjoint paths from $3$ to $1$ and from $4$ to $2$. The first must start through $0$, and the second through $5$. But the neighbors of $5$ are $0,1,4$, all unavailable. Reversal excludes the value $-2$.
+
+Consider the symmetric difference of $C_4$ and $C_5$. Any ternary representation of an Eulerian orientation of this even subgraph must use exactly $C_4,C_5$, by reduction modulo two. Equal signs give absolute value two at $15$, and opposite signs give absolute value two at $34$. Both are impossible.
+
+Identify the edge $02$ in $t$ otherwise disjoint copies. Each copy has the Hamilton cycle $(023415)$, and deletion of one vertex leaves the union connected. The local bases are independent since a circulation supported on the shared edge is zero. Their total size is the cycle rank $5t$. A simple cycle using more than one copy consists of two paths between the shared endpoints. Closing both paths with $02$ gives two circuits in distinct copies whose entries at $02$ cancel. Thus the ternary coordinate property on simple cycles persists. This decomposition also proves integrality, since integral circulations decompose into signed circuits. The obstruction in a single copy remains. Moreover, the minor on rows $15,34$ and columns $4,5$ has absolute determinant two in each copy, giving a minor of absolute determinant $2^t$ in the union.
+\end{proof}
+
+\section{Two reductions for minimum bases}\label{weight}
+
+The weight of a basis is the sum of the weights of its members, each edge in a support contributing its weight once. The matrix with the basis vectors as columns is totally unimodular if every square minor belongs to $\{0,\pm1\}$. Contracting an edge which has no parallel edge deletes its row from this matrix. The omitted entry of a circulation is determined by conservation at either endpoint. Although this determines the lift, it need not preserve total unimodularity.
+
+\begin{proposition}
+A minimum totally unimodular cycle basis after contraction of a zero-weight edge need not lift to a totally unimodular basis.
+\end{proposition}
+
+\begin{proof}
+Consider the following weighted graph, with edges oriented from smaller to larger. The columns of $D$ are the circulations of $024130$, $1341$ and $021430$ in the displayed edge order.
+\[
+\begin{array}{c|rrrrrrr}e&02&03&12&13&14&24&34\\ \hline
+w(e)&1&1&10&1&0&10&1
+\end{array}
+\qquad
+D=\begin{pmatrix}1&0&1\\-1&0&-1\\0&0&-1\\1&1&0\\-1&-1&1\\1&0&0\\0&1&-1\end{pmatrix}.
+\]
+Contract $14$ and retain the edge identities. Deleting row $14$ gives a matrix of rank three by rows $12,13,24$, and the cycle rank is three. To check total unimodularity, negate the second and third columns. Each row now has at most two nonzero entries, and whenever there are two they have opposite signs. Indeed, in any square submatrix we may expand along a row with at most one nonzero entry, or else the column sum is zero.
+
+The two parallel circuits have weights $20$ and $2$, and all four quadrilaterals have weight $13$. These are all the circuits. Since a ternary circulation decomposes into edge-disjoint circuits, only one direction up to sign has weight less than $13$. Every basis therefore costs at least $2+13+13=28$, attained by these columns. On lifting, rows $02,14$ in columns one and three give a determinant of two.
+\end{proof}
+
+This example concerns the assertion for an arbitrary minimum basis in Lemma~3.16 of the authors' version of~\cite{K}. Keeping a nonsingular minor on nonforest edges does not control minors involving the restored row. The optimum value itself is preserved in this example. Indeed, replace the lifted circuit $021430$ by $02130$. The three resulting circuits are fundamental for the tree with edges $02,03,13,14$, their respective chords being $24,34,12$. Their weights are $13,2,13$. A fundamental cycle matrix is totally unimodular, since the forest rows are obtained by solving the incidence equations with the chord entries fixed. More explicitly, deleting one incidence row leaves a unimodular tree matrix $A_T$. Each minor of $A_T^{-1}A_{E\setminus T}$ is, up to sign, the determinant of the matrix obtained by replacing the corresponding tree columns by chord columns, divided by $\det A_T$. The numerator is $0$ or $\pm1$ by total unimodularity of the incidence matrix. Appending the identity rows of the chords preserves this property.
+
+For strictly fundamental bases, Theorem~\ref{fund} allows the optimization to be expressed in terms of spanning trees. If $T$ is a spanning tree and $S_t$ is the vertex set of either component of $T-t$, then the weight of the fundamental basis is
+\[
+ \Phi(T)=w(E)+\sum_{t\in T} w(t)\bigl(|\delta(S_t)|-2\bigr).
+\]
+Indeed, each chord occurs once and $t$ occurs in precisely the $|\delta(S_t)|-1$ fundamental circuits corresponding to chords across the cut.
+
+Consider the proposed extension of the parallel-edge reduction in~\cite[Open Problem~5]{K} to strictly fundamental bases. Give edge $01$ of $K_4$ weight three and all other edges weight two. Every cut has size at least three, so the minimum is $13+6=19$, attained by the star at $2$. Trees containing $01$ cost at least $20$. Add a parallel edge $f$ of weight three. By symmetry we may keep $f$ outside the tree. Its additional cost is three plus the tree distance from $0$ to $1$, at least six if $01\in T$ and at least seven otherwise. Thus the minimum becomes $26$, again attained by the star at $2$. The former minimum plus the cheapest circuit containing $f$ is only $25$, disproving this extension.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{9}
+\bibitem{K} T. Kavitha, C. Liebchen, K. Mehlhorn, D. Michail, R. Rizzi, T. Ueckerdt and K.~A. Zweig, Cycle bases in graphs: characterization, algorithms, complexity, and applications, \emph{Comput. Sci. Rev.} \textbf{3} (2009), 199--243. \href{https://people.mpi-inf.mpg.de/~mehlhorn/ftp/SurveyCycleBases.pdf}{Authors' version}.
+\bibitem{R} A. Reich, \href{https://fileserver-az.core.ac.uk/download/pdf/33436126.pdf}{\emph{Cycle Bases of Graphs and Spanning Trees with Many Leaves}}, Section~5.2.2.
+\end{thebibliography}
+\end{document}

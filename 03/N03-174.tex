@@ -1,0 +1,189 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Optimal Telephone Broadcasting on Split Graphs}{Optimal Telephone Broadcasting on Split Graphs}
+\paperabstract{For any specified source we compute the least number of synchronous telephone rounds and construct an optimal schedule in polynomial time.}{telephone broadcasting, split graph}
+
+\section{Introduction}
+
+\begin{theorem}
+Given a finite connected simple split graph $G$ with specified source $s$ and integer deadline $T$, one can decide in polynomial time whether all vertices can be informed in at most $T$ synchronous telephone rounds. In a round each already-informed vertex can call at most one uninformed neighbor and each receiver participates in just one call; new receivers become informed only at the end of that round. A witness schedule, when it exists, can be constructed in polynomial time. Consequently the minimum single-source broadcast time is polynomial-time computable, both for clique and independent-set sources.
+\end{theorem}
+
+Jansen and M\"uller~\cite{ref1} studied minimum broadcast time on several classes of networks. The question for split graphs appears in Ivanova, Haugland and Tvedt~\cite{ref2} and in Egami et al. (MFCS 2025, Section~7). Bringolf et al. (arXiv:2510.20026) gave a $1.76$-approximation and asked for a polynomial-time approximation scheme. We determine the optimum for a single source. For a source in the clique we prove sufficiency of the lower bound of Hovhannisyan~\cite[Section~3.3]{ref3} and minimize it by a flow algorithm.
+
+Find a split partition into a clique $K$ and an independent set $I$. A singleton needs no call. For a nontrivial connected graph we may assume $1\le T\le |V(G)|-1$, since a rooted spanning tree permits informing one new vertex in each round.
+
+\section{Normal Form and Dyadic Resources}
+
+Without loss, useful calls alone form a rooted broadcast tree. Every non-source vertex $x\in I$ with at least one child, whose parent $u\in K$ calls it at time $t$ and whose clique children $v1,\allowbreak \cdots ,\allowbreak vp\in K$ receive at times $t1<\cdots < tp$ can be made a leaf: replace $u\to x$ at $t$ by $u\to v1$; replace the original call $x\to v_{j}$ at $t_{j}$ by $v_{j}\to v_{j+1}$ for $j<p$, and replace $x\to v_{p}$ at $t_{p}$ by $v_{p}\to x$. Every $v_{j}$ is now informed earlier than its former reception time $t_{j}$, so it is free to make the substituted call at $t_{j}$, and all its later original calls remain valid. The new calls only use edges in $K$ and the original edge $v_{p} x$. No other calls use $x$ after $t_{p}$. This removes all outgoing calls from $x$; the number of calls $I\to K$ from non-source vertices strictly decreases. (This normal form is also Hovhannisyan 2024 Lemma 3.3.1 for a clique source; its local proof works for an independent source too; see also Bringolf et al. 2026 Lemma 6.1 for that normal form.) Delete x's former receiver status from times $t,\allowbreak \cdots ,\allowbreak t_{p}-1$ and regard $x$ as informed only at $t_{p}$. No unchanged outgoing call from $x$ remains.
+
+Assign each $y\in I$ other than $s$ (if $s\in I$) to its unique parent $v\in K$. Put $d_{v}$ equal to its number of assigned vertices: these are private terminal calls for each $v$. At a clique sender, any such leaf call preceding a clique-child call can be swapped with that later call. The clique child is informed earlier, the leaf has no outgoing calls, and all other calls remain valid. Repeated swaps put all clique-child calls before the $d_{v}$ leaf calls at each $v$. Shift the latter to the last $d_{v}$ rounds of the horizon $T$, possible since clique calls have finished by time $T-d_{v}$. No conflict between distinct leaves. This normal form is feasible for the same deadline.
+
+A clique singleton that is initially informed at time a can disseminate to a prescribed set $U$ of clique vertices (including itself) and then to their assigned leaves by time $T$ iff
+
+\displaylineitem{$\sum _{v\in U} 2^{d_{v}} \le  2^{T-a}$.                         (1)}
+
+Necessity: consider a hypothetical binary lineage tree, with initial interval of size $2^{T-a}$. Each round splits each still-active clique lineage interval into two equal subintervals. The old lineage keeps one, and the other is passed to a new clique receiver if such a call occurs; otherwise discard it. At time $T-d_{v}$, reserve the whole remaining interval of $v$ (size $2^{d_{v}}$), since its subsequent calls are exclusively to its assigned terminal leaves. These reserved disjoint intervals fit in the initial interval. This applies also to any rooted subtree of a broadcast tree: merely discard capacity not used for clique calls in that subtree.
+
+Sufficiency: Kraft's inequality for binary prefix lengths $L_{v}=T-a-d_{v}$ gives disjoint binary words of lengths $L_{v}$ (all nonnegative). To see it constructively, order leaves by nonincreasing powers $2^{d_{v}}$, greedily place their consecutive intervals within [$0,\allowbreak 2^{T-a}$); every left endpoint is a multiple of the next length, so each aligned dyadic interval corresponds to a prefix. Construct the compressed binary prefix tree. At the root choose the specified originator as its representative; at every internal node keep the representative in the child whose descendant leaves contain it, choosing an arbitrary leaf representative in the other child. In the round corresponding to the next depth, if there are two children the already-informed representative calls the other child representative (an edge of $K$). If only one child, it waits. Distinct active branches have distinct representatives, so these simultaneous calls are vertex-disjoint. Upon reaching a leaf $v$ at depth $L_{v}$ it is already informed and can make its $d_{v}$ terminal calls in the remaining rounds. This proves (1), rooted at \textbf{any} chosen vertex in U. The prefix representation can be implemented with $O(|U|T)$ nodes, not $2^{T}$, using integer bit strings of at most $T$ bits.
+
+\section{The position of the source}
+
+\subsection{A source in the clique}
+
+The whole clique is one subtree, $a=0$. Feasibility if and only if there is an assignment of every independent vertex to an adjacent clique vertex with $\sum _{v} 2^{d_{v}} \le  2^{T}$. This is exactly the convex star-matching cost proposed by Hovhannisyan (2024 \S 3.3, Eq.(10) proved necessary there; the prefix construction above supplies sufficiency). Minimize that cost with an ordinary integral min-cost flow: source to each $y\in I$ capacity one, $y$ to its adjacent $v\in K$ capacity one, all these edges cost zero. Each $v$ has $|I|$ parallel unit-capacity arcs to sink, of marginal costs $1,\allowbreak 2,\allowbreak 4,\allowbreak \cdots ,\allowbreak 2^{|I|-1}$. A minimum flow of value $|I|$ uses a prefix of these arcs and cost $\sum _{v}(2^{d_{v}}-1)$. The costs have $O(|I|)$ bits. By (1) the minimum time is $\left\lceil\log_2\left(\min\sum_{v\in K}2^{d_v}\right)\right\rceil$, where the minimum is over all assignments.
+
+\subsection{A source in the independent set}
+
+Now remove $s$ from the terminal leaf set and let $E=N(s)\subset K$ be the eligible clique vertices. Fix any assignment of the remaining independent vertices and weights $w_{v}=2^{d_{v}}$. The source may recruit $q$ clique neighbors directly, for some $1\le q\le \min (T,|E|)$. A feasible normal-form schedule uses those distinct recruits at times $t_{j}\ge j$; their descendant clique subtrees partition $K$, each contains its own eligible recruit. By (1), their weights fit bins of capacities $2^{T-t_{j}}\le 2^{T-j}$. Conversely any partition of the weights into $q$ bins of capacities $C_{j}=2^{T-j},\allowbreak j=1,\allowbreak \cdots ,\allowbreak q$, with at least one eligible vertex (anchor) in each bin, yields a schedule: source calls the chosen anchor of bin $j$ in round $j$, and that anchor's clique subtree follows the prefix construction from time $j$. Branches are disjoint, and the source is not in any branch. Thus anchored packing with the first $q$ bins is equivalent to broadcasting with $q$ source calls. Bin anchor identity, not just count, is part of the construction.
+
+For $k\ge 0$ define
+
+\entry{$b_{k} =$ number of bins of capacity $\ge 2^{k}$;}
+
+\entry{$C_{k} =$ sum of capacities of these bins;}
+
+\entry{$W_{k} =$ sum of weights $w_{v}\ge 2^{k}$;}
+
+\entry{$E_{k} =$ number of eligible vertices whose weights are $\ge 2^{k}$.}
+
+We use indices $0\le k\le T$ (any item $\ge 2^{T}$ will already be forbidden by $W_{T}\le C_{T}=0$). Greedily match distinct eligible anchors to the bins, processing bins in decreasing capacity, always choosing the largest remaining eligible item that fits. If this cannot fill every bin, no full anchor selection exists: replacing the first different anchor of a putative full matching by the greedy choice preserves a full matching (if greedy item is used later, swap; its replacement is no larger than the greedy item and fits that later bin). By the same exchange, this greedy rule maximizes the number $A_{k}$ of chosen anchors of weight $\ge 2^{k}$ simultaneously for every $k$ among full matchings. Moreover
+
+\displaylineitem{$A_{k}=\min _{k\le l\le T} (b_{l}+E_{k}-E_{l}),                      (2)$}
+
+when all items have weight $<2^{T}$ and full matching exists. Indeed for weights at least $2^{k}$ the matching graph has nested neighborhoods: items with weights $\ge 2^{l}$ can only occupy the $b_{l}$ large bins; all other candidate items are at most $E_{k}-E_{l}$. The bound is attained by maximum matching via Hall's deficiency formula: any nonempty set of eligible large items with smallest weight $2^{l}$ has neighborhood of $b_{l}$ bins and size at most $E_{l}$, so the maximum deficiency among the $E_{k}$ items equals $\max (0,\allowbreak \max _{l\ge k}(E_{l}-b_{l}))$; $l=T$ has $E_{T}=b_{T}=0$. This proves (2), and the greedy rule attains it by the same exchanges (or processing all candidate items by descending size and taking fitting bins). A full anchor selection exists precisely when $A_{0}=q$, i.e. $b_{l}+E_{0}-E_{l}\ge q$ for every $l$.
+
+After selecting one anchor in every bin, the remaining items can be packed if and only if for each $k$,
+
+their total weight of items $\ge 2^{k}$ is $\le$ the sum of $2^{k} \operatorname{floor}($residual${_{bin}}_{capacity} /2^{k}$) over bins. This standard dyadic greedy condition is necessary; sufficient by placing remaining items in descending size: all previous placements use multiples of the current size, hence the total number of remaining slots of that size is enough. In a large bin its capacity is a multiple of $2^{k}$; if its anchor is large, subtraction is exact, while a smaller anchor consumes one entire rounded slot. A small bin contributes zero. Adding back the large anchor weights gives
+
+\displaylineitem{$W_{k} \le  C_{k} - 2^{k} (b_{k}-A_{k})$   for every $k$.             (3)}
+
+Maximizing $A_{k}$ minimizes every penalty simultaneously, so checking the greedy values is necessary and sufficient. Substitute (2) into (3). Equivalently all of the following integer difference constraints must hold:
+
+\displaylineitem{$E_{l} - E_{0} \le  b_{l}-q                         (0\le l\le T)$}
+
+\displaylineitem{$E_{l} - E_{k} \le  \lfloor (C_{k}-W_{k})/2^{k}\rfloor -b_{k}+b_{l}  (0\le k\le l\le T)$.   (4)}
+
+The $k=l$ case enforces $W_{k}\le C_{k}$. Formula (4) includes $k=T$, which enforces $W_{T}=0$. Thus no missing index $l>T$ is needed.
+
+\section{Balancing the loads}
+
+This is the crucial step permitting polynomial optimization despite the unknown assignment. Suppose some packing is feasible for $q$ bins and two clique weights $a=2^{h}$ and $b=2^{l}$ with $h\ge l+2$. Reduce $h$ by 1 and increase $l$ by 1; the new weights $\frac{a}{2}$ and $2b$ represent the same two vertices with unchanged eligibility. Then a feasible anchored packing still exists, possibly with $q$ decreased by 1.
+
+\emph{Proof.} If the two items are in the same bin, their total does not increase $(\frac{a}{2}\ge 2b)$, and anchor identity is unchanged. Otherwise let $H$ contain the high item and $L$ contain the low item. $H$ has freed capacity at least $\frac{a}{2}\ge 2b$. Keep its anchor in place. If the low item is not the only eligible item in $L$, select another anchor if necessary and move the doubled low item entirely to H. Otherwise the low item is the sole eligible anchor in L. Let its bin capacity be $c\ge b$. If $c=b,\allowbreak L$ contains only that item; move it to $H$ and delete the now empty bin. Shift all bins after the deleted one to the immediately preceding index (their capacities double), obtaining the first $q-1$ bins; all remaining anchors are unchanged. This also works if $H$ is one of those bins. There is still a nonempty $H$, so $q-1\ge 1$. If instead $c\ge 2b$, keep the enlarged low anchor in L. If no overload nothing else is needed. Otherwise its overload $x$ is positive and $\le b$, since originally $L$ fit. Remove all nonanchor items of size $>b$ conceptually from the capacity count: these sizes, and $c$, are multiples of $2b$. The remaining capacity $R$ is a multiple of $2b$ and at least $b$ (since the original anchor fit), hence at least $2b$. The sum $\Sigma$ of small nonanchor items (each $\le b$) then satisfies $x=2b+\Sigma -R\le \Sigma$. Select small items one at a time until their total is $\ge x$; the chosen total is $\le x+b\le 2b$. Move these items to $H$, which has at least $2b$ newly free capacity. They are nonanchors (indeed the only eligible in $L$ was the low item), so both anchor requirements survive. Now $L$ and $H$ fit. This exhausts all cases and proves the lemma.
+
+Note the lemma permits changing the number $q$ of source calls, which is why our algorithm later checks every $q$, rather than preserving a fixed $q$ during balancing.
+
+\section{Minimizing the sum of squared loads}
+
+Consider the integral assignment min-cost flow network of \S 2 but make its $j$-th slot arc at $v$ cost $2j-1$, so an assignment's cost is $\sum _{v} d_{v}^{2}$. Choose prefix slots for every assignment. From any nonoptimal assignment with prefix slots, the residual network has a negative-cost directed cycle (standard min-cost flow optimality criterion). A simple negative cycle must pass through the sink: all other arc costs zero, and source$\to$ leaf arcs saturated in a full flow (cannot leave the source). If it transfers a used slot to a different slot of the same $v$, its cost is nonnegative by prefix use. Thus it removes one slot from a clique vertex $H$ and adds a slot at a different clique vertex $L$, with reverse slot cost $-(2j_{H}-1)$, forward slot cost $2j_{L}-1$, total $2(j_{L}-j_{H})$. Since $j_{H}\le d_{H}$ and $j_{L}\ge d_{L}+1$, negativity implies $d_{H}\ge d_{L}+2$. The intervening path of zero-cost assignment arcs reassigns one or more leaves, producing exactly these two load changes. Repack prefix slots if needed. Conversely any such negative cycle is a valid transfer. There are integer costs and each transfer decreases $\sum  d^{2}$, so repeating reaches a global optimum (at most $|I|^{2}$ iterations, although we can simply compute an optimal flow directly). By \S $4$ a formerly feasible anchored packing remains feasible along all transfers, with $q$ potentially changing. Therefore \textbf{some} squared-load-minimal assignment is feasible whenever the instance is feasible. We do not assert all of them are feasible; eligible positions can matter.
+
+\section{The range of the eligibility counts}
+
+Let $m=|I\setminus\{s\}|$, and obtain one min-cost value-$m$ integral flow for squared loads. Compute optimal integral node potentials $p$ for its residual network (no negative cycles; add a zero-cost artificial root to all nodes and take shortest-path distances). For arc $u\to v$ of original cost $c$ let reduced cost be $c+p_{u}-p_{v}$. Negative reduced-cost arcs must carry one (if forward residual available it would contradict the potential inequalities), positive must carry zero (otherwise reverse residual would be negative), and zero reduced cost arcs are free. Conversely any full feasible flow obeying these sign prescriptions is optimal, by telescoping potentials and comparing to the original flow. Source$\to$ leaf arcs are fixed at one in every full flow regardless of their reduced cost.
+
+Because the slot costs $2j-1$ strictly increase, each clique vertex $v$ has a fixed number $a_{v}$ of negative slots, and at most one zero-cost slot (after the negative slots). Every optimal assignment therefore has $d_{v}=a_{v}$ or $a_{v}+1$, the latter possible only with a zero slot, whose level we denote $h=a_{v}+1$. All optional slots at level $h$ have the same potential $p_{v}=p_{sink}-(2h-1)$, and vertices of different levels have different potentials. Some optional arcs can in fact be fixed by feasibility; this causes no problem.
+
+A leaf with a negative reduced-cost assignment arc already has its parent fixed. Every other leaf chooses one of its zero-reduced-cost assignment arcs; its candidate clique vertices all have the same potential $p_{v}=p_{leaf}$, since assignment costs zero. Thus, after fixing forced arcs, all varying assignments break into independent components by common potential value of the clique vertices. Within each potential class, all optional slot arcs (if any) have exactly the same level $h$. The total number of optional arcs used in that class is fixed: its leaves' assignment choices stay inside the class, forced incoming assignments are fixed, and all mandatory slots are fixed. This proves the multiset of loads is identical in every optimal flow (all other vertices have only their $a_{v}$ slots). In particular every $W_{k}$ is fixed and can be computed from our initial optimum.
+
+For $k\ge 1$, the eligibility count $E_{k}$ has baseline number of eligible $v$ with $a_{v}\ge k$ and may vary only through optional eligible slots of level exactly $k$. (Optional choices at lower levels cannot reach $k$; at higher levels they are already counted.$) E_{0}=|E|$ is fixed. For each level $k$ compute minimum and maximum possible $E_{k}$ among the optimal flows. This is polynomial: constrain the original arcs to their fixed values or free bounds according to the signs, and solve two integral min-cost flows with objective $\pm 1$ on optional eligible slots of level $k$ (all other costs zero). Alternatively prioritize the original squared cost using a large multiplier and then use the secondary cost. The possible values are every integer between these bounds: if two flows achieve the endpoints, their fractional convex interpolants cover the whole interval; impose a desired integer sum by redirecting the eligible optional slot arcs of that level to an auxiliary node whose outgoing edge to sink has lower$=$upper equal to the prescribed sum. The resulting feasible flow network has integer capacities/lower bounds, hence admits an integral solution. Crucially choices of $E_{k}$ at different levels are \textbf{independent}, because each corresponds to a different potential class whose varying leaves never cross classes. Fixed assignments into classes do not couple any remaining choices, and the total outflow of each class is fixed. Consequently the complete attainable set of eligibility vectors is precisely a product of integer intervals $[L_{k},\allowbreak U_{k}]$ (including degenerate fixed intervals).
+
+This argument supplies both the ranges and an algorithm to recover leaf assignments realizing any chosen vector: retain all forced arcs, redirect optional eligible slots at every level simultaneously and impose the prescribed sum minus its baseline. Feasible lower-bound flow construction is polynomial, and yields integral parents. No assumption of independence of the original leaves is made; the decomposition is a property of the optimal residual potentials.
+
+\section{Completing the algorithm}
+
+Compute $W_{k}$ and intervals $[L_{k},\allowbreak U_{k}]$ for squared-load optimum as above. For each $q$ from 1 to $\min (T,|E|)$, compute capacities, $b_{k},\allowbreak C_{k}$ and solve the difference-constraint system (4) along with $L_{k}\le E_{k}\le U_{k}$ for all $k,\allowbreak E_{0}=|E|$. Add one variable fixed to zero to represent constant bounds. These are integral inequalities of the form $x_{j}-x_{i}\le c$; Bellman–Ford detects inconsistency by a negative cycle, otherwise shortest-path potentials give an integer solution after shifting the constant variable to zero. All numbers have polynomial bits since $k\le T\le |V|-1$ and weights at most $2^{m}$. The number of constraints $O(T^{2})$ per $q$, and all min-cost or lower-bound flows have $O(n^{2})$ arcs and integer polynomial-size inputs. This is a deterministic polynomial-time algorithm.
+
+If a $q$-system is feasible, recover the leaf assignment by \S 6, construct greedy anchors and greedy remaining dyadic packing by \S 3, then construct the actual broadcast rounds via the prefix trees of \S 1. Conversely a feasible schedule yields a packing by \S 3; by \S 4–5 some squared-cost-optimal assignment has a packing for some $q$; its $E$ vector is one of the attainable interval choices by \S 6 and satisfies (4). Thus at least one system is feasible. This proves necessity and sufficiency for arbitrary source. Standard search over $T$ (or binary search using monotonicity) finds the exact optimum in polynomial time. This is a full complexity classification in $P$, not a finite-order or approximation result.
+
+\section{Concluding remarks}
+
+The proof for a source $s\in I$ uses the same set $E=N(s)$ of eligible vertices in every round. With several initially informed vertices in $I$, these sets can differ, so the argument no longer applies.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.sciencedirect.com/science/article/pii/030439759400230G}.
+\bibitem{ref2} \url{https://onlinelibrary.wiley.com/doi/10.1111/itor.13304}.
+\bibitem{ref3} \url{https://spectrum.library.concordia.ca/id/eprint/993845/1/Hovhannisyan_PhD_S2024.pdf}.
+\end{thebibliography}
+\end{document}

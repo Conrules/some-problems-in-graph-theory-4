@@ -1,0 +1,174 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Comparing Graph Search Numbers}{Comparing Graph Search Numbers}
+\paperabstract{We classify the complexity of distinguishing possible differences among edge search number, node search number and pathwidth, including connected inputs.}{graph searching, search number}
+
+\section{Introduction}
+
+Golovach, Heggernes and Mihai~\cite{ref1,ref2} asked for the complexity of determining the difference between the edge search number and pathwidth. Nisse~\cite{ref3,ref4} also asked about the differences between graph search parameters. We consider ordinary invisible search and denote pathwidth, mixed search number, edge search number and node search number by $\operatorname{pw}$, $\operatorname{ms}$, $\operatorname{es}$ and $\operatorname{ns}$, respectively.
+
+\begin{theorem}
+For each pair of parameters in $\{\operatorname{pw},\operatorname{ms},\operatorname{es}\}$, deciding whether they are equal is $\Theta_2^p$-complete under polynomial many-one reductions, even for connected simple graphs. The same holds for deciding whether they differ. In fact, for each fixed $i\in\{0,1,2\}$, deciding whether $\operatorname{es}-\operatorname{pw}=i$ is $\Theta_2^p$-complete. The analogous statements hold for $\operatorname{ms}-\operatorname{pw}$ and $\operatorname{es}-\operatorname{ms}$ with $i\in\{0,1\}$. Since $\operatorname{ns}=\operatorname{pw}+1$, this also determines the complexity of the corresponding differences involving the node search number.
+\end{theorem}
+
+\section{Preliminaries}
+
+\entry{Monotonicity: Bienstock–Seymour ("Monotonicity in graph searching", $J$ Algorithms 12 (1991) 239–245) and LaPaugh; each threshold question is in NP. Pathwidth threshold NP-complete from the classical search/pathwidth literature.}
+
+\entry{$ns=pw+1,\allowbreak pw\le ms\le pw+1,\allowbreak pw\le es\le pw+2$; $ms\le es\le ms+1$ (last upper follows by simulating simultaneous-guard edge clear with an extra mobile token). Kirousis–Papadimitriou (1986), Bienstock–Seymour (1991), cited in Nisse \S 3.1 and Golovach et al.}
+
+\entry{If a graph has no degree-one vertices, linearwidth $lw=ms$, where lw minimizes maximum number of vertices incident to edges both before and after a cut in an edge ordering. Also $\operatorname{es}(G)=\operatorname{ms}(S(G))$ where $S$ subdivides every edge once; ms is minor-monotone. See D.M. Thilikos, "Algorithms and obstructions for linear-width and related search parameters", Discrete Appl Math 105 (2000), 239–271, Theorem 22~\cite{ref5} and original tech report~\cite{ref6}. Minor monotonicity also follows from proper-pathwidth$=ms$, and the characterization as minors of $K_{k}$ Cartesian product a path, Takahashi–Ueno–Kajitani (1995).}
+
+Golovach, Heggernes and Mihai~\cite[Lemmas~7 and~8]{ref1} define $\operatorname{extra}(X)=1$ if an optimal edge search can use its last searcher to slide along a contaminated edge whose ends are both occupied by other searchers, and $\operatorname{extra}(X)=0$ otherwise. Except for the small pairs listed there, their join formula gives
+\[
+\operatorname{es}(X\vee Y)=\min\begin{cases}
+ |V(X)|+\operatorname{es}(Y)+1-\operatorname{extra}(Y),\\
+ |V(Y)|+\operatorname{es}(X)+1-\operatorname{extra}(X).
+\end{cases}
+\]
+We use this formula for joins of $K_3$ and graphs of order greater than three.
+
+\section{Three Uniform Transformations}
+
+Let $H$ have $n$ vertices, at least one edge, and $p=\operatorname{pw}(H)\ge 1$. Remove isolated vertices (does not change $p$). Fix $M=2n+10$, greater than $2(p+2)$ and 4. For $L\ge 2$ form $P_{L}(H)$ by replacing every original edge uv by $M$ paths of length $L$ with pairwise distinct private internal vertices, no direct uv edge. Finite simple graph with min degree $\ge 2$. Then
+
+\entry{$L=2$: $(pw,\allowbreak ms,\allowbreak es)=(p+1,\allowbreak p+2,\allowbreak p+2)$.}
+
+\entry{$L\ge 3$: $(pw,\allowbreak ms,\allowbreak es)=(p+2,\allowbreak p+2,\allowbreak p+2)$.}
+
+Proof of pathwidth upper: take a path decomposition of $H$ of width p. For each edge uv choose a bag containing endpoints; insert additional consecutive copies of this bag to process its new paths one at a time. For $L=2$ add the one intermediate vertex, width $p+1$. For $L\ge 3$ add successive pairs of consecutive internal vertices (first/last singleton allowed), width $p+2$. Each new vertex appears contiguously, all path edges represented.
+
+Use interval interpretation of a path decomposition: each vertex has integer interval of bag positions; adjacent vertices' intervals intersect, maximum concurrent intervals equals largest bag size. \textbf{Overlap fact:} in any decomposition of $P_{L}(H)$ having max bag size $<M$, original endpoints $u,\allowbreak v$ of every edge of $H$ have overlapping intervals $I(u),\allowbreak I(v)$. If disjoint, all $M$ internally vertex-disjoint paths have connected union of internal intervals meeting both originals. Any position in the gap (or a boundary position of the earlier original interval if consecutive) meets an internal interval of every path, contradicting max bag $<M$.
+
+For $L=2$ suppose $pw\le p$, so bags $\le p+1$. By overlap fact, original endpoints $u,\allowbreak v$ overlap and the sole middle vertex $w$ intervals intersects both; interval Helly yields triple intersection. Such bag contains $\le p$ original vertices. Delete all positions with $>p$ originals and project each surviving bag onto original vertices. Every edge uv has a surviving bag, every nonisolated original vertex occurs, and consecutiveness is preserved by deleting positions. This is an $H$ decomposition of width $\le p-1$, impossible. Thus $\operatorname{pw}(P_{2})=p+1$.
+
+For $L\ge 3$ suppose $pw\le p+1$, bags $\le p+2$. Fix uv and nonempty overlap $I=I(u)\cap I(v)$. For each of its $M$ paths, the union $J$ of the interval positions of internal vertices is itself an interval, because consecutive internal vertices are adjacent; $J$ meets both original intervals and hence I. If a path has no consecutive internal pair with overlapping intervals at a position of I, their overlap occurs outside I for at least one consecutive pair $(L\ge 3)$. Therefore $J$ reaches a boundary position of $I$ (left or right) from outside, or contains such boundary already. There are at most $2(p+2)$ such paths since internal vertex sets are disjoint. Our $M$ is larger, so some path has one bag containing $u,\allowbreak v$ and two distinct internal vertices. This bag contains $\le p$ original vertices. As before, project after deleting $>p$-original positions, contradicting $\operatorname{pw}(H)=$p. Thus $\operatorname{pw}(P_{L})=p+2$.
+
+Mixed lower for $L=2$: suppose $ms\le p+1$. Since min degree $\ge 2$, there is an edge ordering of linearwidth $\le p+1$. Define interval of vertex $v$ from first through last index of incident edge in this order. At any cut, active means first index $\le$ cut$<$last index. Each index bag contains active before the edge plus any new endpoints, and maximum active at cuts is $p+1$. Both-new endpoints each have degree $\ge 2$, so after that edge both active and nobody else ceases to be active; their bag size is $\le p+1$. If no new endpoint, bag size $\le p+1$. A bag of size $p+2$ can therefore occur only with one endpoint at its first edge and the other endpoint at its last edge (swap, one starts and one finishes). All bags have size $\le p+2$. Overlap fact applies to this decomposition. For uv and each of its $M$ middle vertices $w$, choose a triple-overlap bag. If all choices have $>p$ originals, every chosen bag has $p+1$ originals and exactly one middle vertex $(w)$, hence is a full bag of size $p+2$. The edge at this index has both endpoints in the bag; since graph bipartite originals/middles and $w$ is sole middle, it is uw or vw. The swap condition implies $u$ or $v$ is at its first or last incident-edge index. At most four such indices exist, each can contain only one middle vertex; $M>4$ contradiction. Thus every uv has a bag with $\le p$ originals. Projection contradiction as above. Therefore $ms\ge p+2$ and $ms\le pw+1$ yields equality for $L=2$.
+
+All $L\ge 2$ have $ms=p+2$. For $L\ge 3$ lower follows by contracting paths down to $L=2$ and minor-monotonicity. To prove the upper, note any edge xy with $\operatorname{deg}(y)=2$, other incident edge $f$, can be subdivided without increasing linearwidth. In an optimal edge order replace xy with xz,zy if $f$ occurs later. At the intermediate cut, new degree 2 vertex $z$ substitutes exactly for newly active $y$, and x's status is as after the old xy event. If $f$ earlier, replace xy by yz,zx; $z$ substitutes for departing $y$, and x's status is as before the old event. All other cuts unchanged. Every edge in $P_{L}$ touches a degree 2 vertex, and further subdivision preserves this property. Hence $lw\le p+2$, and $ms=$lw. Also $\operatorname{es}(P_{L})=\operatorname{ms}(S(P_{L}))=p+2$ by the subdivision theorem and the same result with paths of length 2L. This proves both transformations.
+
+Third transformation $Z(H)=P_{2}(H)\vee K_{3}$ (join). For any two graphs $A,\allowbreak B$, pw($A\vee B)=\min (|A|+\operatorname{pw}(B),|B|+\operatorname{pw}(A)$), proof below. Thus $\operatorname{pw}(Z)=p+4$. Since $\operatorname{es}(P_{2})=\operatorname{lw}(P_{2})=p+2$, an optimal monotone edge search of $P_{2}$ must at some cut guard $p+2$ distinct active vertices (its edge order's linearwidth at least $p+2$). In every optimal strategy, this uses all tokens at distinct cut vertices, not as redundant duplicate sliding token. Thus $\operatorname{extra}(P_{2})=0$. By Golovach et al. Lemma 8, join with $K_{3}$ gives es($Z)=\min (|P_{2}|+\operatorname{es}(K_{3})+1-\operatorname{extra}(K_{3}),\allowbreak 3+\operatorname{es}(P_{2})+1)=p+6$, as $|P_{2}|\ge n+M$ much greater than $p+6$, and $\operatorname{es}(K_{3})=2$, extra($K_{3})=0$ (their Lemma 10). General bounds $es\le ms+1$ and $ms\le pw+1$ imply $\operatorname{ms}(Z)=p+5$. Hence triple $(pw,\allowbreak ms,\allowbreak es)=(p+4,\allowbreak p+5,\allowbreak p+6)$.
+
+\section{\texorpdfstring{Pathwidth comparison is $\Theta _{2}^{p}$-complete (self-contained)}{Pathwidth comparison is Theta 2 p-complete (self-contained)}}
+
+We use two basic identities:
+
+1. pw($A\vee B)=\min (|A|+\operatorname{pw}(B),|B|+\operatorname{pw}(A)$). Upper by keeping whole one side present while decomposing the other. Lower in interval models: if two A intervals are disjoint, every $B$ interval overlaps both, so all $B$ intervals share a position (common interval). Otherwise all A intervals pairwise overlap, so have common interval. Wlog all $B$ intervals share I. Every A vertex intersects I by Helly (family of all $B$ intervals plus that vertex), and every A edge has both endpoints at same position in I by Helly (family all $B$ plus edge endpoints). Thus restricting to I gives A decomposition while all $B$ present. The analogous other case proves lower. In particular joining with $K_{t}$ adds $t$ to pathwidth.
+
+For the lexicographic product with $K_t$, where $t\ge1$, we have $\operatorname{pw}(A[K_t])=t(\operatorname{pw}(A)+1)-1$. Replacing each vertex in each bag by its $t$ copies gives the upper bound. For the reverse inequality, consider the intervals of bags containing the copies of each vertex. These intervals have a common intersection since the copies form a clique. For two adjacent vertices, the two sets of copies together form a clique, so their common intervals intersect. We thus obtain a path decomposition of $A$ in which each bag has size at most $\lfloor b/t\rfloor$, where $b$ is the largest bag size of the original decomposition. Finally, each of the three parameters of a disjoint union equals its maximum over the components.
+
+For arbitrary language in $\Theta _{2}^{p}$, take deterministic polytime oracle machine making $q=O($log |input|) adaptive SAT queries (pad to fixed upper $q$ with irrelevant queries after halt). A transcript $b\in \{0,\allowbreak 1\}^{q}$ is 'feasible' when each query guessed yes is satisfiable; no certificate for guessed no required. Feasibility is NP with witnesses for all YES, since simulate machine on transcript. Lexicographically largest feasible transcript is true oracle transcript, by induction on query position: whenever YES honestly satisfiable, a feasible continuation with this YES and all subsequent NO exists; if NO honestly, no feasible transcript with same prefix and YES at this position exists. Rank transcripts by integers 1..$m=2^{q},\allowbreak m$ polynomial. For each outcome $t\in \{$accept,reject\} and $j=1$..$m$, predicate 'there exists a feasible transcript of outcome $t$ with $\operatorname{rank}\ge j$' is NP. Let $r_{t}$ be largest feasible rank for outcome, 0 if none. The number YES among these $m$ monotone predicates is exactly $r_{t}$; true machine outcome corresponds to larger of $r_{accept},\allowbreak r_{reject}$ (no ties since at least one feasible transcript and distinct ranks).
+
+Reduce each of these NP predicates to pathwidth decision $(H,\allowbreak k)$ in polynomial time, normalize to $n=|H|\ge 2,\allowbreak 0\le k\le n-2$ (trivial $k<0$ or $\ge n-1$ handled by fixed no/yes instances). Define $B=(H\vee I_{n-k-1})$ disjoint $K_{n}$. By join identity, $\operatorname{pw}(B)=n-1$ if $\operatorname{pw}(H)\le k$ and $n$ if $\operatorname{pw}(H)>k$. For query threshold $j$ let $t_{j}=m-j+1$ and clique-blow up $B$ by $t_{j}$. Its pathwidth is $nt_{j}-1$ if YES and $nt_{j}-1+t_{j}$ if $N$O. Add a universal clique of size $C-(nt_{j}-1)$, choose $C=$max of the $nt_{j}-1$ across both lists and at least 1. The resulting width is $C$ if YES, $C+t_{j}$ if $N$O. For each outcome take disjoint union of all $j$ transformed graphs, obtaining $A_{out}$ with pathwidth $C+m-r_{out}$ (the first NO has largest $t_{j}$, or all YES gives $C$). All graphs polynomial size: $m$, all component $n$, and scaling/padding $C$ are polynomial. Thus comparing pathwidth$(A_{accept}) <$ pathwidth$(A_{reject})$ recognizes original language. Both strict and weak directions $\Theta_2^p$-complete by complementation/order interchange ($\Theta_2^p$ closed under complement). Membership from binary-search $O(\log  n)$ NP queries. The comparison graphs can be taken with $pw\ge 1$ as above.
+
+\section{Reduction to Differences}
+
+Let $a=\operatorname{pw}(A),\allowbreak b=$pw($B) (a,\allowbreak b\ge 1$ by above).
+
+\entry{$U=P_{3}(A)$ disjoint $P_{2}(B)$. Its triple is $(\max (a+2,\allowbreak b+1),\allowbreak \max (a+2,\allowbreak b+2),\allowbreak \max (a+2,\allowbreak b+2))$. Therefore ms$-pw=es-pw=1$ if and only if $a<b$, else 0. This proves $\Theta_2^p$-completeness of recognizing es$-pw=0$ or 1 individually, ms$-pw=0$ or 1.}
+
+\entry{$V=P_{3}(A\vee K_{3})$ disjoint $Z(B)$: triple $(\max (a+5,\allowbreak b+4),\allowbreak \max (a+5,\allowbreak b+5),\allowbreak \max (a+5,\allowbreak b+6))$. Therefore es$-ms=1$ if and only if $a\le b$, else 0. This proves remaining pairwise equality/difference.}
+
+\entry{$W=P_{3}(A\vee K_{2})$ disjoint $Z(B)$: triple $(\max (a+4,\allowbreak b+4),\allowbreak \max (a+4,\allowbreak b+5),\allowbreak \max (a+4,\allowbreak b+6))$. Here es$-pw=2$ if and only if $a\le b, =1$ if and only if $a=b+1, =0$ if and only if $a\ge b+2$. Thus es$-pw=2$ also $\Theta_2^p$-complete (and all three parameters pairwise distinct likewise). All search-number differences involving ns follow by $ns=pw+1$. Computing exact differences uses binary search on NP thresholds; each attained value's recognition complexity is $\Theta_2^p$-complete.}
+
+\section{Connected Graphs}
+
+The general classifications also hold on connected graphs. To see this, use anchored gadgets with optimal strategies that keep a designated anchor occupied from start to finish, and optimal path decompositions with anchor in every bag. For any $H$ with $p\ge 1$, define $X(H)=P_{4}(H\vee K_{1}),\allowbreak Y(H)=P_{2}(H\vee K_{1})$, anchor the original new universal vertex $h$ of $H\vee K_{1}$. By earlier theorem these have triples $(p+3,\allowbreak p+3,\allowbreak p+3)$ and $(p+2,\allowbreak p+3,\allowbreak p+3)$, respectively. In the pathwidth upper constructions take an optimal $H$ decomposition and keep $h$ present in every original bag. This is optimal for base $H\vee K_{1}$ by the join formula, and subsequent inserted private-path bags retain $h$. For edge search, start with a guard on $h$. Run the node-search schedule from this decomposition on original vertices only (at most $p+2$ original guards including $h$). Whenever two original endpoints of an original edge are simultaneously guarded, use one extra token to traverse each private path from one guarded endpoint to the other, one at a time, placing the extra on source endpoint and removing it at destination; all intermediate vertices are private to that path, and guarded endpoints prevent recontamination. This clears all incident private paths before any original guard is removed (the node decomposition ensures every original edge has a simultaneous-endpoint bag). Keep $h$ to the end, remove every other guard. Uses $p+3 = es=$ms of each gadget; mixed search simply performs same moves. Gadgets are connected, and both bipartite ($L=2$ or 4 even).
+
+$Z(H)=P_{2}(H)\vee K_{3}$ already connected, triple $(p+4,\allowbreak p+5,\allowbreak p+6)$. Anchor one universal vertex $z$. Optimal path decomposition keeps all three universal vertices always occupied as bags. For optimal mixed search keep all three guards, run the private-path edge search of $P_{2}(H)$ (original node decomposition width $p$, at most $p+1$ original guards and one mobile token, $p+2$ total within $P_{2}$). All join edges become clear automatically whenever each $P_{2}$ vertex is occupied, and universal clique clear initially. Thus $p+5$ guards sufficient. For edge search use one further token ($p+6$ total), traverse each join edge at the first time its $P_{2}$ endpoint is occupied by a guard, using this extra token between already guarded vertices; clear universal clique edges initially by the same token. No recontamination (all vertices incident to cleared and contaminated edges remain guarded, traversal of private paths as above). At end remove every guard except $z$. This attains $es=p+6$. These strategies start with $z$ alone and end with $z$ alone (other universals placed/removed as required).
+
+To combine two anchored gadgets $A,\allowbreak B$, add exactly one bridge $h_{A} h_{B}$. Each invariant is exactly max of the component invariants: lower by subgraph monotonicity (for es follows from $\operatorname{es}(G)=\operatorname{ms}(S(G))$); upper path decomposition by concatenating the anchored optimal decompositions and inserting bag $\{h_{A},\allowbreak h_{B}\}$. Upper searches by clearing A while guarding $h_{A}$ and leaving bridge dirty, then sliding the single retained guard along bridge to $h_{B}$, and searching $B$ starting at $h_{B}$. While clearing A or $B$, the occupied anchor blocks any recontamination across bridge. Bridge itself becomes clear by slide. This uses max of respective optimal counts. For ms use slides too.
+
+Now replace $U$ by bridge$(X(A),\allowbreak Y(B))$. Their offsets differ from $U$ by uniform $+1$; difference comparisons unchanged, and graph connected bipartite (flip one bipartition to make bridge legal). Replace $V$ by bridge$(X(A\vee K_{2}),\allowbreak Z(B))$, triple exactly as $V$ since first gadget all values $a+5$. Replace $W$ by bridge$(X(A\vee K_{1}),\allowbreak Z(B))$, triple exactly as W. All original pairwise classifications and each possible difference value therefore $\Theta_2^p$-complete even on connected simple graphs; comparisons es/pw and ms/pw (when difference 0 or 1) already complete on connected bipartite graphs. The original full question has no remaining connectivity restriction. Connected bipartite hardness for es$-pw=2$ or es$-ms=1$ not claimed.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.sciencedirect.com/science/article/pii/S0166218X11001636}.
+\bibitem{ref2} \url{https://www.researchgate.net/publication/220724779_Edge_Search_Number_of_Cographs_in_Linear_Time}.
+\bibitem{ref3} \url{https://www-sop.inria.fr/members/Nicolas.Nisse/hdr_Nisse.pdf#page=71}.
+\bibitem{ref4} \url{https://www-sop.inria.fr/members/Nicolas.Nisse/slides/semPathwidth_GraphSearch.pdf#page=51}.
+\bibitem{ref5} \url{https://www.sciencedirect.com/science/article/pii/S0166218X0000175X}.
+\bibitem{ref6} \url{https://webdoc.sub.gwdg.de/ebook/ah/2000/techrep/CS-1997/1997-35.pdf#page=23}.
+\bibitem{ref7} \url{https://www.ii.uib.no/~pinar/EScographs-revised.pdf#page=12}.
+\end{thebibliography}
+\end{document}

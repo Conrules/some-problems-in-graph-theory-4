@@ -1,0 +1,151 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{A Smallest Counterexample to the Partition Domination Conjecture of Tuza and Vestergaard}{A Smallest Counterexample to the Partition Domination Conjecture of Tuza and Vestergaard}
+\paperabstract{We construct a connected cubic graph of order ten with a partition into two sets each requiring three vertices to dominate it. This disproves a conjecture of Tuza and Vestergaard. We also show that every graph of smaller order and positive minimum degree at most five satisfies their bound.}{partition domination, cubic graph, minimum degree}
+
+\section{A cubic counterexample}
+
+For $X\subseteq V(G)$, let $\gamma_G(X)$ be the minimum size of a set $D\subseteq V(G)$ such that $X\subseteq N_G[D]$. Thus the vertices of $D$ may lie outside $X$. Write $\gamma(G)=\gamma_G(V(G))$ and let
+\[
+ f(G)=\max_{S\mathbin{\dot\cup}T=V(G)}\bigl(\gamma_G(S)+\gamma_G(T)\bigr).
+\]
+Tuza and Vestergaard~\cite[Conjecture~1]{ref1} conjectured that every graph of order $n$ and minimum degree $1\le\delta\le5$ satisfies
+\[
+ f(G)\le
+ \begin{cases}
+ \left\lfloor\frac{4n}{\delta+3}\right\rfloor,&\delta\equiv1\pmod4,\\
+ \left\lfloor\frac{4n}{\delta+4}\right\rfloor,&\text{otherwise}.
+ \end{cases}
+\]
+
+\begin{theorem}
+There is a connected cubic graph $G$ of order ten with $f(G)=6$. No graph of smaller order with $1\le\delta\le5$ violates the conjectured bound.
+\end{theorem}
+
+Let $G$ have vertex set $\{0,1,\ldots,9\}$ and edge set
+\[
+ \{02,04,09,16,18,19,24,28,35,36,37,46,57,59,78\},
+\]
+where $ij$ denotes the edge joining $i$ and $j$. The graph is cubic and connected. Put $S=\{0,1,4,5,7\}$ and $T=\{2,3,6,8,9\}$. Writing a set by juxtaposing its elements, we have
+\[
+\begin{array}{c|cccccccccc}
+ v&0&1&2&3&4&5&6&7&8&9\\\hline
+ N[v]\cap S&04&1&04&57&04&57&14&57&17&015\\
+ N[v]\cap T&29&689&28&36&26&39&36&38&28&9
+\end{array}
+\]
+To cover $S$ with two closed neighborhoods, one of them must meet $S$ in at least three vertices. Only $N[9]$ does so, and no closed neighborhood contains the remaining vertices $4,7$. Similarly, only $N[1]$ meets $T$ in three vertices and no closed neighborhood contains both $2$ and $3$. On the other hand, $\{0,1,3\}$ dominates $G$. Hence $\gamma_G(S)=\gamma_G(T)=\gamma(G)=3$ and $f(G)=6>\lfloor 40/7\rfloor$.
+
+Since domination is additive over components for each fixed target set, the disjoint union of $k$ copies has order $10k$ and partition domination number $6k$. Thus the coefficient $\frac{4}{7}$ cannot hold even asymptotically for cubic graphs.
+
+\section{Graphs of smaller order}
+
+The cases $\delta=1,2$ follow from~\cite{ref1}. Let $n\le9$ and $3\le\delta\le5$. By Reed's theorem~\cite{ref3}, $\gamma_G(X)\le\gamma(G)\le\lfloor 3n/8\rfloor$ for every $X$. We first record two observations.
+
+\begin{lemma}\label{lem:comp}
+Suppose $\Delta(\overline G)\le2$. If both parts of a partition require at least two vertices to dominate them, then $4$ divides $n$.
+\end{lemma}
+\begin{proof}
+Each vertex has a neighbor in each part in $\overline G$, since otherwise its closed neighborhood in $G$ covers a whole part. Thus $\overline G$ is a union of cycles, and on each cycle vertices at distance two along the cycle belong to opposite parts. Consequently each cycle has length divisible by four.
+\end{proof}
+
+\begin{lemma}\label{lem:four}
+If $|X|\le4$, then $\gamma_G(X)\le2$.
+\end{lemma}
+\begin{proof}
+Join two vertices of $X$ if their closed neighborhoods in $G$ intersect. The resulting graph has no independent set of size three, since three disjoint closed neighborhoods contain at least twelve vertices. This proves the lemma when $|X|\le3$. For $|X|=4$, two independent edges suffice, as each pair has a common dominator. Otherwise all edges meet pairwise, so they form a star or a triangle. A star leaves an independent set of size three. In the remaining case let $a$ be the isolated vertex. The other three closed neighborhoods are contained in $V(G)\setminus N[a]$, of size at most five. Each misses at most one vertex there, so the three neighborhoods have a common vertex. Together with $a$ this vertex dominates $X$.
+\end{proof}
+
+\begin{proof}[Proof of the minimality assertion]
+Let $S,T$ partition $V(G)$. Suppose first that $\delta=3$. For $n=4,5,7$, twice Reed's bound after rounding down is at most $\lfloor4n/7\rfloor$. For $n=6$, a violation requires both parts to have domination number two, contrary to Lemma~\ref{lem:comp}. For $n=9$, one part has size at most four, so Lemma~\ref{lem:four} and Reed's theorem give a sum of at most five.
+
+Let $n=8$. A violation requires, after interchanging the parts if necessary, $\gamma_G(S)=3$ and $\gamma_G(T)\ge2$. By Lemma~\ref{lem:four}, $|S|\ge5$. Two disjoint closed neighborhoods would cover $G$, contrary to $\gamma_G(S)=3$. Hence any two vertices have a common dominator, so $|T|\ge3$ and $|S|=5$. Since $\sum_{v\in V(G)}|N[v]\cap S|\ge4|S|>2n$, some vertex dominates at least three vertices of $S$. The remaining two have a common dominator, a contradiction.
+
+Finally let $\delta=4$ or $5$, so the required bound is $\lfloor n/2\rfloor$. For $n=5$ the graph is complete. For $n=6,7$, Reed's theorem and Lemma~\ref{lem:comp} give a sum of at most three. For $n=8,9$, every two vertices have a common dominator since their closed neighborhoods have size at least five. Every target set $X$ of size at most six can be dominated by two vertices. Indeed, Lemma~\ref{lem:four} handles $|X|\le4$. For $|X|=5,6$, the average value of $|N[v]\cap X|$ is at least $5|X|/n>|X|-3$. Some vertex therefore leaves at most two vertices of $X$ undominated. If a part has size at least seven, its complement has size at most two and needs at most one dominator, while the larger part needs at most three by Reed's theorem. In every case the sum is at most four.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} Zs. Tuza and P. D. Vestergaard, \href{https://doi.org/10.7151/dmgt.1169}{Domination in partitioned graphs}, \emph{Discuss. Math. Graph Theory} \textbf{22} (2002), 199--210.
+\bibitem{ref3} B. Reed, \href{https://doi.org/10.1017/S0963548300002042}{Paths, stars and the number three}, \emph{Combin. Probab. Comput.} \textbf{5} (1996), 277--295.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,201 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{An Explicit Linear Kernel for Locating Domination}{An Explicit Linear Kernel for Locating Domination}
+\paperabstract{We construct a linear kernel parameterized by feedback edge number. A finite boundary description permits reduction of long tree paths.}{locating domination, kernelization}
+
+\section{Introduction}
+
+A locating-dominating set $D$ of a finite simple graph $G$ is a set such that every vertex $v$ outside $D$ has nonempty set $N_{G}(v)\cap D$ and these sets are all distinct. Let ld$(G)$ be the minimum $|D|$. Given $(G,\allowbreak k)$, decide ld$(G)\le k$. The parameter $f=$feedback edge set number is $m-n+c(G)$, where $c(G)$ denotes the number of connected components.
+
+Cappelle et al., LAGOS 2021, \emph{Parameterized algorithms for locating-dominating sets}, arXiv:2011.14849, originally asked for a kernel by feedback edge set number. Chakraborty, Foucaud, Majumdar and Tale, \emph{Structural Parameterization of Locating-Dominating Set and Test Cover}, arXiv:2411.17948, \S 4, Thm2, gives a nonexplicit linear vertex/edge kernel via doubly-rooted tree gadget classes; \S 6 explicitly asks for a concrete kernel. The full TCS 1060 (2026), article 115641, DOI10.1016/j.tcs.2025.115641, calls a constructive kernel for this parameter the primary open problem after the existential proof. We answer the explicit algorithmic question.
+
+\begin{theorem}
+There is a uniform polynomial-time algorithm reducing every instance $(G,\allowbreak k)$ to an equivalent ordinary Locating-Dominating Set instance of size $O(f+1)$ vertices and edges, with an explicit universal multiplicative constant and an explicit procedure implementing every replacement. No unknown finite representative families are assumed or enumerated. More precisely, define $N=7^{(2^{21})}$ and $T=1+N+\cdots +N^{N}$. For $f\ge 1$ the output has at most $4(N+1)Tf$ vertices and at most this quantity plus $f$ edges, unless the algorithm returns a fixed yes/no instance of size one. 
+\end{theorem}
+
+\section{Explicit Boundary Signature}
+
+A $b$-boundaried graph $P$ has $b$ labeled boundary vertices $B$, with $b\le 2$ for replacements. Its private vertices are $I=V(P)\setminus B$. Gluing $P$ to another $b$-boundaried graph $K$ means identifying equally labeled boundary vertices, with no other overlap and taking the union of their edges (even boundary edges may coincide).
+
+A partial set $D\subseteq V(P)$ is valid if all private unselected vertices are dominated by $D$ and have pairwise distinct selected-neighborhood sets. We impose no domination or distinction requirement on unselected boundary vertices yet.
+
+Define the exact signature of $D$ by the following finite information:
+
+\entry{$M=D\cap B$, and the boundary-edge graph $E_{B}$.}
+
+\entry{$R$: all subsets $S\subseteq M$ such that some private unselected vertex has selected neighborhood exactly $S$. $S$ is nonempty, and at most one private vertex has any given S. Store this family of flags.}
+
+\entry{For each unselected boundary vertex $b\in B\setminus M,\allowbreak L_{b}=N_{P}(b)\cap M$, the mask of its selected boundary neighbors, and $Q_{b}=N_{P}(b)\cap (D\setminus B)$, its private selected-neighbor set. Store only emptiness of each $Q_{b}$ and equality relation between the $Q_{b}'s$, not their actual private identities.}
+
+\entry{For each unselected boundary vertex $b$ and $S\subseteq M$, store a bit $H_{b,\allowbreak S}$: whether some private unselected vertex has complete selected-neighborhood $Q_{b}\cup S$ in P. This uses $Q_{b}$ itself to define flags, without storing identities.}
+
+These are all finite Boolean data relative to the ordered boundary. The cost of $D$ is $|D\setminus B|$. For each signature $\sigma$ let $m_{P}(\sigma )$ be minimum cost of a valid partial set realizing $\sigma$, or infinity if none.
+
+A bound on the number of possible signatures for $b=2$: $M$ gives 2 bits; $E_{B}$ gives 1; $R$ gives 3; all $L$ masks give at most 4 bits; $Q$ emptiness/equality give at most $2+1$; $H$ gives at most $2*4=8$. Total $\le 21$ bits, hence at most $2^{21}$ signatures. Missing entries can be padded by infinity. The same bound works for $b=0,\allowbreak 1$.
+
+\subsection{Gluing Compatibility, Exact in Arbitrary Contexts}
+
+Choose one valid partial set in $P$ and one in $K$ with the same M. Every selected set in the glued graph corresponds to such partial sets if it is an LD-set. Conversely, the union is an LD-set exactly when the following tests succeed:
+
+1. Cross-piece private unselected vertices cannot have equal selected-neighborhoods: such equality is possible only if their neighborhoods are both contained in the common selected boundary M. Thus require $R_{P}\cap R_{K}=$empty.
+
+2. For an unselected boundary $b$, its selected-neighborhood in the glued graph is $Q_{b}^{P} \sqcup  Q_{b}^{K} \sqcup  (L_{b}^{P}\cup L_{b}^{K})$. Nonemptiness is determined by the stored emptiness flags and masks.
+
+3. Two unselected boundaries $b,\allowbreak b$' have equal selected-neighborhoods if and only if their union boundary masks agree and $Q_{b}^{P}=Q_{b'}^{P}$ and $Q_{b}^{K}=Q_{b'}^{K}$. Exclude this.
+
+4. An unselected boundary $b$ conflicts with a private unselected vertex in $P$ if and only if $Q_{b}^{K}$ is empty and $H^{P}_{b,\allowbreak S}=1$ for $S=L_{b}^{P}\cup L_{b}^{K}$. Exclude this and the symmetric condition with $P,\allowbreak K$ exchanged.
+
+Internal domination and distinctness within each piece are already valid. These tests exhaust all pairs of unselected vertices. All use only the finite signatures. Therefore the exact table $m_{P}$ determines all gluing optimum values by minimizing $m_{P}(\sigma )+m_{K}(\tau )+|M|$ across compatible signatures. This equality accommodates boundary-edge overlaps because sets of selected boundary neighbors are union masks, not sums.
+
+\section{Bounded Normalization with Preservation of ANY Context}
+
+Let $\mu (P)=\min _{\sigma } m_{P}(\sigma )$, always finite (all vertices selected is a valid partial set). Set $C_{b}=b+2^{b}-1$. The normalized truncated table stores $m_{P}(\sigma )-\mu (P)$ if this is $\le C_{b}$, and infinity otherwise. For $b\le 2$ these entries are 0,...,5 or infinity, so number of distinct normalized tables is at most $N=7^{(2^{21})}$.
+
+The key repair: choose a baseline partial set of cost $\mu (P)$. Select every boundary vertex. Adding selected vertices cannot destroy domination or distinguishability for any vertices that remain unselected. At that point at most $2^{b}-1$ private unselected vertices have their entire selected-neighborhood contained in $B$, because their nonempty subsets of $B$ are pairwise different. Add every one of these vertices to the selected set as well. The new partial set has private cost $\le \mu (P)+2^{b}-1$, every boundary is selected, and every private unselected vertex has a private selected neighbor.
+
+Suppose now $P$ is glued to arbitrary context $K$ and $D$ is an LD-set of the whole graph. Leave selected PRIVATE vertices in $K$ unchanged, use the above repaired set on $P$, and select all of $B$ globally. In $K$, increasing boundary selections and keeping its private choices preserves domination/distinctness of its private unselected vertices. All boundaries are now selected, so no boundary conflicts exist. Each private unselected vertex of $P$ has a private selected neighbor in $P$ that cannot be a neighbor of a private vertex of K. Cross conflicts cannot occur. Thus this replacement is an LD-set of total size at most $\mu (P)+2^{b}-1+b+|D\setminus V(P)|$. If a minimum LD-set originally spent $>\mu (P)+C_{b}$ private vertices in $P$, this repair would strictly improve it. Hence for every context there is a minimum using a signature table entry $\le \mu (P)+C_{b}$, and exact minima for signatures can be chosen by compatibility.
+
+Consequently $P$ and $P'$ with identical normalized truncated tables satisfy, for every graph context $K$ with the same labeled boundary,
+
+ld($P$ glued $K)-\mu (P) =$ ld($P'$ glued $K)-\mu (P'$).
+
+No assumption that the context is a forest, sparse, connected, or has a fixed selected boundary is needed. The bound is only used for global minimum in arbitrary context; we do NOT claim truncated tables themselves compose for every prescribed output signature. We compute each exact table separately before truncation. When replacing $P$ by $P'$, decrease $k$ by the signed integer offset $\mu (P)-\mu (P')$. This equality is exact even if the signed offset is negative.
+
+\section{Computing Exact Tables Explicitly on Bounded Bags}
+
+The same signature definition works on any boundary size. In our calculations $b\le 4$. For $b=4,\allowbreak \le 115$ bits suffice: chosen boundary$4 +$ boundary edges$6 + R_{15} + L_{16} + Q$ emptiness4/equality$6 + H_{64}$. All tables and local operations below are finite explicit data, with constant size at this bounded boundary.
+
+Use the following exact DP transitions on small boundaried graphs. Retain minimum cost for each resultant signature.
+
+\entry{\textbf{Introduce isolated boundary $v$}: choose whether selected. If selected, all old private neighborhoods exclude the new vertex, so existing $R/H$ entries containing it are false. If unselected, its $L,\allowbreak Q$ are empty; it has $Q$ equality with exactly the old unselected boundaries having empty Q. Its $H_{v,\allowbreak S}$ is exactly the $R$ flag for S. No private cost.}
+
+\entry{\textbf{Introduce edge uv within boundary}: update $E_{B}$ and each relevant $L$ mask, depending on which endpoints are selected. Other signature data unchanged.}
+
+\entry{\textbf{Join two pieces with the same boundary}: same $M$ required. Reject if $R_{1},\allowbreak R_{2}$ intersect; this is the only possible violation of private validity. New $R$ is union, $L$ masks are unions, $Q$ emptiness and equality are each the conjunction of the two parts' flags. The combined $H_{b,\allowbreak S}$ holds if and only if ($H^{1}_{b,\allowbreak S}$ and $Q_{b}^{2}$ empty) or ($H^{2}_{b,\allowbreak S}$ and $Q_{b}^{1}$ empty). This follows by comparing a private unselected vertex in one part to the union of private-neighbor sets in the disjoint two parts. Boundary-edge masks union. Costs add.}
+
+\entry{\textbf{Forget boundary $v$}: $v$ becomes private. If $v$ is unselected, require its selected-neighborhood nonempty ($L_{v}$ nonempty or $Q_{v}$ nonempty) and $H_{v,\allowbreak L_{v}}=0$; otherwise its private validity would fail. If $Q_{v}$ empty, insert $L_{v}$ in $R$; it is nonempty and absent by the preceding test. For each remaining unselected boundary $b$, add a possible new $H_{b,\allowbreak L_{v}}$ witness from $v$ if $Q_{b}=Q_{v}$, in addition to all old flags for $b$. Other private-neighborhood relations unchanged. Remove $v$ from boundary data.}
+
+\entry{If $v$ is selected, its name moves from $M$ to private selected neighbors. Remove all $R$ entries containing $v$ (they are no longer solely boundary). For each remaining unselected boundary $b,\allowbreak Q'_{b}=Q_{b} \cup  \{v$ if bv is an edge\}; so update emptiness/equality flags accordingly, with two old $Q$ sets remaining equal precisely if they were equal and $v$ is added to both or to neither. Its new $H_{b,\allowbreak S}$ equals old $H_\{b,\allowbreak S\cup \{v$ if bv is an edge\}\}. Remove $v$ from all $L$ masks and boundary data. Increase private cost by one.}
+
+All of these transitions preserve the exact signature semantics; no approximation or truncation is applied until a full piece has been computed.
+
+For any tree with $b\le 2$ designated boundary vertices $B$, root the tree arbitrarily. Keep all $B$ vertices permanently in every bag (initially as isolated interface vertices); the remaining bag vertices consist of a current tree vertex and, transiently, its child or parent. The maximum bag size is $b+2\le 4$. Concretely, process a subtree at $v$ with bag $B\cup \{v\}$, starting with all bag vertices isolated; process each child subtree, introduce $v$ as a boundary if not already in $B$, introduce the parent-child edge, forget the child if not in $B$, and join to the current partial table. Each original edge is introduced exactly once, each nonboundary vertex eventually forgotten, and private vertex sets of joined subtrees are disjoint. At the root forget it unless in B. This computes the exact table in time $O(n)$ with constant bounded by a fixed polynomial in $2^{115}$ and constant bag subsets, aside from arithmetic on $O(\log  n)$-bit costs. This is a fully explicit DP; it needs neither an MSO black box nor an unknown finite representative library. For $b=0$ the table gives ld of a tree exactly.
+
+\section{Constructive Pruning of a One-Boundaried Hanging Tree}
+
+Let $T$ be any tree attached to the rest of $G$ at just its root $r$. Compute normalized tables for its rooted subtrees, treating the subtree root as the sole boundary and giving it the common canonical boundary name. If a root-to-leaf path has two vertices $v$ (ancestor) and $w$ (strict descendant) whose rooted subtree tables are equal, replace the larger subtree rooted at $v$ by the smaller subtree rooted at $w$, identifying its root with $v$. The context outside the old subtree meets it only at $v$. By Section 2 this is a safe exact optimum-offset replacement and strictly decreases the vertex count.
+
+Similarly at any vertex $v$ consider the successive unions of its child subtrees with their common root $v$ (including the prefix containing just $v$). Each such prefix is a one-boundaried tree. Two equal normalized tables permit discarding the child subtrees between the two prefixes, since the context attaches only through $v$. Again adjust the threshold by the exact signed $\mu$ difference.
+
+Repeat these operations until neither is possible; each successful operation removes at least one vertex. By pigeonhole, then every vertex has $\le N$ children, and every root-to-leaf path has $\le N$ vertices. Indeed the child-prefix sequence has degree$+1$ tables, and the ancestor path has one table for each vertex. The resulting tree has $\le T=1+N+\cdots +N^{N}$ vertices. Every operation is constructive: scan the actual finite candidates, calculate their exact tables by Section 3, then compare truncated normalizations; no prior catalogue of realizable types is needed. It does not matter that $N$ is enormous.
+
+\section{\texorpdfstring{Kernel for Feedback Edge Set Number $f$}{Kernel for Feedback Edge Set Number f}}
+
+Take any spanning forest $F$ of $G$, with $X=E(G)\setminus E(F)$; $|X|=f$. Let $S$ be the endpoints of $X$, so $|S|\le 2f$. Any component of $F$ with no $S$ is an entire tree component of $G$ (no feedback edges incident); solve it exactly by the tree DP, subtract its ld from $k$, and remove it. This is valid by additivity of ld over disjoint components: unselected vertices in different components have nonempty disjoint selected-neighborhoods. If no graph remains, return a fixed yes/no instance according to the adjusted $k$.
+
+In each remaining $F$ component, take the minimal subtree $K$ connecting its $S$ vertices (obtain it by pruning leaves outside $S$). Mark all $S$ and all vertices of degree $\ge 3$ in K. Every $K$ leaf is in $S$. A tree with $s\ge 2$ specified terminals has at most $s-2$ branching vertices in its minimal connecting subtree; by degree counting, the total number $M$ of marked vertices is $\le 2|S|\le 4f$. The maximal paths between marked vertices (with unmarked interior) number at most $M-1$ per forest, in total $\le 4f$. All remaining vertices of $F$ are hanging in trees attached at one $K$ vertex. Every extra edge $X$ has both endpoints marked, so no hanging tree or unmarked path interior contains such endpoints.
+
+First, for each $K$ vertex, collect its full hanging tree with that vertex as root, and use Section 4 to compress it to $size\le T$; leave the $K$-edges outside the context. This does not change any original feedback-edge endpoint, and all hanging pieces remain trees.
+
+Second, compress each $K$ path between marked endpoints $a,\allowbreak b$. Let the ordered vertices be $v0=a,\allowbreak v1,\allowbreak \cdots ,\allowbreak vL=b$. For $i\ge 2$ let $P_{i}$ be the prefix path from a to $v_{i}$, together with the hanging trees of its earlier internal vertices $(v1,\allowbreak \cdots ,\allowbreak v_{i-1})$, but excluding attachments at a and $v_{i}$. Give it ordered boundary $(a,\allowbreak v_{i})$. The rest of $G$ meets this piece only at these two vertices. If $P_{i}$ and $P_{j},\allowbreak i<j$, have equal normalized tables, replace $P_{j}$ by $P_{i}$ with root $v_{i}$ relabeled $v_{j}$. This removes vertices $v_{i},\allowbreak \cdots ,\allowbreak v_{j-1}$ and their hanging trees, and joins $v_{i-1}$ to $v_{j}$. Adjust the threshold by the exact $\mu$ difference. Taking $i\ge 2$ ensures neither compared prefix contains an edge between its boundary vertices; the signature also explicitly records boundary graph edges. No feedback-edge endpoint is removed. This is a direct path operation of Section 2, not an assumption on final table composition. Its remaining prefix vertices retain their already bounded hanging attachments.
+
+If no pair of prefix tables repeats after applying this operation exhaustively, then $L-1\le N$, so the path has $\le N+1$ edges. The result contains at most $4f$ marked vertices and at most $4f$ paths each with $\le N$ internal vertices. Thus total $K$ vertices $\le 4(N+1)f$, and including the hanging trees total graph vertices $\le 4(N+1)$Tf. The graph still has a spanning forest plus the original $f$ extra edges, so edges $\le$ vertices$+f$ (if duplicate edges unexpectedly coincide, taking the simple union only reduces the count; our path-length rule already avoids collapsing a segment into a parallel direct edge). For $f=0$ the tree-component step alone decides the input. If the adjusted threshold is negative, return fixed NO; if it is at least the remaining vertex count, return fixed YES; otherwise retain it, encoding $k$ in $O(\log  n')$ bits. Equivalence follows by composition of the exact optimum-offset equalities throughout.
+
+\subsection{Time and Concrete Algorithm}
+
+Spanning forest, leaf pruning, and path/hanging decomposition are polynomial-time elementary operations. During one compression scan, there are $O(n)$ rooted subtrees/child-prefix candidates or path-prefix candidates in a tree/path piece. Computing their tables from scratch costs $O(n^{2})$ total (each candidate size $\le n$ and the DP is linear in candidate size with fixed state bound); canonicalized finite table sorting/comparison is constant times polynomial bit arithmetic. Ancestor-pair scans can be implemented with dictionary lookups; even literal pairwise scans cost $O(n^{2})$ per pass. Each replacement decreases the vertex count, at most $n$ total. Processing distinct initial pieces costs no more than the same $O(n^{3}$ polylog $n$) bound by summing their sizes squared and charging recomputations to actual deletions, or simply rescanning the whole relevant structure each pass. All constants are explicit (e.g. at most $2^{115}$ states per bag, at most their squared number of join pairs). The algorithm never loops up to $N$ if $n<N$; it compares only realized candidates. The attached reference code returns a reduced graph and exact signed offset, with threshold update $k' = k-$offset.
+
+\section{Related Results}
+
+Primary old-to-new source timeline:
+
+\entry{M.R. Cappelle et al., \emph{Parameterized algorithms for locating-dominating sets}, Procedia Computer Science 195 (2021),68–76, DOI10.1016/j.procs.2021.11.012, originally open regarding feedback edge set.}
+
+\entry{D. Chakraborty, F. Foucaud, A. Majumdar, P. Tale, \emph{Structural Parameterization of Locating-Dominating Set and Test Cover}, arXiv:2411.17948, PDF \S $4 p14$–19 and explicit \S 6 question $p24 ($~\cite{ref1}). They give linear kernel existence via small representative types and ask for concrete kernel. Our explicit table size bound and constructive pruning algorithm answer that question; their nonexplicit original theorem is used only for context, not as a mathematical premise.}
+
+\entry{TCS 1060 (2026), 115641, DOI10.1016/j.tcs.2025.115641, abstract/introduction confirms that the later known feedback-edge-set kernel is nonconstructive and the constructive version is the primary remaining question.}
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://arxiv.org/pdf/2411.17948}{arXiv:2411.17948}.
+\end{thebibliography}
+\end{document}

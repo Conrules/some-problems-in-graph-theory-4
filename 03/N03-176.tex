@@ -1,0 +1,105 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Balanced Disjoint Domination and Even Adjacency in Tournaments}{Balanced Disjoint Domination and Even Adjacency in Tournaments}
+\paperabstract{We prove hardness for bounded differences between disjoint dominating sets and give a cubic-time criterion for balanced even-adjacency splitting in tournaments.}{domination, tournament}
+
+\section{Completing Disjoint Domination}
+
+Cheston, Hedetniemi, Liestman and Stehman, \emph{The even adjacency split problem for graphs} (2000), p. 177, ask two questions about balance. See~\cite{ref1}.
+
+Suppose two disjoint dominating sets have sizes differing by at most a positive integer \(k\). Add every uncovered vertex in turn to the smaller set, choosing arbitrarily in a tie. Supersets still dominate, and a positive difference decreases by one while a tie becomes a difference of one. Hence the same budget always permits complementary dominating sets. The converse is immediate. This identity reduction transfers the paper's NP-hardness at \(k=1\) to the disjoint version. Checking the sets is polynomial, so the decision problem is NP-complete.
+
+\section{Tournaments}
+
+In an even-order tournament there is a balanced two-coloring giving every vertex an in-neighbor of the other color exactly when the source strong component \(S\) has at least four vertices.
+
+The strong components are linearly ordered with all arcs outwards from \(S\). A singleton source has no in-neighbor. Two vertices cannot be strong, and on a source triangle the requirement would force an alternating odd cycle.
+
+For sufficiency, a strong tournament contains a directed triangle, since otherwise it is transitive. To lengthen a directed cycle, insert an outside vertex with both arc directions to the cycle between a suitable consecutive pair. If none exists, the outside vertices split into those dominating the cycle and those dominated by it. Both sets are nonempty by strong connectivity. There must be an arc \(b\to a\) from the latter to the former. Replace a consecutive segment \(p,c,q\) by \(p,b,a,q\), gaining one vertex. Thus we can construct a cycle of any length from three to \(|S|\).
+
+Alternate colors along the largest even cycle in \(S\). If a vertex remains it has an in-neighbor on the cycle, since otherwise it dominates all of \(S\) in contradiction to strong connectivity. Give it the opposite color. All vertices outside \(S\) receive arcs from both colors, so their colors can be chosen freely to restore balance. The procedure takes cubic time.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.1016/S0166-218X(99)00183-3}{doi:10.1016/S0166-218X(99)00183-3}.
+\end{thebibliography}
+\end{document}

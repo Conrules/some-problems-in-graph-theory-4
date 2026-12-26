@@ -1,0 +1,189 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Counterexamples for Peripheral Distance Energy}{Counterexamples for Peripheral Distance Energy}
+\paperabstract{We refute the conjectured maximizer and obtain sharp leading coefficients for graphs of diameters two and three.}{distance energy, peripheral vertex}
+
+\section{Introduction}
+
+Kishori P. Narayankar and Lokesh $S$. $B$., \emph{Peripheral Distance Energy of Graphs}, International Journal of Mathematical Combinatorics vol.1 (2017), 88–101~\cite{ref1} (printed $p99$). Their final Open Problem proposes that among graphs with $k$ peripheral vertices the one whose peripheral vertices are all pairwise at the graph diameter $d$ has greatest peripheral distance energy. No explicit fixed total order $n$ is specified; the natural comparison fixes $k$ and $d$. Our counterexample additionally has the same total order as its equidistant comparison, and works at any total order $n\ge k+1$ for the specified infinite family.
+
+The paper defines a finite connected nontrivial graph $G$, its periphery $P(G)=\{v$:$e(v)=$diam $G\}$, the peripheral distance matrix $D_{P}$ (distance measured in $G$, not the induced periphery), and its energy $E_{P}=$sum absolute eigenvalues. For a real symmetric matrix its energy is its nuclear norm, the sum of singular values. If all $k$ peripheral distances are $d,\allowbreak D_{P}=d(J-I)$ has spectrum $d(k-1),-d$ (multiplicity $k-1$), so energy is exactly $2d(k-1)$.
+
+\section{Graphs with the same order, periphery size and diameter}
+
+Let $m\ge 2,\allowbreak s\ge 3,\allowbreak h\ge 1$; write $k=2$ms and take
+
+$G=K_{h} \vee  (mK_{s,\allowbreak s})$, the join with a clique of $h$ universal vertices.
+
+All $k$ vertices of the disjoint bipartite blocks are peripheral (eccentricity 2); the $h$ clique vertices have eccentricity 1. Thus diameter 2 and total order $k+h$. The peripheral distance matrix $M=2(J-I)-A(mK_{s,\allowbreak s})$. It has the following full spectrum by orthogonal decomposition into all-ones, between-block constant vectors summing to zero, opposite signed shores in each block, and zero-sum vectors within each shore:
+
+\entry{$2(k-1)-s$ once (positive);}
+
+\entry{$-s-2$ with multiplicity $m-1$;}
+
+\entry{$s-2$ with multiplicity $m$;}
+
+\entry{$-2$ with multiplicity $k-2m$.}
+
+This exhausts $k$ dimensions; its diagonal is zero, so its energy is twice its positive spectral sum:
+
+$E_{P}(G)=2[2(k-1)-s+m(s-2)]$.
+
+Compare $H=K_{h}\vee kK_{1}$, of EXACTLY the same total order, periphery size $k$ and diameter 2. It has all peripheral pairs at distance 2 and $E_{P}(H)=4(k-1)$. The signed difference is $2[(m-1)s-2m]$. Whenever $(m-1)s>2m$ this is strictly positive. In particular $m=2,\allowbreak s=5,\allowbreak h=1$ gives a $21$-vertex graph with 20 peripheral vertices, exact spectrum $33,\allowbreak 3,\allowbreak 3,-7,-2$ (multiplicity 16), and $E_{P}=78>76$. The equidistant graph is the 21-vertex star. This refutes the original maximisation assertion, and the displayed family gives infinitely many exact counterexamples. No minimal counterexample-order claim.
+
+\section{The Sharp Replacement Asymptotic}
+
+Define $M_{d}(k)=$sup $E_{P}(G)$ over finite connected graphs of diameter exactly $d$ with exactly $k$ peripheral vertices, allowing any number of nonperipheral vertices. We prove
+
+$M_{2}(k)=(\frac{1}{2}+o(1)) k^{\frac{3}{2}}$, and $M_{3}(k)=(1/\sqrt{2}+o(1)) k^{\frac{3}{2}}$.
+
+The supremum is actually a maximum whenever nonempty, because only finitely many k×k integer distance matrices with entries bounded by $d$ exist.
+
+\subsection{Nuclear Norm Facts}
+
+For matrices, $||X||_*\le \operatorname{sqrt}($rank $X)||X||_{F}$ by Cauchy–Schwarz on singular values; triangle and reverse triangle inequalities hold. Compressing by a coordinate projection cannot increase nuclear norm, either by singular-value inequalities or the dual identity $||X||_* = \max _{||Y||op\le 1} \operatorname{tr}(Y^{T} X)$; extend any test matrix on a principal submatrix by zero. For matrix $J-I$ of order $k$ the nuclear norm is $2(k-1)$.
+
+\subsection{Diameter 2}
+
+For any such graph $D_{P}=1.5(J-I)+0.5 S$, where $S$ is symmetric with zero diagonal and every offdiagonal entry is $\pm 1$. Hence
+
+$||D_{P}||_*\le 3(k-1)+0.5 k \sqrt{k-1}$.
+
+This applies regardless of total order.
+
+For prime $q\equiv 1$ mod4, write $S_{ij}=\chi (i-j)$, where $\chi$ is the quadratic character mod $q$, with $\chi (0)=0$. It is symmetric, has row sums0 and satisfies $SS^{T}=$qI$-$J. To see the last fact, diagonal dot products equal $q-1$. For distinct rows use translation and rescaling to reduce correlation to $\sum _{x} \chi (x(x-1))=-1$. The number of solutions of $y^{2}=x(x-1)$ is $q+$that sum; equivalently $(2x-1-2y)(2x-1+2y)=1$, giving precisely $q-1$ solutions over $F_{q}$. Thus the sum is $-1$. Consequently $S$ has eigenvalue0 on the all-ones and eigenvalues $\pm$sqrt $q$ on its perpendicular subspace, with equal multiplicities (zero trace). The graph $G$ obtained by joining a universal vertex to the $q$-vertex graph with edge ij if and only if $\chi (i-j)=-1$ has precisely its $q$ original vertices peripheral and $D_{P}=1.5(J-I)+0.5$S. Its spectrum is $1.5(q-1), -1.5\pm 0.5$sqrt $q$ each multiplicity $(q-1)/2$. For $q>9$ the energy is ($q-1)(1.5+0.5$sqrt $q$).
+
+For each sufficiently large $k$ choose prime $q\equiv 1$ mod4 with $q\le k$ and $q/k\to 1$, by the classical prime number theorem in arithmetic progressions. Add $k-q$ isolated vertices to the $q$-vertex base before joining the universal vertex. All $k$ base points peripheral with diameter2; the original q×q matrix is a principal submatrix, so the energy does not decrease. This proves the claimed sharp leading constant for every $k$, not merely a sparse subsequence. If a fixed host order $n\ge k+1$ is desired, use a clique of $n-k$ universal vertices instead.
+
+\subsection{Diameter 3: upper bound for every integer metric of diameter at most 3}
+
+Let $D$ be the distance matrix on any $k$-point integer metric with distinct distances in $\{1,\allowbreak 2,\allowbreak 3\}$. Regard it as a $3$-edge-coloring of the complete graph. Fix $0<\delta <\frac{1}{10}$, and $\varepsilon <\delta /4$. By the standard multicolor version of Szemerédi's regularity lemma, partition the points into an exceptional set $V_{0}$ of size at most $\varepsilon k$ and $t$ equal-sized classes $V_{1},\allowbreak \cdots ,\allowbreak V_{t}$ of size $s$ with $1/\varepsilon \le t\le T(\varepsilon )$, such that all but $\varepsilon  t^{2}$ unordered cross-class pairs are simultaneously $\varepsilon$-regular in each of the three color graphs. This is the usual energy-increment lemma with the sum of the three color energies, so the same partition works for all colors. We take $k\to \infty$ first for each fixed $\varepsilon ,\allowbreak \delta$. For a regular pair ij, its support $U_{ij}$ is the set of colors of density $\ge \delta$, which is nonempty because the three densities sum to 1. Put width $w_{ij}=\max  U_{ij}-\min  U_{ij}$ in $\{0,\allowbreak 1,\allowbreak 2\}$.
+
+Triangle compatibility: for three distinct classes whose three pairs are regular, ANY selection of a supported color on each pair occurs as an actual triangle. Indeed select a in the first class with its specified color neighborhoods $B',\allowbreak C$' in the other two classes each of $size\ge (\delta -\varepsilon )s$. Fewer than $\varepsilon s$ vertices fail either condition by regularity, so such a exists (for sufficiently large $s$). The regularity of the pair $B,\allowbreak C$ in its specified color gives positive density $\ge \delta -\varepsilon$ between $B',\allowbreak C$' since their sizes $\ge \varepsilon s$. This yields the triangle. Thus every such combination must obey triangle inequality of the original metric.
+
+Make a red simple graph $R$ on the $t$ class indices: ij is red exactly when it is regular and $w_{ij}=2$, i.e. its supported colors include both1 and 3. $R$ is triangle-free, because in a red triangle the combination (1,1,3) is forbidden. Moreover if classes $i,\allowbreak j$ have any common red neighbor $l$ and ij is regular, its support is exactly $\{2\}$: two red lengths1 imply any supported ij length $\le 2$; a red length 3 and other red length 1 imply any supported ij length $\ge 2$. This reasoning requires no assumption about the irregular pairs; an irregular common-neighbor pair may be counted without controlling its width, because it contributes to the exceptional residual error below.
+
+Let $e=|E(R)|$ and $q$ be the number of unordered distinct pairs with a common neighbor in R. As $R$ is triangle-free, these $q$ pairs are disjoint from its edges. We have
+
+$q\ge e-\frac{t}{2}$.
+
+\emph{Proof.} For any nonisolated $v$, all neighbors of any $u\sim v$ other than $v$ itself are at distance 2 from $v$, since no triangles exist. Hence its number of second neighbors is $\ge \max _{u\sim v} d(u)-1\ge (\sum _{u\sim v}d(u))/d(v)-1$. Summing over nonisolated $v$, each edge contributes $d(u)/d(v)+d(v)/d(u)\ge 2$, giving $2q\ge 2e-t$. Mantel also gives $e\le t^{2}/4$. Consequently, assigning widths only to regular pairs,
+
+$\sum _{regular} w_{ij}^{2} \le 4e+[C(t,\allowbreak 2)-e-q] \le  C(t,\allowbreak 2)+2e+\frac{t}{2} \le  t^{2}$.
+
+Indeed nonred regular pairs in $q$ have width0; any other nonred regular pair has width $\le 1$; counting irregular nonred$/q$ pairs in the partition only enlarges the bound, because irregular pairs are excluded from the left side and all red pairs are regular.
+
+Now form a symmetric matrix $B$ constant on every cross-class block $V_{i}$×V$_{j}$: for regular ij its value is the midpoint of min and max support. Set all other entries (irregular blocks, same-class blocks and exceptional rows/columns) to zero. It factors through the $t$ block indicators, so $\operatorname{rank}\le t$, entries bounded by 3 and $||B||_*\le 3k$ sqrt $t$. For entries in a regular pair block having supported colors, $|D-B|\le w_{ij}/2$. There are at most $3\delta s^{2}$ exceptions in that oriented block from unsupported colors; each squared difference $\le 9$. Thus the contribution from all supported entries in all oriented regular blocks is $\le 2s^{2}/4\cdot t^{2}\le k^{2}/2$, and unsupported entries contribute $\le 27\delta k^{2}$ (loose bound). There are $\le 2\varepsilon t^{2}s^{2} \le 2\varepsilon k^{2}$ entries of irregular ordered blocks, at most $k^{2}/t\le \varepsilon k^{2}$ same-class entries, and at most $2\varepsilon k^{2}$ entries incident to $V_{0}$. On all these entries residual squared $\le 9$. Therefore
+
+$||D-B||_{F}^{2} \le  (\frac{1}{2}+27\delta +45\varepsilon ) k^{2}$.
+
+It follows that
+
+$||D||_*\le 3$sqrt$\{T(\varepsilon )\}\cdot k +$ sqrt$\{\frac{1}{2}+27\delta +45\varepsilon \} k^{\frac{3}{2}}$.
+
+Divide by $k^{\frac{3}{2}}$, let $k\to \infty$ first and then $\delta ,\allowbreak \varepsilon \to 0$. This proves limsup $\le 1/$sqrt2. The proof uses only a $3$-valued metric, hence in particular applies to the set of peripheral distances of \emph{every} host graph of diameter3, irrespective of total order. No finite-order extrapolation occurs.
+
+\subsection{\texorpdfstring{Diameter 3: matching lower bound at every large $k$}{Diameter 3: matching lower bound at every large k}}
+
+Let $q$ be any sufficiently large odd prime. Form the q×q quadratic-character matrix $S$ as above (symmetry not needed), so $SS^{T}=$qI$-J$, and let $H=S+I,\allowbreak a \pm 1$ matrix. Then $||H||_*\ge ||S||_*-||I||_*=(q-1)$sqrt $q-q$. Two distinct rows of $H$ have dot product between $-3$ and 1 because their $S$-row correlation is $-1$ and adding the diagonal contributes only two terms of magnitude1. The same holds for columns since $S^{T}S=$qI$-J$ as well.
+
+Independently multiply every row by an independent uniform sign and every column by an independent uniform sign. Denote the result $H'$. Singular values are unchanged. We show a choice exists such that $(i)$ every two distinct rows have a column with both entries $+1$; $(ii)$ every two distinct columns have a row with both entries $+1$; (iii) every row and every column has at least one $-1$. For $(i)$, condition on all row signs. A row pair has at least $(q-3)/2$ positions of equal signs by the inner-product bound, even after the row flips. Independent column flips make each such position simultaneously $+1$ with probability1/2; failure $\le 2^{-(q-3)/2}$. Similarly condition on all column signs for $(ii)$, random row flips give the same bound. For (iii), conditional on row signs a given row is uniformly $\pm 1$ entrywise by the column flips, so all+ probability$2^{-q}$; analogously for columns. Union bound over pairs and single rows/columns gives failure probability $\le q(q-1)2^{-(q-3)/2}+2q2^{-q}<1$ for all sufficiently large $q$. Thus a particular choice exists. (For example the bound is already $<1$ at $q=23$ and decreases thereafter.) No random spectral estimate is needed.
+
+Define a bipartite graph with $q$ left and $q$ right vertices, with edge if and only if $H'_{ij}=+1$. Every pair in the same shore has common neighbor and hence distance 2. Every opposite-shore pair linked by $a -1$ entry has distance 3: the right vertex has a neighbor $w$ on the left (common-neighbor condition assures positive degree), and $w$ and the first left vertex have a common neighbor, giving a three-edge path; no length 1 or even-length path can join the pair. By (iii) every vertex is in an opposite-shore nonedge, so every vertex has eccentricity3. Hence all $2q$ vertices are peripheral. Matrix
+
+$D=2(J-I)-[0 H$';$(H')^{T} 0]$
+
+has energy at least $2||H'||_*-4(2q-1)$ by triangle inequality, since the offdiagonal block matrix has each singular value of $H'$ duplicated. Therefore $E_{P}\ge 2(q-1)$sqrt $q-2q-4(2q-1)=2 q^{\frac{3}{2}}-O(q)$.
+
+For any sufficiently large $k$, by the prime number theorem choose odd prime $q\le \frac{k}{2}$ with $2q/k\to 1$. To reach exactly $k$ peripheral vertices, add $k-2q$ duplicate left vertices, each having the same neighborhood as an arbitrary fixed original left vertex; no edges within a shore. These vertices preserve all original distances, fulfill the same pairwise common-neighbor property (including duplicate pairs, as the degree is positive), and every row/column still has a nonneighbor on the opposite shore. Thus the whole enlarged graph still has diameter3 and all $k$ vertices peripheral. The original distance matrix is a principal compression of the new matrix, giving $E_{P}\ge 2q^{\frac{3}{2}}-O(q)=(1/$sqrt$2-o(1))k^{\frac{3}{2}}$. Together with the general upper bound, this proves the sharp constant.
+
+\section{Verification}
+
+The supplementary program checks the distance matrices and eigenvector identities for $144$ members of the block families. It also verifies the pair counts through order six, the finite-field identities and the constructions using Legendre symbols.
+
+The computation is given in the supplementary material (Listing~1).
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://fs.unm.edu/IJMC/PeripheralDistanceEnergyOfGraphs.pdf#page=12}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,133 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Bisection Losses in Star Forests}{Bisection Losses in Star Forests}
+\paperabstract{The largest bisection loss has logarithmic order in the number of edges. We derive the bound using collisions among ordered differences.}{bisection, star forest}
+
+\section{Introduction}
+
+N. Alon, Y. Caro, I. Krasikov, Bisection of trees and sequences, Discrete Mathematics 114 (1993), 3–7 (received Dec11 1988), DOI 10.1016/0012-365X(93)90350-3~\cite{ref1}. Theorem $3.3 p6$ gives $O(\log ^{2} S)$ upper and $\Omega (\log  S)$ lower for largest loss $R(A)$ under bisection. Cor$3.4 p7$ gives star forest version. \S $4 p7$ explicitly asks to close lower-upper gaps in Theorems2.3 (general trees) and 3.3 (star sequences). Definition $(p5)$: finite nonnegative integer sequence A bisectable if and only if $a_{i}=b_{i}+b_{\pi (i)}$ for a nonnegative integer sequence $B$ and permutation $\pi$; $R(A)=\min (S(A)-S(C))$ over coordinatewise bounded (after reordering) bisectable C. For star forest one entry per component equals edge count; corresponding subforest edge deletion loss equals $R(A)$. We solve \S 4 star-sequence order gap. General $k\ge 3$ decomposable sequence question also separate.
+
+\section{Theorem and Explicit Bounds}
+
+Let $R_{*}(e)$ be maximum $R(A)$ over sequences of nonnegative integer entries with $\sum  e$ (equivalently maximum edges one must delete from any $e$-edge star forest to partition remaining edges into two isomorphic spanning forests, not necessarily connected).
+
+For all $e\ge 1$,
+
+$R_{*}(e)\le 2\lfloor \log _{2}(e+1)\rfloor +1$.
+
+More strongly, with $\varphi =(1+\sqrt{5})/2$,
+
+limsup $R_{*}(e)/\log _{2}e \le  \frac{2}{3} + 2/(3 \log _{2}\varphi ) = 1.62694672694$...
+
+and liminf $R_{*}(e)/\log _{2}e \ge 1$.
+
+Uniform explicit lower $R_{*}(e)\ge \log _{2}e-\log _{2}\log _{2}e-O(1)$. Thus $\Theta (\log  e)$, unlike prior upper $\log ^{2} e$. First coefficient not exact. Construction algorithm is polynomial in explicit forest input size (or pseudopolynomial in binary sequence encoding), outputting actual two colors.
+
+\subsection{Cycle Bisection Principle}
+
+For cyclic list of nonnegative sizes $(x_{0},\allowbreak \cdots ,\allowbreak x_{(m-1)})$, find nonnegative integer values $d_{i}$ such that $x_{i}=d_{(i-1)}+d_{i}$, indices cyclic. Then each star $i$ colors $d_{(i-1)}$ of its edges red, $d_{i}$ blue. Both factors have the same multiset of positive star-component sizes, hence isomorphic; as spanning graphs their isolated counts also agree (same vertex total and same positive component profiles). Distinct host stars disjoint, so no unwanted merge.
+
+A single even star may split equally; two equal odd stars may give all of first red and second blue.
+
+\subsection{Signed Pairs with Nonoverlapping Size Intervals}
+
+After splitting every even size equally, list all odd $a_{1}\le \cdots \le a_{t}$. If $t$ odd, set aside last as single residual. Group remaining consecutive adjacent pairs $(a,\allowbreak b)$. Their intervals $[a,\allowbreak b]$ have disjoint interiors in increasing order. Let $\delta =b-a\ge 0$ even. Zero difference pairs already bisectable.
+
+Consider any two disjoint nonempty collections $I,\allowbreak J$ of positive-difference pairs with $\sum _{I} \delta =\sum _{J} \delta$. Arrange the corresponding actual stars in a cyclic list consisting of all I pairs ordered by increasing a in order $(a,\allowbreak b)$, then all $J$ pairs ordered by decreasing a in order $(b,\allowbreak a)$. Start stock $d_{(-1)}=0$, and for each next size $x$ set $d_{next}=x-d_{previous}$. At first of an I pair, incoming stock $y$ is sum of differences of earlier I pairs, and hence $\le a$ (their intervals are disjoint and lie below a). After first star nonnegative $d_{next}=a-y$; after second nonnegative $d_{next}=b-(a-y)=y+\delta$. At first of a $J$ pair, incoming stock $y$ is sum of differences of $J$ pairs still to process, including this one, by the global balance. Since remaining pairs have disjoint intervals within $[0,\allowbreak b],\allowbreak y\le b$; also $y\ge \delta$. After first star $b-y\ge 0$ and second $a-(b-y)=y-\delta \ge 0$. After last pair stock0, matching initial stock. Thus all this group's stars bisectable by principle1.
+
+Greedily extract any such $I,\allowbreak J$ with equal sums until none remain. If $r$ positive differences remain, all $2^{r}$ subset sums are distinct (otherwise cancel common indices to give equal disjoint nonempty collections). They belong to interval $[0,\allowbreak \Sigma \delta ]\subseteq [0,\allowbreak e]$, so $r\le \lfloor \log _{2}(e+1)\rfloor$. At most $2r+1$ odd stars left, delete one edge from each to become even and split equally. Gives claimed first upper. One may scale $\delta$ by 2 for slightly better finite constant.
+
+The equal-subset collision can be found deterministically by standard subset-sum DP with witnesses: process differences, maintain one subset producing each reachable sum 0..$e$. If a candidate using current item has same sum as a stored different subset, subtract their intersection, yielding equal disjoint positive-sum subsets. Remove them, repeat. At most $n$ iterations of $O(n e)$ sum updates, witness representation adds polynomial factor. Thus polynomial in forest vertices/edges; no NP-hard blanket exact bisection claim.
+
+\subsection{Improved Upper Coefficient by Residual Triples}
+
+Keep at most $t\le 2\log _{2}(e+1)+1$ residual odd stars after the pair extraction (do not yet delete their edges). Repeatedly choose sorted consecutive triple $a\le b\le c$ satisfying $c\le a+b+1$, delete exactly one edge from $c$. New sizes $a,\allowbreak b,\allowbreak c-1$ have even total and satisfy triangle inequalities: $c-1\le a+b$ and $b\le a+c-1$ since $a\ge 1$ and $c\ge b$; likewise $a\le b+c-1$. They are bisectable by 3-cycle formula $d_{0}=(a+b-(c-1))/2,\allowbreak d_{1}=(b+c-1-a)/2,\allowbreak d_{2}=(c-1+a-b)/2$ (the edges of triangle on three indices represent positive sharing sizes; use principle1). No edges lost except the one. Let $g$ triples extracted, $l$ residual odd stars. Remaining sorted values satisfy $a_{(i+2)}>a_{i}+a_{(i+1)}+1$ for every consecutive triple, hence grow at least Fibonacci from positive starting terms. For $l\ge 2,\allowbreak a_{l}\ge F_{l}$, so $l\le \log _{\varphi } e+O(1)$ with absolute constant. Delete1 from every residual odd star and split evenly. Total loss $g+l=(t-l)/3+l=\frac{t}{3}+2l/3 \le  (\frac{2}{3}+2/(3\log _{2}\varphi ))\log _{2} e+O(1)$.
+
+\subsection{Uniform Stronger Lower}
+
+Fix positive integer $t$. Take $t$ large stars of odd sizes $a_{i}=(2t+1)(2^{i+1}-1),\allowbreak i=0,\allowbreak \cdots ,\allowbreak t-1$. Their total $S_{t}=(2t+1)(2^{t+1}-2-t)=\Theta (t2^{t})$. For any target $e\ge S_{t}$ pad with $e-S_{t}$ separate size-one stars. Suppose fewer than $t$ edges deleted and remaining graph is bisectable. The $t$ original large stars all retain positive $b_{i}\ge a_{i}-t+1$. For $i\ge 1,\allowbreak b_{i}>2a_{(i-1)}\ge 2b_{(i-1)}$, because $a_{i}-2a_{(i-1)}=2t+1$; also $b_{0}>2$. As all other padded stars have $size\le 1$, descending largest remaining large star $b_{i}$ is more than twice any smaller star. In a red/blue bisection, at least one of its two colored star sizes $\ge \lceil b_{i}/2\rceil$, strictly greater than sizes of all smaller stars. Isomorphism forces same positive size component in opposite color, which can only be supplied by this same host star. Hence its two colored sizes equal and $b_{i}$ even. Cancel these two equal components from color multisets and descend. All $t$ original odd stars must have lost at least one edge each. Contradiction. Thus $R\ge t$. Choose largest $t$ with $S_{t}\le e$, giving $t\ge \log _{2} e-\log _{2}\log _{2}e-O(1)$, since $S_{(t+1)}=\Theta ((t+1)2^{(t+1)})>e$. Uniform every sufficiently large $e$; padding doesn'$t$ affect argument. This yields liminf coefficient $\ge 1$ and matches order.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://web.math.princeton.edu/~nalon/PDFS/Publications/Bisection%20of%20trees%20and%20sequences.pdf}.
+\end{thebibliography}
+\end{document}

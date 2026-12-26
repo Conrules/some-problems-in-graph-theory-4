@@ -1,0 +1,181 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Graphs with Biregular Induced Subgraphs of a Fixed Order}{Graphs with Biregular Induced Subgraphs of a Fixed Order}
+\paperabstract{We give a recognition criterion at every order and an explicit family description when the prescribed size is at least seven and at least three vertices remain.}{induced subgraph, biregular graph}
+
+\section{Introduction}
+
+We give a criterion using triples of vertices for all $n$. For $k\ge7$ and $n\ge k+3$ we obtain an explicit list of graph families.
+
+Y. Caro and D. Rautenbach, \emph{Reconstructing graphs from size and degree properties of their induced $k$-subgraphs}, Discrete Mathematics 307 (2007), 694–703~\cite{ref1}; primary publisher~\cite{ref2}; accessible typeset copy~\cite{ref3}. Section $5,\allowbreak p702$ explicitly asks to extend Theorems 3.3 and 4.1 to all orders $n\ge k$. Here Theorem 3.3 concerns graphs all of whose induced $k$-vertex subgraphs have at most two distinct degrees (biregular), with order $n\ge R(k-1,\allowbreak k-1)$. Its cases $k\ge 7$ have exactly the three families (up to complementation) cited below; cases $k=5,\allowbreak 6$ differ. Theorem $3.2 (p699$–700) already classifies all graphs every induced four-vertex subgraph of which is biregular: complete multipartite or complement, $P_{4},\allowbreak C_{5}$ (the two last exceptions have order $\le 5$). This known theorem is used as a structural input, not reproved here.
+
+\section{\texorpdfstring{A criterion in terms of rooted triples}{A criterion in terms of rooted triples}}
+
+Assume $n\ge k\ge 3$. For each unordered triple $(u1,\allowbreak u2,\allowbreak u3)$, put $N=n-3,\allowbreak t=k-3$, let $d_{i}$ be the internal degree of $u_{i}$ within this triple. For every nonempty outside pattern $I\subseteq \{1,\allowbreak 2,\allowbreak 3\}$ and also $I=$empty, let $c_{I}$ be the number of vertices $v$ outside the triple whose neighbor set inside it is exactly $\{u_{i}$:$i\in I\}$. If we choose a uniform $t$-subset outside the triple, its pattern counts $X_{I}$ are multivariate hypergeometric. In the resulting $k$-induced graph the three degrees are
+
+$y_{i}=d_{i}+\sum _{I containing i} X_{I}$.
+
+Define the degree-six nonnegative polynomial
+
+\displaylineitem{$P(X) = (y1-y2)^{2}(y2-y3)^{2}(y3-y1)^{2}$.}
+
+Then all induced $k$-vertex subgraphs are biregular if and only if the following explicit rational expression vanishes for every triple:
+
+\displaylineitem{$\sum _{A} p_{A} (t)_{|A|}/(N)_{|A|} \prod _{I} (c_{I})_{A_{I}} = 0$,}
+
+where the $p_{A}$ are the coefficients of $P$ in the falling-factorial basis $\prod _{I} (X_{I})_{A_{I}}$; here $(x)_{j}=x(x-1)\cdots (x-j+1)$, sum over $|A|\le 6$, with $|A|>N$ omitted. Coefficients are fixed small rational integers/factorials depending only on the eight internal triple edge patterns, obtainable by the usual finite differences at zero. The patterns $I=000$ and 111 do not affect degree differences, so six variables suffice.
+
+\emph{Proof.} the expectation of $\prod _{I}(X_{I})_{A_{I}}$ is $(t)_{|A|}\prod (c_{I})_{A_{I}}/(N)_{|A|}$, as seen by counting ordered distinct outside vertices with prescribed patterns and their probability of selection. When $|A|>N$ every summand of this product is zero and no ratio is needed. $P\ge 0$ and $P=0$ precisely when at least two of the three degrees agree. Thus the displayed expression is $E[P]$, vanishing exactly when every $k$-subset containing this triple has at least two of its degrees equal. A graph has at most two distinct degrees if and only if every triple meets that requirement. \hfill\(\square\) Precompute the finitely many polynomial coefficients; evaluate the expression in fixed arithmetic time per triple after counting its motifs in $O(n)$ time. This gives an $O(n^{4})$ arithmetic-operation exact recognition procedure, not an exponential enumeration of $k$-subgraphs. $k<3$ is automatic. More generally at most $q$ degree values admits the same Vandermonde-square test on $(q+1)$-tuples with fixed degree $q(q+1)$; for each fixed $q$ this is polynomial. This is an effective local motif structural characterization, even for exceptional near-diagonal regimes.
+
+\section{\texorpdfstring{Explicit family theorem for $k\ge 7,\allowbreak n\ge k+3$}{Explicit family theorem for kge 7, nge k+3}}
+
+All induced $k$-subgraphs of $G$ are biregular if and only if $G$ or its complement is one of:
+
+1. a disjoint union of one clique and isolated vertices (including degenerate sizes);
+
+2. a complete bipartite graph (allow empty part for empty graph);
+
+3. a disjoint union of edges and isolated vertices.
+
+Thus for $k\ge 7$ the Ramsey-order requirement of old Theorem 3.3 can be replaced by $n\ge k+3$. The proof uses a small finite certificate whose dimension is independent of $n,\allowbreak k$, and a separate fixed 10-vertex witness verification. The old family names are not new; the near-diagonal range is the extension.
+
+\subsection{Forcing Every Induced 4-Subgraph to Be Biregular}
+
+On four vertices the only non-biregular graphs are $P_{3}$ plus isolated vertex and its complement (degree multiset 0,1,1,2 or 1,2,2,3). Suppose one occurs. By replacing $G$ with its complement (which preserves the property) assume an induced $P_{3}\sqcup K_{1}$. Pick the center, one leaf and isolate as high, middle, low vertices. Their degrees within these four vertices are (2,1,0), so both consecutive differences are initially 1. Each outside vertex contributes to these differences by one of seven vectors
+
+\displaylineitem{$V=((0,\allowbreak 0),(1,\allowbreak 0),(-1,\allowbreak 0),(-1,\allowbreak 1),(1,-1),(0,-1),(0,\allowbreak 1))$,}
+
+representing neutral patterns 000 or 111, singleton-high/its complement, singleton-middle/its complement, singleton-low/its complement. The 0/1 adjacency triples are exactly 000/111,100,011,010,101,001,110 respectively.
+
+Set $t=k-4\ge 3$. If a set of $t$ outside vertices has increment sum $(a,\allowbreak b)$, the three chosen degrees in the $k$-subgraph are distinct if and only if $a\ne -1,\allowbreak b\ne -1,\allowbreak a+b\ne -2$. We call a multiset of outside patterns bad if EVERY $t$-element submultiset fails this test. If the whole graph has the property and contains the bad four-vertex witness, all of its $n-4$ outside patterns must form a bad multiset. Badness is hereditary when outside vertices are removed.
+
+\textbf{Lemma:} if $t\ge 4$, no bad multiset has $\ge t+3$ elements. If $t=3$, none has $\ge 7$; at exactly six elements, precisely two count profiles are possible:
+
+(2,0,2,0,0,2,0), (0,0,2,1,1,2,0).
+
+The lemma is proved by the exact cap-certificate below. It implies no bad four-vertex witness for $k\ge 8$ and $n\ge k+3$, or $k=7$ and $n\ge 11$. Remaining $k7,\allowbreak n10$ is handled in Step $C$.
+
+\subsection{Proof of the Parameter-Independent Cap Lemma}
+
+For $t\ge 4$ restrict by heredity to exactly $t+3$ outside elements, so omission of exactly three elements parametrizes all $t$-choices. Let $c_{i}$ be the seven multiplicities and $C_{i}=\min (c_{i},\allowbreak 3)$. Let $(A,\allowbreak B)=\Sigma  c_{i} V_{i}$ and let $S$ consist of sums $(x,\allowbreak y)$ of three omitted elements. The nonempty set $S$ depends only on $C$, not on larger $c$ values. All $t$-choices are bad iff
+
+\displaylineitem{$S$ is covered by the three lines $x=\alpha ,\allowbreak y=\beta ,\allowbreak x+y=\alpha +\beta$,}
+
+\displaylineitem{where $\alpha =A+1$ and $\beta =B+1$.}
+
+There are just $4^{7}=16384$ cap profiles, independent of $t$ and outside order. For each profile of cap $\sum \ge 3$, the possible parameter pairs $(\alpha ,\allowbreak \beta )$ for such a cover are a union of at most three entire lines and at most six isolated points. To see this, fix the first point of S. At least one of the lines must contain it; for each choice thereby fix $\alpha ,\allowbreak \beta$, or $\alpha +\beta$. If every point of $S$ is on that fixed line, every parameter pair on it qualifies. Otherwise choose the first point not on it, so one of the other two lines must contain that point; these are two explicit intersections. Test each intersection on every point of S. This procedure is exhaustive.
+
+The unseen extra counts $c_{i}-C_{i}$ are arbitrary nonnegative integers only where $C_{i}=3$, otherwise zero. Each cover parameter point prescribes two linear equations in these extras (via $A,\allowbreak B$), or an entire cover parameter line prescribes one equation. Its matrix columns belong to the hexagonal directions $V$ or their one-dimensional projections $x,\allowbreak y,\allowbreak x+y$. In dimension one each nonzero column is $\pm 1$; in dimension two, each independent pair of columns has determinant $\pm 1$. Thus for either rank, feasibility over nonnegative reals implies feasibility over nonnegative integers: minimize sum of coordinates, then choose a minimizer of minimal support. A linearly dependent positive support can be perturbed both ways along a dependence, preserving feasibility; minimality of sum forces zero objective change, then move until a coordinate is zero, contradiction. Therefore minimal support is linearly independent and yields an integer solution by the determinant property. Similarly, if maximizing sum is bounded, a maximizer of minimal support has independent support and is integer. Such supports can be exactly enumerated with sizes 0,1,2.
+
+Unbounded objective among feasible solutions occurs if and only if there is a nonzero nonnegative kernel vector (one direction is obvious; the other by normalizing an unbounded sequence of feasible nonnegative vectors). Minimal positive dependencies of these columns require at most three columns and are exactly: a zero column, opposite directions, or three hex directions summing to zero. For the $1D$ projection zero or opposite suffices. All such dependencies have unit coefficients, and these tests are complete by the determinant property: a minimal nonnegative dependence of rank 2 on 3 columns has coefficient magnitudes the pairwise determinants, all 1. Thus this also exactly handles any $c_{i}$ unbounded, not just a numerically checked finite $t$-range.
+
+The supplementary program checks every cap profile and every cover point/line, solving the equations for feasible maximal total number of outside elements by this integer support argument. It finds 16,348 cap profiles with $\sum \ge 3$, just 48 allowing any actual counts, none unbounded, and largest possible total count 6. In the $t\ge 4$ case the required $t+3$ is $\ge 7$, impossible.
+
+For $t=3$, if any of the seven types occurs at least 3 times, choosing three of that type has increment 0 or multiples of 3, and thus is good. Hence every multiplicity $\le 2$ (including the combined neutral type). The finite $3^{7}$ test of all count profiles confirms maximum bad total 6, with exactly two profiles at six elements as stated. The proof uses no extrapolation from finite graph orders; all unbounded $c_{i}$ are handled exactly as integer cones.
+
+\subsection{\texorpdfstring{The Special $k7,\allowbreak n10$ Case}{The Special k7, n10 Case}}
+
+Assume a bad induced center 0, leaves 1,2, isolate 3. Apply the $t3$ six-outside profiles separately using each leaf as the middle. In both possible profiles there are exactly four outside vertices $U$ having adjacency (center, isolate$)=(0,\allowbreak 1$). Each leaf is adjacent to exactly two of U. The remaining two outside vertices $V$ have common center/isolate bit (0,0) or (1,1). Let $r=0,\allowbreak 1,\allowbreak 2$ count the latter. For either leaf its adjacency on $V$ matches the common bit in profile $P$, or reverses both bits in profile $Q$; $Q$ is possible only if $r=1$. These statements follow directly by translating the two explicit profiles through the listed adjacency patterns.
+
+Permuting $U$ fixes the first leaf's $U$-neighbors to the first two and fixes the second leaf's $U$-neighbors by their overlap $j=0,\allowbreak 1,\allowbreak 2$. Permuting $V$ puts the $r$ high bits first. Hence only 18 templates need consideration: $r=0$ or 2 gives one pattern choice for each leaf, $r=1$ four choices of the two leaves' $P/Q$ profiles, each times the three overlaps. All 15 edges among the six outsiders are free, and this is the only remaining freedom. The verifier checks all $18\cdot2^{15}=589\,824$ completions against all 7-subsets; none is biregular on all such subsets. Thus this sole boundary case is also excluded. No graph-isomorphism enumeration assumption is needed.
+
+\subsection{Final Structure and Converse}
+
+Now every induced four-subgraph is biregular, so by known Theorem $3.2 G$ or complement $G$ is complete multipartite ($n\ge 10$ excludes $P_{4},\allowbreak C_{5}$). Consider a multipartite graph with part capacities. In an induced $k$-subgraph the degree of a vertex in a nonempty selected part of size $x$ is $k-x$. Thus the induced subgraph has at most two degree values if and only if its positive selected part sizes take at most two values.
+
+If there are at least three parts and the largest two have capacities $\ge 3$ and $\ge 2$, let $a\ge b\ge c\ge 1$ be any such triple. Starting with selected sizes (3,2,1), keep them strictly descending, increase first to a, second to $b'=\min (b,\allowbreak a-1)$, third to $c'=\min (c,\allowbreak b'-1)$, and fill all the other parts as desired. This gives every total between 6 and $n-[(b-b')+(c-c')]\ge n-3$, since each unit increase preserves the three distinct sizes (and adding a new part cannot erase them). For $k\ge 7,\allowbreak n\ge k+3$ a forbidden $k$-subgraph follows. Therefore either there are at most two parts, or at most one part of size $>1$, or all parts have $size\le 2$. These respective cases are the complete bipartite family or complements of the one-clique-plus-isolates and matching-plus-isolates families. Conversely each such graph has the desired property immediately from its possible positive selected part sizes; graph complementation also preserves number of distinct degrees. \hfill\(\square\)
+
+For an arbitrary multipartite graph at any $n,\allowbreak k$, the same argument gives an exact further classification: bad $k$-set exists if and only if $k\ge 6$ and there is some triple capacities $a\ge b\ge c\ge 1$ with $a\ge 3,\allowbreak b\ge 2$ and $(b-\min (b,\allowbreak a-1))+(c-\min (c,\allowbreak \min (b,\allowbreak a-1)-1))\le n-k$. Necessity follows by sorting the three selected distinct positive sizes, then selecting their capacities in nonincreasing order (a sorted capacities vector dominates the sorted selected sizes); the loss bound is at least this expression. Sufficiency is the construction above. The full motif criterion covers even nonmultipartite graphs in the near-diagonal range.
+
+\section{Verification}
+
+The supplementary programs check the capacity bounds and the exceptional case of order ten. Of the $16\,348$ profiles, $48$ satisfy the constraints, and the largest feasible value is six. None of the $589\,824$ candidates at order ten satisfies the test.
+
+The computation is given in the supplementary material (Listing~1).
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.1016/j.disc.2006.06.031}{doi:10.1016/j.disc.2006.06.031}.
+\bibitem{ref2} \url{https://www.sciencedirect.com/science/article/pii/S0012365X06006030}.
+\bibitem{ref3} \url{https://www.academia.edu/15251727/Reconstructing_graphs_from_size_and_degree_properties_of_their_induced_k_subgraphs}.
+\end{thebibliography}
+\end{document}

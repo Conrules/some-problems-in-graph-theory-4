@@ -1,0 +1,153 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{The Complexity of the Fractional Idomatic Number}{The Complexity of the Fractional Idomatic Number}
+\paperabstract{For each fixed rational threshold greater than one the decision problem is NP-complete. The hardness persists for connected graphs of any prescribed constant minimum degree.}{fractional idomatic number, domination}
+
+\section{Introduction}
+
+Goddard and Henning~\cite[Section~6]{ref1,ref2} asked for the complexity of determining the fractional idomatic number of a graph. Recall that an independent dominating set is precisely a maximal independent set.
+
+\begin{theorem}
+For each fixed rational $r>1$, deciding whether $\operatorname{FIDOM}(G)\ge r$ is NP-complete, even for connected graphs of minimum degree at least any prescribed fixed positive integer.
+\end{theorem}
+
+It follows that the decision problem with $r$ as part of the input is NP-complete and that exact computation is NP-hard. For $0<r\le1$, every nonempty graph satisfies the inequality.
+
+\section{Probability and LP Formulations}
+
+Let $M(G)$ be the ordinary maximal independent subsets of a nonempty finite simple graph G. Define
+
+$m(G) =$ min over probability distributions $\mu$ on $M(G)$ of $\max _{v}$ Pr$\mu (v\in S)$.
+
+Then FIDOM$(G)=1/m(G)$. In fact a family with repetitions gives the corresponding rational distribution and vice versa; the compact rational simplex LP has a rational optimum. Equivalently, FIDOM$(G)$ is the packing LP max $\sum _{S} w_{S}$ subject to nonnegative $w_{S}$ and $\sum _{S\ni v} w_{S}\le 1$ for each vertex $v$. Indeed any distribution of maximum marginal $m$ yields $w_{S}=\mu (S)/m$, and division of the weights of any nonzero solution by their sum gives a probability distribution with maximum marginal at most the reciprocal of that sum.
+
+The LP has a finite optimum since every $S$ is nonempty, hence $\sum _{S} w_{S}\le n$. An optimal basic feasible solution exists, with at most $n$ nonzero coordinates. Its nonzero entries are rational with bit length $O(n \log  n)$ by Cramer's rule, since there are at most $n$ independent active equations, a $0$–1 incidence coefficient matrix and RHS 1. Thus an NP certificate consists of at most $n$ vertex subsets $S$, each checked to be independent and dominating, and their nonnegative rational weights of polynomial bit length satisfying the constraints and total $\ge r$. This also covers a rational threshold $r$ supplied in binary. No enumeration of all maximal sets is required.
+
+\section{Exact Corona Transfer}
+
+Let $H$ have at least one edge; let $H\circ K_{1}$ be formed by appending one private leaf $\ell _{v}$ to each vertex $v\in V(H)$. Every maximal independent set of the corona contains exactly one of $v$ and $\ell _{v}$ for each $v$, and the selected core vertices form an arbitrary independent (not necessarily maximal) set of H. Conversely every independent core set $X$ gives the maximal independent set $X \cup  \{\ell _{v}$:$v\notin X\}$; excluded leaves are adjacent to selected $v$ and excluded $v$ adjacent to selected leaves.
+
+The fractional chromatic number $\chi _{f}(H)$ is the reciprocal of $p*=$max over distributions on independent sets $X$ of $\min _{v}$ Pr$(v\in X)$, as follows by normalizing the fractional coloring covering LP (or scaling the distribution). Since $H$ has an edge, $\chi _{f}(H)\ge 2$ and $p*\le \frac{1}{2}$. For any corona distribution, at least one core vertex occurs with probability $\le p*$, so its private leaf occurs with probability $\ge 1-p*$. Conversely take a core distribution attaining $p*$, and thin each selected $v$ independently with conditional probability $p*/$Pr$(v\in X)$. The thinned set remains independent, and every core marginal is exactly $p*$. (If $p*=0$ the formula would need a convention, but for nonempty finite $H$ the uniform singletons show $p*>0$.) The resulting corona distribution has all core marginals $p*$, all leaf marginals $1-p*$, thus optimal. We obtain the identity
+
+FIDOM$(H\circ K_{1}) = \chi _{f}(H)/(\chi _{f}(H)-1)$.
+
+For edgeless $H$ the corona is a disjoint union of edges, FIDOM$=2$; handle this separately. This is the only special case.
+
+Thus for any fixed $1<r<2$, letting $p=r/(r-1)>2$, the decision $\chi _{f}(H)\le p$ reduces directly to FIDOM$(H\circ K_{1})\ge r$.
+
+\section{Self-Contained Fractional-Coloring Fixed-Threshold Hardness Reduction}
+
+The classical fixed-target graph homomorphism theorem of Hell–Nešetřil is the only NP-hardness input: every finite loopless nonbipartite fixed target $Q$ gives an NP-complete homomorphism problem. See P. Hell and J. Nešetřil, \emph{On the complexity of $H$-coloring}, J. Combin. Theory $B 48 (1990),\allowbreak 92$–110, DOI {10.1016/0095-8956(90)90132-J}~\cite{ref3}. We prove the reduction needed here, so do not rely on a secondary fixed-threshold interpretation of weighted fractional-coloring hardness.
+
+Fix the rational $p=a/b>2$, integers $a,\allowbreak b$ positive, $a>2b$. Let $F$ be the circular complete graph on $Z_{a}$, with distinct $i,\allowbreak j$ adjacent if and only if the cyclic distance $\min (|i-j|,\allowbreak a-|i-j|)$ lies between $b$ and $\lfloor \frac{a}{2}\rfloor$. Equivalently $j-i$ mod $a \in \{b,\allowbreak \cdots ,\allowbreak a-b\}$. Its independence number is $b$: consecutive intervals of $b$ vertices are independent, and after translating any nonempty independent set to contain 0 its other points lie among $1,\allowbreak \cdots ,\allowbreak b-1$ or their negatives. For the positive coordinates $P$ and magnitudes $Q_{0}$ of the negative coordinates, $P$ and $\{b-y$:$y\in Q_{0}\}$ must be disjoint, since otherwise the corresponding two vertices have cyclic difference $b$ and are adjacent. Both sets lie in $1,\allowbreak \cdots ,\allowbreak b-1$, proving $|P|+|Q_{0}|\le b-1$. Uniform rotations of a length-$b$ interval give a distribution with every marginal $b/a$, and no independent set has more than $b$ vertices, hence $\chi _{f}(F)=a/b$.
+
+Construct the fixed graph $Q$ whose vertices are the independent sets of $F$ of size $b$, adjacent precisely when disjoint. It has no loops $(b\ge 1)$, and contains the subgraph on the a cyclic intervals of size $b$, whose disjointness graph is exactly F. Since $a>2b$ and $\alpha (F)=b,\allowbreak F$ cannot be bipartite (one shore of a bipartite graph has $size\ge \frac{a}{2}$). Thus $Q$ is nonbipartite. $Q$ is fixed, however large, since $a,\allowbreak b$ are fixed in this decision theorem.
+
+For any nonempty input graph $G$, form $H=G\square F$, the Cartesian product. Claim $\chi _{f}(H)\le a/b$ if and only if $G$ admits a homomorphism to $Q$.
+
+\entry{If $\chi _{f}(H)\le a/b,$ a probability distribution on independent sets of $H$ has every vertex marginal $\ge b/a$. In any fixed $F$-fiber an independent set contains at most $b$ vertices; the expected count is $\ge a\cdot (b/a)=b$, so every positive-probability independent set contains exactly $b$ vertices per fiber. Cartesian cross-fiber edges along $G$ match identical $F$-coordinates. Hence one sample gives a size-$b$ independent $F$-set per vertex of $G$; adjacent $G$-vertices have disjoint sets. This is a homomorphism $G\to Q$.}
+
+\entry{Conversely, take the maximum independent $F$-sets specified by a homomorphism. Their union in the fibers is an independent set in $H$, since adjacent $G$-fibers use disjoint coordinates. Translate all chosen $F$-coordinates together modulo a, uniformly over a translations. Each vertex lies in the chosen set with probability $b/a$ because its fiber has $b$ chosen vertices, while translation preserves independence and disjointness. Thus $\chi _{f}(H)\le a/b$.}
+
+The graph $H$ has at least one edge ($F$ does), and order $a\cdot |V(G)|$. Hell–Nešetřil yields NP-hardness of the fixed-threshold problem, then the corona transfer completes the reduction for all $1<r<2$. This also gives an independent proof of the customary fractional chromatic fixed-threshold NP-completeness (membership is standard covering LP).
+
+To ensure connected outputs even if $H$ is disconnected, link its components by single edges arranged as a path of components, choosing arbitrary endpoints. This preserves the yes/no test $\chi _{f}(H)\le p$ whenever $p\ge 2$. The forward implication is monotonicity under adding edges. For the reverse, choose each component a rational multicoloring with exactly $B$ colors per vertex from a common palette of size pB (enlarge an available palette and replicate colors to clear all denominators, pB integral). Add components one at a time, permuting the palette on each new component so its incoming bridge endpoint has $B$ colors disjoint from those of the previous endpoint; $pB\ge 2$B. This creates a coloring at the same ratio and preserves all prior bridges. Now take the corona, which remains connected.
+
+\section{Thresholds at Least 2 and Minimum Degree}
+
+For nonempty graphs $A,\allowbreak B$, FIDOM$(A[B])=$FIDOM$(A)$FIDOM$(B)$, where $A[B]$ is the lexicographic product. This is already Goddard–Henning (2020) Lemma 14, and we supply a short probability proof to be precise. Every maximal independent set of $A[B]$ selects some entire fibers nontrivially, its projection being a maximal independent set of A, and the intersection with each selected fiber is a maximal independent set of B. Conversely those choices always give a maximal independent set of $A[B]$. In an arbitrary distribution, pick a fiber occurring with probability $\ge m(A)$; condition on its selection and find some $B$-vertex inside it occurring conditionally with probability $\ge m(B)$. Their product yields $m(A[B])\ge m(A)m(B)$. For the reverse bound, choose a projection by an optimal distribution for A and draw inside each selected fiber from an optimal distribution for $B$, giving $m(A[B])\le m(A)m(B)$. Reciprocals prove equality.
+
+For $r=2$, reduce the established hard threshold 3/2 using the lexicographic factor $K_{4}\circ K_{1}$, whose FIDOM$=\frac{4}{3}$ by Section 2. Then the product has FIDOM $\ge 2$ exactly when the input has FIDOM $\ge \frac{3}{2}$.
+
+For $r>2$, put $k=\lfloor \frac{r}{2}\rfloor +1$. It satisfies $\frac{r}{2}<k<r$. Therefore $1<r/k<2$, and by product with the fixed clique $K_{k}$ (FIDOM$=k$), the already-hard threshold $r/k$ becomes $r$. All factors are fixed, so sizes stay polynomial; connectedness is preserved.
+
+Finally, to enforce any prescribed fixed minimum degree $D$, replace every vertex of the already-connected constructed graph by $D$ independent false twins; every original edge is replaced by all cross edges. This is $A[$edgeless$_{D}]$; the latter has FIDOM$=1$, so FIDOM is unchanged by the lexicographic formula. Every degree is multiplied by $D$, so the lower degree bound is met, and the graph remains connected since its original connected graph has at least two vertices. This completes the NP-completeness for every fixed rational $r>1$ and every prescribed fixed minimum degree lower bound.
+
+As a corollary, every rational $r\ge 1$ is itself attained by a connected graph. For $1<r<2$, take $F$ as above for $p=r/(r-1)$ and its corona. For $r=1$ use $K_{1},\allowbreak r=2$ use $K_{2}$. For $r>2$ use precisely the multiplication by $K_{k}$ above with input ratio $r/k$.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.1016/j.amc.2020.125340}{doi:10.1016/j.amc.2020.125340}.
+\bibitem{ref2} \url{https://people.computing.clemson.edu/~goddard/papers/fractIndepNoBibFinal.pdf}.
+\bibitem{ref3} \href{https://doi.org/10.1016/0095-8956(90)90132-J}{doi:10.1016/0095-8956(90)90132-J}.
+\end{thebibliography}
+\end{document}

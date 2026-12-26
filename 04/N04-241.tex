@@ -1,0 +1,150 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Edge-Antimagic Total Labelings of Crowns with One Leaf Deleted}{Edge-Antimagic Total Labelings of Crowns with One Leaf Deleted}
+\paperabstract{We settle the even orders by constructions for differences zero, one and two, completing the known odd-order results.}{edge-antimagic labeling, crown}
+
+\section{Introduction}
+
+H. Ullah, G. Ali, M. Ali, A. Semaničová-Feňovčíková, On Super $(a,\allowbreak d)$-Edge-Antimagic Total Labeling of Special Types of Crown Graphs, Journal of Applied Mathematics 2013, Article ID 896815~\cite{ref1} (~\cite{ref2} ). \S 4 Conj.11 asks that the graph $C_{n} \odot  K_{1}$ with one pendant edge (and its terminal leaf) removed, $n\ge 3$, is super $(a,\allowbreak d)$-EAT for $d\in \{0,\allowbreak 1,\allowbreak 2\}$. They prove the odd $n$ case in Thm.10, and provide even examples only $n=4,\allowbreak 6,\allowbreak 8$ in Fig.2. Their use of $|V|=|E|=2n-1$ confirms the pendant leaf is removed, not retained as an isolated vertex.
+
+\section{\texorpdfstring{Explicit Edge-Antimagic Vertex Labeling $(n=2k,\allowbreak k\ge 2)$}{Explicit Edge-Antimagic Vertex Labeling (n=2k, kge 2)}}
+
+A super EAT follows from the edge-antimagic vertex labeling (EAV) we construct with vertex labels $1,\allowbreak \cdots ,\allowbreak 4k-1$ and consecutive endpoint sums $k+2,\allowbreak \cdots ,\allowbreak 5k$.
+
+Label the core cycle vertices in cyclic order
+
+$1,\allowbreak k+1,\allowbreak 2,\allowbreak k+2,\allowbreak \cdots ,\allowbreak k-1,\allowbreak 2k-1,\allowbreak k,\allowbreak 3k$.
+
+The odd cycle $1,\allowbreak k+1,\allowbreak \cdots ,\allowbreak k-1,\allowbreak 2k-1,\allowbreak k$ would have consecutive endpoint sums $k+1,\allowbreak \cdots ,\allowbreak 3k-1$: consecutive edges before wrap give $k+2,\allowbreak \cdots ,\allowbreak 3k-1$ and wrap $k+1$. Inserting $3k$ at the wrap replaces $k+1$ by $3k+1$ and $4k$. Thus the even core cycle sums are exactly $[k+2,\allowbreak 3k-1] \cup  \{3k+1,\allowbreak 4k\}$.
+
+Make the unique vertex without a pendant leaf the one labeled $k+1$. Attach leaf $2k$ to the core vertex labeled $3k$ (sum $5k$). The remaining core vertices have labels $x$ in $X=[1,\allowbreak 2k-1] \setminus  \{k+1\}$; remaining leaf labels are $2k+y$ where $y$ in $Y=[1,\allowbreak 2k-1] \setminus  \{k\}$. Put $A=\lceil \frac{k}{2}\rceil ,\allowbreak B=\lfloor \frac{k}{2}\rfloor$. Pair as follows:
+
+\entry{$1\le x<A$: $y=x+k$;}
+
+\entry{$x=A$: $y=B$;}
+
+\entry{$A<x\le k$: $y=x+k-1$;}
+
+\entry{$k+2\le x\le k+B$: $y=x-k-1$;}
+
+\entry{$k+B<x\le 2k-1$: $y=x-k$ (with $x\in X$).}
+
+These ranges partition $X$, including the special pair for $k=2$. Their $y$-images respectively $[k+1,\allowbreak k+A-1],\allowbreak \{B\}, [k+A,\allowbreak 2k-1], [1,\allowbreak B-1], [B+1,\allowbreak k-1]$ partition $Y$.
+
+The sums $x+y$ are:
+
+\entry{$k+2,\allowbreak k+4,\allowbreak \cdots ,\allowbreak k+2A-2$;}
+
+\entry{$k$;}
+
+\entry{$k+2A+1,\allowbreak k+2A+3,\allowbreak \cdots ,\allowbreak 3k-1$;}
+
+\entry{$k+3,\allowbreak k+5,\allowbreak \cdots ,\allowbreak k+2B-1$;}
+
+\entry{$k+2B+2,\allowbreak k+2B+4,\allowbreak \cdots ,\allowbreak 3k-2$.}
+
+Empty ranges allowed. If $A=B$, the sums of parity $k$ consist of $k$ through $2k-2$ and $2k+2$ through $3k-2$ in steps of 2, excluding $2k$. Opposite parity gives $k+3$ through $3k-1$ (excludes $k+1$). If $A=B+1$, parity $k$ gives $k$ through $3k-2$ in steps of 2; opposite parity gives $k+3$ through $2k-2$ and $2k+2$ through $3k-1$, excluding $2k$ and $k+1$. In both cases the set is $[k,\allowbreak 3k-1] \setminus  \{k+1,\allowbreak 2k\}$. Therefore the ordinary leaf-edge sums (shifted by $2k$) form $[3k,\allowbreak 5k-1] \setminus  \{3k+1,\allowbreak 4k\}$. Together with special leaf sum$5k$ and the core sums, the EAV endpoint sums are exactly $[k+2,\allowbreak 5k]$, each once. Vertices use all labels$1,\allowbreak \cdots ,\allowbreak 4k-1$ exactly once.
+
+\section{Extending to Super Total Labelings}
+
+Let $q=4k-1=|V|=|E|$ and $s=k+2$. Number edges by their endpoint $\sum  s+i (i=0,\allowbreak \cdots ,\allowbreak q-1)$.
+
+\entry{$d=0$: assign edge label $q+1+(q-1-i)$; total $\sum  s+2q$ constant.}
+
+\entry{$d=2$: assign edge label $q+1+i$; weights $s+q+1+2i$.}
+
+\entry{$d=1$: let $h=(q-1)/2$ (integer). Assign edge label $q+1+(i+h$ mod $q$). The sums $i+(i+h$ mod $q$) for $i=0,\allowbreak \cdots ,\allowbreak h$ and for $i=h+1,\allowbreak \cdots ,\allowbreak 2h$ are respectively $h,\allowbreak h+2,\allowbreak \cdots ,\allowbreak 3h$ and $h+1,\allowbreak h+3,\allowbreak \cdots ,\allowbreak 3h-1$. Hence weights are consecutive from $s+q+1+h$ to $s+q+1+3h$.}
+
+All vertex labels remain $1,\allowbreak \cdots ,\allowbreak q$, and all edge labels are exactly $q+1,\allowbreak \cdots ,\allowbreak 2q$. This is super EAT in each case. Odd $n\ge 3$ follows from the original Theorem 10 (odd edge count extension), so Conjecture 11 is fully answered.
+
+\section{Verification}
+
+The supplementary program checks the labels and the edge weights by exact integer arithmetic.
+
+The computation is given in the supplementary material (Listing~1).
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.1155/2013/896815}{doi:10.1155/2013/896815}.
+\bibitem{ref2} \url{https://onlinelibrary.wiley.com/doi/10.1155/2013/896815}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,183 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Permutation Groups on Isomorphic Factors of Complete Graphs}{Permutation Groups on Isomorphic Factors of Complete Graphs}
+\paperabstract{We realize every permutation group on the factors except the trivial group on two factors. For at least four factors the construction can ensure diameter two.}{permutation group, isomorphic factorization}
+
+\section{Introduction}
+
+Harary and Robinson~\cite{ref1} asked which finite permutation groups arise from isomorphic factorizations of complete graphs. We use the formulation of Zhou and Deng~\cite{ref2}.
+
+An isomorphic factorization is a partition of the edge set into pairwise isomorphic spanning subgraphs. The automorphisms preserving the partition act on its parts. We consider the resulting permutation group on the factors. Zhou and Deng~\cite{ref2} gave constructions for cyclic groups.
+
+\section{Realizing the action}
+
+\begin{theorem}
+Let $k\ge1$ and let $\Gamma\le S_k$ be a permutation group with its given faithful action on $k$ symbols. Then $\Gamma$ is the factor symmetry group of some decomposition of a finite complete graph into $k$ spanning pairwise isomorphic nonempty edge factors \textbf{if and only if} $k\ne 2$ or $\Gamma =S_{2}$. If $k\ge4$, we can take the order of the complete graph to be any sufficiently large multiple of the group order specified below.
+\end{theorem}
+In particular, all permutation groups of degree at least three occur. This disproves the proposed obstruction, even for the symmetric groups of degree at least six.
+
+\subsection{A Finite Group Extension without Nonkernel Involutions}
+
+We construct finite $Q$ with epimorphism $\varphi$:$Q\to \Gamma$ such that $\varphi (q)=1$ whenever $q^{2}=1$. Index a disjoint union $U$ of coset spaces $\Gamma /\langle x\rangle$ over every nonidentity involution $x$ of $\Gamma $ (one per conjugacy class suffices). For every coset $u$ choose representative $r_{u}\in \Gamma$. Since $g r_{u}$ belongs to coset gu, there is unique $b(g,\allowbreak u)\in Z_{2}$ such that $g r_{u} = r_{(gu)} x^{b(g,\allowbreak u)}$, using the particular involution of that component. Hence $b(gh,\allowbreak u)=b(h,\allowbreak u)+b(g,\allowbreak hu)$ mod2.
+
+Define
+
+$Q=\{(g,\allowbreak a)$:$g\in \Gamma ,\allowbreak a\in (Z_{4})^{U},\allowbreak a_{u}$ mod$2=b(g,\allowbreak u)$ for all $u\}$.
+
+Multiplication $(g,\allowbreak a)(h,\allowbreak z)=(gh, (z_{u}+a_{(hu)})_{u})$. This is the pullback of the permutation action/bit shifts on U×Z$_{2}$ to four-state shifts on U×Z$_{4}$; associativity direct, identity (1,0), inverse with shifted negatives. The map $\varphi (g,\allowbreak a)=g$ is surjective since each bit has two lifts. If a nonidentity involution $g$ is among the chosen representatives, it fixes $u=\langle g\rangle$ and $b(g,\allowbreak u)=1$ (regardless representative choice in that coset). Thus any lift has square with component $a_{u}+a_{u}=2$ mod4, not identity. With all involutions included this applies directly; with one per class use conjugate lifts. Hence every $Q$ element whose square is identity projects to identity. When $\Gamma$ has no involutions $U$ may be empty and $Q=\Gamma$. Bound $|Q|=|\Gamma |2^{|U|}$.
+
+\subsection{Color-Equivariant Group Model with All Factors Isomorphic Irrespective of Transitivity}
+
+Take $k\ge 4$ and label symbols $0,\allowbreak \cdots ,\allowbreak k-1$. Let $P=(Z_{(2k)})^{k}$, additive vectors, with standard basis $e_{i}$. $Q$ acts by permuting coordinates through $\varphi (q)\in \Gamma$. Set $H=P\rtimes Q$, i.e. $(a,\allowbreak q)(b,\allowbreak r)=(a+g b,\allowbreak qr),\allowbreak g=\varphi (q)$. Let vertex set $V=$H×$\{1,\allowbreak \cdots ,\allowbreak L\}$ of size $N$, with regular left action of $H$ on each copy. All vertex stabilizers trivial; every unordered edge stabilizer has at most two elements, because such a stabilizer embeds into permutations of its two endpoints. If $h=(a,\allowbreak q)$ stabilizes an edge, $h^{2}=1,\allowbreak q^{2}=1$, so $\varphi (q)=1$ and $2a=0$ in P. Each coordinate of a is 0 or $k$.
+
+Choose one representative edge $r_{O}$ for each $H$-orbit $O$ of all unordered complete-graph edges. Independently for each $O$ choose a uniformly random bijection $\lambda _{O}$:$\{0,\allowbreak \cdots ,\allowbreak k-1\}\to Z_{k}$ and independent uniform $c_{O}\in Z_{k}$. Write $\lambda$ also for linear functional $\lambda (a)=\sum _{i} \lambda (i)a_{i}$ mod $k$ on $P$, and retain $\lambda ^{-1}$ as inverse bijection of labels. Color each edge $E=(a,\allowbreak q)r_{O}$ by
+
+\[ f(E)=g\lambda_O^{-1}\bigl(c_O+\lambda_O(g^{-1}a)\bigr),\qquad g=\varphi(q). \]
+
+This formula is well defined: if two elements carrying $r_{O}$ to $E$ differ by right multiplication by an edge stabilizer $(b,\allowbreak r)$, that has $\varphi (r)=1$ and $2b=0$, so $g$ unchanged and transformed a differs by $g b$, with $\lambda (b)=0$. Every possible choice yields a full partition into color classes.
+
+For $q_0\in Q$, left multiplication by $(0,q_0)$ sends $g$ to $g'=\varphi(q_0)g$ and $a$ to $a'=\varphi(q_0)a$. Since $(g')^{-1}a'=g^{-1}a$, the color changes from $f(E)$ to $\varphi(q_0)f(E)$. Thus the induced group contains $\Gamma$.
+
+For each $i$, translation by $v=e_i-e_0$ sends the edges of color zero to the edges of color $i$. Indeed, if $f(E)=0$, the argument of $\lambda_O^{-1}$ is $\lambda_O(g^{-1}0)$. Translation adds $\lambda_O(g^{-1}i)-\lambda_O(g^{-1}0)$ to this argument. The inverse translation takes color $i$ back to zero. This gives an isomorphism between the two spanning factors, regardless of its action on the other colors. Since the complete graph has at least one edge, the factors have the same positive size.
+
+\subsection{Excluding every unwanted factor permutation: same orbit or different orbit}
+
+Fix any $\sigma \in S_{k}\setminus \Gamma$ and any permutation $\pi$ of V. To induce $\sigma$ on colors, every edge $E$ must satisfy $f(\pi  E)=\sigma  f(E)$.
+
+If $E$ and $\pi  E$ lie in distinct $H$-orbits, then their colors are independent uniform symbols, conditional even on their $\lambda 's$; the constraint has probability $1/k$.
+
+If the two edges belong to the same orbit $O$, write $E=(a_{1},\allowbreak q_{1})r_{O},\allowbreak \pi  E=(a_{2},\allowbreak q_{2})r_{O},\allowbreak g_{j}=\varphi (q_{j})$. Let $\Delta =g_{2}^{-1}a_{2}-g_{1}^{-1}a_{1}$ and let $T_{d}$ be cyclic translation by $d$ on $Z_{k}$. For fixed $\lambda$, relation between the two colors as $c$ varies is the permutation $g_{2} \lambda ^{-1} T_{\lambda (\Delta )} \lambda  g_{1}^{-1}$ of the $k$ symbols. If it equalled $\sigma$ for every $c$ and every $\lambda$, then $g_{2}^{-1} \sigma  g_{1}$ would belong to intersection over all bijections $\lambda$ of the conjugates $\lambda ^{-1} C_{k} \lambda$ of the regular cyclic group. That intersection is trivial for $k\ge 4$. Indeed, the intersection is a cyclic normal subgroup of $S_{k}$. Any nontrivial such subgroup has a characteristic prime-order subgroup, also normal. Conjugation action of $S_{k}$ on that subgroup is abelian, so each 3-cycle (product of two transpositions) acts trivially: all transpositions conjugate and their image in the abelian group has square identity. A permutation centralizing all 3-cycles preserves every 3-element subset (support of the cycle). For $k\ge 4$ the intersection of all triples containing any fixed point is that point, hence centralizer trivial. Contradiction. Since $g_{2}^{-1}\sigma g_{1}\ne 1$, at least one of the $k!k$ equally likely choices $(\lambda ,\allowbreak c)$ violates constraint. The per-edge probability is thus $\le 1-1/(k!k)$ in both cases.
+
+Edge constraints for a fixed $(\pi ,\allowbreak \sigma )$ depend only on the random variables of one or two edge orbits, and these orbit variables mutually independent. Each orbit $O$ has $|O|\le |H|$ edges, hence its random variable occurs as source in $\le |H|$ constraints, as target in $\le |H|$ constraints ($\pi$ bijective on unordered edges). Greedily pick an edge constraint and discard every remaining constraint sharing any variable with it. Each picked constraint removes $\le 4|H|$ constraints including itself. At least $\binom{N}{2}/(4|H|)$ pairwise variable-disjoint constraints result; all independent. Thus for each $(\pi ,\allowbreak \sigma )$ probability of success is bounded by
+
+$(1-1/(k!k))^{\binom{N}{2}/(4|H|)}$.
+
+Union bound over $\le N!k$! pairs gives probability $\le  k! \exp (N \ln  N - \binom{N}{2}/(4|H|k!k))$, which vanishes for $L\to \infty ,\allowbreak \Gamma$ and $k$ fixed. Therefore for all sufficiently large multiples of $|H|$ there is no unwanted $\sigma$, but $\Gamma$ always acts. This proves exact factor symmetry group $\Gamma$, including all nontransitive groups for $k\ge 4$. The use of $k\ge 4$ genuine: the intersection of conjugate $C_{3}'s$ is $A3$.
+
+\subsection{\texorpdfstring{Degrees $k\le 3$}{Degrees kle 3}}
+
+$k1$ is tautological. For $k2$, two isomorphic spanning factors partition $K_{N}$, so any isomorphism from the first factor to second sends complementary second back to first, inducing transposition. Thus trivial degree 2 group impossible; $S_{2}$ realized by $P_{4}/$complement $P_{4}$ on $K_{4}$.
+
+For $k3$, usual four subgroups up to conjugacy: $S_{3},\allowbreak C_{3},\allowbreak C_{2}$, trivial. $S_{3}$ via three single-edge factors of $K_{3}$. $C_{3}$ via factors $F_{0}=\{01,\allowbreak 02\},\allowbreak F_{1}=\{12,\allowbreak 13\},\allowbreak F_{2}=\{03,\allowbreak 23\}$ of $K_{4}$ (all isomorphic $P_{3}$ plus isolate). Vertex rotation (0 1 3) fixes vertex 2 and induces cycle on factors. A factor-permuting vertex map must map the unique degree 2 center of each factor to center of its image, and the unique isolated vertex of that factor to isolate of its image. In $F_{0},\allowbreak F_{1},\allowbreak F_{2}$ the centers are 0,1,3 and isolates are 3,0,1, so induced permutation centralizes the 3-cycle of center-to-isolate, hence belongs to $C_{3}$.
+
+Trivial group witness on $K_{6}$:
+
+$F_{0}=03,\allowbreak 05,\allowbreak 12,\allowbreak 14,\allowbreak 23$;
+
+$F_{1}=01,\allowbreak 04,\allowbreak 25,\allowbreak 34,\allowbreak 35$;
+
+$F_{2}=02,\allowbreak 13,\allowbreak 15,\allowbreak 24,\allowbreak 45$.
+
+Each factor is a spanning path, respectively 5-0-3-2-1-4, 1-0-4-3-5-2, 0-2-4-5-1-3. Vertex degree triples are all permutations of (1,2,2); the deficient-color groups $D_{0},\allowbreak D_{1},\allowbreak D_{2}$ (whose degree in that factor is 1) are respectively $\{4,\allowbreak 5\},\allowbreak \{1,\allowbreak 2\},\allowbreak \{0,\allowbreak 3\}$. Let $T_{ij}$ be triple counting colors0,1,2 of edges between $D_{i}$ and $D_{j}$, within $D_{i}$ counted once. Table:
+
+$T_{00}=(0,\allowbreak 0,\allowbreak 1)$; $T_{11}=(1,\allowbreak 0,\allowbreak 0)$; $T_{22}=(1,\allowbreak 0,\allowbreak 0)$;
+
+$T_{01}=(1,\allowbreak 1,\allowbreak 2)$; $T_{02}=(1,\allowbreak 3,\allowbreak 0)$; $T_{12}=(1,\allowbreak 1,\allowbreak 2)$.
+
+Any factor permutation $\sigma$ maps $D_{i}\to D_{(\sigma  i)}$, thus must preserve $T$ under simultaneous row/col/color coordinate perm. Exactly identity does: the unique cross pair with triple profile $\{0,\allowbreak 1,\allowbreak 3\}$ fixes color (of count3)1 and preserves $D_{0},\allowbreak D_{2}$ as a pair; swapping0,2 would exchange count1 and count0 in that pair, impossible. Therefore $\Gamma$ trivial.
+
+$C_{2}$ witness on $K_{9}$:
+
+$F_{0}=56,\allowbreak 58,\allowbreak 14,\allowbreak 27,\allowbreak 12,\allowbreak 37,\allowbreak 04,\allowbreak 78,\allowbreak 25,\allowbreak 06,\allowbreak 38,\allowbreak 16$;
+
+$F_{1}=47,\allowbreak 48,\allowbreak 05,\allowbreak 36,\allowbreak 03,\allowbreak 26,\allowbreak 15,\allowbreak 68,\allowbreak 34,\allowbreak 17,\allowbreak 28,\allowbreak 07$;
+
+$F_{2}=01,\allowbreak 23,\allowbreak 45,\allowbreak 67,\allowbreak 02,\allowbreak 13,\allowbreak 24,\allowbreak 35,\allowbreak 08,\allowbreak 18,\allowbreak 46,\allowbreak 57$.
+
+Notation ij means unordered edge $\{i,\allowbreak j\}$. Vertex permutation $p=[1,\allowbreak 0,\allowbreak 3,\allowbreak 2,\allowbreak 5,\allowbreak 4,\allowbreak 7,\allowbreak 6,\allowbreak 8]$ (list of images of 0,...,8) swaps $F_{0}\leftrightarrow F_{1}$ and preserves $F_{2}$. Isomorphism $h=[7,\allowbreak 4,\allowbreak 2,\allowbreak 8,\allowbreak 6,\allowbreak 3,\allowbreak 5,\allowbreak 0,\allowbreak 1]$ sends $F_{0}$ to $F_{2}$. Thus factors mutually isomorphic. Each vertex degree triple is a permutation of (2,3,3); deficient-color groups $D_{0}=\{0,\allowbreak 3,\allowbreak 4\},\allowbreak D_{1}=\{1,\allowbreak 2,\allowbreak 5\},\allowbreak D_{2}=\{6,\allowbreak 7,\allowbreak 8\}$. Their within/cross color counts:
+
+$T_{00}=(1,\allowbreak 2,\allowbreak 0)$; $T_{11}=(2,\allowbreak 1,\allowbreak 0)$; $T_{22}=(1,\allowbreak 1,\allowbreak 1)$;
+
+$T_{01}=(1,\allowbreak 1,\allowbreak 7)$; $T_{02}=(3,\allowbreak 4,\allowbreak 2)$; $T_{12}=(4,\allowbreak 3,\allowbreak 2)$.
+
+Unique balanced diagonal $T_{22}$ forces $\sigma$ fix color2. Hence $\sigma$ belongs to \{id,$(01)\}$, both attained by p. Any conjugate $C_{2}$ by relabeling factors obtained. This completes degree 3 and all $k$.
+
+\subsection{\texorpdfstring{Stronger diameter-2 factors for every $k\ge 4$}{Stronger diameter-2 factors for every kge 4}}
+
+The large-$k$ existence theorem also realizes $\Gamma$ with every factor connected of diameter exactly 2, without any extra construction. Fix two distinct vertices $u,\allowbreak v$ and a color $i$. Take a single vertex $w$ from each regular $H$ copy whose copy index differs from those of $u$ and $v$, obtaining $L-2$ witnesses or more. Edges uw and vw lie in different $H$-orbits: if $u,\allowbreak v$ in different copies, endpoint-copy index pairs already differ; if same copy, an element mapping one unordered edge to the other fixes $w$ (since its copy differs), hence is identity by the free action, impossible $u\ne v$. For distinct chosen $w$, the two involved orbit variables also differ, since their copy-index pairs differ. Thus the probability no chosen $w$ is a common color-$i$ neighbor of $u,\allowbreak v$ is $\le (1-1/k^{2})^{(L-2)}$, each witness depending on two independent uniform colors. Union over $\le kN^{2}$ pairs/colors tends0, simultaneously with the previous unwanted permutation estimate. All factors have diameter at most 2 and are noncomplete because $k\ge 2$ and all factors nonempty; therefore each diameter exactly 2. This strengthened theorem reduces concern about potential original connected-factor requirements for the $k\ge 6$ conjecture. Small $k$ witnesses for full classification only assume original quoted spanning definition.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://onlinelibrary.wiley.com/doi/10.1002/jgt.3190090105}.
+\bibitem{ref2} \url{https://journal.ecjtu.edu.cn/hdjtdx/article/pdf/20090222#page=3}.
+\end{thebibliography}
+\end{document}

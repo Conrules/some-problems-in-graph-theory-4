@@ -1,0 +1,162 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Rooted Orders and Graphic Directed Transit Functions}{Rooted Orders and Graphic Directed Transit Functions}
+\paperabstract{We give exact consistency conditions for the rooted orders and characterize graphic transit functions by rank and arc conditions.}{rooted order, transit function}
+
+\section{Introduction}
+
+Arun Anil, Manoj Changat, John J. Chavara, Lekshmi Kamal $K$-Sheela, Prasanth G. Narasimha-Shenoi, Bruno J. Schmidt, Ameera Vaheeda Shanavas, Peter F. Stadler, “Directed Transit Functions,” Results in Mathematics 80 (2025), article45, 11 February 2025, DOI 10.1007/s00025-025-02354-0, arXiv:2407.07741 (July 10 2024)~\cite{ref1}. After Observation40 \S 4.5 the authors ask conditions for geometric directed $R$ to be the ordinary directed shortest-path interval function of the very digraph $G_{R}$. At end \S 5 after displayed (5) they ask whether base-relation construction can be adjusted to characterize geometric directed transit functions, since empty intervals give indistinguishable unreachable vertices.
+
+Older related question: M. Changat and H.M. Mulder, “Route systems on graphs,” Mathematica Bohemica 126 (2001) 607–612, DOI 10.21136/MB.2001.134203, end $p612$ asks axiomatic characterization of directed geodesic route systems (vertex-sequence families), not only ternary transit functions. Below we give a positive intrinsic criterion for those as a corollary, not claim a fixed finite sequence-axiom solution identical to the original format.
+
+\section{Definitions}
+
+Nonempty finite V. Directed transit $R(u,\allowbreak v)$ subset V. Axioms $(t0)$: $R(u,\allowbreak x),\allowbreak R(x,\allowbreak v)$ both nonempty imply $R(u,\allowbreak v)$ nonempty; $(t1)$ each nonempty $R(u,\allowbreak v)$ includes both $u,\allowbreak v$; $(t3) R(u,\allowbreak u)=\{u\}$. Geometric (paper Definition6) adds (tr$2) x$ in $R(u,\allowbreak v)$ implies $R(u,\allowbreak x),\allowbreak R(x,\allowbreak v)$ nonempty; $(b2)$ such $x$ implies union $R(u,\allowbreak x)\cup R(x,\allowbreak v)\subseteq R(u,\allowbreak v)$; $(b3_{1}) x$ in $R(u,\allowbreak v),\allowbreak y$ in $R(u,\allowbreak x)$ imply $x$ in $R(y,\allowbreak v)$; $(b3_{2}) x$ in $R(u,\allowbreak v),\allowbreak y$ in $R(x,\allowbreak v)$ imply $x$ in $R(u,\allowbreak y)$. Underlying digraph $D=G_{R}$ has distinct $u,\allowbreak v$ arc if and only if $R(u,\allowbreak v)=\{u,\allowbreak v\}$. It is simple loopless finite, not necessarily strongly connected. Graphic $R$ means exactly $R=I_{D}$, where $I_{D}(u,\allowbreak v)$ is set of vertices on shortest directed $u-v$ paths, empty if none. Weighted shortest intervals from positive quasimetric satisfy geometric axioms (paper Lemma 39).
+
+\section{Full Characterization via Rooted-Poset Atlas (Answers Concluding Question)}
+
+For each $s\in V$ take $U_{s}\subseteq V$ containing $s$ and a partial order $\le _{s}$ on $U_{s}$ with $s$ the least element. Required two conditions:
+
+$(A)$ If $x\in U_{s}$ then $U_{x}\subseteq U_{s}$ (domain transitivity).
+
+$(B)$ If $x\le _{s} y$ then $y\in U_{x}$ and $[x,\allowbreak y]_{s} = \{z\in U_{x}$:$z\le _{x} y\}$. (Interval coherence.)
+
+Then $R(s,\allowbreak y)=$principal ideal $\downarrow _{s} y$ if $y\in U_{s}$, else empty. These constructions are bijective between exactly geometric directed transit functions and exactly such rooted-poset atlases.
+
+Necessity. Given geometric $R$, let $U_{s}=\{y$:$R(s,\allowbreak y)\ne \varnothing \}$ and on $U_{s}$ define $x\le _{s} y$ if and only if $R(s,\allowbreak x)\subseteq R(s,\allowbreak y)$, equivalent to $x\in R(s,\allowbreak y)$ by $b2$ and $t1$. This is a preorder by inclusion. If $x\le _{s} y$ and $y\le _{s} x$, apply $b3_{1}$ with $y$ in $R(s,\allowbreak x)$ and $x$ in $R(s,\allowbreak y)$, obtaining $y$ in $R(x,\allowbreak x)=\{x\}$, so antisymmetry. $s$ least by $t1$ and $t3$. A follows from $t0$. If $x\le _{s} y$, then $y\in U_{x}$ by tr2. If $z\in R(x,\allowbreak y),\allowbreak b2$ says $z\in R(s,\allowbreak y),\allowbreak b3_{2}$ says $x\in R(s,\allowbreak z)$, thus $x\le _{s} z\le _{s} y$. Conversely $x\le _{s} z\le _{s} y$ means $z\in R(s,\allowbreak y),\allowbreak x\in R(s,\allowbreak z)$; $b3_{1}$ gives $z\in R(x,\allowbreak y)$. Hence coherence B. The original $R$ is reconstructed from principal ideals.
+
+Sufficiency. Principal ideals give $t1,\allowbreak t3$; A gives $t0$. If $x\in R(s,\allowbreak y),\allowbreak x\le _{s} y$; $B$ gives $y\in U_{x}$ hence tr2. $R(s,\allowbreak x)=\downarrow _{s} x\subseteq \downarrow _{s} y,\allowbreak R(x,\allowbreak y)=[x,\allowbreak y]_{s}\subseteq \downarrow _{s} y$, proving $b2$. If $x\le _{s} y$ and $z\le _{s} x$ then $x\in [z,\allowbreak y]_{s}=R(z,\allowbreak y),\allowbreak b3_{1}$. If $x\le _{s} y$ and $z\in R(x,\allowbreak y)=[x,\allowbreak y]_{s}$, then $x\le _{s} z,\allowbreak b3_{2}$. No other conditions. The recovered base orders equal the initial ones. This directly resolves the displayed (5) empty-interval issue by never comparing unreachable vertices in the wrong base domain.
+
+\section{Exact Graphic Characterization with Intrinsic Ranks}
+
+Given atlas, make $D$ as above. On each $(U_{s},\allowbreak \le _{s})$, define $C_{s}$ to be its oriented Hasse diagram, i.e. upward covers. The following extra conditions are necessary and sufficient for $R$ graphic:
+
+$(C)$ Each rooted poset is graded: there is rank $h_{s}$:$U_{s}\to N$ with $h_{s}(s)=0$ and increase exactly 1 on every cover. Since poset finite and least $s,\allowbreak h_{s}$ unique when it exists.
+
+$(D)$ For each arc $x\to y$ of $D$ with $x\in U_{s}$ (then $y\in U_{s}$ by $A),\allowbreak h_{s}(y)\le h_{s}(x)+1$, with equality exactly when $x<_{s} y$.
+
+Equivalently, grade layers progress by one on covers, and all remaining $D$ arcs stay in current or earlier rank layers. Rank here internal to poset, not distance from original graph.
+
+First note a cover $x<_{s} y$ if and only if $x<_{s} y$ and $xy\in D$: if cover, $B$ gives $R(x,\allowbreak y)=[x,\allowbreak y]_{s}=\{x,\allowbreak y\}$; conversely if $x<_{s} y$ and arc then $B$ proves cover. Thus $C_{s}$ subgraph of D. Every member of $U_{s}$ is reachable from $s$ along saturated chain in its rooted poset; conversely no $D$ arc leaves $U_{s}$ by A, so $U_{s}$ precisely $D$-reachable set.
+
+Necessity. If $R=I_{D},\allowbreak \le _{s}$ means $x$ occurs on a shortest path $s-y$, so ordered distinct $x<y$ have strictly increasing ordinary distance from $s$. Every cover is $D$ arc and lies on shortest route, hence distance advances1 on cover. Every $D$ arc advances at most 1 by triangle inequality. If equality, $x$ lies on a shortest $s-y$ route (take shortest $s-x$ then xy; positive length means a shortest walk is simple), so $x< _{s} y$. Conversely $x< _{s} y$ and arc implies cover and equality.
+
+Sufficiency. Saturated $C_{s}$ chain $s\to v$ gives $D$-path of length $h_{s}(v)$. Every $D$ path from $s$ stays in $U_{s}$; by $D$ rank increases at most 1 at each step, so every path to $v$ has length at least $h_{s}(v)$. Thus shortest length exactly $h_{s}(v)$. Equality in the summed rank increments if and only if every step is a cover by D. Therefore shortest paths precisely saturated chains $s\to v$, whose vertex union is exactly $\downarrow _{s} v$ (finite poset every element $x\le v$ lies on saturated chain through $x$). Outside $U_{s}$ unreachable and $R$ empty. Done.
+
+Special case: for $R$ the interval relation of an ordinary finite poset $P,\allowbreak G_{R}$ its Hasse digraph, the criterion is exactly the Jordan–Dedekind condition: all saturated chains in every interval have same length. This allows no assumption of a global grading across different minimal components.
+
+\subsection{Nonmetric Logic Language FO(TC) (TC Allowed on Tuples)}
+
+Grades can be removed completely. For each $s$ let $S_{s}(x,\allowbreak y)$ mean $(x,\allowbreak y)$ reachable from $(s,\allowbreak s)$ in synchronized product $C_{s}$×C$_{s}$. This uses a single reflexive transitive closure on ordered pairs with edge $C_{s}(u,\allowbreak u')$ AND $C_{s}(v,\allowbreak v')$. In every genuine graded rooted poset it is exactly equality of grade. Require: $S_{s}$ is an equivalence relation on $U_{s}$; quotient $C_{s}$ by $S_{s}$ is a directed path with first class of $s$ (including one-vertex path). This can be expressed in FO(TC): each class has at most one distinct next class, no quotient loop, every class reachable from first, acyclic, and incoming/outgoing chain edges etc. Then intrinsic rank is simply position along unique path. Indeed every cover advances one class, and all classes reached from first; therefore all chains to any vertex have same length, proving C. Conversely graded bounded poset has all consecutive rank layers present, equal-rank vertices reached by walks of equal-length so $S_{s}$ exactly grade-class relation; quotient path. Finally require for every $D$ arc $x\to y$ that class $y$ is same or earlier than class $x$, or immediately next in the quotient $C_{s}$; the last case if and only if $x<_{s} y$. This is exactly $D$, expressible using ordinary quotient reachability. All $C_{s},\allowbreak \le _{s},\allowbreak U_{s}$ derived without any metric comparison directly from ternary R. Together with the finite geometric axioms, this gives one FO(TC) sentence. This is more than a numerical shortest-path re-computation or the definition repeated.
+
+\subsection{Corollary for 2001 Directed Geodesic Route Systems (Sequence Families)}
+
+Let family $Q$ of nonempty directed simple vertex sequences, containing all singletons (a tempting general route system). Define $D$ by length 1 members (two vertices). Let $T(u,\allowbreak v)$ be union of vertices of all $Q$-routes $u\to v$, empty if none. Then $Q$ is all directed geodesics iff:
+
+\entry{$T$ satisfies geometric axioms and atlas conditions $C,\allowbreak D$;}
+
+\entry{for each $s$, the sequences in $Q$ starting at $s$ are exactly the finite directed walks in $C_{s}$ starting at $s$ (all automatically simple by grading).}
+
+The latter may be enforced locally: all members' successive edges lie in $C_{s}$, and whenever a route starting $s$ ends $u$ with cover $C_{s}(u,\allowbreak v)$, appending $v$ is again a route. Induction on sequence length proves equivalence; no explicit lengths compared. Necessity because actual shortest routes and prefixes true; sufficiency by Theorem 2. This answers a generalized nonmetric recognition formulation of 2001 ask; original may seek a shorter fixed list of concatenation-only predicates without deriving auxiliary structures, so do not claim resolution in that narrower formalism.
+
+\section{no finite first-order or MSO1 characterization, even strongly connected low-degree instances}
+
+Suppose a single MSO sentence (vertex variables plus unary vertex-set variables, ternary $R$ predicate alone or with the FO-definable underlying arcs) characterized graphic from geometric directed transit functions. Finite conjunction of axioms is equivalent to a single sentence. By a word-interpretation this contradicts Büchi–Elgot–Trakhtenbrot theorem (MSO definable finite word languages exactly regular; e.g. $J$.$R$. Büchi “Weak Second-Order Arithmetic and Finite Automata,” Math Log $Q_{6},\allowbreak 66$–92, 1960, DOI10.1002/malq.19600060105; W. Thomas survey Theorem 3.1~\cite{ref2} ).
+
+For $m,\allowbreak n\ge 1$ take word START $a^{m} b^{n}$END. Its positions encode $s=$START minimum, $t=$END maximum, disjoint internal a-chain and $b$-chain in positional order. Define a poset: $s$ least,$t$ greatest, distinct interior vertices comparable only within same symbol, increasing by position. This comparability/order is FO-definable in word. $R(x,\allowbreak y)=[x,\allowbreak y]_{poset}$ interpreted by the ternary formula $x\le z\le y$. It is a poset transit function hence geometric (paper Obs33; directly all atlas intervals coherent). Underlying Hasse $D$ has two parallel directed $s-t$ paths lengths $m+1,\allowbreak n+1$; all other comparable endpoints have unique directed path. Therefore $R$ is actual unweighted geodesic interval precisely if and only if $m=n$. Pulling back the supposed MSO sentence under this FO interpretation and intersecting with the regular language START $a^{+}b^{+}$END yields the nonregular language \{START $a^{m} b^{m}$END:$m\ge 1\}$. Contradiction, since any DFA on a-prefixes reaches same state for two lengths, then matching one $b$-suffix distinguishes.
+
+Strengthen to strongly connected: add arc $t\to s$. Underlying undirected graph is a $\theta$ graph with one direct edge (treewidth $\le 2$), max indegree/outdegree2. Any ordered pair except $(s,\allowbreak t)$ has exactly one simple directed path ($u=u$ only the singleton); $s\to t$ has two. Assign positive edge weights $1/(m+1)$ on a-chain edges, $1/(n+1)$ on $b$-chain edges, 1 on return $t\to s$. Both $s-t$ path weights1. Thus $R$ defined as union of all simple directed path vertices is an interval function for a positive weighted directed quasimetric, geometric by Lemma 39. Its underlying digraph exactly the original: every arc's endpoints interval consists only endpoints, and any pair without arc has other vertices on path. For unweighted, $R$ graphic if and only if $m=n$ again.
+
+FO word definition of this $R$: for interior $v$ write pre$(v)=\{s\}\cup \{$same-symbol positions $\le v\}$, suf$(v)=\{t\}\cup \{$same-symbol positions $\ge v\}$. $R(u,\allowbreak u)=\{u\}$; $R(s,\allowbreak t)=V,\allowbreak R(t,\allowbreak s)=\{t,\allowbreak s\}$; for interior $v,\allowbreak R(s,\allowbreak v)=$pre$(v),\allowbreak R(t,\allowbreak v)=\{t\}\cup$ pre$(v)$; for interior $u,\allowbreak R(u,\allowbreak t)=$suf$(u),\allowbreak R(u,\allowbreak s)=\{s\}\cup$ suf$(u)$; distinct interior $u,\allowbreak v$ of same symbol increasing order, $R(u,\allowbreak v)=$suf$(u)\cap$ pre$(v)$; in all other interior distinct cases, $R(u,\allowbreak v)=$suf$(u)\cup$ pre$(v)$. All FO on word. Same regular-language contradiction. This shows impossibility even for strongly connected digraphs of very low complexity in graph-theoretic sense. No claim excluding infinite ad hoc sets of FO sentences on finite structures, or binary second-order relation quantifiers (MSO2), or FO(TC). Positive FO(TC) characterization above closes precisely the need for an extended language.
+
+\section{Verification}
+
+The supplementary program verifies geometric axioms separately from atlas, rank criterion and synchronized-product quotient criterion, plus Floyd exact. Actual deterministic $V8$ outputs 4165 labeled digraphs order $\le 4$; 729 complete candidate order $3 R$ tables (64 geometric, all 64 graphic), 25 two-branch posets $m,\allowbreak n\le 5,\allowbreak 1050$ pseudo-random reachability posets orders4..10, 49 strongly connected weighted two-branch constructions $m,\allowbreak n\le 7$. All passed. No finite inference used in proofs.
+
+The computation is given in the supplementary material (Listing~1).
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://link.springer.com/article/10.1007/s00025-025-02354-0}.
+\bibitem{ref2} \url{https://www.cs.cornell.edu/courses/cs6860/2021sp/Handouts/thomas.pdf}.
+\end{thebibliography}
+\end{document}

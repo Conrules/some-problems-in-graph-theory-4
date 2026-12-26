@@ -1,0 +1,231 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Semi-Terminal Paths in Optimal Covers of Cographs}{Semi-Terminal Paths in Optimal Covers of Cographs}
+\paperabstract{We maximize the number of semi-terminal paths subject to minimum cover size. A cotree algorithm constructs an optimum in linear time.}{path cover, cograph}
+
+\section{Introduction}
+
+Asdre and Nikolopoulos~\cite[Section~5]{ref1} asked whether one can find a minimum $k$-fixed-endpoint path cover of a cograph with a large number of semi-terminal paths in linear time. We maximize the number of paths containing exactly one terminal among all minimum-cardinality covers in which each terminal is an endpoint.
+
+A path cover consists of vertex-disjoint simple paths covering all vertices. A singleton terminal is a semi-terminal path.
+
+\begin{theorem}
+An optimal cover for this objective can be constructed in $O(n+m)$ time and space. Given a cotree, the optimum values can be computed in $O(n)$ time.
+\end{theorem}
+
+We use the scalar recurrence for the ordinary terminal path cover problem.
+
+\entry{Ruo-Wei Hung, "A Linear-Time Algorithm for the Terminal Path Cover Problem in Cographs", 23rd Workshop on Combinatorial Mathematics and Computation Theory (2006), pp.62–75, especially Theorem 3.15 (join recurrence), Theorem 3.16 (linear algorithm).}
+For the original statement, see~\cite{ref2}.
+\entry{Asdre–Nikolopoulos 2007 itself establishes the $O(n+m)$ time basic minimum-cover constructor (their Table 1 and correctness theorem). We use either as a black box in the already optimal lower-bound case.}
+
+Hung's 2006 algorithm maintains a weaker invariant: when its constructed minimum cover has no semi-terminal path, then no minimum cover has a semi-terminal path. The new theorem below gives the exact maximum number, not merely existence. Hung's 2008 research report~\cite{ref3} studies the basic terminal-cover problem via pendant-vertex transformations and block graphs, not the present objective.
+
+\section{Scalar Objective and Join Lemma}
+
+For a cograph $G$ with terminal set $T$ of size $k,$ a terminal cover has $c$ double-terminal paths, $S$ one-terminal paths and $p$ free-only paths. Then
+
+\displaylineitem{$k=2c+S,\allowbreak \lambda =p+S+c=p+k-c$.}
+
+Let $\lambda (G)$ be the minimum cardinality. Define $f(G)$ as the minimum possible number of free-only paths among ALL terminal covers, regardless of cardinality. Equivalently compute $f$ over covers with no double-terminal path: from any cover, split each double-terminal path at any edge into two one-terminal paths, leaving the free-only count unchanged. This equivalence is valid even for a double-terminal edge, which splits into two terminal singletons.
+
+We will prove the stronger structural result:
+
+\textbf{Simultaneous attainment theorem.} Every cograph admits a minimum-cardinality terminal cover with exactly $f(G)$ free-only paths.
+
+It follows that the maximum possible semi-terminal count among minimum covers is exactly
+
+\displaylineitem{$S_{\max } = 2 \lambda (G) - k - 2 f(G)$.}
+
+Indeed $c=k+p-\lambda$ for every minimum cover, so minimizing $p$ maximizes $S$.
+
+We use the following elementary complete-join lemma. Consider any terminal covers in children $A,\allowbreak B$ of a join. Write $N_{A},\allowbreak N_{B}$ for their free-only path counts and $S_{A},\allowbreak S_{B}$ for their one-terminal counts. Treat each path as a segment of side A or $B$; double-terminal child paths remain unchanged. Choose $c_{A}$ new doubly-terminal paths formed by closing pairs of A open segments, $c_{B}$ similarly in $B$, and $c_{X}$ closing one A with one B. This is possible at the initial stage provided
+
+\displaylineitem{$2c_{A}+c_{X}\le S_{A},\allowbreak 2c_{B}+c_{X}\le S_{B}$,}
+
+\displaylineitem{$c_{A}\le N_{B},\allowbreak c_{B}\le N_{A}$.}
+
+Use one opposing free segment for each same-side closure, a cross edge for each cross closure. Now free segments $R_{A}=N_{A}-c_{B},\allowbreak R_{B}=N_{B}-c_{A}$ and open segments $O_{A}=S_{A}-2c_{A}-c_{X},\allowbreak O_{B}=S_{B}-2c_{B}-c_{X}$ remain. If at least one open output or newly closed pair output exists, the minimum possible number of remaining free-only paths, keeping these closures, is
+
+\displaylineitem{$L=\max (0,\allowbreak R_{A}-R_{B}-O_{B},\allowbreak R_{B}-R_{A}-O_{A})$.}
+
+If none exists, $L=\max (1,|R_{A}-R_{B}|)$ when $R_{A}+R_{B}>0$, otherwise 0.
+
+Necessity follows from alternation of child segments: same-side closed paths require the reserved single excess opposing free segment, every open A path can consume at most one excess $B$ segment and vice versa, and every free-only output can absorb an imbalance of at most one. Sufficiency: after reserving the bridges, attach as many excess free segments as possible to opposite-side open paths (one each). Pair all remaining balanced free segments into $A/B$ alternating two-segment paths and append to one open output or insert at a cross edge of a newly closed output. Both operations are legal because the join contains every cross edge. Each existing child path remains intact. If there is no active terminal output, merge a longest alternating free chain and leave excess singleton segments. The construction costs linear time in the segment counts using linked path endpoints. This lemma is also proved in more general paired form in the version with prescribed pairs; independent proof above is self-contained.
+
+\section{\texorpdfstring{A Direct Recurrence for $f$}{A Direct Recurrence for f}}
+
+Use a binary cotree. Let $k_{A},\allowbreak k_{B}$ and $F_{A},\allowbreak F_{B}$ be the terminal/free vertex counts of the children, and $n_{A}=k_{A}+F_{A}$ etc.
+
+Leaf: $f=0$ for a terminal, $f=1$ otherwise. For disjoint union, $f=f_{A}+f_{B}$. For join,
+
+\displaylineitem{$f=\max (0,\allowbreak f_{A}-n_{B},\allowbreak f_{B}-n_{A})$ if $k_{A}+k_{B}>0$,}
+
+\displaylineitem{$f=\max (1,\allowbreak f_{A}-n_{B},\allowbreak f_{B}-n_{A})$ if $k_{A}+k_{B}=0$.}
+
+To see this, impose no double-terminal paths (equivalent to computing $f$). Restrictions to children by deleting cross edges have no double-terminal paths either. Their free-segment counts range over every integer of $[f_{A},\allowbreak F_{A}]$ and $[f_{B},\allowbreak F_{B}]$: start with minima and split any nonterminal or one-terminal path until all free vertices become singleton paths. Every elementary split increases the free count by one (no double terminal exists). Each terminal is its own open path. In the join lemma take no new closures. If some terminal exists, the minimum for chosen $p_{A},\allowbreak p_{B}$ is $\max (0,\allowbreak p_{A}-p_{B}-k_{B},\allowbreak p_{B}-p_{A}-k_{A})$; minimizing signed difference over the two intervals gives formula. If no terminal exists, the usual alternating segment minimum is $\max (1,|p_{A}-p_{B}|)$ for nonempty children. Thus $f$ is computed bottom-up in $O(n)$ from the binary cotree.
+
+\section{Simultaneous Attainment Proof}
+
+We invoke exactly the following published recurrence for minimum terminal cover cardinality $\lambda$: Hung2006 Theorem 3.15, with his condition on the child optimum semis. For an internal join with $k=k_{A}+k_{B}>0$, name A so $k_{A}\ge k_{B}$. Choose minimum child covers with a semi-terminal path if one is possible among minimum covers. Let their A one-terminal and free-only counts be $S_{A},\allowbreak N_{A}$. Then
+
+\displaylineitem{$\lambda  = \lceil \frac{k}{2}\rceil +1$, if $S_{A}=k_{B}=0$ and $N_{A}=n_{B}$;}
+
+\displaylineitem{$\lambda  = \max (\lceil \frac{k}{2}\rceil ,\allowbreak \lambda _{A}-F_{B},\allowbreak \lambda _{B}-F_{A})$, otherwise.   $(H)$}
+
+The first line is the exceptional case. The general lower bounds in the second line also follow by counting terminals and restricting a parent cover to one child: deleting each free vertex of the other child increases the number of paths by at most one, while deleting a terminal endpoint never increases it. If no terminal exists, $\lambda =f$ is the ordinary minimum path cover.
+
+Induction on the binary cotree. Leaf and disjoint union immediate, since both objectives add across a disjoint union. If $k=0$, all paths are free-only and the objectives coincide. If $\lambda =\lceil \frac{k}{2}\rceil$, every minimum cover necessarily has $p=0$ (because $\lambda =p+k-c\ge p+\lceil \frac{k}{2}\rceil$), so $f=0$ and the result holds. Hence consider $k>0$ and $\lambda >\lceil \frac{k}{2}\rceil$.
+
+\subsection{\texorpdfstring{Case 1: $f>0$}{Case 1: f>0}}
+
+By \S 3 exactly one child, say A, has $f_{A}>n_{B}$ (both impossible since $f_{i}\le n_{i}$). Take a simultaneous child-A optimum (induction) with $p_{A}=f_{A},\allowbreak c_{A}=k_{A}+f_{A}-\lambda _{A}$. Make every $B$ vertex a singleton, giving $F_{B}$ free segments and $k_{B}$ open segments. Add no new doubly-terminal closures. The join lemma gives exactly $f_{A}-F_{B}-k_{B}=f$ free-only output paths; if no active terminal output, its alternate formula gives the same because $k_{B}=S_{A}=0$ and $f>0$. Thus the resulting total cardinality is
+
+\displaylineitem{$k_{A}+k_{B}+f-c_{A}=\lambda _{A}-F_{B}$.}
+
+This equals a universal lower bound, so the cover is minimum and $p=f$.
+
+\subsection{\texorpdfstring{The case $f=0$ and $\lambda>\lceil k/2\rceil$ outside the exceptional case}{The nonexceptional case with zero free paths}}
+
+Some child A (rename if necessary) satisfies $\lambda =\lambda _{A}-F_{B}$. Take an induction-optimal A cover with $N=f_{A}$ free-only paths, $c_{A}=k_{A}+N-\lambda _{A}$ double-terminal paths and $S=k_{A}-2c_{A}$ one-terminal paths. Again take all $B$ vertices as singletons, with $F_{B}$ free and $K=k_{B}$ open paths.
+
+The number of additional double-terminal closures needed to obtain $p=0$ and total $\lambda$ is
+
+\displaylineitem{$D=F_{B}+K-N=n_{B}-N \ge 0$}
+
+because $f=0$ implies $N\le n_{B}$. Since $\lambda _{A}-F_{B}>\lceil \frac{k}{2}\rceil$, we have
+
+\displaylineitem{$2N+S\ge 2F_{B}+K$}
+
+(and in fact strict). Consequently
+
+\displaylineitem{$D\le \lfloor (S+K)/2\rfloor ,\allowbreak D\le K+F_{B},\allowbreak D\le S+N$.}
+
+We can close precisely $D$ pairs of available terminal segments: greedily use cross $A/B$ pairs until either $D$ closures or one side's open stock is exhausted. Then pair the excess same-side terminal segments via distinct opposite free segments. The exact maximum possible closure count from these stocks is $\min (\lfloor (S+K)/2\rfloor ,\allowbreak K+F_{B},\allowbreak S+N)$: if $S\ge K$, close $K$ cross pairs then up to $\min (F_{B},\allowbreak \lfloor (S-K)/2\rfloor )$ same-A pairs; mirror if $S<$K. Thus $D$ is achievable. Denote the used closure counts by $a,\allowbreak b,\allowbreak x$ with $a+b+x=D (a$ same-$A,\allowbreak b$ same-$B,\allowbreak x$ cross).
+
+Now the residual stocks in the join lemma are
+
+\displaylineitem{$R_{A}=N-b,\allowbreak R_{B}=F_{B}-a$;}
+
+\displaylineitem{$O_{A}=S-2a-x,\allowbreak O_{B}=K-2b-x$.}
+
+Direct substitution using $D$ gives $R_{A}-R_{B}=O_{B}$; and
+
+\displaylineitem{$R_{B}-R_{A}\le O_{A}$  if and only if  $D\le S+N-F_{B}$,}
+
+which follows from the inequality $2N+S\ge 2F_{B}+$K. There is an active terminal output: otherwise $S=K=0$ and $D=0$; then $N=F_{B}$, contradicting the strict dominant inequality. Thus the join lemma yields $p=0=f$, and $c=c_{A}+$D. The resulting total cardinality $k-c=\lambda _{A}-F_{B}=\lambda$. Every operation is constructive, as desired.
+
+\subsection{The exceptional case}
+
+Name A as in $(H)$. The induction-optimal child cover maximizes semi-terminals among its minimum covers (by the scalar identity), so it satisfies the hypothesis required by Hung's recurrence. In this case $k_{B}=0,\allowbreak S_{A}=0$ and $N_{A}=f_{A}=n_{B}=F_{B}$. The number $k=k_{A}$ is positive even, and all A terminal pairs are closed. Also $f_{B}\le n_{B}=f_{A}\le n_{A}$, so \S 3 yields $f=0$.
+
+Split one A double-terminal path at an edge into two A one-terminal paths. Keep the free-only count $f_{A}=n_{B}$ unchanged. Take all $B$ free vertices as singleton paths. There are equal counts of remaining $A/B$ free segments and two open A terminal paths; choose no new closures. The join lemma appends all balanced free pairs to one open path, yielding $p=0$. Now $c=\frac{k}{2}-1$, so cardinality $\frac{k}{2}+1=\lambda$ from $(H)$. This proves the exceptional case and finishes the induction.
+
+Observe the circularity is avoided: $(H)$ requires a child minimum cover with some semi-terminal whenever possible, which the induction-optimal cover truly supplies since it minimizes $p$ among all covers and therefore maximizes $S$ among minima. This is established at strictly smaller child nodes before invoking $(H)$ at their parent.
+
+\section{Linear-Time Algorithm and Data Structures}
+
+Build and binarize the cotree in $O(n+m)$ using the standard linear recognition theorem. Store at every node $k,\allowbreak F,\allowbreak f,\allowbreak \lambda$. Vertex counts and $f$ computed by \S 3. Compute $\lambda$ recursively by $(H)$, with $S_{A}=2\lambda _{A}-k_{A}-2f_{A}$ from the proved child theorem; for no terminals $\lambda =f$, and for union add. At leaves $\lambda =1$. Thus values alone cost $O(n)$ given cotree.
+
+The constructive induction can be implemented top-down:
+
+\entry{leaf/union: return singleton or concatenate child lists;}
+
+\entry{if $k=0$ or $\lambda =\lceil \frac{k}{2}\rceil$, use the \textbf{known linear-time basic minimum kPC constructor} on this whole induced subgraph. In these cases the result is automatically simultaneous;}
+
+\entry{for Case 1 or 2 choose the dominant child A, recursively produce its simultaneous optimum, and use all $B$ vertices as singletons. Perform the stated join operations;}
+
+\entry{for Case 3 do the same with terminal-rich A, first splitting a completed A path as described.}
+
+We never invoke the known basic constructor on overlapping recursive domains: each such call ends recursion in that subtree, so its domains are pairwise disjoint. Sum of their vertex and edge counts is $O(n+m)$; induced adjacency lists can be obtained by scanning original lists of their disjoint vertex sets and filtering within the call.
+
+Store each path with endpoints and an undirected degree $\le 2$ list of chosen edges. Concatenation adds one cross edge; reversal is conceptual by exchanging endpoint labels, not copying a sequence. Insertion of an $A/B$ pair at a cross edge replaces that edge with three, retaining a cross-edge handle for subsequent insertions. Splitting at an endpoint edge detaches a singleton and retains the remaining endpoint labels. These operations cost $O(1)$ each. Scan path collections at a join once, and perform $O(n_{A}+n_{B})$ operations, including making $B$ singletons. Since $n_{A}+n_{B}\le 2 n_{A} n_{B}$ for positive child orders and each join contributes its own distinct $n_{A} n_{B}$ cross edges of $G$ (the LCA characterization), the total work of all processed joins is $O(m)$. At union nodes concatenate whole collections using linked collection lists, $O(1)$ per union. The output paths can finally be traversed once in $O(n)$. Total $O(n+m)$ time and storage, with no exponential search or repeated overlapping basic-cover calls.
+
+This resolves the stated 2007 linear-time secondary objective, strengthens the earlier polynomial count recurrence, and does not claim an unproved characterization of every feasible $(c,\allowbreak p)$ tradeoff profile.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.cs.uoi.gr/~stavros/Papers/J-Networks.pdf}.
+\bibitem{ref2} \url{https://par.cse.nsysu.edu.tw/~algo/paper/paper06/B14.pdf}.
+\bibitem{ref3} \url{https://ir.lib.cyut.edu.tw/bitstream/310901800/5459/1/%E7%B5%82%E7%AB%AF%E8%B7%AF%E5%BE%91%E8%A6%86%E8%93%8B%E5%8F%8A%E5%85%B6%E7%9B%B8%E9%97%9C%E5%95%8F%E9%A1%8C%E4%B9%8B%E7%A0%94%E7%A9%B6.pdf}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,178 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Sparse Critical Graphs without Large Cliques}{Sparse Critical Graphs without Large Cliques}
+\paperabstract{An explicit ten-critical graph without a nine-clique has 176 vertices and 869 edges, contradicting the proposed bound. We extend the construction to other orders.}{critical graph, clique number}
+
+\section{Introduction}
+
+Graphs finite simple; critical means every proper subgraph has lower ordinary chromatic number.
+
+J. Schönheim, problem BCC14.2 (DM216), presented July 1993 at the 14th British Combinatorial Conference; published in P. J. Cameron (ed.), Discrete Mathematics 138 (1995), 405–411. Original problem reproduced in Cameron's BCC list p.19~\cite{ref1} and~\cite{ref2} line 74. Paraphrase: can the density lower bound for $k$-critical graphs be improved when forbidding $K_{l}$ for $3\le l\le k$? In particular, for $k=10,\allowbreak l=9$, is the lower bound $5n-10$ valid? Also Jensen–Toft 1995 \emph{Graph Coloring Problems} \S 5.3 p.100~\cite{ref3}, attributes the same concrete 10-critical $K_{9}$-free question to Schönheim's July 1993 Keszthely talk. Book states strictly more than $5n-11$, equivalent by integrality.
+
+We disprove this concrete proposed bound. We also determine the exact leading coefficient for the whole family $l=k-1$ and all sufficiently large orders; for stricter exclusions $l\le k-2$ we make no general claim.
+
+\section{Hajós Chain Lemma with Proof}
+
+Let $A,\allowbreak B$ be disjoint $k$-critical graphs, $k\ge 4$, with specified edges a $b$ in A and $c d$ in B. Delete the two specified edges, identify a and $c$ as $v$, and add bd. This gives $C$ with $|V(C)|=|V(A)|+|V(B)|-1, |E(C)|=|E(A)|+|E(B)|-1$, and $C k$-critical.
+
+\emph{Proof.} Every $(k-1)$-coloring of $A-$ab assigns $a,\allowbreak b$ the same color; otherwise it colors A. Ditto $B-$cd. Thus in any putative $(k-1)$-coloring of $C$ one has $b=v=d$, contrary to bd. Conversely:
+
+\entry{deleting bd, take colorings of $A-$ab and $B-cd$, align colors at $v$;}
+
+\entry{deleting an edge $f$ from the A side, color $A-f (a\ne b$ since ab retained before construction), and $B-$cd $(c=d)$, align $a,\allowbreak c$ and the cross edge is proper;}
+
+\entry{symmetric for an edge from $B$.}
+
+Every edge deletion thus permits $k-1$ colors; $C$ has no isolated vertices because $A,\allowbreak B$ have minimum degree $\ge k-1$ and at most one edge per vertex is removed in each before their identification. Every proper subgraph therefore lies in some $C-f$, so is $(k-1)$-colorable. Coloring one endpoint of a deleted edge with a new color also shows $\chi (C)\le k$. Hence $C$ is $k$-critical.
+
+In each such join, the ONLY cross-side edge away from $v$ is bd. Its endpoints are both nonadjacent to $v$, by the deleted edges. Thus any clique of order $\ge 3$ belongs wholly to one of the two modified sides. The new block is attached by identifying one fresh vertex with one previously existing vertex; no two old distinct vertices are merged. Every clique of order $\ge 3$ in an iterated chain lies wholly within some original block, with all of that block's deleted edges absent. This follows by the above side lemma recursively, and because future steps only delete one old edge and attach fresh vertices with one cross edge to a fresh endpoint. In particular no removed old-old edge can ever be recreated. This argument also handles $k=4$ (triangles).
+
+\section{A Small Explicit Counterexample to the Exact Proposed 1993 Inequality}
+
+Take two end caps $S=K_{7}\vee C_{5}$ (complete join). Each is 10-critical, order 12, edges $21+35+5=61$. In each, every $K_{9}$ necessarily contains all seven vertices of $K_{7}$ and two adjacent $C_{5}$ vertices: a clique in $C_{5}$ has order at most 2. Deleting any designated edge of the $K_{7}$ kills every $K_{9}$. Join $k$-critical graphs by complete join preserves criticality: chromatic numbers add; for an internal edge deletion color the affected factor with one fewer color; for a cross edge xy delete $x,\allowbreak y$ temporarily, color the two remaining factors with disjoint palettes each one smaller, and give $x,\allowbreak y$ one shared new color. Thus one fewer total color is enough after deleting any edge. This also verifies the end cap property directly.
+
+Place $t$ copies of $K_{10}$ in between the two caps in a chain. At each internal $K_{10}$ use disjoint input/output edges, e.g. 01 and 23, for the incoming and outgoing Hajós joins. Original $K_{10}$ loses both of these disjoint edges, so cannot contain a $K_{9}$: any 9-subset omits only one vertex and therefore contains both endpoints of at least one missing edge. In either cap delete its designated $K_{7}$ edge. By the chain clique lemma, the resulting $k$-critical graph is $K_{9}$-free.
+
+The exact counts are
+
+$n=23+9t,\allowbreak m=121+44t$.
+
+Indeed there are $t+1$ joins, two caps and $t K_{10}$ blocks. For $t\ge 17$,
+
+$(5n-10)-m=t-16>0$.
+
+In particular $t=17$ yields $n=176,\allowbreak m=869$, and $5n-10=870$. This is a concrete refutation of the specified lower bound for finite simple 10-critical $K_{9}$-free graphs, not a claimed minimum counterexample order.
+
+\section{All Sufficiently Large Orders and Sharp Leading Coefficient}
+
+Define $f_{k,\allowbreak k-1}(n)$ to be the minimum size of any $n$-vertex $K_{k-1}$-free $k$-critical graph, when such a graph exists. We prove that for every $k\ge 4$ it exists for ALL sufficiently large $n$ and
+
+$f_{k,\allowbreak k-1}(n)=(\frac{k}{2}-1/(k-1))n+O_{k}(1)$.
+
+\subsection{Upper Bound and Residues}
+
+For $k\ge 5$ let $S_{a}=K_{k-3}\vee C_{2a+1},\allowbreak a\ge 2$. It is $k$-critical (join lemma). Its largest cliques have size $k-1$ and necessarily contain every vertex of $K_{k-3}$. Because $k-3\ge 2$, deleting a single clique edge kills all $K_{k-1}$. Hence $S_{a}$ is a permissible endpoint cap with designated edge. It has order $k+2+2(a-2)$ and a fixed size depending on $k,\allowbreak a$.
+
+Each intervening $K_{k}$ with input/output disjoint edges loses a matching of size 2 and is $K_{k-1}$-free after those deletions; the previous lemma preserves this globally. If the two caps have vertex counts $n_{1},\allowbreak n_{2}$ and edge counts $m_{1},\allowbreak m_{2},\allowbreak t$ intervening cliques gives
+
+$n=n_{1}+n_{2}-1+(k-1)t$,
+
+$m=m_{1}+m_{2}-1+(C(k,\allowbreak 2)-1)t$.
+
+Thus $m=(\frac{k}{2}-1/(k-1))n+O_{caps,\allowbreak k}(1)$.
+
+If $k$ is even and $k\ge 6$, fix one cap $S_{2}$ and vary the other $S_{a}$ for $a=2,\allowbreak \cdots ,\allowbreak k$. The step 2 generates every residue modulo odd $k-1$; the finitely many initial orders cover every residue. For each sufficiently large $n$ the appropriate residue has nonnegative integer $t$.
+
+If $k$ is odd and $k\ge 5,\allowbreak k-1$ is even. Two odd-order $S_{a}$ caps generate every ODD residue via step2 and finitely many a (range $2,\allowbreak \cdots ,\allowbreak k$ suffices). To generate even orders replace ONE cap by $S*=K_{k-4}\vee H$, where $H$ is a triangle-free 4-critical graph on 11 vertices obtainable as an edge-critical spanning subgraph of the Mycielskian of $C_{5}$ (see next paragraph). Then $S*$ is $k$-critical and already $K_{k-1}$-free, because its clique number $\le k-4+2=k-2$; any edge can be designated. The order of $S*$ is $k+7$, even for odd $k$. Vary the other odd-order cap $S_{a}$ in step2, giving every even residue. Again finitely many caps suffice.
+
+For $k=4$, use triangle-free 4-critical caps $H_{a}$ of orders $4a+3,\allowbreak a\ge 2$, obtained as spanning edge-critical subgraphs of the Mycielski construction on the odd cycles $C_{2a+1}$. Each cap is already $K_{3}$-free. Fix one $a=2$ and vary the other $a=2,\allowbreak 3,\allowbreak 4$; step4 generates every residue mod3. The exact same chain applies, since $K_{4}-$two disjoint edges is a $C_{4}$ and no cross triangle is formed.
+
+Here is a self-contained justification of the Mycielski cap. Given the odd cycle $G,\allowbreak M(G)$ has originals, one twin $v'$ per original $v$ with neighbors the original neighbors of $v$, plus apex $z$ adjacent to all twins. It is triangle-free since $G$ is. $\chi (M(G))=4$: take a $3$-coloring of $G$, assign same colors to corresponding twins, use a fourth on apex. If a $3$-coloring existed, rename apex's color 3; no twin has color3. Recolor each original of color3 to its own twin color, retaining other originals, to obtain a proper 2-coloring of $G$, impossible. Properness follows because original color3 class is independent and twin of each such original is adjacent to all its original neighbors. $M(G)$ is vertex-critical: delete $z$ and use a $3$-coloring of $G$ on originals/twins; delete a twin $v',\allowbreak 2$-color $G-v$, assign originals and surviving twins other than $v$ their corresponding colors1/2, give original $v$ and apex color3; delete original $v,\allowbreak 2$-color $G-v$, assign all twins of color1 originals to color3, assign twin $v'$ color3 and other twins respective colors2, then use color1 at apex. Triangle-free 4-chromatic $M(G)$ therefore has a minimal 4-chromatic subgraph retaining all original $M(G)$ vertices (any deletion of a vertex destroys 4-chromaticity). This is the desired 4-critical $H_{a}$. Its order is $2(2a+1)+1=4a+3$.
+
+In every case the caps range over a finite set depending only on $k$, so the $O(1)$ is uniform in $n$. This proves existence for all sufficiently large $n$ and the claimed upper estimate on every residue class, not merely a subsequence.
+
+\subsection{Lower Bound (Historical Theorem)}
+
+Kostochka and Yancey, "Ore's conjecture on color-critical graphs is almost true", JCTB 109 (2014), 73–101~\cite{ref4}, arXiv:1209.1050, established for every $k$-critical graph
+
+$m\ge (\frac{k}{2}-1/(k-1))n-k(k-3)/(2(k-1))$.
+
+Together with our cap-chain upper bound this establishes the exact leading coefficient. The genuinely stronger restriction $K_{k-2}$-free can have larger density, the subject of Postle's later conjecture; we do not solve that separate question or determine the exact additive constants here.
+
+\section{Verification}
+
+The supplementary program constructs the $10$-critical graph above. It checks the absence of a $K_9$ and verifies a proper $9$-coloring after each possible edge deletion.
+
+The computation is given in the supplementary material (Listing~1).
+
+The four columns give $t,n,m$ and $5n-10$. The construction aligns the color names at the identified vertex and uses the corresponding coloring after deleting an edge.
+
+The computation is given in the supplementary material (Listing~2).
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://maths.qmul.ac.uk/~pjc/bcc/allprobs.pdf}.
+\bibitem{ref2} \url{https://www.academia.edu/72309872/BCC_Problem_List}.
+\bibitem{ref3} \url{https://djvu.online/file/sNID8jjCqAw5z}.
+\bibitem{ref4} \href{https://doi.org/10.1016/j.jctb.2014.05.002}{doi:10.1016/j.jctb.2014.05.002}.
+\end{thebibliography}
+\end{document}

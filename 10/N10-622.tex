@@ -1,0 +1,240 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{An Extremal Correction for Three Domatic Factors}{An Extremal Correction for Three Domatic Factors}
+\paperabstract{We correct the order-twelve product entry in the table of Haynes and Henning. We obtain exact maxima at additional orders and characterize the numerical triples attaining equality in the sum bound.}{domatic number, graph factorization}
+
+\section{Introduction}
+
+T. W. Haynes and M. A. Henning, \emph{The domatic numbers of factors of graphs}, Ars Combinatoria 56 (2000), 161--173~\cite{ref1}, study decompositions of \(K_n\) into three edge-disjoint spanning factors \(G_1,G_2,G_3\). Write \(d_i=d(G_i)\), where the domatic number \(d(G)\) is the maximum number of parts in a partition of the vertices into dominating sets. Each such set meets every closed neighborhood.
+
+Corollary 11 on p.~168 gives the sharp bound \(d_1+d_2+d_3\le n+2\). Theorem 13 gives the product bound in certain ranges. The twelve-vertex construction on p.~172 has product 75. We address the proposed optimality of this value in Table 1 on p.~171. Conjecture 1 on p.~172 proposes \(d_1d_2d_3\le\lfloor n/3\rfloor^3\) for \(n\ge 15\) outside \(\{16,17,20\}\). We use the floor as in the authors' institutional abstract~\cite{ref2}.
+
+The twelve-vertex maximum is 96. The earlier example remains valid but does not attain this value. We give counterexamples to Conjecture 1 at orders \(15,19,22,23,24,25,26\). The first three exact maxima we obtain above order twelve are 140 at order 15, 240 at order 19 and 576 at order 24. We classify the numerical triples attaining the sum bound, describe the corresponding block structures for large orders and give a finite construction for the exceptional cases. A surplus estimate establishes the product formula for all \(n\ge39\) and for \(n\in\{27,30,31,33,34,36,37\}\).
+
+\section{Universal Sum Equality and Numerical Classification}
+
+For any $G,\allowbreak d(G)\le \delta (G)+1$: each vertex must be adjacent to a point of each dominating part other than its own. Thus for all $v,\allowbreak d1+d2+d3\le \sum (\operatorname{deg}_{i}(v)+1)=n+2$. If equality, all three inequalities are equalities simultaneously at every $v$; $G_{i}$ is $(d_{i}-1)$-regular. In each domatic partition of size $d_{i}$, every vertex has exactly one neighbor in each other part and no neighbor in its own part. Between any pair of parts there is a perfect matching, so all part sizes equal, and $d_{i}$ divides $n$. Conversely such partitions with each pair of parts matched give $d_{i}$ exactly the number of parts and sum equality as long as they cover $K_{n}$ by edge-disjoint factors. This also gives complete \textbf{constructive matching-template generation} for all equality factors: for each allowable triple below, take three partitions into the indicated equal sized blocks; for each color and pair of its blocks choose a bijection (matching). Keep choices with no repeated unordered vertex pair. Since the total edge count is $\Sigma  n(d_{i}-1)/2=n(n-1)/2$, no repetitions if and only if all edges covered. Every equality factorization arises from this generator. No search over unknown graphs or optimization of domatic number required. The sporadic orders below are finite but we do not claim an isomorphism census.
+
+Order $d1\ge d2\ge d3$. If any $d_{i}=n$, other two 1, trivial. If any $d_{i}=1$ and none $n$, other divisors at most $\frac{n}{2},\allowbreak \sum \le n+1$ impossible. For nontrivial all $d_{i}\ge 2$ and $\le \frac{n}{2}$. Write $a\le b\le c$ for $n/d_{i}$, positive integers $\ge 2$; $1/a+1/b+1/c=1+2/n>1$. Hence $a=2$ (otherwise $\le 1$), and $b\le 3$ (otherwise $\le 1$). If $b=2$ then $c=\frac{n}{2}$, giving $d=(\frac{n}{2},\allowbreak \frac{n}{2},\allowbreak 2),\allowbreak n$ even. If $b=3$ then $c\in \{3,\allowbreak 4,\allowbreak 5\}$; solve to get $n=12,\allowbreak 24,\allowbreak 60$ respectively. The complete list, up to permuting factors:
+
+$(n,\allowbreak 1,\allowbreak 1)$ all $n$;
+
+$(\frac{n}{2},\allowbreak \frac{n}{2},\allowbreak 2)$ all even $n$ (includes $n=2$ after sorting);
+
+(6,4,4) at $n=12$;
+
+(12,8,6) at $n=24$;
+
+(30,20,12) at $n=60$.
+
+Known construction of the second type $(p168)$: split into equal shores $A,\allowbreak B$, first color union of cliques inside sides, second color all cross edges except a perfect matching, third that matching. Each first/second color has domatic partition of paired cross matching endpoints; degree gives equality. The sporadic cases are realized below, so no additional divisibility or existence hypothesis remains for the numerical list.
+
+\section{\texorpdfstring{Explicit Structure of All $(\frac{n}{2},\allowbreak \frac{n}{2},\allowbreak 2)$ Extremal Factorizations}{Explicit Structure of All (fracn2, fracn2, 2) Extremal Factorizations}}
+
+Write $n=2m$. Take red $G_{1}$ and blue $G_{2}$ with domatic number $m$, green $G_{3}$ with $d=2$. Since equality, red/blue regular degree $m-1$ and green perfect matching M. Let $p,\allowbreak q$ be fixed-point-free involutions whose pairs are red and blue domatic parts. The union of these two matchings is a disjoint union of even alternating cycles, allowing length 2 when $p=q$ on a pair. Write a cycle's bipartition as $U=\{U_{i}\},\allowbreak V=\{V_{i}\},\allowbreak i$ mod $\ell ,\allowbreak p$ pairs $U{_{iV}}_{i},\allowbreak q$ pairs $V{_{iU}}_{i+1}$.
+
+Key disjoint-pair lemma: if red pair $P$ and blue pair $Q$ are disjoint, all 4 edges between them split into two red and two blue matchings. Indeed each vertex in $Q$ has exactly one red neighbor in $P$, and each vertex in $P$ exactly one blue neighbor in $Q$; these are four distinct colored edges. Then each red row and column sum equals1, blue complement. In particular none green.
+
+For a green edge vw, apply lemma to red pair of $v$ and blue pair of $w$, then opposite. They must intersect in both cases, so
+
+$w\in \{p(v),\allowbreak q(v),\allowbreak q(p(v))\} \cap  \{p(v),\allowbreak q(v),\allowbreak p(q(v))\}$.
+
+Therefore green stays within an alternating cycle. When length $\ge 6,\allowbreak q p(v)\ne p q(v)$ and green can only be $p$- or $q$-edges. A perfect matching of an even cycle consists entirely of one of the two alternations. When length 2 forced pair; length 4 green can be either $p,\allowbreak q$ or the third matching linking opposite points.
+
+Between two different alternating cycles, red adjacency to vertices of the other cycle alternates across both $p$ and $q$ pairs: $p$ by red domatic property, $q$ by disjoint-pair lemma. Hence a fixed vertex sees exactly one parity side red, the other blue. By symmetry of undirected adjacency, parity sides of first cycle are also uniform and complementary. Thus for each unordered pair of cycles independently, all red cross edges are complete between same parity classes or between opposite parity classes, blue complementary cross links.
+
+Inside a cycle with $M=p,\allowbreak q$-edges (if distinct) cannot be blue (same blue part), cannot green, so are red. Fix $U_{i}$ and set $a_{j}=1$ if red $U{_{iU}}_{j},\allowbreak b_{j}=1$ if red $U{_{iV}}_{j}$. For $j\ne i,\allowbreak a_{j}+b_{j}=1$ by red part property. For $j\notin \{i,\allowbreak i-1\}$, the blue $q$ pair $\{V_{j},\allowbreak U_{j+1}\}$ disjoint red $p$ pair $\{U_{i},\allowbreak V_{i}\}$, so $b_{j}+a_{j+1}=1$, implying $a_{j+1}=a_{j}$. All $a_{j}$ for $j\ne i$ constant around the interval $i+1,\allowbreak \cdots ,\allowbreak i-1$. Since $q$ edge from $U_{i}$ to $V_{i-1}$ is red, $b_{i-1}=1$, hence all $a_{j}=0,\allowbreak b_{j}=1$. Perfect matchings between red $p$ pairs then give same result for $V_{i}$. Thus inside cycle red $K_{\ell ,\allowbreak \ell }$ minus $M$, blue union of two $K_\ell$ on parity sides. When $\ell =1$ this holds trivially; when $\ell =2$ the single $j\ne i$ satisfies the same $q$-edge relation. Case $M=q$ swaps red and blue. Finally in 4-cycle if $M$ opposite matching, $p$ edges cannot red or green hence blue, $q$ edges cannot blue or green hence red: all colors perfect matchings.
+
+Therefore \textbf{all pair-regime extremal factors} have the following pure block description (independent of specified $p,\allowbreak q$):
+
+Partition vertices into even blocks, each with two equal parity shores. On each block choose one of:
+
+$(A)$ green a perfect cross matching, red complete bipartite minus it, blue two within-shore cliques;
+
+$(B)$ swap red and blue;
+
+$(C)$ on four vertices only, three distinct perfect matchings of $K_{4}$, choose parity shores such that green links opposite points within each shore and red/blue cross shores.
+
+Between each two blocks no green edges; choose one parity alignment or its opposite for all red cross edges, all remaining cross edges blue.
+
+Conversely such a structure admits red and blue domatic partitions into opposite-shore pairs: in $(A)$ use green pairs for red, any opposite-shore matching for blue; in $(B)$ vice versa; in $(C)$ use blue pairs for red and red pairs for blue. Across each two blocks, any vertex has exactly one neighbor of each respective color in each such pair. Within a block, the same follows from the explicit type. Green matching has domatic 2 by splitting endpoints. Each vertex red/blue degree $m-1$ (sum contributions $\ell -1$ from own block, other block size/2 from each), so exact. This classifies arbitrary $n$ pair regime. Trivial type separate; sporadic $d$ triples realized via matching templates in \S 1 and certificates below.
+
+\section{Three constructions using Cayley graphs}
+
+For finite group $\Gamma$, take subgroups $H_{i}$ of sizes $h_{i}$ and inverse-closed subsets $S_{i}$ partitioning $\Gamma \setminus \{1\}$ such that each $S_{i}$ meets each left coset $xH_{i}\ne H_{i}$ exactly once and misses $H_{i}$. Form factor $G_{i}$ Cayley graph with edges $x$—xs, $s\in S_{i}$. Inverse closure gives undirected simple graph and partition of differences partitions all $K_|\Gamma |$ edges. Left cosets of $H_{i}$ form domatic partition: for vertex $x$ and each coset $C\ne xH_{i},\allowbreak x^{-1}C$ is a nonidentity coset, has exactly one $s\in S_{i}$, so $x$ adjacent to point xs in C. Own coset dominates $x$ by membership. Degree $|S_{i}|=|\Gamma |/h_{i}-1$ gives exact $d_{i}=|\Gamma |/h_{i}$.
+
+We number the group elements from zero, with the identity first. Permutations are ordered lexicographically by their images of $0,\ldots,k-1$, taking only even permutations in $A_k$. Products are composed from right to left, so $(pq)(i)=p(q(i))$.
+
+$(A) n=12 \Gamma =A4$:
+
+$H_{1}=(0,\allowbreak 11),\allowbreak H_{2}=(0,\allowbreak 5,\allowbreak 9),\allowbreak H_{3}=(0,\allowbreak 4,\allowbreak 6)$.
+
+$S_{1}=(5,\allowbreak 7,\allowbreak 8,\allowbreak 9,\allowbreak 10),\allowbreak S_{2}=(3,\allowbreak 4,\allowbreak 6),\allowbreak S_{3}=(1,\allowbreak 2,\allowbreak 11)$.
+
+$d=(6,\allowbreak 4,\allowbreak 4)$, sum14, product96.
+
+$(B) n=24 \Gamma =D_{12}$ dihedral order 24: elements $(a,\allowbreak b),\allowbreak a\in Z_{12},\allowbreak b\in Z_{2}$, index $2a+b$, multiplication $(a,\allowbreak b)(c,\allowbreak d)=(a+(-1)^{b} c,\allowbreak b+d)$ modulo12,2.
+
+$H_{1}=(0,\allowbreak 9),\allowbreak H_{2}=(0,\allowbreak 8,\allowbreak 16),\allowbreak H_{3}=(0,\allowbreak 11,\allowbreak 12,\allowbreak 23)$.
+
+$S_{1}=(1,\allowbreak 4,\allowbreak 6,\allowbreak 7,\allowbreak 11,\allowbreak 17,\allowbreak 18,\allowbreak 19,\allowbreak 20,\allowbreak 21,\allowbreak 23)$,
+
+$S_{2}=(3,\allowbreak 9,\allowbreak 10,\allowbreak 12,\allowbreak 13,\allowbreak 14,\allowbreak 15)$,
+
+$S_{3}=(2,\allowbreak 5,\allowbreak 8,\allowbreak 16,\allowbreak 22)$.
+
+$d=(12,\allowbreak 8,\allowbreak 6)$, sum26, product576.
+
+Alternative independent $n24 \Gamma =S_{4}$:
+
+$H_{1}=(0,\allowbreak 21),\allowbreak H_{2}=(0,\allowbreak 3,\allowbreak 4),\allowbreak H_{3}=(0,\allowbreak 7,\allowbreak 17,\allowbreak 22)$.
+
+$S_{1}=(1,\allowbreak 3,\allowbreak 4,\allowbreak 8,\allowbreak 10,\allowbreak 11,\allowbreak 12,\allowbreak 13,\allowbreak 14,\allowbreak 19,\allowbreak 23)$,
+
+$S_{2}=(5,\allowbreak 6,\allowbreak 7,\allowbreak 15,\allowbreak 17,\allowbreak 20,\allowbreak 22)$,
+
+$S_{3}=(2,\allowbreak 9,\allowbreak 16,\allowbreak 18,\allowbreak 21)$.
+
+Same $d$.
+
+$(C) n=60 \Gamma =A5$:
+
+$H_{1}=(0,\allowbreak 8),\allowbreak H_{2}=(0,\allowbreak 22,\allowbreak 49),\allowbreak H_{3}=(0,\allowbreak 18,\allowbreak 26,\allowbreak 46,\allowbreak 56)$.
+
+$S_{1}=(4,\allowbreak 6,\allowbreak 7,\allowbreak 10,\allowbreak 11,\allowbreak 13,\allowbreak 14,\allowbreak 15,\allowbreak 18,\allowbreak 21,\allowbreak 23,\allowbreak 24,\allowbreak 25,\allowbreak 26,\allowbreak 27,\allowbreak 29,\allowbreak 31,\allowbreak 38,\allowbreak 40,\allowbreak 41,\allowbreak 44,\allowbreak 46,\allowbreak 47,\allowbreak 51,\allowbreak 52,\allowbreak 54,\allowbreak 55,\allowbreak 56,\allowbreak 58)$;
+
+$S_{2}=(3,\allowbreak 5,\allowbreak 8,\allowbreak 9,\allowbreak 12,\allowbreak 16,\allowbreak 19,\allowbreak 20,\allowbreak 28,\allowbreak 32,\allowbreak 33,\allowbreak 34,\allowbreak 37,\allowbreak 39,\allowbreak 42,\allowbreak 45,\allowbreak 48,\allowbreak 50,\allowbreak 53)$;
+
+$S_{3}=(1,\allowbreak 2,\allowbreak 17,\allowbreak 22,\allowbreak 30,\allowbreak 35,\allowbreak 36,\allowbreak 43,\allowbreak 49,\allowbreak 57,\allowbreak 59)$.
+
+$d=(30,\allowbreak 20,\allowbreak 12)$, sum62, product7200.
+
+\section{Conjecture 1 and the values at orders 12 and 24}
+
+$n24$ is allowed in Conjecture 1, yet $576>\lfloor \frac{24}{3}\rfloor ^{3}=512$. Moreover delete any one vertex of the $n24$ coloring. In each factor discard its old domatic class containing the removed vertex and distribute surviving class members arbitrarily among remaining classes; the remaining full classes still dominate. Thus at $n23 d\ge (11,\allowbreak 7,\allowbreak 5)$ and product $\ge 385>\lfloor \frac{23}{3}\rfloor ^{3}=343$. At $n25,\allowbreak 26$ clone any vertex of $n24$: each new clone has same color on edges to each old vertex other than original, put clone in original vertex's domatic class in all factors, edges within clones/original arbitrary. The old required neighbors for every other class are copied; no constraint on own class. Hence $d\ge (12,\allowbreak 8,\allowbreak 6)$, product $\ge 576>512$ for both. Thus four distinct allowed orders refute original universal conjecture by group construction and simple edits, plus further explicit witnesses below.
+
+At $n=12$ product max96 exactly, contradicting Table 1 value75. If $\sum \le 13$, product $\le 5\cdot 4\cdot 4=80$ (integer sum balancing); if sum14, use exhaustive numerical list \S 1: only trivial, (6,6,2) product72, (6,4,4)96. Our explicit $A4$ realizes96.
+
+At $n=24$ product max576 exactly: if $\sum \le 25$, product $\le 9\cdot 8\cdot 8=576$; if sum26, only trivial, (12,12,2)288, (12,8,6)576. Our $D_{12}/S_{4}$ realize576. No claims of exact $n23,\allowbreak 25,\allowbreak 26$ maxima.
+
+\section{The bound for large orders}
+
+If any factor has a dominating vertex, the other two factors have an isolate, so product $\le n$ (small). Thereafter all $\gamma _{i}\ge 2$; $d_{i}\le \lfloor \frac{n}{2}\rfloor =m$. If all $\gamma _{i}\ge 3$, product $\le \lfloor \frac{n}{3}\rfloor ^{3}$. Otherwise some factor $G_{i}$ has $\gamma _{i}=2$, hence $\Delta _{i}\ge \lceil (n-2)/2\rceil =\lceil \frac{n}{2}\rceil -1$ since two closed neighborhoods cover $n$. At a max-degree vertex, $d_{j}+d_{k}\le$ (degree$_{j}+1)+($degree$_{k}+1)=n+1-\Delta _{i}\le m+2$. Thus product $\le m\cdot \lfloor (m+2)^{2}/4\rfloor$. This is the correct integer bound; printed Lemmas15/16 use squared floor of $(m+2)/2$, generally smaller than actual maximum when $m$ odd, so that step alone is not valid. Also if $d_{i}>\lfloor \frac{n}{3}\rfloor ,\allowbreak \gamma _{i}\le 2$ automatically, thus for nontrivial triples same other-sum bound applies to each such $d_{i}$.
+
+Refinement: for any domatic partition of size $d$ and part sizes $s_{1},\allowbreak \cdots ,\allowbreak s_{d}$, between each pair of parts there are at least $\max (s_{i},\allowbreak s_{j})$ edges (domination both ways). Therefore
+
+$\sigma =2|E(G)|-n(d-1)\ge \sum _{i<j}|s_{i}-s_{j}|\ge r(d-r),\allowbreak r=n$ mod $d$.
+
+Last bound because when part sizes differ by $\ge 2$, transferring 1 from largest to smallest decreases sum of pair differences (strictly for this pair, nonincreases for pairs with other entries); minimal at balanced sizes $\lfloor n/d\rfloor ,\allowbreak \lceil n/d\rceil$ with $r$ of larger. Across factorization, $\Sigma  \sigma _{i}=n(n+2-\Sigma  d_{i})$. So any product-violating triple must satisfy arithmetic conditions:
+
+$2\le d_{3}\le d_{2}\le d_{1}\le m,\allowbreak \Sigma d\le n+2,\allowbreak \Pi d>\lfloor \frac{n}{3}\rfloor ^{3}$,
+
+for each $d_{i}>\lfloor \frac{n}{3}\rfloor ,\allowbreak \Sigma d-d_{i}\le m+2$,
+
+$\sum _{i} (n$ mod $d_{i})(d_{i}-(n$ mod $d_{i}))\le n(n+2-\Sigma d$).
+
+Substitution for $n=57,\allowbreak \cdots ,\allowbreak 81$ excludes every triple. For $n\ge 82,\allowbreak m\ge 41$; since $\lfloor \frac{n}{3}\rfloor \ge (n-2)/3\ge (2m-2)/3$, it suffices to prove
+
+$m(m+2)^{2}/4 \le  ((2m-2)/3)^{3}$,
+
+which is equivalent to $5m^3-204m^2-12m-32\ge0$. The left side equals $1157$ at $m=41$, and its derivative $15m^2-408m-12$ is positive for $m\ge41$. This proves the bound for $n\ge57$.
+
+A stronger local inequality significantly improves it. Let $s=n+2-\Sigma  d_{i}$. At each vertex $v$ total degree excess over the three lower bounds $d_{i}-1$ is exactly $s$, and each color excess is nonnegative. In a fixed color with domatic number $d$, choose a smallest domatic block A of size $a\le \lfloor n/d\rfloor$. Each other block $B$ requires at least $|B|$ edges to A (domination of all vertices of $B$). Thus sum of degrees of A in this color $\ge n-a$, while lower degree baseline is $a(d-1)$ and total per-vertex surplus budget $s\cdot a$. Therefore $n-a d\le s$ a, implying $n\le (d+s)a\le (d+s)\lfloor n/d\rfloor$, or $r=n$ mod $d\le s \lfloor n/d\rfloor$. Add this condition for each color to the preceding finite arithmetic loops. All residual possibilities for $13\le n\le 81$ now have $n$ in $\{13,\allowbreak 14,\allowbreak 15,\allowbreak 16,\allowbreak 17,\allowbreak 18,\allowbreak 19,\allowbreak 20,\allowbreak 21,\allowbreak 22,\allowbreak 23,\allowbreak 24,\allowbreak 25,\allowbreak 26,\allowbreak 28,\allowbreak 29,\allowbreak 32,\allowbreak 35,\allowbreak 38\}$; no possibility at $n27,\allowbreak 30,\allowbreak 31,\allowbreak 33,\allowbreak 34,\allowbreak 36,\allowbreak 37$, or all $n\ge 39$. With $n\ge 82$ direct polynomial bound this proves a strengthened exact tail $n\ge 39$. The original construction of $\lfloor \frac{n}{3}\rfloor ^{3} (p170)$—split into three almost equal parts, in each factor take bipartite edges between two parts and the clique on the third—gives equality for all sufficient $n$.
+
+\section{Small orders and the exact values at 15 and 19}
+
+For the remaining constructions, the supplementary data give three words $W_{15},W_{19},W_{22}$ listing the edge colors in lexicographic order of pairs $0\le u<v<n$. Each digit specifies one of the three factors. The resulting domatic partitions give the following values.
+
+\entry{$n15 d\ge (7,\allowbreak 5,\allowbreak 4)$, product$140>\lfloor \frac{15}{3}\rfloor ^{3}=125$. This is the very first order covered by Conjecture 1, so smallest possible counterexample to its stated range.}
+
+\entry{$n19 d\ge (8,\allowbreak 6,\allowbreak 5)$, product$240>\lfloor \frac{19}{3}\rfloor ^{3}=216$.}
+
+\entry{$n22 d\ge (10,\allowbreak 7,\allowbreak 5)$, product$350>\lfloor \frac{22}{3}\rfloor ^{3}=343$.}
+
+Using local and total surplus arithmetic from \S 5, the only triples potentially beating the bound at $n15$ are (7,5,4), and at $n19$ are (8,6,5) and (9,5,5). Hence $n15$ max140 and $n19$ max240 exactly. $n22$ remains only a lower witness; other candidate triples not eliminated. No failed MILP trial is a negative proof.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://combinatorialpress.com/article/ars/Volume%20056/volume-56-paper-16.pdf}.
+\bibitem{ref2} \url{https://dc.etsu.edu/etsu-works/14474/}.
+\end{thebibliography}
+\end{document}

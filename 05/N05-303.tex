@@ -1,0 +1,117 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Least Adjacency Eigenvectors and Radius}{Least Adjacency Eigenvectors and Radius}
+\paperabstract{A nine-vertex example refutes Graffiti 707. We extend the construction to arbitrarily large radius and to any fixed minimum connectivity.}{adjacency matrix, least eigenvalue, radius}
+
+\section{Introduction}
+
+\begin{theorem}
+A nine-vertex connected simple graph has radius three but every least adjacency eigenvector has exactly two strictly positive components. In fact such counterexamples have unbounded radius with two positive components, and the ratio is unbounded even within any preassigned connectivity class.
+\end{theorem}
+
+S. Fajtlowicz, \emph{Written on the Wall}, printed p.105, block dated March 1990~\cite{ref1}. Conjecture 707 states “The radius $\le$ number of positive components of the smallest eigenvector.” Printed p.104 clarifies the default adjacency-matrix convention and the normalization of eigenvectors (absolute coordinate $\sum  n$, orientation with nonnegative maximum). The family has a simple least eigenvalue and equal counts on both signs, so no eigenvector-selection or orientation convention can save the statement.
+
+\section{A Small All-Order Counterexample Family}
+
+Take a $4$-cycle with vertices 0,1,2,3, its universal hub $a_{0}$ (the five-vertex wheel), and append a path $a_{0},\allowbreak a_{1},\allowbreak \cdots ,\allowbreak a_{l}$ of length $l\ge 4$. No other edges. The alternating cycle vector $(+1,-1,+1,-1)$, extended by zero on all hub and tail vertices, is an adjacency eigenvector with eigenvalue $-2$. Thus it has two positive coordinates and two negative ones. We prove this eigenvalue is simple and smallest.
+
+The cycle's two zero-sum, zero-eigenvalue directions are orthogonal to its constant and alternating directions and to the rest of the graph, so they contribute positive eigenvalue 2 to $A+2$I. Its alternating direction is a one-dimensional kernel. On its constant normalized direction $z$ (each cycle coordinate $\frac{z}{2}$), the $A+2I$ diagonal is 4, and its coupling to hub $a_{0}$ is 2. The remaining block is $2I+A(P_{l+1})$ on the hub and tail. Eliminating the positive pivot 4 for $z$, i.e. completing the square, subtracts precisely 1 from the hub diagonal entry. Thus its remaining quadratic form is
+
+\[ \sum_{i=0}^{l-1}(a_i+a_{i+1})^2+a_l^2, \]
+
+which is positive definite: if zero then $a_{l}=0$ and the adjacent sums force all preceding coordinates zero. Therefore $A+2I$ is PSD with a one-dimensional kernel, proving the spectral assertion exactly.
+
+The diameter is $l+1 (a$ rim vertex and the path endpoint). The hub or a central tail vertex has eccentricity $\lceil (l+1)/2\rceil$, so the radius is exactly $\lceil (l+1)/2\rceil \ge 3$. For $l=4$, the graph has nine vertices and twelve edges. This is already a counterexample, without any minimality assertion. For $l\to \infty$ the radius is unbounded while the positive count stays two.
+
+\section{Arbitrarily High Fixed Vertex Connectivity}
+
+For any $h\ge 1$ set $k=3h$. Take complete bipartite $K_{k,\allowbreak k}$, join its two shores to every vertex of a clique $H_{0}=K_{h}$, and append a chain of cliques $H_{1},\allowbreak \cdots ,\allowbreak H_{L}$, each $K_{h}$, with every edge between consecutive cliques and no other edges. This graph has vertex connectivity at least $h$: deleting fewer than $h$ vertices leaves every clique nonempty, including $H_{0}$, and every remaining bipartite vertex has a remaining neighbor in $H_{0}$. All remaining vertices are connected along the chain. Its radius tends to infinity with $L$ (the chain extremities are separated by $L+1$ from $K_{k,\allowbreak k}$).
+
+The vector $+1$ on one bipartite shore, $-1$ on the other, zero on every clique, is an eigenvector for eigenvalue $-k$. All within-shore zero-sum directions have adjacency eigenvalue 0. The constant normalized direction on the $2k$ bipartite vertices has $A+$kI diagonal $2k$ and coupling $\sqrt{2k}$ to each $H_{0}$ vertex. Completing the square eliminates that direction and subtracts $J_{h}$ from the hub block. The original hub block kI$+J_{h}-I$ is therefore changed to $(k-1)$I. All remaining diagonal entries are $k$; off-diagonal entries are those of the clique chain, except the hub's internal entries are now zero. Every tail row has off-diagonal absolute sum at most $3h-1<k$, and every hub row at most $h<k-1$ (for $h=1,\allowbreak 1<2$). The remaining real symmetric matrix is positive definite by strict diagonal dominance with positive diagonal. Thus $A+$kI has exactly one zero eigenvalue and all others positive. The least eigenvector is unique up to scale, with exactly $k$ positive coordinates and $k$ negative coordinates, for arbitrarily large radius.
+
+For the stated original arbitrary-graph conjecture, Section 1 suffices. Section 2 shows increasing connectivity does not repair it.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://independencenumber.wordpress.com/wp-content/uploads/2012/08/wow-july2004.pdf#page=105}.
+\end{thebibliography}
+\end{document}

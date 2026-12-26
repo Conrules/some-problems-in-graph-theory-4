@@ -1,0 +1,143 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Decomposing Graphs of Bounded Treewidth into Copies of a Fixed Graph}{Decomposing Graphs of Bounded Treewidth into Copies of a Fixed Graph}
+\paperabstract{For each fixed pattern and each fixed treewidth bound we give a polynomial algorithm that decides and constructs an edge decomposition into copies of the pattern.}{treewidth, graph decomposition}
+
+\section{Introduction}
+
+Caro and Yuster~\cite{ref1} asked whether one can decompose a graph of bounded treewidth into copies of an arbitrary fixed graph in polynomial time. This formulation also appears as Problem~3.4 in Yuster's survey~\cite{ref2}. We prove the following stronger result.
+
+\begin{theorem}
+For each fixed graph $H$ with at least one edge and each fixed integer $w$, there is a polynomial-time algorithm which finds a maximum packing of edge-disjoint copies of $H$ in any graph of treewidth at most $w$. In particular, the algorithm decides whether an $H$-decomposition exists and constructs one if it does. The same conclusions hold for any fixed finite family of such patterns.
+\end{theorem}
+
+Consequently, by Dvořák–Norin, \emph{Treewidth of graphs with balanced separations}, JCTB 137 (2019), DOI10.1016/j.jctb.2018.12.007, primary~\cite{ref3}, every graph with separation number at most $k$ has treewidth at most $15k$. Their balanced separation definition is exactly $|A\setminus B|,|B\setminus A|\le 2s/3$ for subgraph order $s$, order $|A\cap B|$. The $1999 k$-slim condition gives such separation via $(A\cup K,\allowbreak B\cup K)$; for $s<k$ take whole vertex set as separator. Thus $k$-slim graphs have width $\le 15k$. Obtain fixed-width decomposition via Bodlaender's algorithm (or any standard fixed-width polynomial algorithm), apply $D$P. Current known improved separator constant is irrelevant. This closes both the original $k$-slim question and the weaker 2008 Problem 3.4, not just $P_{4}$ or bounded-degree restrictions.
+
+\section{Count-Vector Dynamic Program}
+
+We give self-contained proof of nontrivial algorithm; only standard fixed-width tree-decomposition finding and normal form are external tools. Let pattern vertices labeled $1,\allowbreak \cdots ,\allowbreak h$, edges labeled 1,...,p. If $p=0$, only edgeless input has a decomposition (empty family). If $G$ edgeless always yes. If $|V(G)|<h$ and $G$ has edges, no. Isolated roles of $H$ can be omitted for remaining proof: ordinary (not induced) copies of edge-support $H'$ can be extended by arbitrarily choosing enough other distinct host vertices inside each copy because $n\ge h$; different copies may share all these additional vertices. Assume no isolated $H$ roles and $p\ge 1$.
+
+Use a nice rooted tree decomposition with empty root and leaves, bags size $\le w+1$. Nodes introduce one vertex, forget one vertex, introduce one host edge with both ends in bag, or join two children with identical bags. Assign each host edge to exactly one introduce-edge node. Let $G_{x}$ consist of all vertices appearing in subtree of node $x$ and host edges introduced there; frontier $B_{x}$ is bag. Interiors $V(G_{x})\setminus B_{x}$ of two children at join are disjoint; a forgotten vertex never appears outside that subtree, so no edge incident to it is introduced later above that node. Edges introduced in different child subtrees are disjoint. Standard nice decomposition can have polynomially many nodes, indeed $O(w n+m)$.
+
+Partial occurrence (one prospective $H$-copy) is an arbitrary nonempty subset $D\subseteq E(H)$ with an injective map of the vertices incident to $D$ into $V(G_{x})$, sending each role edge in $D$ to a distinct host edge already introduced. The role set can be disconnected. No host edges outside $D$ are required to be absent: ordinary subgraph copies. Distinct partial occurrences may share vertices but use disjoint host edges. Require: if image of any role vertex lies outside $B_{x}$ then every $H$ edge incident to that role belongs to D. Rationale: no later edge can incident to that forgotten host point. If $D=E(H)$, the occurrence is already a full $H$-copy and can be removed permanently from the active list. It still contributes to partition of processed edges.
+
+The \emph{type} of an unfinished partial occurrence comprises:
+
+\entry{the labeled edge subset $D$ (proper, nonempty), and}
+
+\entry{for each of the $h$ pattern vertex roles, status 0 (absent, not incident to any $D$ edge), * (mapped to an interior forgotten host point), or specific $b\in B_{x}$ (mapped to named frontier point).}
+
+Statuses encode all information needed downstream. Any two different * roles within the SAME occurrence already have distinct actual forgotten images by injectivity; their identities need not be stored. Different occurrences may share such images, which is allowed. A role marked * cannot gain future incident edges (all its $H$ edges already in $D$). Number of possible types $T\le 2^{p}(w+3)^{h}$, constant for fixed pattern, width. Types can be enumerated at each bag using its distinct host point names or local numbering. Unused/invalid types get count0.
+
+State $=$ nonnegative count of each active type; full copies omitted. Valid if and only if there exists a collection of partial and completed copies using every processed host edge exactly once, respecting the partial condition. Counts $\le m=|E(G)|$ since each active occurrence owns at least one edge. Thus at most $(m+1)^{T}$ states. Store Boolean plus a backpointer to one realization; not storing internal identities in state is justified below. Root acceptance requires all active counts zero, since all edges introduced. At leaf empty state only.
+
+Introduce vertex: child bag without new point; merely expand available names. The new point absent from every active occurrence until an incident edge is processed, so counts unchanged. Distinct child subtrees may have same newly introduced named point but not forgotten interiors, as standard tree-decomposition.
+
+Introduce edge uv: from each child state either start a new occurrence of one fixed $H$ role edge ab, or extend any existing active type by an unused role edge ab $\notin D$. Check both endpoint orders. Each role a or $b$ must be either absent or currently mapped to its corresponding bag point; never forgotten and never a different bag point. If absent, assign it to corresponding bag name, requiring no other role in this occurrence already uses the name. Because uv consists of distinct bag points, no newly assigned role can collide with a forgotten interior image. All other assignments unchanged. Decrement previous type count if extending, and increment result type unless full mask, in which case discard it. Every host edge introduced exactly once by this operation. Conversely restricting any valid occurrences to child edges gives valid predecessor collection, with the relevant occurrence possibly absent (if edge only). This also establishes completeness even if the newly introduced edge would appear to merge two disconnected previously processed fragments: both fragments belonging to same eventual copy were already represented as ONE partial occurrence in the child, because arbitrary disconnected subsets $D$ allowed. No need to merge two different child occurrences at introduce.
+
+Forget vertex $v$: for each type, if a role maps to $v$, verify all its incident $H$ edges belong to $D$; otherwise entire state invalid. If valid, change that role to *, retaining $D$ and all other roles. Add multiplicities of types that become same. Actual forgotten images still distinct within each occurrence; no information about images shared across occurrences is needed.
+
+Join: active lists from children need to pair pieces of same eventual $H$-copy; there may be arbitrarily many crossing copies through the bag, so cannot use finite-state identity lists. For two types $A,\allowbreak B$, compatibility for a merge is EXACTLY:
+
+$(i) D_{A}$ and $D_{B}$ disjoint (no repeated role edge);
+
+$(ii)$ if a role is assigned in both, then its two assignments must be the same named bag point (if either is *, impossible since child interiors disjoint);
+
+(iii) no two distinct roles can use the same named bag point in the union.
+
+Absent roles contribute nothing. Condition (iii) includes collision between roles on different children. All forgotten images in either child are distinct within that child occurrence by invariant, and every forgotten image from child A lies in child A interior disjoint from child $B$ interior and bag. Thus $(i)$–(iii) suffice to give a genuine injective embedding of union partial copy, regardless of forgotten actual identities. No multiplicity constraints involving different occurrences, which can share host points, only disjoint host edges. Host edges of child occurrences remain disjoint across children, and pairing is one-to-one among active occurrences. Forgotten-role incidence condition inherited unchanged (in fact cannot gain another incident role edge because all present in original $D$). Union type obtained by merging role status vectors and masks; full mask finished.
+
+For every pair of feasible child vectors, enumerate integer nonnegative table $x_{ij},\allowbreak i,\allowbreak j$ in actual type set or special dummy. $x_{ij}$ counts matches between type $i$ and type $j$; a dummy entry means keep piece unpaired (does not consume an actual occurrence of other child). Exclude dummy-dummy. Set $x_{ij}=0$ for incompatible non-dummy type pair. Row and column sums for real types respectively match left and right type multiplicities (dummy row/col unconstrained except nonnegativity). Each $x\le m$. For any such table, take arbitrary representatives of needed types in actual child realizations and pair them accordingly; compatibility shows \emph{every} such matching gives valid union. Unpaired pieces retain their types. Result vector sums union type counts (dropping completed). This handles simultaneous arbitrary numbers of cross-bag copies without remembering IDs. Conversely any valid parent occurrence restricts to one arbitrary (possibly disconnected) partial occurrence in each child or to just one; if completed entirely in one child, it was already discarded and never needs pairing. Therefore its restrictions produce a feasible table; all parent states reached. Correct induction done.
+
+Root empty bag, all edges processed. Any active incomplete occurrence still in root is inadmissible for a full decomposition; accept if and only if vector all zero. For construction, backtrack selected child vectors/edge role choices/table counts, and reconstruct concrete occurrences using arbitrary pairings within each type; assign unique names to active pieces locally and carry concrete edge/vertex lists as needed. Each reconstruction step polynomial, because $\le m$ pieces and constant pattern sizes. Sharing vertices across $H$-copies never disallowed. Output edge partition.
+
+Complexity: number states $\le (m+1)^{T}$. At join check all pairs of states and at most $(m+1)^{((T+1)^{2})}$ tables, with fixed-size arithmetic. Vertex and edge transitions polynomial in $m$ times constant $T$ p. Total polynomial in $n$ for fixed $H,\allowbreak w$ (indeed $m\le wn$, but $m\le n^{2}$ suffices). The exponent is large, but this is exactly requested polynomial solvability. Not an FPT time guarantee; likely further improvements are nontrivial. The key distinction from 1999 robust pattern proof is that we allow unbounded \emph{counts} of crossing copies by type, rather than forcing a bounded number through bag edges.
+
+Extension to maximum $H$-packing, and hence min number of parts in an $H$-or-single-edge decomposition: permit every introduced edge to be left unused and record best number of completed $H$-copies for each active vector; increment when complete mask disappears, sum child objective values at joins plus newly completed matches. At root only allzero needed, all unused host edges remain singletons. Since DP states future compatibility independent of representative IDs, optimizing past completed count for a vector is safe. Fixed finite family of nonempty edge patterns similarly tag type by pattern and match only same pattern; arbitrary fixed per-pattern objective weights can be accrued. Arbitrary lists of admissible concrete embeddings are DIFFERENT: forgotten identities cannot be discarded under arbitrary lists, and no claim about that version. Reconstruction and complexity remain as above.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://math.haifa.ac.il/raphy/papers/slim.pdf}.
+\bibitem{ref2} \url{https://math.haifa.ac.il/raphy/papers/packsurvey.pdf}.
+\bibitem{ref3} \href{https://arxiv.org/abs/1408.3869}{arXiv:1408.3869}.
+\end{thebibliography}
+\end{document}

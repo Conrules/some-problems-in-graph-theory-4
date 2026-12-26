@@ -1,0 +1,148 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Maximum Minimal Total Covers on Two Graph Classes}{Maximum Minimal Total Covers on Two Graph Classes}
+\paperabstract{We prove NP-completeness for planar bipartite graphs and for chordal graphs by reductions that characterize the allowed local covers.}{total cover, upper domination}
+
+\section{Introduction}
+
+Manlove~\cite[Table~1 and Section~7]{ref1} asked about the complexity of deciding whether $\alpha_2^+(G)\ge K$ on bipartite graphs and on chordal graphs. Here $\alpha_2^+(G)$ denotes the maximum cardinality of an inclusion-minimal total cover. Manlove had already proved NP-completeness on planar graphs.
+
+\begin{theorem}
+The decision problem is NP-complete on planar bipartite graphs and on chordal graphs.
+\end{theorem}
+
+We reduce from Exact Cover by $3$-Sets and its planar incidence restriction. The latter was proved NP-complete by Dyer and Frieze in 1986.
+
+\section{Definitions and Local Gadget Table}
+
+An element is a vertex or an edge. Its closed total-neighborhood comprises itself, its adjacent vertices if a vertex, incident edges if a vertex, or its endpoints and all edges meeting it if an edge. Total cover is a set of elements whose closed total-neighborhoods cover all elements. It is inclusion-minimal if and only if each selected element has a private witness, a target element covered by it alone. Thus the decision problem belongs to NP.
+
+A rooted gadget $H$ is joined to a core vertex $x$ by one attachment edge $Q=xr,\allowbreak r$ in H. Local elements are H's vertices and edges plus $Q$; core $x$ is not local. All gadget-local covers below are finite. Define three table columns: $E0$, minimum condition is that all local targets are covered and each chosen local item has a private local target; $E1$, same with $Q$ omitted from target list; $F,\allowbreak Q$ is selected and all $H$ targets are covered, each chosen item except $Q$ having private target in H. Each column gives the \emph{maximum cardinality} of such local selectors. $E0$-noQ adds the constraint $Q$ not selected.
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}{>{\raggedright\arraybackslash}p{0.48\linewidth}>{\raggedright\arraybackslash}p{0.1\linewidth}>{\raggedright\arraybackslash}p{0.1\linewidth}>{\raggedright\arraybackslash}p{0.1\linewidth}>{\raggedright\arraybackslash}p{0.1\linewidth}}\toprule
+H and root & E0 & E1 & F & E0-noQ\\\midrule\endhead
+square plus leaf: edges 02,03,04,12,13, root 4 & 3 & 3 & 4 & 3\\
+triangle 01,12,02, root 0 & 2 & 2 & 3 & 2\\
+star 01,02, root 0 & 3 & 2 & 3 & 2\\
+\bottomrule\end{longtable}}
+
+These are fixed-size exhaustive truth tables ($2^{11},\allowbreak 2^{7},\allowbreak 2^{6}$ choices). The verifier enumerates all subsets, computes union of total neighborhoods restricted to local elements and checks each requisite private witness by bit masks. Canonical square-plus-leaf selector is vertex 0, vertex 2, edge03; it covers all $H$ targets, does not cover $Q$, and has private targets vertex 4, vertex 1, edge13 respectively. Triangle canonical selector is vertices 1,2; covers all $H$ targets but not $Q$, with private edge01, edge02. Star active selector is vertices 1,2; covers all $H$ without $Q$, private vertices 1,2. Star inactive selector is $Q$,vertices 1,2; covers all $H$ and $Q$, each item private itself. Note $Q$ private itself when no other selected core-incident edge; its endpoint $x$ may be covered by independent leaf selectors but that does not by itself cover $Q$.
+
+\section{Amplification}
+
+Let $X3C$ have $u=3q$ universe points $t_{i},\allowbreak m$ triples $s_{j}$, all distinct, each point occurring at least once. Trivial malformed instances can be handled by fixed yes/no outputs; assume $q\ge 1$. Incidence edges $t_{i} s_{j}$ are called communication edges. In constructions below attach $N$ fresh pendant vertices to each indicated amplified core vertex, where $N$ is one more than the number $M0$ of all elements in the graph before these pendant vertices and pendant edges are added. This is polynomial. Each leaf vertex ell and its incident edge xell are a pair; their closed total neighborhoods are nested, so at most one can belong to a minimal total cover. If $x$ is selected, both ell and xell are redundant since both their neighborhoods are contained in x's closed neighborhood. If $x$ absent, at least one item per pair must be selected, since no other item covers ell. In all cases when $x$ absent, exactly $N$ selected leaf items cover $x$ and all $N$ leaf edges. If a cover has size at least $a\ge$ number${_{of}}{_{amplified}}_{vertices}*N$, then no amplified core vertex is selected: if one were selected, the bound would be (number${_{of}}{_{amplified}}_{vertices}-1)*N+M0 < a$.
+
+\section{Bipartite Construction}
+
+Begin with $X3C$ incidence graph. Amplify $t$ only. At each $t$ attach a private copy of the square-plus-leaf rooted gadget. No other attachments at $s$. The graph is bipartite because $H$ is bipartite and attached by a bridge, and planar when incidence graph is planar. Set $K=u(N+3)+m+2q$.
+
+Forward: given exact cover choose all leaf vertices, canonical square-plus-leaf selector at each $t$, all three communication edges at every chosen triple, and vertex $s$ for each unchosen triple. All universe and subset vertices covered, all communication edges covered from their subset side, $H$ interiors covered locally, each $Q$ covered by its unique selected communication edge. Thus total cover; the leaf vertices are private themselves, the three local witnesses at each $H$ remain private as core elements only reach the gadget through $Q$, selected communication edge private at its own t's $Q$, unchosen $s$ private itself. Size $u(N+3)+u+(m-q)=K$.
+
+Reverse: assume any minimal total cover of size $\ge K$ exists. Among all maximum-cardinality minimal total covers, choose one minimizing number of communication edges. Amplification forces $t$ vertices absent and exactly $N$ selected leaf items each. Each $s$ must be selected or have at least one selected incident communication edge, since $t$ vertices absent and no other neighbors/edges at $s$. Hence all its incident edges are covered from its own side. Both cannot happen: when $s$ and an incident communication edge are selected, $s$ has no private witness (its $t$ neighbors already covered by leaf items, its incident edges and $s$ itself covered by that selected edge).
+
+All local $H$ targets must be covered locally, since no other selected element reaches a local $H$ vertex or edge. $Q$ may or may not be covered externally, but no chosen local item can have a private witness outside local elements: $H$-only selectors can reach at most apex $t$ already leaf-covered, and $Q$ itself can reach $t$ and incident core edges, but all these already covered by leaf or subset-side selectors. If no external $Q$ coverage use $E0$; if $Q$ externally covered use $E1$. Thus each local contributes $\le 3$.
+
+Suppose two selected communication edges meet the same $t$. If either subset endpoint $s$ has another selected communication edge, the first edge is redundant (all elements at both ends already covered). Otherwise replace one of the two edges ts by vertex $s$. This covers all $s$-side items as before, covers $t$ neighbors already leaf-covered, and the other selected edge at $t$ still covers all $t$-side edges and $t$. Therefore old cover remains a cover of same cardinality. No newly covered target outside the old closed-neighborhood union of replaced item can be private to another selected element: the only additions are $t$ vertices, already covered by leaf items. Every old private witness of a different selected element is preserved. New vertex $s$ has private witness itself ($t$ absent and no selected incident communication edges remain). Contradiction to minimum number of communication edges. Consequently at most one selected communication edge at each $t$.
+
+Let $l$ count selected communication edges and $b$ count their distinct subset endpoints. Then $l\le u,\allowbreak l\le 3b$. Exactly $m-b$ subset vertices are selected. Size $\le u(N+3)+m+l-b$. Since $l-b \ge  2q$ and $l\le 3b$, one has $l\ge 3q$, hence $l=3q,\allowbreak b=q$. Every $t$ has exactly one selected communication edge and each of $b$ selected subsets has all three edges selected; they form an exact cover.
+
+\section{Chordal Construction}
+
+Begin with split graph $S$ clique, $T$ independent, and same incidence communication edges, plus clique edges between subsets. Amplify every core vertex $t$ and $s$. Attach private rooted triangle at each $t$, and rooted star (two leaves) at each $s$. Result chordal: any induced cycle of length $\ge 4$ would be contained in a block, but each attached rooted gadget is a tree or triangle connected via bridge, and split core is chordal. Set $K=N(m+u)+2u+3m+2q$.
+
+Forward exact cover: all added amplification leaf vertices, triangle canonical selectors at each $t$, all communication edges at chosen triples, star active selector at chosen triples, star inactive selector at unchosen triples. Every core vertex leaf-covered; every core edge covered by a selected edge incident its subset endpoint; every gadget $H$ covered locally. All $Q_{t}$ at $t$ and active $Q_{s}$ are covered by real communication edges; inactive $Q_{s}$ selected. Selected communication edge has private $Q_{t}$, triangle selectors have private edges as above; star leaves private themselves, inactive $Q_{s}$ private itself, all amplification leaves private themselves. Count $K$.
+
+Reverse: choose maximum-cardinality minimal total cover with size $\ge K$, minimizing number of selected clique edges and then of selected communication edges. Amplification forces every core vertex absent, exactly $N$ leaf items each. Gadget $H$ targets must be covered locally. Other than $Q,$ a local chosen item cannot have private target outside local elements (only possible apex vertex already leaf-covered). For any gadget whose apex has another selected incident edge besides $Q$, that other edge covers $Q$ and all apex incident edges, so no local selector, including $Q$, can have private target outside H. Thus $E1$ bound holds. When no other selected incident edge exists, if $Q$ not selected use $E0$-noQ ($Q$ needs local coverage); if selected and lacks exterior private witness use $E0$; otherwise use F. In particular local triangle contributes $\le 3$, with equality 3 only when $Q_{t}$ selected, externally essential, and no other selected incident edge at $t$. Local star contributes $\le 3$ always, $\le 2$ when some other selected apex incident edge exists or $Q_{s}$ is absent.
+
+First normalize selected clique edges. If both endpoints have another selected incident edge, clique edge is redundant, because its endpoints already leaf-covered and incident edges covered by the alternatives. If one or both endpoints have no other selected incident edge, at each such endpoint replace its existing star choice by inactive selector $\{Q_{s}$,vertices $1,\allowbreak 2\}$; old star contributes $\le 2$ by $E1$, so gain at least one per endpoint. Delete clique edge. This preserves all exterior targets formerly covered by it: apex vertices already leaf-covered, all incident edges covered by the new $Q_{s}$ or other incident selected edge. No new exterior coverage can destroy an old private witness (new $Q_{s}$ only covers apex and incident edges outside local set, all previously covered by clique edge). Changed star selector has private witnesses vertices $1,\allowbreak 2,\allowbreak Q_{s}$ itself, because all other incident selected edges are absent. Other retained items cannot have relied on a target strictly inside changed $H$: those targets receive no exterior coverage, and $Q_{s}$ was already covered by deleted edge. Nor can old private witness of any retained item disappear due to changed coverage: outside changed local sets, all new coverage was contributed by the deleted item, which cannot cover a retained item's private witness. Thus this is minimal and total and size not decreased, fewer clique edges, contradiction. All selected clique edges eliminated.
+
+If two selected real communication edges meet $t$, consider either subset endpoint $s$. If it has another selected incident edge, the considered edge is redundant. Otherwise replace s's star by inactive selector, gaining at least one, and delete considered edge. Other selected edge at $t$ covers all $t$-side edges; same private-witness argument as clique normalization, and new $Q_{s}$ is private itself. No clique edge introduced. Thus contradicts minimum number of communication edges. At most one real communication edge per $t$.
+
+Now suppose local triangle contributes 3 at $t$. Its $Q_{t}$ must have an exterior private witness, and no other selected edge at $t$. Exterior witness must be a communication edge ts: all $t$ vertex and leaf edges are independently leaf-covered; $T$ has no internal edges. Hence $s$ has no selected incident edge at all (else ts covered from $s$); in particular $Q_{s}$ absent. Assign one virtual communication edge ts for each such $t$, choosing one private witness. Each such $t$ has no real communication edge, so real and virtual counts together $l \le  u$. All real endpoints $s$ have star contribution $\le 2 (E1)$; all virtual endpoints have star contribution $\le 2 (E0$-noQ). Other subset stars contribute $\le 3$. Let $b$ count distinct touched subset endpoints. Then $l\le 3b$; triangle contributions $\le 2u +$ count virtual edges. Including real edges, total cardinality $\le  N(m+u)+2u+3m+l-b$. Threshold forces $l-b\ge 2q$; as before, $l=3q,\allowbreak b=q$, all $t$ assigned and all $b$ subsets assigned all three of their incidences. Exact cover.
+
+Thus NP-complete in both cases.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://eprints.gla.ac.uk/13/1/cov-ind.pdf}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,128 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Adomatic Colorings of Complementary Categorical Products}{Adomatic Colorings of Complementary Categorical Products}
+\paperabstract{We refute a multiplicative lower bound using two copies of a three-edge matching. The obstruction extends to disjoint unions of three equal cliques.}{adomatic number, graph product}
+
+\section{Introduction}
+
+Nowakowski and Rall~\cite[Table~2]{ref1,ref2} asked whether
+
+\[\operatorname{ad}(G\times^c H)\ge\operatorname{ad}(G)\operatorname{ad}(H)\]
+
+holds for all finite simple graphs. We disprove this inequality for $G=3K_a$ and $H=3K_b$ with $a,b\ge2$. Already for $G=H=3K_2$, both factors have adomatic number two, whereas $\operatorname{ad}(G\times^c H)\le3$.
+
+\section{Definitions and Projection Lemma}
+
+A set is dominating if it meets every closed neighborhood. A dominating set is indivisible if it cannot be partitioned into two nonempty dominating sets, equivalently does not contain two disjoint dominating subsets. The adomatic number ad is the minimum number of classes in a partition into indivisible dominating sets.
+
+The complementary categorical product is $P=G\times^c H=\overline{\bar G\times\bar H}$. Its closed neighborhood at $(x,y)$ is
+
+\[ N_P[(x,y)]=(N_G[x]\times V(H))\cup(V(G)\times N_H[y]). \]
+
+For a set $S$ of product vertices, let A and $B$ be its first and second projections. Then $S$ dominates $P$ if and only if A dominates $G$ OR $B$ dominates H. Indeed if a projection dominates, every closed product neighborhood meets S. Conversely if some $x$ is undominated by A and some $y$ by $B$, the displayed union for $(x,\allowbreak y)$ misses $S$.
+
+Now let $G$ have clique components $G_{0},\allowbreak G_{1},\allowbreak G_{2}$, each size a; $H$ similarly $H_{0},\allowbreak H_{1},\allowbreak H_{2}$ size $b$. Each factor ad is 2: when $a\ge 2$ there is no isolated vertex, so $V(G)$ is divisible (take a maximal independent set and its complement); and a $2$-partition with one vertex from $G_{0}$ in the first class, one vertex from $G_{1}$ in the second, and at least one vertex of each class in each clique is indivisible in both classes by the singleton-clique bottleneck. This applies identically to H. In particular when $a=b=2$ the two classes just choose one endpoint from each edge.
+
+Call $G_i\times H_j$ a rectangular macrocell. A product set $S$ dominates if and only if it meets all three macro-rows (projection dominates $G$) or all three macro-columns (projection dominates $H$).
+
+\section{Explicit Three Indivisible Classes}
+
+Use colors 0,1,2, arithmetic mod 3, one color class $S_{k}$ for each.
+
+For each off-diagonal macrocell $(i,\allowbreak j)$ with $i\ne j$ give all its vertices the unique color not in $\{i,\allowbreak j\}$. In each diagonal macrocell $(i,\allowbreak i)$ give all vertices color $i+1$ mod 3. Now, in every row $i$ choose just one vertex of macrocell $(i,\allowbreak i+1)$ and change its color to $i$. The cells $(i,\allowbreak i+1)$ contain at least four vertices, so at least three of their initial color remain.
+
+For each color $k$:
+
+1. Row $k$ has exactly one vertex of color $k$, its distinguished changed vertex. Initially no off-diagonal cell in row $k$ receives $k$, and its diagonal has $k+1$.
+
+2. Every other row $i\ne k$ contains at least three vertices of color $k$, since the off-diagonal macrocell $(i,\allowbreak j)$ for the third index $j\ne i,\allowbreak k$ originally had \emph{all} its vertices color $k$, and loses at most one.
+
+3. No vertex in column $k$ has color $k$: off-diagonal base color avoids the column index, diagonal color differs, and changed colors equal their row index, different from their column.
+
+It follows from 1–2 that $S_{k}$ dominates $P$ via its first projection. But by 3 no subset of $S_{k}$ can dominate via its second projection. Every dominating subset of $S_{k}$ must consequently meet row $k$, and the latter contains just one vertex in $S_{k}$. Two disjoint such subsets are impossible. Each $S_{k}$ is indivisible. The three color classes partition $P$, so $\operatorname{ad}(P)\le3<4=\operatorname{ad}(G)\operatorname{ad}(H)$. This is an explicit counterexample simultaneously for every $a,\allowbreak b\ge 2$. \hfill\(\square\)
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.7151/dmgt.1023}{doi:10.7151/dmgt.1023}.
+\bibitem{ref2} \url{https://bibliotekanauki.pl/articles/972041.pdf#page=13}.
+\end{thebibliography}
+\end{document}

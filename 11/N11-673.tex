@@ -1,0 +1,112 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Unbounded Chromatic Number without Secant Edges}{Unbounded Chromatic Number without Secant Edges}
+\paperabstract{For each positive integer $c$ we construct a graph of chromatic number $c$ with a normal spanning tree relative to which no two edges are secant.}{chromatic number, secant edge}
+
+\section{Introduction}
+
+In {A New Four-Color Problem}~\cite{ref1}, AppliedMath 6 (2026), article 133, Salman Ghazal asks in Conjecture 1 whether a constant bounds the chromatic number of graphs with no secant edges relative to a normal spanning tree. Problem 1 asks whether four suffices. We answer both negatively. The construction allows unrestricted branching, outside the bounded-branch hypotheses studied by {Al-Mniny, Abiaad and Ghazal}~\cite{ref2}.
+
+\begin{theorem}
+For every positive integer $c$, there exists a graph of chromatic number $c$ with a normal spanning tree relative to which no two edges are secant.
+\end{theorem}
+
+A rooted spanning tree is normal if each graph edge joins comparable vertices in its ancestor order. Edges \(xy,uv\) are secant when \(x\prec u\prec y\prec v\), up to exchanging the edges and ordering their ends.
+
+\section{Visible Marks}
+
+A mark \((u,S)\) consists of a set on the root-to-$u$ chain containing $u$. We require visibility. No edge ab may have \(a\prec x\prec b\preceq u\) for a member $x$ of S. We may add a new child $v$ of $u$ adjacent to every member of S. Two new edges have a common endpoint. A secant pair with an old edge would violate visibility. We may also attach a fresh rooted graph by making its root a child of $u$, with just this one joining edge. A mark in the attached graph remains visible, and its set can be enlarged by $S$ since the joining edge spans no interior vertex.
+
+\section{Induction on the Number of Colors}
+
+Construct a marked graph \(G_c\) in which every proper coloring, even with an unlimited palette, has a mark using at least $c$ colors. Start with a single marked root. In one copy of \(G_c\), attach a fresh copy below $u$ for each mark \((u,S)\). For each mark \((w,T)\) of that copy keep the mark \((w,S\cup T)\). Add a private child $v$ of $w$ adjacent to every point of $T$ and record \((v,S\cup\{v\})\). This second mark is visible since the new edges begin in the second copy. Different attached branches cannot create four strictly ordered endpoints on a common chain.
+
+Choose a mark of the first copy using at least $c$ colors and then such a mark of its attached copy. If their union uses more than $c$ colors we are done. Otherwise the two palettes coincide, and $v$ sees them all. Its color gives the extra color in the second mark.
+
+Conversely \(G_2\) is a three-vertex tree. For \(c\ge2\) use $c$ colors within each copy, permuting them to avoid a conflict across the joining edge. The private leaves are independent and can all receive one new color. Thus the chromatic number is exactly \(c+1\) at the next step.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.mdpi.com/2673-9909/6/8/133}.
+\bibitem{ref2} \url{https://www.preprints.org/manuscript/202611.2375}.
+\end{thebibliography}
+\end{document}

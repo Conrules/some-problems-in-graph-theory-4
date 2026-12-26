@@ -1,0 +1,112 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Forbidden Subdivisions and Operations on Vertices}{Forbidden Subdivisions and Operations on Vertices}
+\paperabstract{We determine a parameter for forbidden path subdivisions and give counterexamples to several proposed extremal and vertex-splitting statements.}{forbidden subdivision, vertex operation}
+
+\section{Introduction}
+
+G. Chartrand, D. Geller and S. Hedetniemi define \(P_n\) by excluding subdivisions of \(K_{n+1}\) and \(K_{a,b}\), where \(a=\lfloor(n+2)/2\rfloor\) and \(b=\lceil(n+2)/2\rceil\). We use ordinary subgraphs as in {Graphs with forbidden subgraphs}~\cite{ref1} and the {authors' report}~\cite{ref2}.
+
+\section{The Extremal Formula}
+
+Problem 1 asks when the maximum size at every order \(p\ge n\) equals \((n-1)p-\binom n2\). The known cases \(1\le n\le4\) are edgeless graphs, forests, outerplanar graphs and planar graphs.
+
+\begin{theorem}
+For every $n\ge5$, the proposed equality fails already at $p=n+2$.
+\end{theorem}
+
+Let \(p=n+2\) and \(F=\overline G\). A spanning complete bipartite subgraph of the specified sizes exists exactly when a union of components of $F$ has a vertices. Suppose $F$ has at most $b-1$ edges. If it has edges, let $s$ be the largest component order. At most \(s+2(e(F)-s+1)\) vertices are nonisolated, so at least $s-1$ are isolated. Accumulate nontrivial components until the next would overshoot a, then fill the remaining at most $s-1$ positions with isolates. If all are used before reaching a, there are again enough isolates. This also covers the edgeless case directly.
+
+Hence \(e(G)\le\binom p2-b\), strictly below the proposed \(\binom p2-3\) when \(n\ge5\). For sharpness take $F$ with one nontrivial component, a path \(v_0,\ldots,v_{b-1}\) with an extra leaf at \(v_1\). No union has size a, and subdivision of a bipartite edge would require extra vertices. A subdivision of the clique would need $p-1$ branch vertices. If \(b\ge5\), at least two missing edges remain among them after omitting any one vertex, but only one internal vertex is available. For $b=4$ the sole exceptional omission is \(v_1\). The missing edge \(v_2v_3\) cannot be routed through it because \(v_1v_2\) belongs to F. Thus the bound is attained. The minimum degree is $n-2$, so this maximum-size example refutes both the connectivity and degree claims of Conjectures 1 and 2.
+
+\section{Line and Total Graphs}
+
+Problem 2 asks when the line graph of every graph in \(P_n\) belongs to \(P_n\) exactly under the conditions that the maximum degree is at most $n$ and every vertex of degree $n$ is a cut vertex. The cited paper gives the criteria at $n$ equal to two, three and four. For any larger $n$ split each vertex of \(K_{a,b}\) into two adjacent copies, assigning incident edges as evenly as possible. The maximum degree is at most \(1+\lceil b/2\rceil\le b-1<n\). Neither forbidden subdivision can occur, by the required branch degrees. But in the line graph the new edges between copies act as branch vertices and the old edges supply distinct internal vertices for a once-subdivided \(K_{a,b}\). Thus only the three known parameters qualify.
+
+For Conjecture 4 take the diamond on 0,1,2,3 missing edge 23. Its line graph is a planar wheel. In the total graph take branch sets \(\{2,3,e_{01}\}\) and \(\{0,1,e_{02},e_{12}\}\). Every cross pair is adjacent except two. Use \(3,e_{03},e_{02}\) and \(3,e_{13},e_{12}\) for the two exceptional paths. This is a subdivision of \(K_{3,4}\), excluded by \(P_5\), although the line graph belongs to \(P_4\).
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.1016/0095-8956(71)90065-7}{doi:10.1016/0095-8956(71)90065-7}.
+\bibitem{ref2} \url{https://cdn.isr.umich.edu/pubFiles/historicPublications/Graphswithforbiddensubgraphs_2632_.PDF}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,207 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Two Bijections for Twins and Leaves in Unlabeled Graphs}{Two Bijections for Twins and Leaves in Unlabeled Graphs}
+\paperabstract{We construct an involution on connected unlabeled graphs that interchanges the sibling number and the tuft number while preserving the order and the reduction. We also give an explicit bijection between connected bi-point-determining graphs and connected leafless point-distinguishing graphs of the same order. Both constructions use a matching on orbits of subsets under the action of a permutation group. They answer two questions of F\"urnsinn, Gangl and Rubey.}{unlabeled graph, twins, leaves, involution, automorphism group}
+
+\section{Introduction}
+
+All graphs are finite, simple and connected, and we identify isomorphic graphs. Two distinct vertices are \emph{true twins}, or \emph{siblings}, if they have the same closed neighborhood. They are \emph{false twins} if they have the same open neighborhood. A graph with no true twins is \emph{point-distinguishing}, and one with neither kind of twins is \emph{bi-point-determining}. The sibling number $s(G)$ is one less than the maximum size of a class of vertices with the same closed neighborhood. The tuft number $t(G)$ is the maximum number of leaves adjacent to a vertex.
+
+For $G\ne K_2$, the \emph{reduction} of $G$ is obtained by repeatedly removing all leaves and then contracting each class of siblings to one vertex until neither operation changes the graph. F\"urnsinn, Gangl and Rubey~\cite[Theorems~1 and~3]{FGR} proved that the joint distribution of $s(G)$ and $t(G)$ is symmetric for graphs of prescribed order, even with the reduction prescribed. They also proved that the numbers of bi-point-determining graphs and leafless point-distinguishing graphs of each order coincide~\cite[Theorem~4]{FGR}. They asked for explicit bijections in Sections~10 and~4, respectively. We give both bijections.
+
+\begin{theorem}\label{thm:swap}
+There is an explicit order-preserving involution $F$ on connected unlabeled graphs such that
+\[
+ s(F(G))=t(G)\qquad\text{and}\qquad t(F(G))=s(G).
+\]
+Moreover, $F$ fixes $K_2$ and preserves the reduction of every other graph.
+\end{theorem}
+
+\begin{theorem}\label{thm:twins}
+For every $n$, there is an explicit bijection between the connected unlabeled bi-point-determining graphs of order $n$ and the connected unlabeled leafless point-distinguishing graphs of order $n$.
+\end{theorem}
+
+Both constructions use two matchings on the same set of decorated graphs. The first leaves the desired graphs unmatched. The second leaves a class described by a point-distinguishing graph and the orders of the sets contracted to its vertices. The same description occurs in both problems.
+
+\section{Matchings on orbits}
+
+Let a finite group $H$ act on two disjoint finite sets $P$ and $B$. We regard the elements of $B$ as marked and choose a subset $S$ of $P$ to mark as well. Give the orbit of $S$ sign $(-1)^{|B|+|S|}$. We call the orbit \emph{admissible} if every element of $H$ stabilizing $S$ setwise induces an even permutation of $B\cup S$.
+
+\begin{lemma}\label{lem:orbit}
+If $P\ne\varnothing$, the admissible orbits admit a computable perfect matching in which each matched pair has representatives differing by one mark. In particular the signs in every pair are opposite.
+\end{lemma}
+\begin{proof}
+Fix an order on $P$. Let $V$ be the rational vector space with basis $(e_p)_{p\in P}$. On its exterior algebra let $H$ act by permuting the basis vectors and multiplying the resulting exterior action by the sign of its permutation of $B$. For each $S\subseteq P$ let $e_S$ be the exterior product in increasing order.
+
+An invariant vector supported on the orbit of $S$ is determined by its coefficient at $e_S$. An element stabilizing $S$ multiplies $e_S$ by its sign on $B\cup S$. Hence that coefficient must vanish if the orbit is inadmissible. Otherwise we may give $e_S$ coefficient one and transport it by $H$ to obtain well-defined coefficients $1$ or $-1$ throughout the orbit. The resulting vectors, one for each admissible orbit, form a basis of the invariant subspace.
+
+Let $d$ be exterior multiplication by $\sum_{p\in P}e_p$ and let $h$ be contraction by $\sum_{p\in P}e_p^*$, where $(e_p^*)$ is the dual basis. Both maps commute with the action and reverse degree parity. Since $d^2=h^2=0$ and $dh+hd=|P|I$, we have $(d+h)^2=|P|I$. Thus $d+h$ is an isomorphism between the two parity classes of the invariant subspace.
+
+In the orbit bases a nonzero entry of its matrix can occur only when some representatives differ by the addition or deletion of one element. Since the determinant is nonzero, the support of the matrix has a perfect matching. Its entries are obtained by adding integer signs, so the matching can be found exactly.
+\end{proof}
+
+To fix all choices, canonically label the graph with its fixed decorations by the least encoding over all labelings. Order the orbits by their least representatives and use the augmenting path algorithm on the matrix support, considering vertices in this order. This prescription depends only on the isomorphism type. When $P$ is empty, we keep the unique marking if it is admissible.
+
+We also use the following observation. Let $X$ and $X'$ be finite signed sets, each with two matchings whose edges join opposite signs. Suppose the first matchings leave only positive elements unmatched, forming $A$ and $A'$, and the second matchings leave signed sets $Z$ and $Z'$ unmatched. A sign-preserving bijection $Z\to Z'$ induces a bijection $A\to A'$. Indeed, reverse the signs on $X'$ and add the pairs of the given bijection to the second matchings. These now form a perfect matching on $X\sqcup X'$. Starting at $a\in A$, follow edges alternately from the second and first matchings. The component is a finite path, and its last edge belongs to the second matching. Thus the other endpoint has negative sign and belongs to $A'$. Following the path backwards gives the inverse.
+
+\section{Marking leaves}
+
+Fix $n\ge3$ and integers $s,t\ge0$. Let $A_{s,t}$ consist of graphs $G$ of order $n$ satisfying $s(G)\le s$ and $t(G)\le t$. We construct a signed set $X_{s,t}$ with two matchings as above.
+
+Start with $G$ of order $n$ satisfying $s(G)\le s$. At every vertex adjacent to $L>0$ leaves, assign $a$ of them red, $b$ blue and leave $c$ unmarked, where
+\[
+ a+b+c=L,\qquad 0\le a\le t,\qquad b\in\{0,1\},\qquad c\ge0.
+\]
+Only the counts matter, since leaves with the same neighbor can be permuted arbitrarily. The sign is $(-1)^{\sum b}$. Retain precisely those decorated graphs for which every decoration-preserving automorphism acts evenly on the blue leaves. This defines $X_{s,t}$. The action on blue leaves is the action on their neighbors, since at most one blue leaf is assigned to each neighbor.
+
+For the first matching fix $G$ and all red counts. At vertices with $L>a$ we may choose $b=0$ or $1$, with $c=L-a-b$. Apply Lemma~\ref{lem:orbit} to these vertices, with $B=\varnothing$ and with the group of automorphisms preserving the fixed counts. The unmatched graphs have $L=a$ at every such group of leaves. Forgetting the red marks identifies them with $A_{s,t}$, all positive.
+
+For the second matching fix $G$ and all unmarked counts. Put $q=L-c$. If $q=0$, then $b=0$. If $1\le q\le t$, the blue mark is optional, and if $q=t+1$, it is forced. In all cases $a=q-b$. Lemma~\ref{lem:orbit} leaves precisely those admissible decorations in which each vertex has either no marked leaves or exactly $t+1$ marked leaves, one of them blue.
+
+\begin{lemma}\label{lem:patch}
+The second matching extends so that its unmatched objects correspond to a connected point-distinguishing graph $D$ with a positive integer $k_v$ at each vertex, where $\sum_v k_v=n$ and
+\[
+ \begin{array}{ll}
+ 1\le k_v\le\min\{s,t\}+1 &\text{for a positive vertex},\\
+ \max\{s,t\}+2\le k_v\le s+t+3 &\text{for a negative vertex}.
+ \end{array}
+\]
+Every automorphism preserving the orders $k_v$ must act evenly on the negative vertices. The sign of the object is $(-1)$ to the number of negative vertices. The graph $D$ and the original graph have the same reduction.
+\end{lemma}
+
+\begin{proof}
+Delete the marked leaves and contract every class of equal closed neighborhoods, including singleton classes. The resulting graph $D$ is point-distinguishing, since adjacency between different classes is complete or empty. By~\cite[Corollary~27]{FGR}, $D$ and $G$ have the same reduction.
+
+Following the patch decomposition in~\cite[Theorem~18]{FGR}, call the vertices contracted to $v$ its roots, and include in its patch the marked leaves deleted at these roots. The roots form a clique. Roots without marked leaves already had equal closed neighborhoods in $G$, so there are at most $s+1$ of them. If two roots in the patch had marked leaves, we could exchange the roots together with their identical groups of marked leaves, fixing all other vertices. This would transpose two blue leaves, contradicting admissibility.
+
+A positive patch thus consists of $k$ roots with $1\le k\le s+1$. A negative patch has one root bearing $t$ red leaves and one blue leaf, and $k-t-2$ further roots, where $t+2\le k\le s+t+3$. Conversely, given $D$ and these patches, make the roots in each patch a clique, join root cliques completely along the edges of $D$, and attach the specified leaves. Every other leaf is unmarked. A root bearing marked leaves has degree at least two, since otherwise the graph would have order two. In a connected graph of order at least three a leaf cannot have a sibling, and its neighbor cannot have a sibling either. Thus the only nonsingleton sibling classes consist of roots without marked leaves in the same patch. This proves that the construction respects the bound on $s(G)$ and inverts contraction.
+
+Every automorphism preserving the patch data lifts to the decorated graph, and conversely every automorphism of the decorated graph acts on $D$ preserving those data. Each negative patch contains one blue leaf, so admissibility is exactly the evenness condition on negative patches.
+
+Fix $D$ and the patch orders. On the intersection of the two allowed ranges the sign of a patch is optional. Outside the intersection its sign is forced. Applying Lemma~\ref{lem:orbit} with the automorphisms preserving the orders cancels all cases with an optional sign. Removing the intersection from each range gives exactly the two ranges in the statement. Each matching edge used here preserves $D$ and hence the reduction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:swap}]
+Write $Z_{s,t}$ for the signed set in Lemma~\ref{lem:patch}. Its description is symmetric in $s,t$. Keeping $D$ and each $k_v$ gives a sign-preserving bijection $Z_{s,t}\to Z_{t,s}$. The alternating paths of Section~2 therefore give a bijection from $A_{s,t}$ to $A_{t,s}$ preserving the reduction.
+
+To impose equality in both bounds, use four copies $X_{s-\varepsilon,t-\eta}$, where $\varepsilon,\eta\in\{0,1\}$, multiplying the signs in each copy by $(-1)^{\varepsilon+\eta}$. A negative bound gives an empty set. On the other side use the corresponding copies with the two bounds interchanged. The second matchings and the bijections between the residual sets work separately on each pair of copies.
+
+Extend the first matching on each side as follows, using the local order of the bounds on that side. For an unmatched graph $G$, if $s(G)<s$, toggle $\varepsilon$ while keeping $G$ and $\eta$ fixed. Otherwise, if $t(G)<t$, toggle $\eta$. Both choices of the toggled index are allowed, and the rule depends only on the graph, so it pairs opposite signs. Only the graphs with $s(G)=s$ and $t(G)=t$ remain, each in the positive copy with $\varepsilon=\eta=0$. Thus the same alternating paths give a bijection for exact values.
+
+Use this bijection for $s<t$, its inverse for $s>t$ and the identity for $s=t$. On graphs of orders one and two the two parameters coincide, so the identity suffices there as well.
+\end{proof}
+
+\section{Marking twin pairs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:twins}]
+For order one use the identity. At order two both classes are empty. Fix $n\ge3$. We construct another signed set whose first matching leaves the bi-point-determining graphs and whose second matching leaves $Z_{0,0}$.
+
+No vertex can have both a true twin and a false twin. Indeed, if $u,v$ are true twins and $u,w$ are false twins, then $v$ is adjacent to $w$, forcing $u$ to be adjacent to $w$, a contradiction. Thus the twin classes are singletons, cliques of true twins or independent sets of false twins. Any permutation within a class extends to an automorphism fixing all other vertices.
+
+Mark disjoint pairs of twins in a graph $G$ of order $n$. The sign is $(-1)$ to the number of marked pairs. Retain a marking if every automorphism preserving it acts evenly on the set of marked pairs. There can be at most one marked pair per twin class, since otherwise two such pairs could be exchanged. All choices of a single pair within a class are equivalent, and each automorphism preserving the marked classes can be adjusted within these classes to preserve the chosen pairs. For fixed $G$, Lemma~\ref{lem:orbit} applies to the classes of size at least two with no forced marks. The unmatched graphs are exactly the bi-point-determining graphs, with positive sign.
+
+For the second matching, identify the two vertices of each marked pair to obtain a graph $J$, recording whether the pair was true or false. This operation is reversible since the two vertices have identical neighbors outside the pair. Each decorated automorphism of $J$ lifts to $G$, and conversely the induced permutations of the marked pairs are exactly those of the marked vertices of $J$.
+
+Contract the sibling classes of $J$, ignoring the marks, to obtain a point-distinguishing graph $D$. Each patch consists of a clique in $J$ with $a$ unmarked vertices, $b$ marks of true pairs and $c$ marks of false pairs. We have $b,c\in\{0,1\}$, since two marks of the same kind could be transposed. Its order in $G$ is $k=a+2b+2c$, and its sign is $(-1)^{b+c}$. These data determine the graph by first expanding each vertex of $D$ to its decorated clique in $J$ and then expanding each marked vertex to its pair. The expansion is connected since $n\ge3$.
+
+The sign of the permutation of all marks is the sign of its action on negative patches. Indeed, a patch with two marks has one of each kind, so a permutation of such patches acts identically on two disjoint sets of marks and contributes sign $+1$. A negative patch contains just one mark. Therefore the evenness condition on the marked pairs is precisely the condition on negative patches of $D$.
+
+At fixed order $k$, group the possible types as follows, writing each type as $(b,c)$.
+\[
+\begin{array}{c|cc}
+ &\text{positive}&\text{negative}\\\hline
+ k\ge2 &(0,0)&(1,0)\\
+ k\ge4 &(1,1)&(0,1)
+\end{array}
+\]
+The unpaired types are $(0,0)$ at order one and $(0,1)$ at orders two and three. Fix $D$, all patch orders, and at each vertex either its row of the table or its unpaired type. In a row the sign is optional, while the unpaired negative types give forced marks. Lemma~\ref{lem:orbit} applied to the automorphisms preserving these fixed data leaves only the unpaired types. These are exactly the signed data of $Z_{0,0}$ in Lemma~\ref{lem:patch}.
+
+The first matching on $X_{0,0}$ leaves precisely the leafless point-distinguishing graphs. Identifying the two copies of $Z_{0,0}$ by their graphs $D$ and orders $k_v$, the alternating paths of Section~2 give the desired bijection.
+\end{proof}
+
+The supplementary programs in \texttt{N03-165/Listing-1.txt} and \texttt{N03-166/Listing-1.txt} implement the two constructions. The second uses the functions defined before the final enumeration in the first. For orders three through six the first program checks the involution and preservation of the reduction on all $141$ connected unlabeled graphs. The second checks the bijection and its inverse on the $37$ graphs in each of the two classes.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{FGR} F. F\"urnsinn, M. Gangl and M. Rubey, \href{https://doi.org/10.37236/15312}{Unexpectedly, a symmetry on unlabeled graphs}, \emph{Electron. J. Combin.} \textbf{33} (2026), no.~4, \#P4.32. The numbering follows \href{https://arxiv.org/abs/2505.03665v2}{arXiv:2505.03665v2}.
+\end{thebibliography}
+\end{document}

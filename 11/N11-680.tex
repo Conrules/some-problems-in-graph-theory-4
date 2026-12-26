@@ -1,0 +1,130 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Dominant Edge Metric Dimension in Triangle-Free Graphs}{Dominant Edge Metric Dimension in Triangle-Free Graphs}
+\paperabstract{We express the parameter through the independence number of a quotient by false twins. This yields a matching algorithm on bipartite graphs and hardness for the general triangle-free case.}{edge metric dimension, triangle-free graph}
+
+\section{Introduction}
+
+M. Tavakoli, M. Korivand, A. Erfanian, G. Abrishami, E. T. Baskoro,
+
+\emph{The dominant edge metric dimension of graphs}, Electronic Journal of Graph Theory and Applications 11(1) (2023), 197–208,
+
+~\cite{ref1},
+For the original statement, see~\cite{ref2}.
+The authors prove general NP-completeness in Theorem 4.1 and $p206$ explicitly ask whether Problem A (DEMD $\le  r$ for connected bipartite $G,\allowbreak 1\le r\le n-1,\allowbreak n\ge 3$) is NP-complete. The theorem below computes the exact optimum in polynomial time, so the proposed NP-completeness is impossible unless $\mathrm P=\mathrm{NP}$. No assumption that $P\ne NP$ is used in the structural or algorithmic result.
+
+\begin{theorem}
+Let $G$ be a connected triangle-free graph of order $n\ge2$. Two vertices are false twins if their open neighborhoods coincide. Let $H$ be obtained by identifying each class of false twins in $G$. Then the dominant edge metric dimension of $G$ is
+\[
+ \operatorname{Ddim}_e(G)=n-\alpha(H).
+\]
+If $G$ is bipartite, then $\operatorname{Ddim}_e(G)=n-|V(H)|+\nu(H)$, where $\nu(H)$ is the matching number of $H$.
+\end{theorem}
+
+The basis itself is found constructively. The decision and optimization problems on connected bipartite graphs are in $P$; for example one can find the quotient by sorting $n$ neighborhood bitvectors in $O(n^{2} \log  n)$, compute a bipartition and run Hopcroft–Karp in $O((m+n)\sqrt{n})$, then extract a maximum independent set by König's theorem using alternating paths. This improves further with adjacency lists and radix sorting, but polynomiality is the needed claim.
+
+\section{Proof}
+
+By the original definition, $S\subseteq V$ is a dominant edge metric generator precisely if $S$ is a vertex cover and the vectors
+
+\displaylineitem{$(d(t,\allowbreak ab))_{t\in S},\allowbreak d(t,\allowbreak ab)=\min (d(t,\allowbreak a),\allowbreak d(t,\allowbreak b))$}
+
+are different for distinct edges ab.
+
+Assume $S$ is a vertex cover. The zero-coordinate set of an edge's vector consists exactly of its endpoints lying in $S$, and is nonempty. Thus two distinct edges can have equal vectors only if their zero-coordinate sets are the same singleton $\{s\}$; write them su,sv with $u,\allowbreak v\notin S$. Every neighbor of $u$ and $v$ belongs to $S$.
+
+If $N(u)=N(v)$, transposing $u,\allowbreak v$ is a graph automorphism fixing every other vertex (in particular $S$), so su and sv are indeed indistinguishable.
+
+Otherwise, exchanging $u$ and $v$ if necessary, choose $t\in N(u)\setminus N(v)$. Then $t\in S,\allowbreak t\ne s$, and the two-edge walk $t-u-s$ gives $d(t,\allowbreak s)\le 2$. Triangle-freeness excludes ts, so $d(t,\allowbreak s)=2$. Since $t$ is adjacent to $u$ but not $v,\allowbreak d(t,\allowbreak su)=1$ whereas $d(t,\allowbreak sv)=2 (d(t,\allowbreak v)\ge 2)$. Thus $t$ distinguishes these edges.
+
+Consequently $S$ is a dominant edge metric generator if and only if its complement I is independent and contains at most one vertex of each false-twin class. Necessity of the second condition uses that $n\ge 2$ and connectedness, hence equal-nonneighbor classes with identical $N$ have a common neighbor $s$; each omitted twin pair then gives the indistinguishable edges above. Sufficiency follows from the same argument for all possible pairs.
+
+Each false-twin class is independent, and between two distinct classes the adjacency relation is either complete or empty: equality of neighborhoods in one class gives all its vertices the same adjacency to any vertex in the other class, and equality in the other gives the rest. Therefore an independent set containing at most one representative of each class corresponds exactly to an independent set in $H$; an arbitrary representative gives the inverse construction. Its maximum size is $\alpha (H)$, and complementing minimizes the desired basis size, proving the theorem. If $G$ is bipartite and connected with at least two vertices, equal nonempty neighborhoods force the twins to be on the same shore, so $H$ is bipartite. König's equality $\alpha (H)=|V(H)|-\nu (H)$ completes the polynomial formula.
+
+As a useful stronger observation, the formula also gives NP-hardness on triangle-free graphs without assuming bipartite. Take a connected vertex-cover instance $F$ with an edge and replace every edge uv by a path $u-a-b-v$ with private internal vertices. The resulting graph $G$ is triangle-free, connected and false-twin-free: original vertices have nonempty mutually disjoint neighborhoods of private internal vertices; any internal vertex has exactly two neighbors, one original and one internal, and the latter original/internal pair uniquely identifies it. Original vertices cannot be false twins of internal vertices because their neighborhoods have no original vertex. Thus $H=G$ and $\operatorname{Ddim}_{e}(G)=\tau (G)$. For each edge at least one internal vertex must be chosen in any vertex cover of $G$, and if both old endpoints are omitted both internal vertices must be chosen. If $C$ is the chosen old set, writing $u(C)$ for the number of uncovered edges of $F$, the cover size is at least $|C|+|E(F)|+u(C)\ge \tau (F)+|E(F)|$, since adding one endpoint of each uncovered edge gives a cover of F. Conversely any minimum cover of $F$ extends by one internal vertex per edge. This proves $\tau (G)=\tau (F)+|E(F)|$. Hence NP-completeness persists on connected triangle-free twin-free graphs, by the usual connected vertex-cover NP-complete problem and straightforward certificate verification. Degree bound 3 also follows from the standard cubic connected vertex-cover source. The distinction from bipartite is essential.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.5614/ejgta.2023.11.1.16}{doi:10.5614/ejgta.2023.11.1.16}.
+\bibitem{ref2} \url{https://www.ejgta.org/index.php/ejgta/article/download/1686/pdf_264}.
+\end{thebibliography}
+\end{document}

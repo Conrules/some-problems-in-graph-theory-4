@@ -1,0 +1,171 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{The Sharp Leading Term for Dense Threshold Subgraphs}{The Sharp Leading Term for Dense Threshold Subgraphs}
+\paperabstract{For graphs on twice $n$ vertices with more than $n$ squared edges, the extremal threshold subgraph guarantee has leading term four thirds of $n$.}{threshold graph, edge density}
+
+\section{Introduction}
+
+Ordman posed the question of the correct linear multiple of $n$ for a largest threshold subgraph in a $2n$-vertex graph with $n^{2}+1$ edges in the 1989 \emph{Collection of Open Problems}, p.4 (~\cite{ref1}). In P. Erdős, A. Gyárfás, E. T. Ordman and Y. Zalcstein, \emph{The size of chordal, interval and threshold subgraphs}, Combinatorica 9 (1989), 245–253~\cite{ref2}, the introduction and \S 4 seek the precise constants for dense graphs above the Mantel threshold. Theorem 4.3 establishes a positive improvement above $\frac{n}{2}$, and Example 4.4 gives upper leading constant 3/4. The context and introduction specify more than $n^{2}/4$ edges (the printed line of Theorem 4.3 omits the strictness, which is necessary since a balanced complete bipartite graph has largest threshold subgraph of size $\frac{n}{2}$).
+
+For finite simple $G$, let $T(G)$ be the maximum edge count of a (not necessarily induced) threshold subgraph and
+
+$f(n)=$min$\{T(G)$: $|V(G)|=n, |E(G)|=\lfloor n^{2}/4\rfloor +1\}$.
+
+We prove, for all $n\ge 12$,
+
+\displaylineitem{$\lfloor 2n/3\rfloor +1 \le  f(n) \le  2n/3+4$.}
+
+In particular \textbf{lim $f(n)/n=\frac{2}{3}$}, so in Ordman's $2n$-vertex normalization the sharp multiple is \textbf{$4n/3$}. This resolves the sharp leading constant, not the exact bounded additive correction or the unrelated largest interval/chordal subgraph and triangle-degree-sum problems. The lower bound is an exact rational flag certificate on five sampled positions (34 types, 27 nonnegative rows), not an asymptotic numerical SDP or extrapolation from finite graph orders.
+
+\section{Reduction to a Local Maximum of Degree Plus Codegree}
+
+Write $d(v)=|N(v)|$ and $c(u,\allowbreak v)=|N(u)\cap N(v)|$. For any edge uv, the union of the full star at $u$ and the edges from $v$ to $N(u)\cap N(v)$ is a threshold graph. Indeed its nonisolated component has $u$ dominating, and after removal of $u$ it is a star centered at $v$, possibly plus isolated vertices; the threshold construction is a star plus isolated points followed by one dominating point. Consequently
+
+\displaylineitem{$T(G)\ge F(G)$:$=$max over $uv\in E(G)$ of $[\max (d(u),\allowbreak d(v))+c(u,\allowbreak v)]$.}
+
+For $K_{4}$-free $G$ equality holds. A nonempty threshold subgraph has one dominating vertex in its nonisolated component (use the standard threshold creation order). After deleting it, the remainder is a triangle-free threshold graph, necessarily a star and isolated points. Thus its edges count at most $d(u)+c(u,\allowbreak v)$ for a suitable edge uv, or at most a single vertex's degree for a pure star. This is also the source's Lemma 2.5 on threshold graphs without $K_{4}$.
+
+\section{Exact Arbitrary-Order Lower Bound via a Finite Flag Identity}
+
+\textbf{Local lemma.} If $G$ has at least $n^{2}/4$ edges and $F(G)\le 2n/3$, then it has exactly $n^{2}/4$ edges (or the hypotheses are impossible if that is not integral).
+
+\emph{Proof.} Independently and uniformly sample five vertices $X_{0},\allowbreak \cdots ,\allowbreak X_{4}$ \textbf{with replacement} from the finite graph $G$, and let $B_{ij}$ be the 0/1 indicator of adjacency between sampled positions (a repeated vertex gives 0, since there are no loops). The induced graph on the five positions is a finite simple graph with probability distribution $p$ on its 34 unlabeled types. Repetition is deliberately permitted: all following independence and conditional-expectation identities are exact for every finite $G$, with no $O(1/n)$ flag error.
+
+Set $D=E[B_{01}]=2m/n^{2}\ge \frac{1}{2}$. With $F_{0}=\frac{2}{3}$, the hypotheses imply these exact conditional inequalities:
+
+\entry{For every root $X_{0},\allowbreak E[F_{0}-B_{0}z | X_{0}]=F_{0}-d(X_{0})/n\ge 0$. The degree bound follows directly from the local maximum (and isolated vertices have degree zero).}
+
+\entry{For a pair of roots $X_{0},\allowbreak X_{1}$ with $B_{01}=1$, the conditional expectation of $F_{0}-B_{0}z-B_{0}z B_{1}z$ is $F_{0}-[d(X_{0})+c(X_{0},\allowbreak X_{1})]/n\ge 0$. This holds for either root orientation. ($z$ here is an independent fresh position.)}
+
+\entry{The independent two-position expression $E[B_{zy}-\frac{1}{2}]=D-\frac{1}{2}\ge 0$.}
+
+We use precisely three forms of valid inequalities.
+
+$(a)$ \textbf{Ordinary local multipliers.} Multiply any of these expressions by an arbitrary indicator of an induced graph on the other positions, including roots in the first two cases (for the pair multiply also by $B_{01}$). No multiplier involves the fresh position $z$, or the fresh two positions of the third expression. Conditional independence proves the expectation is nonnegative.
+
+$(b)$ \textbf{Flag-square multipliers.} Fix $r$ ordered root positions and their internal graph type R. Divide $2a$ new positions into two ordered groups of size a, condition on the actual root tuple, and let $w$ be any integer-valued function of the adjacency flag on the roots plus one group (excluding root-internal edges, already fixed). The flag values $W_{1},\allowbreak W_{2}$ for the two groups are conditionally independent and identically distributed. Hence $E[1_{R} W_{1} W_{2}] = E[1_{R} (E[W_{1}|$roots$])^{2}]\ge 0$. The product may also include a further independent fresh local factor as in the bullet list: a degree factor $F_{0}-B_{0}z$ when $r\ge 1$, an edge factor $F_{0}-B_{0}z-B_{0}z B_{1}z$ when $r\ge 2$ and $R$ contains edge 01, or a two-position density factor $B_{zy}-\frac{1}{2}$. In each case multiply the same square by a conditionally nonnegative expectation. All factors are evaluated using at most five positions; unused positions are ignored. This proves all the square and localizing-square rows in the exact certificate.
+
+$(c)$ \textbf{Coordinate nonnegativity.} Each probability $p_{i}$ of a five-position graph type is nonnegative.
+
+A row is the vector of the expectation of one such expression conditioned on each unlabeled type (uniform random labeling). To facilitate exact arithmetic, the certificate stores primitive integer rows: multiply by $6\cdot 5$! and divide by the positive gcd of integer entries (coordinate rows already integral). Each row is a positive scalar multiple of a valid inequality, so its scalar product with $p$ is nonnegative.
+
+The supplementary material gives $27$ such rows with positive rational coefficients. For each of the $34$ unlabeled graphs $H$ of order five, they give the identity
+
+\displaylineitem{$5-|E(H)| = \sum _{j=1}^{27} q_{j} R_{j}(H),\allowbreak q_{j}>0$.}
+
+Each row specifies the local inequality, coordinate, or rooted flag square used to obtain it. The supplementary program performs the following checks.
+
+1. enumerates all $2^{10}=1024$ labeled graphs and reconstructs all 34 orbit representatives using all 5! permutations;
+
+2. reconstructs local rows from their defining expressions, each square row from its explicit integer weights and its precise root/flag/factor definition, and coordinate rows directly;
+
+3. computes the 27-term identity using exact rational arithmetic for all 34 types, without any floating-point solver, sign tolerance, or externally supplied graph catalog.
+
+Take expectation of the identity. The right hand side is nonnegative, while the left equals $5-10$D. Thus $D\le \frac{1}{2}$. As $D\ge \frac{1}{2}$, equality follows. \hfill\(\square\)
+
+If $m=\lfloor n^{2}/4\rfloor +1$ then $D>\frac{1}{2}$, including odd $n$. Hence the local lemma gives $F(G)>2n/3$, and the integer quantity $T(G)\ge F(G)$ proves $T(G)\ge \lfloor 2n/3\rfloor +1$. This is a true finite-order bound, not merely graphon asymptotics.
+
+\section{Matching Asymptotic Construction}
+
+Use the well-known triangular-prism blow-up that is extremal for small book size (Edwards and Khadžiivanov–Nikiforov; explicitly Bollobás–Nikiforov, \emph{Books in graphs}, European J. Combin.26 (2005), Example 5~\cite{ref3}). It has six independent vertex classes, the first three mutually complete to each other, the last three mutually complete to each other, and three matching links between corresponding top and bottom classes. It is $K_{4}$-free.
+
+For $n=6k+r$ with $0\le r\le 5$ and $k\ge 2$, give the top classes size $k+1$, the bottom classes size $k-1$, and increase each of the first $r$ classes by one. Direct expansion of the nine complete bipartite edge products gives $m-\lfloor n^{2}/4\rfloor$ equal respectively to
+
+\displaylineitem{3, 4, 5, 7, 5, 4   for $r=0,\allowbreak \cdots ,\allowbreak 5$.}
+
+For a top or bottom within-triangle edge, its codegree is precisely the third class of that triangle; for a matching-link edge it is zero. Each vertex degree is the sum of its three neighboring class sizes. The resulting $F(G)-2n/3$ equals respectively
+
+\displaylineitem{2, 10/3, 11/3, 3, 10/3, 8/3.}
+
+The equality $T(G)=F(G)$ from \S 1 applies. Delete enough arbitrary edges to achieve exactly $\lfloor n^{2}/4\rfloor +1$ edges. $T$ cannot increase upon edge deletion. This proves $f(n)\le 2n/3+4$ for all $n\ge 12$.
+
+\section{Verification}
+
+The supplementary program checks the certificate using exact arithmetic and verifies the prism counts for orders from 12 to 5000.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://users.renyi.hu/~p_erdos/1989-40.pdf#page=4}.
+\bibitem{ref2} \href{https://doi.org/10.1007/BF02125893}{doi:10.1007/BF02125893}.
+\bibitem{ref3} \href{https://arxiv.org/pdf/math/0405080}{arXiv:math/0405080}.
+\end{thebibliography}
+\end{document}

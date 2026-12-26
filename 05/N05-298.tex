@@ -1,0 +1,162 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Two Simple Block Designs with Fifty-Five Points and Block Size Ten}{Two Simple Block Designs with Fifty-Five Points and Block Size Ten}
+\paperabstract{We construct simple designs for indices six and seven and verify the pair counts. Existence at index three is a separate question.}{simple design, block design}
+
+\section{Introduction}
+
+V. Krčadinac, \emph{Some new designs with prescribed automorphism groups}, J. Combinatorial Designs 26 (2018), 193–200, DOI 10.1002/jcd.21587, {\S 3}~\cite{ref1}, explicitly calls $\lambda \in \{3,\allowbreak 6,\allowbreak 7\}$ the only remaining cases up to half the maximum. The 2007 Handbook table 1.35 by Mathon and Rosa lists $\lambda \in \{3,\allowbreak 4,\allowbreak 6\}$ as unknown (as quoted in \S 3). The {author's current table}~\cite{ref2} still lists 3,6,7 as unknown. This is a precise longstanding BIB design problem; the direct 1996 predecessor has not been obtained, so no older dating is asserted without verification.
+
+\section{Construction Using a Nonabelian Regular Group}
+
+Let $G=F_{11} \rtimes  C_{5}$, the group of pairs $(a,\allowbreak b),$ a in $Z_{11},\allowbreak b$ in $Z_{5}$, with multiplication
+
+($a,\allowbreak b)(c,\allowbreak d)=(a+3^{b} c$ mod $11,\allowbreak b+d$ mod 5).
+
+Since 3 has order 5 mod 11, this is a group of order 55. Label its points $a+11b$. Develop each displayed 10-subset under all 55 left translations; keep distinct translates.
+
+\subsection{\texorpdfstring{$\lambda =6$}{lambda =6}}
+
+Three long base blocks, each of orbit size 55:
+
+\entry{0,11,16,17,22,23,32,33,45,54}
+
+\entry{0,12,15,18,21,33,35,42,46,53}
+
+\entry{0,11,12,21,24,25,30,31,37,40}
+
+Three short base blocks, each of orbit size 11:
+
+\entry{1,10,14,19,24,31,38,39,48,51}
+
+\entry{2,9,16,17,26,29,34,43,47,52}
+
+\entry{5,6,15,18,23,32,36,41,46,53}
+
+Their orbits are disjoint. There are 198 distinct ten-subsets. Every one of the $C(55,\allowbreak 2)=1485$ unordered pairs belongs to exactly six blocks, verified directly by integer counts. The design is simple.
+
+\subsection{\texorpdfstring{$\lambda =7$}{lambda =7}}
+
+Four long base blocks, each of orbit size 55:
+
+\entry{0,5,6,12,21,22,23,32,38,39}
+
+\entry{0,14,19,22,25,30,35,42,46,53}
+
+\entry{0,16,17,22,23,32,35,42,48,51}
+
+\entry{0,1,3,8,10,23,32,44,49,50}
+
+One short base block, of orbit size 11:
+
+\entry{1,10,14,19,24,31,38,39,48,51}
+
+Their orbits are disjoint. All 231 actual blocks are distinct; every unordered pair belongs to exactly seven blocks. Thus this is also a simple design. The two designs need not be disjoint from each other.
+
+The included verifier generates all blocks and asserts the pair counts on the original point set, independently of any search and of the Kramer–Mesner subsystem. It also computes the 27-class relative-difference certificate: the unordered pair class of $x,\allowbreak y$ is $\{x^{-1}y,\allowbreak y^{-1}x\}$, represented by the smaller of the two integer labels. Each full orbit contributes the raw number of base pairs in this class, each short orbit one fifth of that number. Every one of the 27 row sums is $\lambda$. All 55 translations act freely on unordered pairs since the group has odd order.
+
+\section{Resulting Spectrum}
+
+The complete design has index $L=C(53,\allowbreak 8)=886322710$. As cited in Krčadinac (2018) \S 3, indices 1,2 do not exist, and every index $4,\allowbreak 5,\allowbreak 8,\allowbreak \cdots ,\allowbreak \lfloor \frac{L}{2}\rfloor$ does. With the present two constructions, all indices from 4 to $\frac{L}{2}$ exist. Taking the complement of the block family in the universe of all ten-subsets realizes $L-\lambda$. Only $\lambda =3$ and $L-3$ remain open. The previous known indices were not recomputed.
+
+\section{\texorpdfstring{Partial exclusion of cyclic designs for $\lambda =3,\allowbreak 6$}{Partial exclusion of cyclic designs for lambda =3, 6}}
+
+Suppose $G=C_{55}$ acts regularly. A $10$-subset stabilizer has order dividing 55 and 10, hence order 1 or 5. The latter block is the union of two cosets of the unique order-5 subgroup $H$, so has orbit length 11. There are five such short orbits (classified by distance between the two residues in $C_{11}$). Each short orbit contributes two to the multiplicity of any fixed pair within an $H$-coset. Let $s$ and $f$ be the numbers of short and full orbits. Then $11s+55f=33\lambda$, or $s+5f=3\lambda$.
+
+For $\lambda =3$ we have $s\equiv 4$ mod5, hence $s\ge 4$ and $2s>3$, impossible. For $\lambda =6,\allowbreak s\equiv 3$ mod5 and $2s\le 6$, so $s=3,\allowbreak f=3$. All within-coset pair incidences are then exhausted by the short orbits, so each full base block has ten distinct $H$-cosets and misses exactly one residue in $C_{11}$. For any cyclic nonzero unordered residue-distance $d=1,\allowbreak \cdots ,\allowbreak 5$, the eleven possible residue pairs at that distance form a cycle; ten of the residues induce nine pairs. The three long blocks therefore contribute 27 to each aggregate distance class. Each residue-distance class consists of five pair-difference classes of $C_{55}$, with required total 30. A short orbit with residue-distance $d$ contributes one to each of these five classes, hence five to that aggregate, and zero to the others. Thus $27+5s_{d}=30$, impossible. This excludes regular cyclic $\lambda =6$, but our nonabelian design demonstrates that the cyclic restriction cannot be extended to all groups.
+
+\section{\texorpdfstring{Partial exclusion of regular Frobenius designs for $\lambda =3$}{Partial exclusion of regular Frobenius designs for lambda =3}}
+
+This is an independently replayable finite search of one precise group action only. Here $H=\{(0,\allowbreak b)$:$b\in Z_{5}\}$. Each short orbit has a representative invariant under $H$; its base block is a union Hx$\cup$ Hy of two $H$-orbits on the point set, with $x,\allowbreak y$ represented by distinct labels in $\{0,\allowbreak \cdots ,\allowbreak 10\}$. There are eleven $H$-orbits, so 55 such candidate blocks. Distinct representatives are not equivalent under any left translation: their stabilizer is exactly $H$, and its normalizer is $H$ (conjugation by $(a,\allowbreak b)$ preserves $H$ if and only if $a=0$). Each short orbit contributes exactly one total to the five relative-difference classes of the normal subgroup $K=Z_{11}$, since $H$-orbits each contain exactly one point at each $b$-level and the five cross pairs sharing a $b$-level contribute five raw counts before division by five. Each full block contributes its number of within-level pairs to these same five classes.
+
+For $\lambda =3,\allowbreak s+5f=9$. If $s=9$ then the order-11 classes receive only 9 total, not the required 15. Thus $s=4,\allowbreak f=1$. The full block must contribute exactly 11 same-level pairs. Its five nonnegative level sizes sum to 10; summing the binomial coefficients of these sizes to 11 forces the multiset (5,2,1,1,1), easily enumerated by partitions. Translate the unique size-5 level to $b=0$ and choose a canonical representative under translation of its five a-coordinates. There are 42 such five-subsets of $Z_{11}$ up to translation.
+
+For every four-subset of the 55 short candidates, compute the 27-entry residual vector with target entries 3; discard if any coordinate becomes negative. Store the distinct residuals. Exhaust all full-block possibilities of the stated level profile, taking the size-5 base from the 42 representatives, the size-2 level among the other four, and its two increasing coordinates; the remaining levels each have one arbitrary coordinate. Prune if any relative-difference coordinate exceeds 3, then compare the resulting vector against the residual set. No match occurs: 240625 distinct residuals and 4054105 surviving candidate full blocks. Code in \texttt{no\_frob3.cpp} verification this exactly, using 2 bits per coordinate (54-bit integer keys), no floating point.
+
+This excludes a regular $G$ of order 55, but not unrelated automorphism groups nor general designs. Since the only groups of order 55 are $C_{55}$ and $F_{11}\rtimes C_{5}$ (standard Sylow argument), these results exclude all regular group actions for $\lambda =3$. They do not establish nonexistence of a general $\lambda =3$ design or even all possible transitive actions.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://arxiv.org/html/1706.01682\#S3}{arXiv:1706.01682}.
+\bibitem{ref2} \url{https://web.math.pmf.unizg.hr/~krcko/results/newdesigns.html}.
+\end{thebibliography}
+\end{document}

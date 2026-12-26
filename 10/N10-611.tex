@@ -1,0 +1,165 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{The Fractional Chromatic Number of an Odd-Wheel Square}{The Fractional Chromatic Number of an Odd-Wheel Square}
+\paperabstract{We determine the fractional chromatic number of the Cartesian square of every odd wheel. An orbit reduction yields a matching pair of linear programming bounds.}{fractional chromatic number, odd wheel}
+
+\section{Introduction}
+
+For $m\ge3$, let $W_m=K_1\vee C_m$ and let $W_m^{\square 2}$ denote the Cartesian product of $W_m$ with itself. Clow, Kumar and Pragada~\cite[Conjecture~7.3]{ref1} conjectured the following formula for $t\ge2$. We prove it for every positive integer $t$.
+
+\begin{theorem}
+For every integer $t\ge1$, we have
+\[  \chi_f(W_{2t+1}^{\square 2})=\frac{6t^2+7t+3}{2t^2+t+1} \quad(t\ge 2).  \]
+\end{theorem}
+
+In fact all independent-set orbit profiles are determined explicitly. This is a complete proof for Conjecture 7.3, not for the older Hahn–Hell–Poljak (1995) ultimate ratio conjecture \(\mathcal I(W_{2t+1})=1/4\) (BCC16.8, 1997 report of 1997 conference~\cite{ref2}). The older conjecture remains open in this analysis. The square formula supplies a rigorous exact bound, not necessarily an improvement over the best currently known upper bound for the ultimate ratio.
+
+\section{Notation}
+
+Write \(m=2t+1\) and let \(*\) be the hub, rim \(\mathbb Z_m\). An independent set \(S\) in \(W_m\square W_m\) has:
+
+\entry{\(z=1\) if \((*,*)\in S\), else 0;}
+
+\entry{\(A=\{i:(i,*)\in S\}\), \(B=\{j:(*,j)\in S\}\), sizes \(a,b\);}
+
+\entry{\(x=|S\cap(\mathbb Z_m\times\mathbb Z_m)|\).}
+
+Both $A,\allowbreak B$ are independent in \(C_m\), so \(0\le a,b\le t\). If $z=1$ then $a=b=0$. Every rim-rim point in $S$ lies in \((C_m-A)\square(C_m-B)\), and conversely every independent set there extends $S$ by those hub points. There are no further constraints.
+
+\section{\texorpdfstring{Exact Maximum $x$ for Each Permitted $(z,\allowbreak a,\allowbreak b)$}{Exact Maximum x for Each Permitted (z, a, b)}}
+
+If $a=b=0$, the maximum is \(mt\) irrespective of $z$: each rim row is an odd cycle with capacity $t$; equality is attained by \(i+j\pmod m\in\{0,2,\ldots,2t-2\}\). If $a=0<b$, then the maximum is \(t(m-b)\), and symmetrically if $b=0<a$. Each column is an intact odd cycle and the available columns form disjoint paths. Alternate two disjoint maximum independent sets of \(C_m\) along every path of columns, attaining this upper bound.
+
+Suppose \(a,b>0\). Since holes A are independent, \(C_m-A\) is a union of exactly a nonempty paths; let lengths \(r_1,\dots,r_a\), sum \(m-a\), and among these let \(u\) be the number of odd lengths. Similarly $B$ gives $b$ paths of lengths \(s_j\), with $v$ odd lengths. Cartesian products of components give disjoint rectangular grids \(P_{r_i}\square P_{s_j}\). A grid has independence number \(\lceil r_i s_j/2\rceil\): its standard checkerboard has that size, and a Hamiltonian path (snake through successive rows) bounds any independent set by this number. Hence for fixed $A,\allowbreak B$ the exact maximum is
+
+\[  x=\frac{(m-a)(m-b)+uv}{2}.  \]
+
+Since $m$ is odd, \(u\equiv m-a\pmod2\) has parity opposite to a, so \(u\le a-1\). Similarly \(v\le b-1\). Both bounds are realized: choose holes at \(0,2,\ldots,2(a-1)\); $a-1$ gaps have one retained vertex and the last has \(m-2a+1\) retained vertices (even and positive). Independently choose $B$ analogously. Thus the extremal value over all $A,\allowbreak B$ of these sizes is
+
+\[  X(a,b)=\frac{(m-a)(m-b)+(a-1)(b-1)}2 =\frac{m^2+1-(m+1)(a+b)+2ab}2.  \]
+
+All lower nonnegative integer values of $x$ are realized by deleting selected rim-rim vertices. This is an exact orbit-profile formula, not just a bound.
+
+\section{Weighted Inequality and Exact Fractional Chromatic Number}
+
+Put \(y=a+b\), \(L=(t+1)/2\), \(Z=2t^2+t+1\), \(D=6t^2+7t+3\). The following three available independent set profiles $(z,\allowbreak y,\allowbreak x)$ have equal weight $Z$ under weights $1,\allowbreak L,\allowbreak 1$ on the three orbit types:
+
+\[  P_1=(1,0,mt),\quad P_2=(0,2,2t^2),\quad P_3=(0,2t,t^2+1).  \]
+
+They are available by Theorem 1, at \((a,b)=(0,0),(1,1),(t,t)\).
+
+For every independent set,
+
+\[  z+Ly+x\le Z. \tag{1}  \]
+
+Indeed, $y=0$ gives $x\le$ mt and $z\le 1$. If exactly one of $a,\allowbreak b$ is positive, then $z=0$ and \(Ly+x\le mt-(t-L)y\le mt\le Z\), since \(t-L=(t-1)/2\ge0\). In the remaining case \(2\le y\le2t\), the arithmetic mean inequality gives
+
+\[  x\le F(y)=\tfrac12(m^2+1-(m+1)y+y^2/2).  \]
+
+The convex quadratic $F$ lies at or below the chord joining \((2,2t^2)\) and \((2t,t^2+1)\), whose equation is \(x=2t^2-L(y-2)\). This proves (1). For $t=1$ the interval degenerates to a point and the same inequality holds directly.
+
+Assign weight 1 to the hub-hub point, $L$ to each of the $2m$ single-hub points, and 1 to each of the \(m^2\) rim-rim points. Total weight \(1+2mL+m^2=D\); dividing all weights by $Z$ gives a feasible fractional-coloring dual solution, so \(\chi_f\ge D/Z\).
+
+For the reverse inequality use actual independent sets with profiles $P_{1},\allowbreak P_{2},\allowbreak P_{3}$ and independently average their images under rotations of both rims and interchange of coordinates. This group acts transitively on each of the three types. Mix these three invariant distributions with probabilities
+
+\[  \lambda_1=Z/D,\qquad \lambda_2=m/D,\qquad \lambda_3=m^2/D.  \]
+
+These sum to 1. The expected hub-hub count is \(Z/D\), the expected single-hub count is \(2m Z/D\) because \(2m+2tm^2=2mZ\), and the expected rim-rim count is \(m^2 Z/D\) (from the equal weight $Z$ identity, subtract the first two orbit counts from $Z$). Hence every vertex appears with probability exactly \(Z/D\) in the resulting distribution. Multiply every independent set's probability by \(D/Z\) to obtain a fractional coloring covering every vertex with weight exactly one. Therefore the lower bound is attained.
+
+For $t=1$, wheel \(W_3=K_4\), the same proof works, giving \(\chi_f=4\) as expected. The two non-hub profile types coincide, but the mixture construction remains valid.
+
+\section{Consequence for the 1995 Problem}
+
+The standard inequality \(\mathcal I(G)\le1/\chi_f(G^{\square k})\) implies
+
+\[  1/4\le\mathcal I(W_{2t+1})\le\frac{2t^2+t+1}{6t^2+7t+3}.  \]
+
+This leaves open the question of equality at $\frac14$ for the ultimate independence ratio. See also~\cite{ref3} for the bound obtained from triangles.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://arxiv.org/html/2511.18747v1\#S7}{arXiv:2511.18747v1}.
+\bibitem{ref2} \url{https://maths.qmul.ac.uk/~pjc/bcc/allprobs.pdf#page=33}.
+\bibitem{ref3} \url{https://www.alexanderclow.com/publications}.
+\bibitem{ref4} \url{https://mathdb.com/p/371637/conjecture-on-the-fractional-chromatic-number-of-odd-wheel-s}.
+\end{thebibliography}
+\end{document}

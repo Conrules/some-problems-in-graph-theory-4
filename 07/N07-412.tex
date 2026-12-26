@@ -1,0 +1,150 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Small Extremal Graphs for Three Clique Covering Parameters}{Small Extremal Graphs for Three Clique Covering Parameters}
+\paperabstract{The smallest orders realizing the two specified strict comparisons are eleven and ten. We give witnesses and finite certificates for minimality.}{clique cover, extremal graph}
+
+\section{Introduction}
+
+Pullman, Shank and Wallis~\cite[Example~4.3]{ref1} gave a graph of order eleven with clique covering, clique partition and maximal-clique partition numbers $6,8,10$, respectively. They asked whether the same two strict inequalities can hold for a graph of order at most ten.
+
+Monson, Vander Meulen and Rees~\cite{ref2} asked whether the first two parameters can be equal and strictly smaller than the third. We determine the minimum order for both comparisons.
+
+For the related question concerning maximal-clique partitions of different sizes, see Uiyyasathian and Fraughnaugh~\cite{ref3}.
+
+Definitions: $\operatorname{cc}(G)$ minimum size of an edge-clique cover, $\operatorname{cp}(G)$ minimum number in an edge-disjoint clique partition, $\operatorname{mcp}(G)$ minimum number in an edge-disjoint partition by cliques maximal in the original graph, when one exists. All graphs simple, possibly disconnected. Isolated vertices irrelevant. The 1982 strict-both case can arise additively on disconnected components, so all unlabeled graphs are included, not only connected ones.
+
+\begin{theorem}
+The minimum order of a graph with $\operatorname{cc}(G)<\operatorname{cp}(G)<\operatorname{mcp}(G)$ is eleven. The minimum order for $\operatorname{cc}(G)=\operatorname{cp}(G)<\operatorname{mcp}(G)$ is ten, and there is a unique graph of this order up to isomorphism.
+\end{theorem}
+
+\section{An Eleven-Vertex Graph}
+
+Take four groups: $A=\{a_{1},\allowbreak a_{2},\allowbreak a_{3}\},\allowbreak B=\{b_{1},\allowbreak b_{2},\allowbreak b_{3}\},\allowbreak C=\{c_{1},\allowbreak c_{2},\allowbreak c_{3}\}$, and one vertex $z$. Make A and $B$ independent and join all 9 pairs across A,B. Make $C$ a triangle. Join $z$ to every vertex of A and $B$ and none of C. Join $c_{i}$ to $a_{j}$ and $b_{j}$ precisely for $i\ne j$. Then every vertex has degree 6; there are 30 edges.
+
+All maximal cliques are exactly:
+
+\entry{$C$ itself;}
+
+\entry{the 9 triangles $\{z,\allowbreak a_{i},\allowbreak b_{j}\},\allowbreak i,\allowbreak j$ in [3];}
+
+\entry{the 6 triangles $\{a_{i},\allowbreak b_{j},\allowbreak c_{k}\}$ with $i,\allowbreak j,\allowbreak k$ all distinct;}
+
+\entry{the 3 four-cliques $Q_{i}=\{a_{i},\allowbreak b_{i},\allowbreak c_{j},\allowbreak c_{k}\}$, where $\{i,\allowbreak j,\allowbreak k\}=[3]$.}
+
+Indeed a clique with $z$ cannot include $C$, and a maximal one includes one vertex of each of $A,\allowbreak B$. A clique without $z$ contains at most one from each of $A,\allowbreak B$; one can extend any clique having two $C$ vertices and a vertex in A or $B$ to the corresponding $Q_{i}$. If it has both $a_{i},\allowbreak b_{j}$, the available $C$ vertices are exactly those with index unequal to both $i,\allowbreak j$; for $i=j$ there are two, for $i\ne j$ one. All $C$ vertices together form a maximal triangle. These cases exhaust maximal cliques, 19 total.
+
+In a maximal edge partition the three edges of $C$ force either selecting $C$ and no $Q_{i}$, or selecting all three $Q_{i}$ and not $C$, since each $C$ edge belongs only to $C$ and its unique $Q_{i}$. The latter choice covers every $A-C$ and $B-C$ edge and the three diagonal $A-B$ edges. No triangle involving $C$ can then be selected. To cover the six $z$-incident edges, three $z$-triangles are needed, covering at most three of the six remaining $A-B$ off-diagonal edges; no maximal clique remains to cover the other three. Thus the latter choice is impossible. With $C$ selected, the six triples indexed by distinct $i,\allowbreak j,\allowbreak k$ and the three $z,\allowbreak a_{i},\allowbreak b_{i}$ triples, together with $C$, give a partition; any such maximal partition contains only triangles, so $\operatorname{mcp}(G)=\frac{30}{3}=10$.
+
+For an ordinary edge partition choose all three $Q_{i}$, then three triangles $\{z,\allowbreak a_{i},\allowbreak b_{\sigma (i)}\}$ for a cyclic derangement $\sigma$ of [3], then the remaining three off-diagonal $A-B$ single edges. This is edge-disjoint, total nine cliques. Thus $cp\le 9$.
+
+For cc lower bound, enlarge each cover clique to a maximal clique, never increasing the cover size. A cover by $\le 8$ maximal cliques with at most one four-clique would cover at most $24+3=27$ edges, impossible. With exactly two four-cliques it could cover 30 edges only if all 8 cliques were edge-disjoint, yielding a maximal partition of size 8, already ruled out. With all three four-cliques it needs to cover six remaining off-diagonal $A-B$ edges; each further clique covers at most one of these, hence needs at least six further cliques (total $\ge 9$). Thus $cc\ge 9$. Combining gives $cc=cp=9<mcp=10$.
+
+The census's graph6 record IEnfnZ$\{]o$ is precisely this graph: in decoded labels, take $A=\{0,\allowbreak 1,\allowbreak 2\},\allowbreak B=\{6,\allowbreak 7,\allowbreak 8\},\allowbreak C=\{9,\allowbreak 4,\allowbreak 3\}$ in the appropriate paired order and $z=5$. More precisely $(a1,\allowbreak a2,\allowbreak a3)=(0,\allowbreak 1,\allowbreak 2), (b1,\allowbreak b2,\allowbreak b3)=(8,\allowbreak 6,\allowbreak 7), (c1,\allowbreak c2,\allowbreak c3)=(9,\allowbreak 4,\allowbreak 3)$; the listed edges reproduce graph6. The degree and explicit maximal/ordinary cover and partition verification are in witness.py.
+
+\section{Exact Exhaustive Lower-Order Proof}
+
+For any graph of clique number $\le 3$ admitting a maximal partition, every edge contained in a triangle must be covered by a (necessarily maximal) triangle, and every remaining edge is a maximal 2-clique. Thus all maximal partitions have the same size. Such a partition maximizes the number of edge-disjoint triangles (it uses every triangle-eligible edge), so also minimizes ordinary partitions. Therefore $cp=$mcp, and neither strict inequality cp$<$mcp can occur. It is safe to skip clique number $\le 3$.
+
+For a graph with edge universe $F$, represent each clique $C$ by its edge bit mask. For a residual mask $R$, the exact partition recurrence branches over every clique mask $C$ wholly contained in $R$ and containing one chosen edge $e\in R$, replacing $R$ by $R\setminus C$. Empty $R$ returns size zero, impossible branch infinity. This recurrence covers all edge-disjoint coverings because each partition has exactly one member containing $e$, and chosen $C$ is part of a partition if and only if remaining $R\setminus C$ is part of a partition. Use all maximal cliques to obtain minimum and maximum mcp and all cliques to obtain $c$p. For ordinary cover, take a maximal clique containing $e$, remove all its covered edges $R\setminus C$, without requiring $C\subseteq R$; overlap is permitted, and every optimum cover has a clique covering $e$. This gives cc.
+
+Independent first verifier census.cpp uses Bron–Kerbosch maximal clique enumeration, minimum-feasible-edge exact partition recursion and min/max cardinalities. Second verifier independent.cpp uses recursive enumeration of all cliques with direct common-neighbor maximality test, static smallest incident-clique-count edge selection and a bitset of all possible partition sizes (not min/max), and independent ordinary-cover recursion. Both exact bit operations, no floating point.
+
+Input is the complete unlabeled graph census from nauty geng 2.9.3, public source~\cite{ref4}, SHA256 9fc4edae$04f88a0f5883985$be$3b39$cf$7f898$fd6cc$96e96b9$ee25452743cc$1b5b$. For $n=10$, use all residue classes $\frac{r}{16},\allowbreak r=0$..15, disjoint and exhaustive. Verified total counts $n=1$..9: 1,2,4,11,34,156,1044,12346,274668; $n=10$ total 12,005,168.
+
+Results:
+
+\entry{$n\le 9$: no graph of cc$<$cp$<$mcp or $cc=cp<$mcp and no differing-sized maximal partitions. $n9$ has exactly 171,504 graphs with $\omega \ge 4,\allowbreak 2,\allowbreak 002$ admitting MCP among those.}
+
+\entry{$n10$: 9,110,536 graphs with $\omega \ge 4,\allowbreak 24,\allowbreak 293$ eligible MCP among those; zero cc$<$cp$<$mcp, exactly one $cc=cp<$mcp (IEnfnZ$\{]o$), and one different-size MCP class (IUZurzmmo, partition sizes5 and 10), the last known 2005 result reproduced.}
+
+The original paper supplies strict-both example order 11, which with this exhaustive lower bound gives minimum 11. The graph of section1 and order $\le 9$ exclusion give minimum10 for the 1994 equality-first question, and its only order 10 graph up to isomorphism. Unlike general-order conjectures, these are explicit finite minimum-order questions and complete finite enumeration with exact recurrences is logically sufficient.
+
+The supplementary material contains two independent implementations of the enumeration and the corresponding counts.
+
+\Needspace{21\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.1017/S0004972700005414}{doi:10.1017/S0004972700005414}.
+\bibitem{ref2} \url{https://combinatorialpress.com/article/jcmcc/Volume%2016/vol-16-paper%206.pdf#page=1}.
+\bibitem{ref3} \url{https://combinatorialpress.com/ars-articles/volume-077-ars-articles/}.
+\bibitem{ref4} \url{https://pallini.di.uniroma1.it/nauty2_9_3.tar.gz}.
+\end{thebibliography}
+\end{document}

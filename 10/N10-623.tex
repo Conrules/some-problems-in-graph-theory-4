@@ -1,0 +1,211 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Covering a Poset by Interval Orders}{Covering a Poset by Interval Orders}
+\paperabstract{Recognizing a cover by $k$ interval orders is NP-complete for every fixed $k$ at least two, already at height $k+1$. We give a separate construction for the two-part threshold.}{interval order, poset cover}
+
+\section{Introduction}
+
+At the 1991 Oberwolfach meeting on Combinatorics of Ordered Sets, Pouzet asked for the complexity of covering a finite poset by the minimum number of induced interval orders, as recorded by West~\cite{ref1,ref2}. By Fishburn's characterization, a poset is an interval order if and only if it has no induced $2+2$, the disjoint union of two chains of order two. Since this property is hereditary, we may assign each element of a cover to one part containing it. Thus covers and partitions have the same minimum number of parts.
+
+\begin{theorem}
+For every fixed integer $k\ge2$, deciding whether a poset can be covered by $k$ interval orders is NP-complete even for posets of height $k+1$.
+\end{theorem}
+
+A poset of height at most $k$ can be partitioned into $k$ antichains, each an interval order. Thus the height bound is sharp. We give separate reductions for $k\ge3$ and $k=2$. For $k=1$ the problem is polynomial-time solvable.
+
+For related questions on covering infinite posets by chains and on intersections of chordal graphs, see~\cite{ref3,ref4}.
+
+\section{Decision Problem and NP Membership}
+
+Input: finite poset $P$, integer $k\ge 1$. Ask whether its elements can be partitioned into at most $k$ sets each inducing an interval order. Given a candidate labeling in $[k]$, enumerate all quadruples and test if exactly two comparisons occur, disjoint endpoints, with all four labels identical. Reject on such $2+2$. The relation is explicit or obtained by transitive closure of a Hasse graph in polynomial time. This verifies NP membership. For $k\ge |P|$ the answer is immediate YES. For $k=1$, this direct $O(|P|^{4})$ test is a polynomial algorithm (faster known recognition is not needed).
+
+\section{\texorpdfstring{Reduction from Ordinary Graph $k$-Colorability}{Reduction from Ordinary Graph k-Colorability}}
+
+Fix any $k\ge 3$, and let $G=(V,\allowbreak E)$ be any finite simple graph with at least one vertex. Let $L=2k+1$. Build a poset $P=P_{k}(G)$ by using $L$ chain fibers of length $k+1$ per graph vertex $v$. Denote each fiber
+
+$c(v,\allowbreak h,\allowbreak 0) < c(v,\allowbreak h,\allowbreak 1) < \cdots  < c(v,\allowbreak h,\allowbreak k),\allowbreak h=1,\allowbreak \cdots ,\allowbreak L$.
+
+Positions0 and $k$ are its bottom and top, positions$1,\allowbreak \cdots ,\allowbreak k-1$ are internal. Distinct fibers $F,\allowbreak F$' are associated with originals $u,\allowbreak v$ (possibly $u=v$). If $u=v$ or uv $\notin E$, insert \textbf{both} cross comparisons bottom$(F)<$top$(F')$ and bottom$(F')<$top$(F)$. If $uv\in E$, insert neither. Insert no other cross comparisons.
+
+This is indeed a strict partial order. Within a fiber all pairs are comparable in the given chain order. Every cross comparison goes from a bottom (minimal element) to a top (maximal element). It cannot compose with another comparison on either side, so transitivity adds no new cross comparisons. Antisymmetry/acyclicity follow also from strictly increasing position. Height is exactly $k+1$ (there are fibers of that length, and a cross-comparison-only chain has length 2). Size is exactly $(k+1)(2k+1)|V|$ elements, and the explicit relation is polynomial size (for fixed $k$ even $O(|V|^{2})$).
+
+\subsection{\texorpdfstring{Any Graph Coloring Gives an Interval-Order Cover}{Any Graph Coloring Gives an Interval-Order Cover}}
+
+Suppose $f\colon V\to [k]$ is a proper $k$-coloring of $G$ (unused colors allowed). For each fiber of $v$, assign its bottom and top color $f(v)$, and assign its $k-1$ internal elements bijectively the other $k-1$ colors. Fix a color $j$. Its bottom/top pairs belong precisely to fibers of originals whose $f$-color is $j$. Such originals are pairwise nonadjacent in $G$ or identical, so every bottom in this set is below every top (within its own fiber by the chain and across fibers by construction). Hence these endpoints induce a complete bipartite two-level order. The other fibers contribute precisely one internal element each to color $j$, isolated in that induced subposet: its own fiber has no other color-$j$ element, and no external comparison involves internal positions. Thus color $j$ induces this complete bipartite two-level order plus isolated points. It has no induced $2+2$: two vertex-disjoint comparison edges among the endpoints also have both cross comparisons; isolated points cannot be endpoints of comparisons. Therefore each part is an interval order.
+
+Explicit closed-interval representation, if desired: assign each bottom interval [0,1], each top [2,3], and each isolated point [0,3]. This realizes exactly the order under strict separation of intervals.
+
+\subsection{\texorpdfstring{Any Interval-Order Cover Gives a Graph Coloring}{Any Interval-Order Cover Gives a Graph Coloring}}
+
+Conversely suppose $P$ is colored with at most $k$ colors and each color part is $2+2$-free. Every chain fiber has $k+1$ points, so has a monochromatic comparable pair. Call a fiber \textbf{good} if its bottom and top have the same color, and bad otherwise. In a bad fiber any monochromatic comparable pair is nonouter, so it either excludes the top or excludes the bottom, or both. Choose one such pair per bad fiber; classify it type $L$ if it excludes the top, type $R$ otherwise (then it excludes bottom). Record its color $j$. There are only $2k$ possible records $(L,\allowbreak j),(R,\allowbreak j)$.
+
+Two bad fibers with the same record yield a forbidden monochromatic $2+2$: the two chosen pairs are internally comparable; in type $L$ neither pair contains a top, and in type $R$ neither contains a bottom, so no cross comparison can exist between the pairs. Fibers are distinct, all four elements distinct. Consequently there are at most $2k$ bad fibers \textbf{in the entire host}, independent of graph size. Since every original vertex has $2k+1$ fibers, choose one good fiber for each vertex $v$ and color $v$ by its common bottom/top color. If uv is an original edge, the two chosen outer pairs have no cross comparabilities in $P$ by the construction. Were they assigned the same color, they would form an induced $2+2$. Thus the extracted vertex coloring is proper.
+
+Both directions establish $G k$-colorable if and only if interval-order cover number$(P)\le k$. Graph $k$-colorability is NP-complete for every fixed $k\ge 3$ (classical 3-colorability and add $k-3$ universal clique vertices). Therefore the decision problem is NP-complete, even at fixed height $k+1$. In particular $k=3$ uses 7 fibers per original vertex, each4 points: exactly $28|V|$ elements. No exponential-order enumeration is needed by the proof.
+
+\section{Sharp Height and Approximation Consequences}
+
+Every height $\le k$ poset partitions into $k$ antichains by longest-chain-ending height ranks; every antichain is an interval order. This gives immediate YES and proves optimality of the hard height threshold $k+1$. For $k=3$ input graph can be augmented by a disjoint triangle without affecting 3-colorability. It then has chromatic number $\ge 3$. If the produced height4 poset had an interval-order cover with at most 2 parts, its $k=3$ construction still has at least one repeated pair in each 4-element fiber and at most 4 bad fibers by the same type/color argument (7 copies more than enough); extracting a good outer pair in each original group gives a proper 2-coloring of the graph with a triangle, contradiction. Thus YES instances have cover number exactly 3; NO instances are $\ge 4$, and at most 4 by height. Any algorithm returning valid covers with ratio strictly $<\frac{4}{3}$ would output $\le 3$ in the YES case and at least 4 in the NO case, deciding 3-colorability. This statement concerns ordinary absolute approximation ratio; it does not rule out asymptotic approximation schemes with additive constants.
+
+As an equivalent graph formulation, form the incomparability graph $H$ of $P$. A color part induces an interval graph if and only if its induced poset is an interval order: an interval-order model gives intersection graph of incomparable pairs; conversely any interval graph has no induced $C_{4}$, while a $2+2$ in the poset gives an induced $C_{4}$. Thus our reduction yields NP-hardness of vertex partition of a given cocomparability graph into $k$ induced interval graphs for every fixed $k\ge 3$, including with a transitive orientation of its complement supplied.
+
+\section{The Case of Two Parts}
+
+Deciding whether a finite poset can be covered by two interval orders is NP-complete, even for height exactly 3. This is a sharp height restriction (height $\le 2$ trivial). In fact, given a height-three poset it is NP-hard to distinguish minimum cover number 2 from 3, so no polynomial-time absolute approximation ratio strictly less than 3/2 unless $\mathrm P=\mathrm{NP}$. Together with the main package, the fixed-$k$ dichotomy is complete: $k=1$ polynomial, every fixed $k\ge 2$ NP-complete even height $k+1$.
+
+\section{Related Work}
+
+Use the standard NP-complete 2-colorability of 3-uniform hypergraphs (positive/monotone NAE-3SAT with three distinct variables per clause), cf. Schaefer 1978, and the stronger recent {An even simpler hard variant of Not-All-Equal 3-SAT, arXiv:2412.03395}~\cite{ref5} (NP-hard even linear regular 3-uniform hypergraphs with perfect matching decomposition). We need only unrestricted simple 3-uniform hypergraph input with at least one variable; duplicate clauses may be discarded. For truth assignment $x_{i}\in \{0,\allowbreak 1\},$ a clause $\{p,\allowbreak q,\allowbreak r\}$ succeeds if and only if its three values are not all equal. Sort variables so each clause is $p<q<r$.
+
+Our poset consists of 3-element chain fibers (bottom$<$internal$<$top) and additional single bottom or top proxy vertices. No cross comparisons involve internal positions; every comparison between different fibers or proxies is from a bottom to a top. Hence all comparisons are transitive without adding anything (no path of greater length across bottoms/tops), and maximum height3.
+
+In any 2-coloring in which both color classes are $2+2$-free, every 3-chain fiber has a monochromatic pair. Call it good if bottom and top are same color. A bad fiber has a monochromatic pair excluding the top or excluding the bottom. Pick such pair and record its side (excludes top or excludes bottom) plus color. Two bad fibers with identical record induce monochromatic $2+2$ because both selected pairs lack tops or both lack bottoms, so no cross comparison between fibers is possible. Thus at most \textbf{four bad chain fibers in the whole host}. We use five chain fibers per group, so every group contains at least one good fiber. Additional proxy vertices do not affect this argument.
+
+A pair of groups declared \emph{opposite} will have every cross comparison between them deleted (both directions, for all chain copies). Good outer pairs in the two groups must have opposite colors by $2+2$-freeness. Since each group has at least one good fiber, all good fibers in either group share one common color and those two common colors differ. Such group-level constraints are only imposed as stated below.
+
+\section{Ordered slots and the threshold matrix}
+
+Write variable set $[n]$, clause list $C$ of $m$ sorted triples. Make six chain groups for each $i$: two A-anchor groups $A_{i}^{0},\allowbreak A_{i}^{1}$, two literal master groups $F_{i}^{+},\allowbreak F_{i}^{-}$, two $B$-anchor groups $B_{i}^{0},\allowbreak B_{i}^{1}$. Each group consists of five separate copies of a $3$-chain. For each clause $t=(p,\allowbreak q,\allowbreak r)$, add a target chain group $T_{t}$ (five 3-chains), a single bottom proxy $L_{t}$ and a single top proxy $R_{t}$.
+
+Assign positions by concatenating blocks in increasing variable order $i$. Within block $i$ use, in order:
+
+1. one common slot for both $A_{i}^{0},\allowbreak A_{i}^{1}$;
+
+2. one common slot for both masters $F_{i}^{+},\allowbreak F_{i}^{-}$;
+
+3. one common slot for both $B_{i}^{0},\allowbreak B_{i}^{1}$;
+
+4. for every clause whose middle variable $q=i$, in any fixed order of those clauses, three new consecutive distinct slots $L_{t},\allowbreak T_{t},\allowbreak R_{t}$.
+
+All elements of a chain fiber have their group's slot (membership in bottom/internal/top separately determines comparison). Different slots are strictly ordered. Clause slot intervals [pos$(L_{t})$,pos$(R_{t})]$ are pairwise disjoint. Exactly the fibers of $T_{t}$ have slot strictly between pos$(L_{t})$ and pos$(R_{t})$. For $t=(p,\allowbreak q,\allowbreak r)$:
+
+pos($F_{p}^{-})<$pos$(B_{p}^{0})=$pos$(B_{p}^{1})<$pos$(L_{t})<$pos$(T_{t})<$pos$(R_{t})<$pos$(A_{r}^{0})=$pos$(A_{r}^{1})<$pos($F_{r}^{-}$).
+
+The \emph{baseline} comparison matrix is: every bottom a and every top $b$ in different fibers/proxies have $a<b$ if and only if pos$(a)\ge$ pos$(b)$. Within each fiber retain its 3-chain and hence bottom$<$top. All internal elements are otherwise incomparable. For equal slots the bottom-to-top comparisons go in both cross directions, still always from minimal to maximal elements. This baseline on bottoms/tops is the usual lower triangular threshold matrix (complete row adjacency to columns on or before its slot), and has nested neighborhoods.
+
+Change only the following entries of this matrix:
+
+\entry{Declare each pair ($A_{i}^{0},\allowbreak A_{i}^{1}), (F_{i}^{+},\allowbreak F_{i}^{-}), (B_{i}^{0},\allowbreak B_{i}^{1}$) opposite, deleting every cross comparison between the two groups of each pair. For each clause $t$ declare ($T_{t},\allowbreak F_{q}^{-}$) opposite as well. Deleting both cross directions means delete whichever originally existed; never delete any within-fiber relation.}
+
+\entry{For each clause $t=(p,\allowbreak q,\allowbreak r)$, delete $L_{t}\to b$ for every top $b$ in $F_{p}^{-}$. Delete $a\to R_{t}$ for every bottom a in $F_{r}^{-}$.}
+
+\entry{Add one exceptional comparison $L_{t}\to R_{t}$ (the baseline did not have it).}
+
+No other changes. The construction has $6n+m$ chain groups, 15 points each, plus $2m$ proxies: \textbf{$90n+17m$ vertices}. All cross entries remain minimal-to-maximal, so this really is the full strict order; none of the deleted comparisons reappears from transitive closure. Its explicit relation matrix has polynomial description size $O((n+m)^{2})$. It has height exactly 3 because $n\ge 1$ and chain fibers remain.
+
+\section{Reverse direction: every 2-interval cover satisfies the NAE formula}
+
+Choose a good fiber in each master group, anchor group and target group, possible by \S 1. Set $x_{i}$ to good outer color of $F_{i}^{+}$. Opposite-group comparisons force every good $F_{i}^{-}$ outer color to $1-x_{i}$, and every good $T_{t}$ for $t=(p,\allowbreak q,\allowbreak r)$ outer color to $x_{q}$. The two good anchor groups of each pair $A_{i}^{0}/A_{i}^{1},\allowbreak B_{i}^{0}/B_{i}^{1}$ have different outer colors (no need to synchronize anchor color labels with other anchors).
+
+Fix clause $t=(p,\allowbreak q,\allowbreak r)$. Suppose $L_{t}$ had color $1-x_{p}$. Let $a<b$ be outer endpoints of any good $F_{p}^{-}$ fiber, of that color. Choose a good top $z$ from the $B_{p}$ anchor pair (exactly one of their two common colors equals $1-x_{p}$). Positional inequality gives $L_{t}<z$ by baseline, and no $a<z$ because pos$(a)<$pos$(z)$; deletion rule removes $L_{t}<b$. The two bottom vertices $L_{t},\allowbreak a$ are incomparable, likewise the top vertices $z,\allowbreak b$. Thus the pair $L_{t}<z$ and pair $a<b$ induce a monochromatic $2+2$. This contradiction forces $L_{t}'s$ color $x_{p}$.
+
+Similarly suppose $R_{t}$ had color $1-x_{r}$. Let $a<b$ be outer endpoints of any good $F_{r}^{-}$ fiber, of that color. Choose good bottom $z$ from the $A_{r}$ anchor pair of that same color. Baseline gives $z<R_{t}$ and not $z<b$ (pos$(z)<$pos$(b)$), and deletion removes $a<R_{t}$. The two bottom vertices $a,\allowbreak z$ and the top vertices $b,\allowbreak R_{t}$ are incomparable respectively. Again $a<b$ and $z<R_{t}$ form monochromatic $2+2$. Thus $R_{t}$ has color $x_{r}$.
+
+If $x_{p}=x_{q}=x_{r}=c$, the exceptional comparison $L_{t}<R_{t}$ and the chosen good $T_{t}$ outer pair $u<v$ would both have color $c$. Baseline gives neither $L_{t}<v$ (its slot is earlier) nor $u<R_{t}$ (its slot is earlier); neither entry is an exception. So they induce monochromatic $2+2$, impossible. Therefore every clause is NAE-satisfied. This argument does not presume internal points of the fibers have opposite colors in arbitrary input covers; only good outer colors are used.
+
+\section{\texorpdfstring{Forward direction: a satisfying NAE assignment gives a $2$-interval cover}{Forward direction: a satisfying NAE assignment gives a 2-interval cover}}
+
+Given satisfying $x$, color all fibers in $F_{i}^{+}$ with outer color $x_{i}$ and internal color $1-x_{i}$; $F_{i}^{-}$ with outer color $1-x_{i}$ and internal color $x_{i}$. For each anchor pair, give its group indexed 0 outer color0 and group indexed1 outer color1, and internal points opposite their outer color. Give every fiber of $T_{t}$ outer color $x_{q}$, internal color $1-x_{q}$. Give proxies $L_{t}$ color $x_{p}$ and $R_{t}$ color $x_{r}$.
+
+Fix a color $c$. Every internal point of color $c$ is isolated in its monochromatic induced poset (its two outer endpoints are opposite color, and it has no external comparisons). Consider the bottom/top comparison submatrix on vertices of color $c$.
+
+All comparisons deleted between opposite groups are between vertices of opposite colors in this construction; both proxy deletion types are also between opposite colors. Thus the chosen monochromatic matrix is \textbf{exactly the baseline threshold matrix restricted to color-$c$ rows/columns, with only some added exceptional edges $L_{t}\to R_{t}$}. (Own-fiber bottom/top comparisons already obey the threshold rule since their slots tie.) Baseline alone is $2+2$-free because rows are nested by slot.
+
+Any monochromatic induced $2+2$ not in the baseline must use at least one exceptional edge (deletions are absent from this color). Consider such edge $L_{t}\to R_{t}$. If the other edge $a\to b$ is a baseline edge disjoint from it, absence of cross-comparisons $L_{t}\to b$ and $a\to R_{t}$ implies respectively pos$(b)>$pos$(L_{t})$ and pos$(a)<$pos$(R_{t})$; because $a\to b$ is baseline, pos$(a)\ge$ pos$(b)$. Therefore
+
+pos$(L_{t})<$pos$(b)\le$ pos$(a)<$pos$(R_{t})$.
+
+Both a and $b$ would have to belong to the target $T_{t}$ (the only elements with slots strictly between proxies). However if this exceptional edge is monochromatic color $c,\allowbreak x_{p}=x_{r}=c$; the NAE assignment forces $x_{q}=1-c$. All bottoms and tops of $T_{t}$ are then opposite color, contradiction. If the other edge is a different exception $L_{s}\to R_{s}$, their clause slot intervals are disjoint; assume $t$ comes before $s$. Then pos$(L_{s})>$pos$(R_{t})$, hence the baseline cross comparison $L_{s}\to R_{t}$ exists and remains (no deletion concerns two proxies of different clauses). That also rules out induced $2+2$. These cases cover every possible edge pair. Both color classes are interval orders by Fishburn.
+
+\section{Complexity and Sharp Approximation}
+
+The construction is a polynomial many-one reduction from 3-uniform hypergraph bicolorability, with both directions proved. Membership in NP follows from the test for induced copies of $2+2$ given above. Consequently two-part interval-order cover is NP-complete even on height-three posets. Every height $\le 2$ poset partitions into two antichains (hence trivial), so height3 is the first possible NP-hard height. A satisfying input gives cover number exactly 2 (never1, because the opposite anchor groups contain two incomparable chain fibers forming a $2+2$ in the whole poset). An unsatisfiable input gives cover number $\ge 3$, and height3 supplies a partition into three antichains, giving exactly 3. This proves the absolute 2-vs3 gap, so no approximation ratio strictly less than 3/2 unless $\mathrm P=\mathrm{NP}$. It is not a claim about asymptotic approximation with additive constants. The equivalent cocomparability vertex partition into two induced interval graphs is NP-complete as well: interval graph models for interval orders, and a poset $2+2$ induces $C_{4}$ in its incomparability graph.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.1016/0097-3165(94)90057-4}{doi:10.1016/0097-3165(94)90057-4}.
+\bibitem{ref2} \url{https://dwest.web.illinois.edu/pubs/posint.pdf}.
+\bibitem{ref3} \href{https://doi.org/10.5802/crmath.511}{doi:10.5802/crmath.511}.
+\bibitem{ref4} \url{https://www.sciencedirect.com/science/article/pii/S0166218X24004360}.
+\bibitem{ref5} \href{https://arxiv.org/abs/2412.03395}{arXiv:2412.03395}.
+\end{thebibliography}
+\end{document}

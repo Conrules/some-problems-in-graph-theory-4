@@ -1,0 +1,109 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{A Counterexample to the Cartesian Product Formula for Magic Strength}{A Counterexample to the Cartesian Product Formula for Magic Strength}
+\paperabstract{A graph of magic strength three has Cartesian product with the four-vertex complete graph of strength two. This contradicts Theorem 6 of Kong, Lee and Sun.}{magic strength, Cartesian product}
+
+\section{The Asserted Equality}
+
+For a magic graph \(G\), let \(m(G)\) be the least positive integer \(M\) for which edge weights in \(\{1,\ldots,M\}\) give the same incident sum at every vertex. Repeated weights are permitted. In \emph{On Magic Strength of Graph}~\cite{ref1}, Ars Combinatoria 45 (1997), 193–200, M. C. Kong, Sin-Min Lee and Hugo S. H. Sun assert in Theorem 6 that
+
+\[ m(G\square H)=\max\{m(G),m(H)\}. \]
+
+Using fixed optimal assignments in every corresponding fibre proves the upper bound for magic factors. The reverse inequality fails because the fibre assignments may depend on the other coordinate. We give a connected example with both factors magic.
+
+\section{Two Factors and Their Product}
+
+Let \(G\) consist of two disjoint copies of \(K_{1,4}\) with corresponding leaves joined by a matching. For a magic assignment of common sum \(D\), write \(a_i,a_i'\) for the two spokes meeting the \(i\)-th matched pair and \(b_i\) for its matching edge. The leaf equations \(a_i+b_i=D=a_i'+b_i\) imply \(a_i=a_i'\). At either center \(D=\sum_i a_i\). Thus \(b_i=\sum_{j\ne i}a_j\ge3\). Unit spokes and matching edges of weight three attain the bound, so \(m(G)=3\). Regularity gives \(m(K_4)=1\).
+
+In \(G\square K_4\) give every edge in a copy of \(G\) weight one. In a complete fibre above a center use weight one throughout. Above each leaf give a spanning four-cycle weight two and the other two edges weight one. The total incident weight at a center is \(4+3=7\) and at a leaf it is \(2+5=7\). Unequal degrees rule out constant unit weights. Consequently
+
+\[ m(G\square K_4)=2<3=\max\{m(G),m(K_4)\}. \]
+
+\section{General Replacement Bound}
+
+For any finite simple graph \(G\) and even \(q\ge2\) with \(q-1\ge\Delta(G)-\delta(G)\), the product with \(K_q\) admits weights at most two. Start with all weights one. In the fibre at \(v\) double the weights of \(\Delta(G)-d_G(v)\) perfect matchings from a one-factorization of \(K_q\). Every sum becomes \(q-1+\Delta(G)\). Thus the product has strength two exactly when the base graph is irregular, irrespective of whether the base admits magic weights.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://combinatorialpress.com/article/ars/Volume%20045/volume-45-paper-14.pdf}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,133 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Circular Chromatic Gaps in Circular Partitionable Graphs}{Circular Chromatic Gaps in Circular Partitionable Graphs}
+\paperabstract{We disprove equality of ordinary and circular chromatic numbers in this class and construct families whose gap approaches one.}{circular chromatic number, partitionable graph}
+
+\section{Introduction}
+
+Arnaud Pécher and Xuding Zhu, On the Circular Chromatic Number of Circular Partitionable Graphs, J. Graph Theory 52(4) (2006), 294–306~\cite{ref1}. Author manuscript dated July 5, 2004~\cite{ref2}, \S 2 defines $C[m1,\allowbreak \cdots ,\allowbreak m2r]$ and \S 5 (p.13) explicitly asks whether all such graphs with $r\ge 2$ have equal circular and ordinary chromatic numbers. A later 2008 Pécher habilitation/thesis text “Des multiples facettes des graphes circulants” also reproduces the question (public literature~\cite{ref3}). The result does not dispute their proved Theorem 2 about many graphs of the special form $C[x1,\allowbreak 2,\allowbreak \cdots ,\allowbreak xp,\allowbreak 2]$.
+
+Set odd-position parameters $a_{j}=m_{2j-1}\ge 2$, even-position $b_{j}=m_{2j}\ge 2,\allowbreak j=1$..$r$. Write $P_{1}=1,\allowbreak P_{j}=\prod _{i<j}(a_{i} b_{i}),\allowbreak A_{j}=\prod _{i\le j}a_{i},\allowbreak w=A_{r},\allowbreak \alpha =\prod _{i\le r}b_{i},\allowbreak n=w\alpha +1$. The set $C$ is all sums $\sum _{j} x_{j} P_{j}$ with integer $0\le x_{j}<a_{j}$. The graph $G$ on $Z_{n}$ joins distinct vertices whose difference modulo $n$ lies in $C-$C. This is precisely the original mixed-radix definition.
+
+Self-contained classical parameter verification: let $S$ be all sums $\sum _{j} y_{j} a_{j} P_{j}$ with $0\le y_{j}<b_{j}$. Usual mixed-radix expansion implies the addition C×S$\to \{0,\allowbreak \cdots ,\allowbreak n-2\}$ is bijective. $C$ is a clique by definition; $|C|=w, |S|=\alpha$. $S$ is stable because if $s,\allowbreak s$' in $S$ satisfy $s-s'\equiv c-c$' mod $n$ for $c,\allowbreak c$' in $C$, then $s+c'=s'+c$ as integers in $[0,\allowbreak n-2]$, and mixed-radix uniqueness yields $s=s',\allowbreak c=c$'. All translates of $C$ are cliques, and translation double counting shows any stable set I has $w|I|\le n$ (each translated clique meets I at most once), so $|I|\le \alpha$. Similarly translates of the independent set $S$ bound clique number by $w$. The $n-1$ vertices $[0,\allowbreak n-2]$ are partitioned by the $w$ stable sets $c+S (c\in C)$, and the one remaining vertex receives its own color. Therefore $\chi =w+1$ and $\omega =w$, independence number $\alpha$. These are the parameters of Chvátal–Graham–Perold–Whitesides (1984) and Theorem 1 of the original Pécher–Zhu article; the above elementary argument proves exactly what is needed without relying on a stronger cited partitionability statement. Since graph is vertex-transitive, fractional chromatic number $n/\alpha =w+1/\alpha $ (or average all translated $S$ as a fractional coloring).
+
+\section{A Very Short Explicit Counterexample}
+
+Take $r=2$ and $C[2,\allowbreak 2,\allowbreak 2,\allowbreak 6]$. Then $n=49,\allowbreak C=\{0,\allowbreak 1,\allowbreak 4,\allowbreak 5\}$; the four positive edge distances modulo $n$ are 1,3,4,5 (and their negatives). Its ordinary chromatic number is 5 by the preceding argument. The assignment $f(x)=22x$ mod 49 is a $(49,\allowbreak 10)$-coloring: the positive generators map to residues 22,17,39,12, whose circular distances from zero are 22,17,10,12. Therefore $\chi _{c}\le \frac{49}{10}<5$. This alone answers \S 5 negatively.
+
+There is also a simple infinite example family $C[2,\allowbreak 2,\allowbreak 2,\allowbreak 9s+1]$ for every integer $s\ge 1$. Here $n=8(9s+1)+1=9(8s+1)$ is divisible by 9, the difference set is still $\pm 1,\allowbreak \pm 3,\allowbreak \pm 4,\allowbreak \pm 5$, and $f(x)=4x$ mod9 is a well-defined (9,2)-coloring: residues 4,3,7,2 have circular distances 4,3,2,2. Thus $\chi _{c}\le \frac{9}{2}<5$.
+
+\section{All ranks and fixed odd parameters: difference tends to its greatest possible value}
+
+Theorem. Fix $r\ge 1$ and the odd-position parameters $a_{1},\allowbreak \cdots ,\allowbreak a_{r}\ge 2$. Put $B=\min _{j} b_{j}$ and $L=\sum _{j}(a_{j}-1)$. For all $B$ such that
+
+$\eta =1/w-L/[2(2B-1)]>0$,
+
+the graph has a linear circular coloring giving $\chi _{c}(G)\le 1/\eta$. Consequently as $B\to \infty ,\allowbreak \chi _{c}(G)=w+O(1/B)$, and $\chi (G)-\chi _{c}(G)\to 1$. In particular for every fixed $r\ge 2$ and every fixed odd parameter sequence, all sufficiently large even-position parameters (independently varying, $\min \ge B_{0}$) give counterexamples. An explicit sufficient condition for strict inequality $\chi _{c}<w+1$ is $4B-2>$Lw$(w+1)$.
+
+\emph{Proof.} All modular distance computations first use real numbers modulo 1. Choose $\theta _{1}=1/a_{1}$. For $j=2,\allowbreak \cdots ,\allowbreak r$, choose $\theta _{j}$ among numbers $(k+1/A_{j})/P_{j},\allowbreak k$ integer, closest to $\theta _{j-1}$. Such points form a grid of mesh $1/P_{j}$, so
+
+$|\theta _{j}-\theta _{j-1}|\le 1/(2P_{j})$,
+
+$P_{j} \theta _{j}\equiv 1/A_{j}$ mod1.
+
+Finally set $t$ to the nearest integer to $n\theta _{r}$, so $|t/n-\theta _{r}|\le 1/(2n)$. For $j=1,\allowbreak \cdots ,\allowbreak r$, the triangle inequality gives a representative of the modular phase error between $P_{j} t/n$ and $1/A_{j}$ of absolute value at most
+
+$P_{j}(\sum _{\ell =j+1}^{r} 1/(2P_\ell ) + 1/(2n)$).
+
+The consecutive ratios $P_{j+1}/P_{j}=a_{j} b_{j}\ge 2$B. Moreover $n>P_{r} a_{r} b_{r}$, accounting for one more ratio. Hence the error is bounded by the convergent series $(\frac{1}{2})\sum _{h\ge 1}(2B)^{-h}=1/[2(2B-1)]$.
+
+Under the phase map $x\mapsto$tx$/n$ modulo1, the vertex $x=\sum _{i} x_{i} P_{i}$ of the generating clique $C$ is sent to $\sum _{i} x_{i}/A_{i}$ plus the sum of the phase errors weighted by digits $x_{i}$. The ideal sums $\sum _{i} x_{i}/A_{i}$ are precisely all grid points $\{0,\allowbreak 1/w,\allowbreak \cdots ,(w-1)/w\}$, by mixed-radix uniqueness (reverse fractional radix representation). Thus for distinct clique vertices $x,\allowbreak x$', their ideal phase separation in circular distance is at least $1/w$, and the difference of errors is bounded by $\sum _{i} |x_{i}-x'_{i}|/[2(2B-1)] \le  L/[2(2B-1)]$. Their actual phase separation is at least $\eta$.
+
+Apply $f(v)= tv$ mod $n$ to the whole graph. Since every edge difference is congruent to a difference of distinct elements of $C$, every edge has circular distance at least $n\eta$ under $f$. The minimum actual integer circular distance $d_{*}$ over such differences is positive and satisfies $d_{*}\ge n\eta$, so $f$ is an $(n,\allowbreak d_{*})$-coloring and $\chi _{c}\le n/d_{*}\le 1/\eta$. No irrational color may be needed. The general lower bound $\chi _{c}\ge \omega =w$ and fixed $w,\allowbreak L$ give $\chi _{c}=w+O(1/B)$. The ordinary $\chi =w+1$ is already proved; its difference from $\chi _{c}$ tends to 1, the best possible limit since always $\chi -1<\chi _{c}\le \chi$ for nontrivial finite graphs. The bound $4B-2>$Lw$(w+1)$ implies $\eta >1/(w+1)$ directly and therefore strict counterexample to the conjecture.
+
+All statements hold for arbitrary fixed $r$ (with $r=1$ included as additional context). We do not claim equality with the fractional chromatic number, nor exact $\chi _{c}$ for the individual 49-point example. In particular $r$ and $a_{j}$ can be fixed at any $\ge 2$, and the new result contradicts the universal question in each such slice.
+
+The computation is given in the supplementary material (Listing~1).
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.1002/jgt.20164}{doi:10.1002/jgt.20164}.
+\bibitem{ref2} \url{https://www.math.nsysu.edu.tw/~zhu/papers/circ/partitionablegraphsJune25-04.pdf}.
+\bibitem{ref3} \url{https://www.researchgate.net/publication/30515593_Des_multiples_facettes_des_graphes_circulants}.
+\end{thebibliography}
+\end{document}

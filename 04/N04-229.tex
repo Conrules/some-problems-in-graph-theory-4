@@ -1,0 +1,109 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Critical Lifts Beyond Multiplication Operations}{Critical Lifts Beyond Multiplication Operations}
+\paperabstract{An infinite family of vertex-deleted cycle powers refutes a proposed classification of critical lifts by three multiplication operations.}{critical graph, graph lift}
+
+\section{Family of Critical Lifts}
+
+Chi Wang, \emph{On Critical Graphs for Opsut's Conjecture} (1992), Section 4, p. 200, asks whether every critical lift is a multiplication, an extended multiplication or a partial multiplication. See~\cite{ref1}. In all three cases the neighborhood \(S\) of the added vertex is comparable by inclusion with the closed neighborhood of some \(v\in S\) in the original graph. We refute this common necessary condition.
+
+A connected quasi-line graph has every open neighborhood covered by at most two cliques. It is critical in Wang's sense if every nonempty clique \(C\) contains a vertex whose neighborhood outside \(C\) needs two cliques. Equivalently the latter contains a nonadjacent pair. A lift is critical when both graphs are critical.
+
+Take \(H=C_n^k\) with \(k\ge3,n>3k\), joining vertices at cyclic distance at most \(k\), and let \(G=H-0\). Both graphs are connected and quasi-line since the preceding and succeeding \(k\) positions give two cliques.
+
+\section{Criticality}
+
+Every clique lies in a cyclic interval \([l,r]\) of length at most \(k\) with both endpoints in the clique. To see this, represent the clique around one member in \([-k,k]\). A span above \(k\) would give both cyclic distances between extremes greater than \(k\).
+
+Consider either graph, allowing one missing vertex. For span below \(k\), the two extremes \(v-k,v+k\) for each \(v\in C\) lie outside \(C\) and are nonadjacent. At most one member loses an extreme, since the two possible affected members are themselves nonadjacent. For a singleton losing one extreme, replace it by the next vertex inward. The separation \(2k-1\) still gives nonadjacency.
+
+For span \(k\), any strictly interior clique member with both extremes available suffices. Otherwise at most one interior member exists, and if present the deleted vertex lies outside the interval. There is therefore an undeleted interior vertex \(j\) outside the clique, since \(k\ge3\). At least one of \(l-k,r+k\) remains as they are distinct. Use its corresponding endpoint as witness. The outside neighbor and \(j\) have separation between \(k+1\) and \(2k-1\), hence are nonadjacent. This covers all cliques.
+
+\section{Exclusion of the Proposed Forms}
+
+Here \(S\) consists of the positions \(\pm1,\ldots,\pm k\). For \(1\le v\le k\), vertex \(v+k\) belongs to the closed neighborhood in \(G\) but not to \(S\), while \(-k\) belongs to \(S\) and misses that neighborhood. Reflection handles negative \(v\). The two sets are never comparable, as required.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://combinatorialpress.com/article/ars/Volume%20034/volume-34-paper-19.pdf}.
+\end{thebibliography}
+\end{document}

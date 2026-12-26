@@ -1,0 +1,176 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{The Number of Rounds of Useless-Arc Deletion}{The Number of Rounds of Useless-Arc Deletion}
+\paperabstract{Simultaneous deletion of useless arcs needs at most $n-2$ rounds. We give sparse examples attaining the bound and obtain $n-3$ for proper terminals.}{arc deletion, digraph}
+
+\section{Introduction}
+
+Biedl, Brejov\'a and Vina\v{r}~\cite[Section~2.2]{ref1} considered the following process for simplifying flow networks. See also~\cite{ref2}. An arc $(u,\allowbreak v)$ is $s$-useful when it can be the last edge of a simple directed path from $s$ to $v$, and $t$-useful when it can be the first edge of a simple directed path from $u$ to $t$. An arc is $s$-or-$t$-useless when at least one condition fails. Section 2.2 proposes deleting all such arcs repeatedly, because removal of one type may cause another type to appear. It gives an $O(m \log  n)$ deletion round, hence an $O(m^{2} \log  n)$ total bound, constructs examples requiring $\Omega (n)$ rounds, and explicitly conjectures that $O(n)$ rounds always suffice. It also asks for a more efficient direct way of obtaining the saturated graph.
+
+We prove, with $s,\allowbreak t$ distinct designated vertices, that \textbf{at most $n-2$ nonempty simultaneous deletion rounds suffice for every $n\ge 3$}, and this is attained for every $n\ge 3$, with a sparse family. For $n=2$ the maximum is one if incoming arcs to $s$ and outgoing arcs from $t$ are allowed. If $s$ is required to have indegree 0 and $t$ outdegree 0, the sharp worst-case bound is $n-3$ for $n\ge 4$ (for $n\le 3$, see \S 5). Vertices are retained even if isolated; counting an additional final empty test adds one.
+
+In particular \textbf{J. Fakcharoenphol, B. Laekhanukit, P. Sukprasert, Finding All Useless Arcs in Directed Planar Graphs} (arXiv:1702.04786, 2017/2018~\cite{ref3}) establishes linear time for detecting all genuinely useless arcs of planar digraphs; that solves the separate planar questions of the 2000 paper, and is not our claim. Its general nonplanar simple-path question is harder than the present relaxation and remains distinct. A modern decremental dominator data structure of Georgiadis et al. (ICALP 2017~\cite{ref4}) suggests direct event-driven implementation but does not establish the number of simultaneous rounds.
+
+\section{A Transitive Separation Relation}
+
+For a digraph $D$ and distinct designated $s,\allowbreak t$, define $x\preceq _{D} y$ if either every directed path $s\to y$ contains $x$, or every directed path $y\to t$ contains $x$. A path of length zero is permitted. When there is no relevant path, its condition is vacuously true. Equivalently $x$ is NOT $\preceq _{D} y$ if there exist both an $s\to y$ path and a $y\to t$ path avoiding $x$; these need not be disjoint. This is reflexive and transitive and is monotone under arc deletions.
+
+For transitivity, suppose $x\preceq _{D} y$ and $y\preceq _{D} z$, yet $x$ is not $\preceq _{D} z$. Choose paths $P\colon s\to z$ and $Q\colon z\to t$ avoiding $x$. The concatenated directed walk avoids $x$. Since $y\preceq _{D} z$, at least one of $P,\allowbreak Q$ contains $y$. Splitting the walk at an occurrence of $y$ gives a walk $s\to y$ and a walk $y\to t$, both avoiding $x$. Erasing cycles yields two paths avoiding $x$, contradicting $x\preceq _{D} y$. Monotonicity is immediate, including vacuous cases.
+
+We also use the elementary antisymmetry of ordinary domination on reachable vertices and of postdomination on co-reachable vertices. If distinct a and $b$ are both able to reach $t$ and every $b\to t$ path contains a, then some $a\to t$ path avoids $b$: take the suffix after a of a simple $b\to t$ path.
+
+\section{Backward Dependence Chain and Sharp Upper Bound}
+
+Let $D_{0}$ be the original graph. Round $i (i\ge 1)$ deletes simultaneously every arc $s$-or-$t$-useless in $D_{i-1}$ and produces $D_{i}$. Stop at the first unchanged graph; let $r$ be the number of nonempty rounds.
+
+Choose any $e_{r}$ deleted in round $r$, of one of its useless types (if both, arbitrarily). Inductively trace $e_{i}$ back to $e_{i-1}$ for $i\ge 2$, of opposite type, as follows.
+
+Suppose $e_{i}=(u,\allowbreak v)$ is $s$-useless in $D_{i-1}$. It survived round $i-1$, hence was both $s$- and $t$-useful in $D_{i-2}$. Therefore some simple $P\colon s\to u$ in $D_{i-2}$ avoids $v$. Since this path cannot exist in $D_{i-1}$, it contains an arc $f=(a,\allowbreak b)$ deleted in round $i-1$. Every arc on a simple path beginning at $s$ is $s$-useful (its prefix witnesses it). Thus $f$ is $t$-useless in $D_{i-2}$. Set $e_{i-1}=f$. For a $t$-useless $e_{i}$ use the mirror argument with reversed arcs and $s,\allowbreak t$ interchanged.
+
+Define the pivot $x_{i}$ of $e_{i}$ as its head for $s$-type and its tail for $t$-type. We show in $D_{i-2}$ that
+
+\displaylineitem{$x_{i-1} \preceq  x_{i}$, but $x_{i}$ is not $\preceq  x_{i-1}$.       (1)}
+
+In the preceding $s$-type case, $x_{i-1}=a,\allowbreak x_{i}=v$. Along $P$ the vertex a occurs strictly before $u$ and $P$ avoids $v$ entirely. In particular $a,\allowbreak u,\allowbreak v$ are distinct. Because $f$ is $t$-useless, every $b\to t$ path contains a. The segment $b\to \cdots \to u$ of $P$, followed by $e_{i}$, avoids a, so every $v\to t$ path must contain a (otherwise concatenate, then erase cycles). Such a path exists because $e_{i}$ was $t$-useful in $D_{i-2}$. Hence a postdominates $v$, and a itself can reach $t$. Conversely the prefix $s\to a$ of $P$ avoids $v$, and $a\to t$ can avoid $v$ by the antisymmetry observation. This proves (1). The mirror case yields exactly (1) with ordinary domination in place of postdomination.
+
+All pivots are distinct. Consecutive ones are distinct by (1). If $x_{j}=x_{i}$ with $j<i-1$, move the prior relations $x_{j}\preceq x_{j+1}\preceq \cdots \preceq x_{i-1}$ forward to graph $D_{i-2}$ by monotonicity, then use transitivity to conclude $x_{i}\preceq x_{i-1}$, contradicting (1).
+
+There is one additional nonpivot vertex. If $r\ge 2$ and $e_{r}=(u,\allowbreak v)$ has $s$-type, let $a=x_{r-1}$ be its predecessor pivot as above. The prefix $s\to a$ of $P$ avoids $u$. The segment $b\to \cdots \to u$ also avoids a. Because all $b\to t$ paths contain a, all $u\to t$ paths contain a; $u$ has a path to $t$ (via $e_{r}$, which was $t$-useful in $D_{r-2}$). Thus a can reach $t$ and has some path to $t$ avoiding $u$. Hence $u$ is not $\preceq$ a in $D_{r-2}$. If $u=x_{j}$ for $j<r-1$, the preceding monotone chain would imply $u\preceq a,$ a contradiction. Also $u$ differs from a and $v$. So $u$ is not a pivot. Moreover $u$ is an internal vertex: $u=s$ would make $e_{r}$ always $s$-useful when present and $u=t$ would make it never $t$-useful. The mirror case makes the head of the final $t$-type arc an unused internal vertex.
+
+For $i\ge 2$, the fact that $e_{i}$ was both useful at the previous round excludes $s$ as an $s$-type pivot and $t$ as a $t$-type pivot. The other two boundary possibilities are also excluded: a newly $s$-useless arc entering $t$ has a prior simple $s\to$ tail path avoiding $t$. Every arc of that path is on a simple $s\to t$ path after appending the entering arc, hence would never be removed. Thus no such arc can first become $s$-useless later. Likewise an arc leaving $s$ cannot first become $t$-useless later. Therefore every pivot $i\ge 2$ is internal. Among $s,\allowbreak t$ at least one is unused even allowing $x_{1}$ to be a terminal. With the additional internal nonpivot, $r\le n-2$. When $r=1$ this is immediate for $n\ge 3$; $n=2$ has max one.
+
+If $s$ has indegree 0 and $t$ outdegree 0, then $x_{1}$ may still equal $t$ for an entering arc $s$-useless at round1 if no source path, or $s$ for a leaving arc $t$-useless at round1. However such an arc CANNOT serve as predecessor in the traced chain: if $e_{1}$ has $s$-type and head $t$, then it lies on a simple $t$-witness ending at $t$ for $e_{2}$, so $e_{1}$ is its last edge. Its tail is unreachable from $s$ without $t$, but the prior $e_{2}$ was $s$-useful, and the subpath of its $t$-witness from $e_{2}'s$ head to $e_{1}'s$ tail avoids $e_{2}'s$ tail (and $t$); concatenate its $s$-prefix, $e_{2}$ and that subpath to yield an $s\to tail_{1}$ walk avoiding $t$, contradiction. Here the $s$-prefix cannot contain $t$ because $t$ has no outgoing arcs. Mirror for $x_{1}=s$ when $s$ has no incoming arcs. The other boundary pivots $x_{1}=s (s$-type$),\allowbreak x_{1}=t (t$-type) are excluded by terminal degrees. Thus all $r$ pivots are internal if $r\ge 2$, giving $r\le n-3$; $r\le \max (1,\allowbreak n-3)$ for $n\ge 3$.
+
+\section{Sparse Exact Lower Construction}
+
+For odd $n=2k+3,\allowbreak k\ge 0$, take vertices $x_{0}=s,\allowbreak \cdots ,\allowbreak x_{k},\allowbreak y_{0}=t,\allowbreak \cdots ,\allowbreak y_{k}$, and hub $z$. All distinct. Include backbone arcs $x_{i}\to x_{i+1},\allowbreak y_{i}\to y_{i-1}$, diagonal arcs $x_{i}\to y_{i}$ and $x_{i}\to y_{i+1}$ wherever indices are valid. Add hub arcs $z\to x_{i}$ for all $i$ and $y_{j}\to z$ for $j\ge 1$. For even $n=2k+2,\allowbreak k\ge 1$, use $x_{0},\allowbreak \cdots ,\allowbreak x_{k-1}$ and $y_{0},\allowbreak \cdots ,\allowbreak y_{k}$ instead, with the same valid-index rule.
+
+Every backbone arc belongs to a simple $s\to t$ path composed of a left chain prefix, a diagonal, and a right chain suffix. Consequently all backbone arcs survive all rounds. Let $X$ be the set of indices $i$ with $z\to x_{i}$ present and $Y$ the set of indices $j$ with $y_{j}\to z$ present.
+
+\entry{$z\to x_{i}$ is always $t$-useful (use $x_{i}\to y_{i}\to \cdots \to t$). Its $s$-usefulness requires a simple $s\to z$ path avoiding $x_{i}$. Such a path ends $y_{j}\to z,\allowbreak j\in Y$, and its prefix is a backbone path. The earliest left index from which $y_{j}$ can be reached is $j-1$; thus it can avoid $x_{i}$ if and only if $j\le i$. Therefore $z\to x_{i}$ is $s$-useful if and only if some $j\in Y$ has $j\le i$.}
+
+\entry{$y_{j}\to z$ is always $s$-useful (use $s\to \cdots \to x_{j-1}\to y_{j}$). Its $t$-usefulness requires a $z\to t$ path avoiding $y_{j}$, beginning $z\to x_{i}$ for $i\in X$ then using the backbone. The least right index that such a path can enter is $i$, and all right indices from there down to 0 are visited. It avoids $y_{j}$ if and only if $i<j$. Thus $y_{j}\to z$ is $t$-useful if and only if some $i\in X$ has $i<j$.}
+
+Starting with $X=\{0,\allowbreak \cdots ,\allowbreak a\},\allowbreak Y=\{1,\allowbreak \cdots ,\allowbreak b\}$ with $a=b=k$ (odd $n$) or $a=k-1,\allowbreak b=k$ (even $n$), these inequalities remove exactly one arc per round:
+
+\displaylineitem{$z\to x_{0},\allowbreak y_{1}\to z,\allowbreak z\to x_{1},\allowbreak y_{2}\to z,\allowbreak \cdots$ .}
+
+In odd order the last is $z\to x_{k}$, in even order it is $y_{k}\to z$. Exactly $|X|+|Y|=n-2$ rounds. The graph has $O(n)$ arcs.
+
+For proper terminals, prepend a new source $s'$ with just $s'\to x_{0}$. This preserves all old arc usefulness tests at every round: source witnesses gain the new initial edge; sink witnesses cannot enter the new source; the inserted edge itself is on a simple $s'\to t$ path. The original sink already has outdegree 0. This realizes $n-3$ rounds for every $n\ge 4$. For $n=3,$ a graph with only $s\to v$ has one round, with proper terminals. For $n=2$ proper-terminal loopless graphs have no deletion. Loops can be removed immediately; parallel arcs have identical tests and can be retained or removed together.
+
+\section{Algorithms and Preservation}
+
+Every simple $s\to t$ path survives every round: each arc has its prefix and suffix witnesses in the current graph. Thus the maximum flow value is unchanged for any nonnegative capacities. A flow decomposes into paths plus cycles, and cycles contribute no net $s$–$t$ value. The final graph need not contain only genuinely useful arcs.
+
+The fixed point is the unique greatest subgraph with all arcs $s$- and $t$-useful: any such subgraph of the original survives every forced deletion in any order. In particular the same final graph results from asynchronous deletion.
+
+A static round can be implemented in $O(n+m)$ on a RAM using linear-time dominator algorithms: Alstrup–Harel–Lauridsen–Thorup (1999)~\cite{ref5}; Georgiadis–Tarjan corrected linear algorithm (SODA 2004)~\cite{ref6}. Compute reachable vertices and the rooted $s$-dominator tree, and reverse graph $t$-dominator tree. An arc $u\to v$ is $s$-useless if and only if $u$ is unreachable or $v$ is an ancestor of $u$ in the first tree. The mirrored test gives $t$-useless. DFS entry/exit labels enable constant-time ancestral tests. Therefore the full algorithm takes $O(n(n+m))$ time and $O(n+m)$ space, $O(nm)$ after ignoring isolated vertices. This closes the rounds conjecture independently of modern algorithm machinery.
+
+An event-driven direct approach using the explicit newly created domination relation reports of Georgiadis–Hansen–Italiano–Krinninger–Parotsidis, "Decremental Data Structures for Connectivity and Dominators in Directed Graphs", ICALP 2017 \S 3, gives $O($mn $\log  n$) total update time and $O(n^{2} \log  n)$ space. Maintain original and reversed rooted structures, queue initial useless arcs and those whose endpoints acquire the domination relation. For each newly unreachable vertex queue incident arcs (all arcs outside the $s$-reachable or $t$-co-reachable region are useless); one can alternatively maintain reachability via their augmented SCC with artificial return arcs to the starting root. An ordered vertex pair is newly separated at most once and each original incident arc is queued at most a constant number of times if duplicates are merged. This avoids bulk recomputation, though the preceding static total bound is asymptotically better. It does not claim linear or near-linear total running time for general digraphs.
+
+\section{Componentwise Acceleration and Sharper Local Bound}
+
+There is a practical structural refinement: first let $W$ be the set of vertices reachable from $s$ and able to reach $t$ in the original graph, and $H=D[W]$. Every arc outside $H$ is deleted in the first round. Source and sink witnesses for an arc of $H$ use only vertices of $W$: for a source-prefix path ending at its tail, all vertices are reachable and co-reachable by continuing to that tail and then to $t$; the reverse argument handles the suffix. Hence round 1 on arcs within $H$ is identical to round 1 starting with $H$, not an extra delay.
+
+Take the strongly connected components $C$ of H. Every arc between distinct components lies on a genuine simple $s\to t$ path. Choose a simple $s\to$ tail path and head$\to t$ path; their SCC sequences cannot have a common component, since such a shared component would produce a directed cycle in the condensation passing through the given arc. Their concatenation with the arc is therefore simple. These arcs remain permanently.
+
+For each $C$ introduce two new distinct proper terminals $s_{C},\allowbreak t_{C}$. Add $s_{C}\to x$ for every entry $x$ (head of an entering intercomponent arc, and $s$ if $s\in C$); add $y\to t_{C}$ for every exit $y$ (tail of an outgoing intercomponent arc, and $t$ if $t\in C$). Include the internal arcs of C. All virtual arcs are genuinely useful: from any entry reach some exit within the original strongly connected $C$, or from any exit consider a path from some entry. Thus the virtual arcs persist. Each original entry has a permanent $s\to$ entry prefix outside $C$, by taking the prefix of a genuine path through its entering intercomponent arc; at $s$ use the trivial prefix. Exits have permanent suffixes analogously.
+
+For an internal arc $u\to v$ of $C$, at every round, an $s\to u$ path avoiding $v$ in the global graph exists if and only if an $s_{C}\to u$ path avoiding $v$ exists in the local graph. Indeed any global path enters $C$ via an entry and cannot leave then reenter (even after deletions, the original condensation is acyclic). Conversely extend its local witness by the permanent outside prefix of its entry. The sink equivalence is symmetric. By induction, local rounds exactly simulate global rounds in $C$ and can be run independently.
+
+For loopless graphs, a singleton SCC has no internal work. A size $k\ge 2$ component has $k+2$ local vertices with proper source and sink, so at most $k-1$ rounds. The whole graph has at most $\max (1,\allowbreak \max _{C}(|C|-1))$ nonempty rounds, allowing for initial deletion outside H. If $H$ is empty (no $s\to t$ path), everything is deleted immediately. A componentwise implementation with static linear-time dominators therefore takes
+
+\displaylineitem{$O(n+m + \sum _{C} |C| (|E(C)|+|C|))$}
+
+time and linear space. Since only one portal arc per entry/exit vertex is needed, no extra cost proportional to external degree is incurred in each local round. This is substantial for networks whose SCCs are small; the general sharp ladder remains a worst case.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://compbio.fmph.uniba.sk/~tvinar/papers/00flow.pdf}.
+\bibitem{ref2} \url{https://cs.uwaterloo.ca/research/tr/2000/07/art.pdf}.
+\bibitem{ref3} \href{https://arxiv.org/abs/1702.04786}{arXiv:1702.04786}.
+\bibitem{ref4} \href{https://doi.org/10.4230/LIPIcs.ICALP.2017.42}{doi:10.4230/LIPIcs.ICALP.2017.42}.
+\bibitem{ref5} \href{https://doi.org/10.1137/S0097539797317263}{doi:10.1137/S0097539797317263}.
+\bibitem{ref6} \url{https://www.cse.uoi.gr/~loukas/index.files/dominators_soda04.pdf}.
+\end{thebibliography}
+\end{document}

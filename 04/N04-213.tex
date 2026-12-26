@@ -1,0 +1,142 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{A Counterexample for the Detection Number}{A Counterexample for the Detection Number}
+\paperabstract{We refute the proposed general minimum and obtain a sharp cube-root estimate with bounded additive error for even orders.}{detection number, graph labeling}
+
+\section{Introduction}
+
+We disprove the universal assertion in the 2007 survey and determine the order of growth in the boundary case. In our examples the cycle rank varies with the order of the graph.
+
+H. Escuadro, P. Zhang, Extremal Problems on Detectable Colorings of Connected Graphs With Cycle Rank 2, AKCE Int. J. Graphs Comb. 2(2) (2005), 99–117; issue~\cite{ref1}.
+
+H. Escuadro, F. Okamoto, P. Zhang, Vertex-Distinguishing Colorings of Graphs – A Survey of Recent Developments, AKCE 4(3) (2007), 277–299, p.282 Theorem 2.11 and immediately following conjecture attribution;~\cite{ref2}; accessible text~\cite{ref3}. Its Theorem 2.1 supplies the elementary code count also derived below. The author's 2006 dissertation metadata~\cite{ref4} confirms terminology.
+
+A connected finite simple graph is colored on edges using $k$ colors, not necessarily properly. A vertex code is the vector of counts of incident edges of each color. Detectable means all vertex codes distinct. $\det (G)$ is the minimum $k$ for such a labeling. For $\psi =m-n+1$ let $d_{\psi }(n)$ be the minimum $\det (G)$ over connected $n$-vertex graphs of cycle rank $\psi$.
+
+The 2007 survey's lower bound holds for every integer $\psi \ge 1$ and $n\ge 2+2\psi$:
+
+$d_{\psi }(n) \ge$ ceil$[(-5+\sqrt{8n+41-16\psi })/2]$.
+
+It expressly attributes to reference [20], the 2005 paper, a conjecture that this is equality (as well as another maximum conjecture, NOT settled here).
+
+\section{Counterexamples}
+
+Put $n=2\psi +2$ (even $n$). The proposed right-hand side is $\operatorname{ceil}((-5+\sqrt{57})/2)=2$. Suppose a detectable $k$-labeling exists. At degree $r$ there are only $C(k+r-1,\allowbreak r)$ possible vectors of nonnegative entries summing to $r$. Let $n_{j}$ count vertices of degree $j$, and $h$ count vertices of degree at least 4. The handshake identity $2m=3n-4$ implies
+
+$\sum _{d(v)\ge 4}(d(v)-3)=2n_{1}+n_{2}-4$,
+
+$h\le 2n_{1}+n_{2}-4$ (connected, $n>1$, hence no degree-zero vertices).
+
+Thus
+
+$n\le 3n_{1}+2n_{2}+n_{3}-4\le 3k+2 C(k+1,\allowbreak 2)+C(k+2,\allowbreak 3)-4$.
+
+For $k=2$ the RHS is 12. Consequently for every even $n\ge 14$ with $\psi =(n-2)/2$ the conjectured value 2 is false. Moreover this polynomial bound yields $d_{\psi }(n)\ge (6n)^{\frac{1}{3}}-O(1)$. All these parameter pairs are feasible in the graph domain, independently of colorings: a cycle with $\psi -1$ chords exists since $\psi -1=(n-4)/2$ is less than the number of noncycle pairs.
+
+\section{\texorpdfstring{A matching bound for even $n$}{A matching bound for even n}}
+
+Theorem: for every sufficiently large even $n,\allowbreak d_{(n-2)/2}(n)=(6n)^{\frac{1}{3}}+O(1)$. The previous section gives the lower bound; we construct a connected simple graph and a detectable labeling.
+
+Write $N=n-4$. Choose the smallest $k\equiv 1$ mod12 with $C(k,\allowbreak 3)\ge N$. Then $k=(6N)^{\frac{1}{3}}+O(1),\allowbreak k$ odd, $3\nmid k$. Translations act freely on 3-element subsets of $Z_{k}$ because a stabilizer acts freely on a triple, so its order divides both $k$ and 3. There are $C(k,\allowbreak 3)/k=(k-1)(k-2)/6$ translation orbits, an even number. Set $m=2 \lfloor N/(2k)\rfloor$, an even integer not exceeding the number of orbits; for all sufficiently large $n,\allowbreak m\ge 8$. Select $m$ orbits including that of $\{0,\allowbreak 1,\allowbreak 2\}$; choose a representative for each and distinguish one of its three colors as omitted. Extend consistently by translation. In the special orbit omit 2 from $\{0,\allowbreak 1,\allowbreak 2\}$. Each color occurs exactly once per orbit as omitted and twice per orbit as retained.
+
+Construct a multigraph on the $k$ color labels: each selected triple contributes a distinct edge whose two endpoints are its retained colors, while recording its omitted color. The multigraph is loopless and $2m$-regular. It is connected because the orbit of $\{0,\allowbreak 1,\allowbreak 2\}$ supplies all edges $\{i,\allowbreak i+1\}$ modulo $k$. Take an Euler tour, with successive labels $a_{0},\allowbreak a_{1},\allowbreak \cdots ,\allowbreak a_{N0}=a_{0}$ and edges $e_{i}$ joining $a_{i}$ to $a_{i+1}$, where $N0= km$. Build a simple cycle $C_{N0}$ whose vertices $i$ correspond to the edges $e_{i}$ and whose edge $i(i+1$ mod $N0$) gets color $a_{i+1}$. At vertex $i$, the two colors of cycle edges are its two distinct retained colors.
+
+For each color $c$, the class of vertices whose omitted color is $c$ has exactly $m$ vertices. Pair these vertices avoiding cyclic adjacency, add a matching of color $c$ using these pairs. Such a pairing is elementary: begin with arbitrary pairs; for any bad pair $\{u,\allowbreak v\}$ adjacent on the cycle, each endpoint has at most one other forbidden cyclic neighbor outside the pair. Since $\frac{m}{2}-1\ge 3$ other pairs, there exists another pair $\{x,\allowbreak y\}$ disjoint from these at most two forbidden vertices. Replace the two pairs by $\{u,\allowbreak x\},\allowbreak \{v,\allowbreak y\}$. This strictly decreases the number of bad pairs. Repeat. The resulting graph is simple and connected, cubic on $N0$ vertices, and every vertex code is the original selected unordered triple of distinct colors, unique.
+
+The difference $R=N-N0$ is even and $0\le R<2k$. Split $R$ into two even numbers each $\le k-1$; this is possible since $R\le 2k-2$. For each nonzero batch introduce a fresh color (at most two in total). Select one ORIGINAL cycle edge in each of as many distinct original colors as the batch size. Each original color has $m$ cycle edges: every occurrence of that color as a tour vertex between consecutive tour edges corresponds to a pair of incidences at the $2m$-degree color label. Thus across batches choose different edges. Pair selected edges, subdivide each selected edge once retaining its color on both split edges, and for every pair join the two new subdivision vertices by an edge using the batch's fresh color. The resulting graph is still simple, connected and cubic. Old codes unchanged; new cubic vertices have codes $\{c,\allowbreak c$,fresh\} with $c$ distinct within the batch, different batch fresh colors, hence all new and old codes distinct. We reach $N$ vertices. Finally subdivide once four unused original cycle edges with four distinct original colors. The four new degree-2 codes $\{c,\allowbreak c\}$ are distinct, all existing cubic codes unchanged. There are ample unused edges of each color since $m\ge 8$ and at most two previously selected per color.
+
+Resulting graph has $n=N+4$ vertices, exactly four degree-two and $N$ degree-three vertices, hence cycle rank $(3N+8)/2-(N+4)+1=\frac{N}{2}+1=(n-2)/2$. It uses at most $k+2=(6n)^{\frac{1}{3}}+O(1)$ colors. This supplies all sufficiently large even $n$ without assuming graph existence beyond the explicit construction.
+
+\section{Verification}
+
+The supplementary program checks the construction and the distance calculations on $944$ instances.
+
+The computation is given in the supplementary material (Listing~1).
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.tandfonline.com/toc/uakc20/2/2}.
+\bibitem{ref2} \href{https://doi.org/10.1080/09728600.2007.12088842}{doi:10.1080/09728600.2007.12088842}.
+\bibitem{ref3} \url{https://paperzz.com/doc/6760441/vertex-distinguishing-colorings-of-graphs-a-survey-of-recent}.
+\bibitem{ref4} \url{https://scholarworks.wmich.edu/dissertations/939/}.
+\end{thebibliography}
+\end{document}

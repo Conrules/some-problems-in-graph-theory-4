@@ -1,0 +1,125 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Surplus Colors in a Local Coloring Game}{Surplus Colors in a Local Coloring Game}
+\paperabstract{We prove that the mapmaker wins with surplus colors under each of the two stated thresholds. We distinguish these rules from a polynomial bound on mind changes.}{coloring game, local coloring}
+
+\section{Introduction}
+
+Richard Beigel and William I. Gasarch, \emph{The Mapmaker's Dilemma}, Discrete Applied Mathematics 34 (1991), 37–48. Author's manuscript \S 3, p. 3–4 and \S 7, p.11:~\cite{ref1}. J. R. Jensen and B. Toft, \emph{Graph Coloring Problems} (1994/1995), Problem 17.13, p.270: chapter catalog~\cite{ref2}; page text~\cite{ref3} (Problem 17.13).
+
+The Explorer reveals nested finite $k$-colorable graphs $G_{1}\subseteq G_{2}\subseteq$..., initially the $n$ independent labeled vertices H. Edges between these vertices may subsequently be added (subgraph, not induced subgraph). At each round the Mapmaker gives a partition of $H$ into at most $m$ classes which extends to a proper $m$-coloring of the currently revealed graph. Permutations of color names are immaterial. Write $B_{k}(a)=\sum _{j=0}^{k} S(a,\allowbreak j)$, with $B_{k}(0)=1$. In the original \S 3, the Explorer wins upon forcing $B_{k}(n)$ distinct restrictions; \S 7 asks who wins if $m$ lies strictly between $k$ and $2k$. Jensen–Toft explicitly uses $B_{m}(n)$, all restrictions with at most $m$ colors, in the surplus variant. We settle \textbf{both literal winner thresholds}, and give genuine improved quantitative bounds; we do not claim the exact minimax number for general parameters, or resolve an unstated polynomial-versus-exponential interpretation. Original known $m=k,\allowbreak k\ge 3$ case is credited to Beigel–Gasarch Theorem 5.
+
+\section{\texorpdfstring{The Mapmaker Wins for Every $m>k$}{The Mapmaker Wins for Every m>k}}
+
+Let $r=m-k\ge 1$ and use $s=\min (r,\allowbreak n)$ fixed distinct vertices $U$ of H. The Mapmaker permanently assigns them $s$ distinct spare colors from the palette $\{k+1,\allowbreak \cdots ,\allowbreak m\}$. Choose a proper $k$-coloring of $G_{t}$; apply it elsewhere, leaving the $s$ fixed vertices in spare colors. This is a proper $m$-coloring: their spare colors are all distinct and never used at other vertices. Hence the Mapmaker's restrictions belong to a fixed family of at most $B_{k}(n-s)$ partitions, independent of the Explorer. In the original range $3\le k\le n$ and $k<m<2k$, one has $1\le s\le n-1$, and $B_{k}(n-s)<B_{k}(n)\le B_{m}(n)$. Indeed adding a new singleton or placing a new vertex in the first existing block gives at least two distinct extensions when the starting partition has one block; appending to the first block always gives an injection for all partitions. Thus the Mapmaker wins for every strict intermediate value under either published threshold. The proof also works with arbitrary additions among $H$, and is not relying on the trivial strategy for $H$ remaining independent.
+
+Use the first feasible restriction in any fixed ordering of the family; a previously invalidated restriction stays invalid because the graph only grows. Thus at most $B_{k}(n-s)-1$ mind changes are needed by a computable player, even if the sequence is infinite. This simple upper bound is existential in each finite graph and not a polynomial computational-time claim.
+
+\section{Sharper Exponential-Base Upper Bound}
+
+Let $0\le r\le k$ and $m=k+r$. Divide the play into phases on which the induced graph on $H$ is unchanged; there are at most $1+\binom{n}{2}$ such phases. At the start of a phase choose a proper $k$-coloring of $G_{t}[H]$ with $k$ classes (empty classes allowed), and select its $r$ largest classes. Their union $U$ has size at least $\lceil r n/k\rceil$. Within that phase, assign each chosen class its own spare color $k+i,\allowbreak i=1$..$r$. Since the induced graph on $H$ remains unchanged during the phase, these are independent; their colors are disjoint from all other vertices and hence there is no conflict with outside edges. Color the remaining vertices from any full $k$-coloring of $G_{t}$. For each phase the number of possible $H$ restrictions is at most $B_{k}(n-\lceil r n/k\rceil )$. Choose a least still extendible restriction of $G_{t}$ on $H\setminus U$ obtained from a full $k$-coloring. These families are nested within that phase. Thus the number of distinct restrictions, and also the number of maximal consecutive runs of a restriction, are bounded by
+
+$(1+\binom{n}{2})*B_{k}(n-\lceil r n/k\rceil )$.
+
+Combining with Theorem 1 and the trivial $k$-palette strategy yields
+
+$V(k,\allowbreak m,\allowbreak n) \le$ min$\{ B_{k}(n-\min (r,\allowbreak n)), (1+\binom{n}{2})*B_{k}(n-\lceil r n/k\rceil ) \}$
+
+for $0\le r\le k$, where $V$ is the least upper bound on distinct restrictions the Mapmaker can guarantee against any Explorer. In particular for fixed $k<m<2k$ the exponential growth base in the second bound is at most $k^{(1-r/k)}$, strictly less than $k$; for $r=k$ this recovers the classical $O(n^{2})$ upper bound. The phase argument gives constructive additional quantitative content beyond the literal yes/no.
+
+A linear lower bound $V\ge \max (1,\allowbreak n-m+1)$ follows from adding an edge between vertices in distinct components of the forest currently induced by $H$ when there are $>m$ components: take one representative per component; two have the same color. The new edge forces a different restriction, and the graph is still a forest. Invalidated restrictions cannot recur. This does not match the exponential upper bound in general.
+
+\section{Exact Thresholds for One and Two Restrictions}
+
+For $k\ge 2$ and $n\ge 1,\allowbreak V(k,\allowbreak m,\allowbreak n)=1$ if and only if $m\ge n+k-1$ (assuming $m\ge k$). Sufficiency: fix the all-singleton partition of H. Choose any $k$-coloring of $G_{t}$ and recolor $n-1$ fixed vertices in distinct spare colors, which are available by the inequality. The partition never changes. Necessity: if the initial partition is not all singletons, the Explorer adds an edge across two equal-colored vertices; the graph remains $k$-colorable and the chosen partition is impossible. If it is all singletons, introduce a $(k-1)$-clique adjacent to all vertices of $H$; the enlarged graph is $k$-colorable, but any $m$-coloring extending the injective restriction requires $n+k-1$ colors. In either case at least one new restriction is forced if $m<n+k-1$. For $m=n+k-2\ge k,\allowbreak n\ge 2$, Theorem 1 with $n-r=2$ (or $k$-coloring when $r=0$) gives $V\le B_{k}(2)=2$, so $V=2$. In the stated original intermediate range this covers $(n=k,\allowbreak m=2k-2)$ and $(n=k+1,\allowbreak m=2k-1)$, plus the one-restriction case $n=k,\allowbreak m=2k-1$.
+
+These are all-order structural proofs. Enumeration is only independent sanity checking, not the proof.
+
+Primary paper's own \S 7 does not explicitly redefine the success threshold when $m$ increases; preserving its original threshold or using the textbook's larger threshold both lead to the same conclusion above. A stronger intended question of polynomial (rather than exponential) mind-change complexity may remain; no claim that the original authors intended no such stronger question. The 1991 \S $7 2k$-color $O(n^{2})$ and 1991 Theorem $5 m=k$ credited.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.cs.umd.edu/~gasarch/papers/map.pdf}.
+\bibitem{ref2} \url{https://onlinelibrary.wiley.com/doi/10.1002/9781118032497.ch17}.
+\bibitem{ref3} \url{https://djvu.online/file/sNID8jjCqAw5z}.
+\end{thebibliography}
+\end{document}

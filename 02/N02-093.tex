@@ -1,0 +1,155 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Degree Spread in Induced Subgraphs of Fixed Size}{Degree Spread in Induced Subgraphs of Fixed Size}
+\paperabstract{We obtain an exact criterion and a polynomial recognition algorithm for a uniform bound on the degree spread, with a sharp quadratic threshold.}{degree spread, induced subgraph}
+
+\section{Introduction}
+
+We give a structural characterization and a polynomial-time recognition algorithm. For large orders we also determine the equality cases.
+
+Y. Caro, D. Rautenbach, \emph{Reconstructing graphs from size and degree properties of their induced $k$-subgraphs}, Discrete Math. 307 (2007) 694–703~\cite{ref1}; publisher~\cite{ref2}; accessible full typeset text~\cite{ref3}. Page 702, Thm4.1 considers $k\ge r+3\ge 4$, simple $G$ order $n\ge k$; assumes $n$ at least Ramsey number $R($max$\{k-1,\allowbreak r^{2}+r+1\}$,same), and then all $k$-induced subgraphs $H$ have $\Delta (H)-\delta (H)\le r$ if and only if $\Delta (G)\le r$ or $\Delta(\overline G)\le r$. It notes degree-$(r+1)$ diameter-two graphs as small-order exceptions. Section $5 p702$ explicitly asks "One could try to extend Theorems 3.3 and 4.1 to all orders $n\ge k$." This paper solves the Theorem 4.1 branch, not the other.
+
+\section{Full All-Order Characterization}
+
+Let $2\le k\le n$; $r\ge 0$ integer. Set $s=n-k$ and $t=k-2$. For distinct vertices $u,\allowbreak v$ define the two private-neighbor sizes
+
+$p(u,\allowbreak v) = |N(u)$ minus $(N(v)\cup \{v\})|,\allowbreak q(u,\allowbreak v)=p(v,\allowbreak u)$.
+
+Then ALL induced $k$-vertex subgraphs of $G$ have degree spread $\Delta -\delta \le r$ if and only if:
+
+\entry{either $t\le r$ (in which case every graph satisfies the condition);}
+
+\entry{or, for EVERY unordered pair $u,\allowbreak v$, at least one of these explicit pairwise relations holds:}
+
+\displaylineitem{max$\{p(u,\allowbreak v),\allowbreak q(u,\allowbreak v)\} \le  r$,}
+
+\displaylineitem{$|\operatorname{deg}(u)-\operatorname{deg}(v)| \le  r-s$.}
+
+If $r-s<0$ the second option is impossible, so all neighborhood differences must be $\le r$. If $r-s\ge 0$, the criterion means only pairs with degree gap $>r-s$ must have their private-neighbor sizes both $\le r$. This classification refers solely to pairs of original vertices and their closed neighborhood contrasts; it has no quantifier over $k$-subsets or unknown finite exceptions. It gives an $O(n^{3})$-time exact recognition algorithm, simultaneously for all $k$ after precomputing the private-neighbor sizes.
+
+\emph{Proof.} Fix $u,\allowbreak v$. Choose $t=k-2$ other vertices $X$ to form a $k$-set. The difference deg\_$\{G[X\cup \{u,\allowbreak v\}]\}(u)-$deg\_$\{G[X\cup \{u,\allowbreak v\}]\}(v)$ is the sum of $t$ selected entries from a list comprising $p$ entries $+1,\allowbreak q$ entries $-1$ and $n-2-p-q$ zero entries. Its maximum is
+
+\displaylineitem{$M(p,\allowbreak q)= \min (p,\allowbreak t) - \max (0,\allowbreak q-s)$,}
+
+because one first takes $+1$ entries, then zeros, then as many $-1$ entries as necessary. If $p\ge t$, necessarily $q\le s$, so the formula also covers that case. The reverse orientation has maximum $M(q,\allowbreak p)$. Thus the original condition exactly requires $M(p,\allowbreak q),\allowbreak M(q,\allowbreak p)\le r$ for all pairs.
+
+If $t\le r$, this is automatic. Suppose $t>r$. If $\max (p,\allowbreak q)\le r$ then both maxima $\le r$. Otherwise $w$.$l$.$o$.$g$. $p=\max (p,\allowbreak q)>r$. If the condition holds, $p<t$ (else $M\ge t>r),\allowbreak q>s$, and $M(p,\allowbreak q)=p-q+s\le r$. Therefore $|p-q|\le r-s$. Conversely, if $|p-q|\le r-s,\allowbreak p=\max (p,\allowbreak q)>r$, then $q\ge p-r+s>s$, and $p+q\le n-2=t+s$ gives $p<t$; also $q\le p<t$. Both maxima now equal the respective signed difference plus at most $s$, so neither exceeds $r$. Finally $p-q=\operatorname{deg}(u)-\operatorname{deg}(v)$, since possible uv cancels in degree differences. This proves the theorem.
+
+\section{Revised Polynomial Large-Order Threshold}
+
+Suppose $r\ge 1,\allowbreak k\ge r+3$ and $n-k\ge r+1$, i.e., $s,\allowbreak t>r$. If $n\ge r^{2}+2r+3$, then the criterion simplifies even further:
+
+all induced $k$-subgraphs have degree spread $\le r$ if and only if $\Delta (G)\le r$ or $\Delta(\overline G)\le r$.
+
+This replaces the doubly-exponential-in-$r$ Ramsey bound in the original theorem with a quadratic threshold, independent of $k$ except the necessary displayed deletion-count regime. For $s\le r$ a large regular graph can satisfy the property without either bound, so the explicit $s$ condition cannot be omitted.
+
+\emph{Proof.} From the full criterion, $p,\allowbreak q\le r$ for all pairs, hence $|\operatorname{deg}(u)-\operatorname{deg}(v)|\le r$. If neither $G$ nor its complement has maximum degree $\le r$, then there is some vertex $u$ of intermediate degree $r<d<n-1-r$. Otherwise there would be both a vertex of degree $\le r$ and one of degree $\ge n-1-r$, whose degrees differ by at least $n-1-2r>r$ (as $n-1>3r$ for the stated range). Fix such $u$ and partition the other vertices into $A=N(u)$ of size $d$ and $B=V-N[u]$ of size $b=n-1-d$. For $x\in A$, at most $r$ of its neighbors lie in $B$ by $p(x,\allowbreak u)\le r$. For $y\in B$, at least $d-r$ of the vertices in A are neighbors by $p(u,\allowbreak y)\le r$. Counting cross edges yields
+
+\displaylineitem{$b(d-r) \le$ dr, and hence $(d-r)(b-r)\le r^{2}$.}
+
+The two positive integers $x=d-r,\allowbreak y=b-r$ thus obey $x+y\le xy+1\le r^{2}+1$, since $(x-1)(y-1)\ge 0$. Therefore $n=1+2r+x+y\le r^{2}+2r+2$, contradiction. Sufficiency of either maximum-degree bound is immediate since graph complementation preserves spread and $\Delta (H)\le \Delta (G)$.
+
+\subsection{\texorpdfstring{Equality Exceptions at $n=r^{2}+2r+2$}{Equality Exceptions at n=r 2+2r+2}}
+
+For $r\ge 2$ and $s,\allowbreak t>r$, the ONLY nontrivial exceptions at the preceding boundary order $n=r^{2}+2r+2$ are a Moore graph of degree $d=r+1$, diameter 2 (hence girth 5) or its complement. Thus the threshold $r^{2}+2r+3$ is attained, e.g. $r=2$ (Petersen) and $r=6$ (Hoffman–Singleton), for all $k$ in the stated interval. This is not a solution of the separate unresolved existence question for degree-57 Moore graphs. For $r=1$ the exceptional abstract pairwise-neighborhood order $n=5$ has no feasible $s,\allowbreak t>1$, so no such exception in the actual Theorem 4.1 domain.
+
+\emph{Proof.} The intermediate vertex argument applies unchanged, because $n-1>3r$ for $r\ge 2$. At equality $x+y=r^{2}+1$ and $xy\le r^{2}$ force $xy=r^{2}$ and one factor 1. Thus every intermediate degree equals $r+1$ or $n-r-2$. Complement $G$ if necessary to pick $u$ with degree $d=r+1$. No vertex can have degree $\ge n-r-2$: its difference from $d$ is $n-2r-3=r^{2}-1>r$. Therefore all vertices have degree at most $r+1$ (all larger degrees would be intermediate high degree or $\ge n-1-r$). The edge-count inequality above is now an equality, because $d-r=1$ and $b=r^{2}+r= dr$. Thus every vertex of A has exactly $r B$-neighbors, each $y\in B$ exactly one neighbor in A, and no vertices of A adjacent to each other (they have degree $d=r+1$ already from $u$ and $r B$-neighbors).
+
+More generally any vertex $w$ of degree $d=r+1$ is at distance $\le 2$ from all other vertices: for each nonneighbor $z,\allowbreak p(w,\allowbreak z)\le r$ implies they have a common neighbor. The degree upper bound $d$ gives the Moore count bound
+
+\displaylineitem{$|V(G)| \le  1+d+d(d-1)=d^{2}+1=n$.}
+
+Equality in this count forces every neighbor of $w$ to have degree $d$, and their secondary neighbors to be distinct across them and outside $N[w]$. Apply first to $u$ and its neighbors, then to each vertex in $B$ (each has a neighbor in A). This proves regularity; apply the equality count at every vertex to rule out all triangles and 4-cycles, and obtain diameter exactly two. Conversely a $d$-regular diameter-two girth-five graph has $p,\allowbreak q\le d-1=r$ for each pair: adjacent vertices lose at least their mutual edge, while nonadjacent vertices share a neighbor. Its complement preserves $p/q$ contrast with swapping, hence qualifies also. \hfill\(\square\)
+
+\section{Verification}
+
+The supplementary program compares the criterion with the degree spreads obtained by direct enumeration on all labeled graphs of orders three through six.
+
+The computation is given in the supplementary material (Listing~1).
+
+\Needspace{21\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.1016/j.disc.2006.06.031}{doi:10.1016/j.disc.2006.06.031}.
+\bibitem{ref2} \url{https://www.sciencedirect.com/science/article/pii/S0012365X06006030}.
+\bibitem{ref3} \url{https://www.academia.edu/15251727/Reconstructing_graphs_from_size_and_degree_properties_of_their_induced_k_subgraphs}.
+\end{thebibliography}
+\end{document}

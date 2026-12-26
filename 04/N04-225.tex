@@ -1,0 +1,124 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Packing Edge Sets that Block Hamilton Paths}{Packing Edge Sets that Block Hamilton Paths}
+\paperabstract{We determine the maximum number of disjoint blockers and the minimum total size for a given packing. Both formulas extend to spanning covers by a bounded number of paths.}{Hamilton path, edge packing}
+
+\section{Blockers of Path Covers}
+
+Erdős, \emph{On some problems in graph theory, combinatorial analysis and combinatorial number theory} (1984), Section 13, asks for the path analogues of two Hamilton cycle problems. See~\cite{ref1}. The cycle results of Horák and Širáň are separate~\cite{ref2}.
+
+A blocker in \(K_n\) meets every spanning forest of at most \(q\) vertex-disjoint paths, allowing singletons. For \(n\ge2,q\ge1\) the largest number of edge-disjoint blockers is
+
+\[ g_q(n)=\lfloor\log_2(1+(n-1)/q)\rfloor. \]
+
+Set \(a_i=q2^{i-1}\), \(K=\lfloor(n+q-1)/2\rfloor\) and \(F(k)=k(n+q-1/2)-3k^2/2\). For \(1\le r\le g_q(n)\) the least total number of edges in \(r\) disjoint blockers is
+
+\[ \sum_{i=1}^{r-1}F(a_i)+\min\{F(a_r),F(K)\}. \]
+
+The Hamilton path problems correspond to \(q=1\).
+
+\section{Necessary Sizes}
+
+For each blocker \(C_i\) add \(q\) universal vertices forming a clique to \(K_n-C_i\). A Hamilton cycle would give a forbidden path cover on deleting the added vertices. By the contrapositive of Chvátal's degree sequence condition, some \(k_i\) with \(1\le k_i<(n+q)/2\) witnesses at least \(k_i\) vertices of degree at most \(k_i\). These are old vertices. Pick \(k_i\) of them as \(S_i\). Each has degree at most \(k_i-q\) in \(K_n-C_i\) and degree greater than \((n-1)/2\) in \(C_i\). Thus the \(S_i\) are disjoint, \(k_i\ge q\), and counting incident edges gives
+
+\[ |C_i|\ge k_i(n+q-1-k_i)-\binom{k_i}2=F(k_i). \]
+
+Order the sizes increasingly. At each vertex of \(S_i\) charge \(1/k_i\) per incident edge outside its blocker, for a group total at most \(k_i-q\). Each edge between \(S_i\) and \(S_l\) for \(i<l\) incurs at least \(1/k_l\) since the blockers are disjoint. For each prefix this yields
+
+\[ \sum_{i=1}^j(j-i)k_i\le\sum_{i=1}^j(k_i-q),\qquad k_j\ge qj+\sum_{i=1}^{j-2}(j-i-1)k_i. \]
+
+The equality recurrence doubles from \(q\), so \(k_j\ge a_j\). Hence \(n\ge q(2^r-1)\), with equality impossible since then \(k_r=(n+q)/2\). This proves the packing bound.
+
+For \(i\le r-2\), disjointness gives \(3k_i\le n\), where \(F\) is increasing. For \(i=r-1\) put \(a=a_i\). The preceding groups occupy at least \(a-q\) vertices, so \(2k_i\le n-a+q\). Feasibility gives \(n\ge4a-q+1\), implying \(k_i+a\le(2(n+q)-1)/3\). Factoring \(F(k_i)-F(a)\) gives a nonnegative value. For the last term concavity gives the lower endpoint minimum stated above.
+
+\section{Construction}
+
+For \(i<r\) take disjoint sets \(S_i\) of sizes \(a_i\) and let \(U_i\) be the union of earlier sets, of size \(a_i-q\). For the last group choose \(k\) attaining the endpoint minimum. Take disjoint \(S_r,U_r\) of sizes \(k,k-q\), putting all preceding groups in \(U_r\). This is possible since \(2k-q\le n-1\).
+
+Take \(C_i\) to consist of edges within \(S_i\) and from it to the exterior of \(S_i\cup U_i\). These sets are disjoint and have the stated costs. A spanning forest of at most \(q\) paths has total degree deficit from two at most \(2q\). Avoiding \(C_i\) would require all neighbors of \(S_i\) to lie in \(U_i\), forcing deficit at least \(2q\) on \(S_i\) alone. Equality consumes the full capacity of \(U_i\) and forces the nonempty exterior to be two-regular, impossible in a forest. Thus every set blocks and both optima are attained.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.renyi.hu/~p_erdos/1984-11.pdf#page=10}.
+\bibitem{ref2} \href{https://doi.org/10.1016/0012-365X(90)90269-N}{doi:10.1016/0012-365X(90)90269-N}.
+\end{thebibliography}
+\end{document}

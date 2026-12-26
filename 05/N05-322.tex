@@ -1,0 +1,136 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Threshold Dimension When the Conflict Graph is Three-Colorable}{Threshold Dimension When the Conflict Graph is Three-Colorable}
+\paperabstract{A nine-vertex graph has conflict chromatic number three and threshold dimension four. An alternating cycle certifies the failure of every three-part cover.}{threshold dimension, conflict graph}
+
+\section{The Remaining Boundary}
+
+The threshold dimension of a graph is the minimum number of threshold spanning subgraphs covering its edges. Two edges conflict when their four distinct endpoints can be paired into two nonedges. Let \(G^*\) be this conflict graph on the edge set. A threshold graph joins vertices exactly when their weights sum to at least a threshold. Adding the two inequalities proves that a threshold subgraph cannot contain conflicting edges.
+
+Cozzens and Leibowitz, \emph{Threshold dimension of graphs} (1984), {DOI}~\cite{ref1}, gave counterexamples to equality with the conflict chromatic number at every value at least four. The case of three is distinguished in Francis and Jacob, \emph{The lexicographic method for the threshold cover problem}~\cite{ref2}. We resolve this boundary.
+
+\section{Nine-Vertex Witness}
+
+On vertices zero through eight, index the following edges from zero in the displayed order. Each pair of digits denotes one edge.
+
+\[  02,04,05,06,07,08,12,14,15,16,17,18,23,25,28,34,35,36,45,46,48,57,67.  \]
+
+The color sequence
+
+\[  0,1,0,2,2,1,0,1,0,2,2,1,0,0,0,1,0,2,2,2,2,1,1  \]
+
+has no monochromatic conflict by endpoint comparison. Indices 14, 17 and 21 form a conflict triangle, proving \(\chi(G^*)=3\).
+
+A three-subgraph cover would yield a proper three-coloring by assigning each edge to one containing subgraph. Three edges of any one color cannot have the same endpoint multiset as three nonedges, by summing the threshold inequalities. Relabel colors so indices 14, 17, 21 have colors 0, 1, 2. Then 19 has color 1. In the following lists \(i:c(j,k)\) forces color \(c\) on index \(i\) by its two differently colored conflict neighbors \(j,k\). Each conflict is checked directly from the edge list.
+
+If 15 has color 2, the forced entries are
+
+\[  0:0(15,17),\ 6:0(15,17),\ 10:1(0,15),\ 4:1(6,15),  \]
+
+\[  7:2(0,4),\ 12:0(7,10),\ 20:1(12,21).  \]
+
+The edges 48, 36 and 07 have color 1 but the same endpoints as the nonedges 86, 30 and 74.
+
+Otherwise 15 has color 1 because 15 conflicts with 14. Index 13 conflicts with 19. If 13 has color 0, we obtain
+
+\[  20:1(13,21),\ 22:2(14,20),\ 12:0(20,22),\ 4:2(12,15),  \]
+
+\[  10:2(12,15),\ 11:0(4,17),\ 16:1(11,22),\ 3:2(12,16),\ 5:0(10,17).  \]
+
+Index 8 conflicts with 3, 5 and 17, leaving no available color. If 13 has color 2, the sequence is
+
+\[  22:1(13,14),\ 20:0(21,22),\ 12:2(20,22),  \]
+
+\[  4:0(12,15),\ 11:2(4,17),\ 16:0(11,22).  \]
+
+Now edges 35, 28 and 07 of color 0 have the endpoints of nonedges 58, 27 and 03. Thus three threshold subgraphs never suffice.
+
+\section{An Exact Cover}
+
+For each ordered pair \((a,b)\) in \((0,2),(0,4),(1,7),(3,4)\), retain all edges incident to \(a\) and join \(b\) to all common neighbors of \(a,b\). Give \(a,b\) weights 4 and 3, common neighbors weight 1, other neighbors of \(a\) weight 0 and all remaining vertices weight minus four. Threshold four gives the stated graph. These four lists together cover every displayed edge, proving threshold dimension four.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.1137/0605055}{doi:10.1137/0605055}.
+\bibitem{ref2} \href{https://arxiv.org/abs/1912.05819}{arXiv:1912.05819}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,160 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Complements of Paths and Cycles on Binary Host Trees}{Complements of Paths and Cycles on Binary Host Trees}
+\paperabstract{For constant tolerance three, the largest representable path complement has eleven vertices and the largest cycle complement has eight.}{path, cycle, host tree}
+
+\section{Introduction}
+
+(ordinary representations). Exact all-orders theorem, with bounded finite certificate after structural reduction. Prior known small examples explicitly credited.
+
+\section{Related Work}
+
+Robert E. Jamison and Henry Martyn Mulder, \emph{Tolerance intersection graphs on binary trees with constant tolerance 3}, Discrete Mathematics 215 (2000), 115–131~\cite{ref1}. Publisher~\cite{ref2}.~\cite{ref3} ($p121$–22 Lemma $4,\allowbreak p130$ concluding remarks).
+
+A graph is representable if there exists a finite tree of maximum degree at most 3, and connected subtrees $S_{v}$ for graph vertices $v$, such that distinct $u,\allowbreak v$ are adjacent exactly when their intersection has at least 3 nodes. (3,3,3)-representation in authors' notation. Subtrees are not required to be paths, proper, distinct, or leaf-generated unless such a restriction is stated. The closing remarks specifically say that the authors could provide small examples for complements of paths and cycles but lacked either a general construction or exclusion for larger orders. This is the precise original problem addressed here, not the separate complexity or strictness problems elsewhere in that paper.
+
+Representations of the complements of $P_7,P_8,P_9$ and $C_8$ were given in~\cite[Section~3]{ref4}. The general degree and tolerance parameters were studied in~\cite{ref5}. See also the survey~\cite{ref6}.
+
+\section{Exact Answer}
+
+For every $n\ge 1$, complement $P_{n}$ has a $(3,\allowbreak 3,\allowbreak 3)$-representation if and only if $n\le 11$.
+
+For every $n\ge 3$, complement $C_{n}$ has a $(3,\allowbreak 3,\allowbreak 3)$-representation if and only if $n\le 8$.
+
+Furthermore all the positive path cases can be realized by orthodox representations: each representing subtree is generated by a nonempty subset of host leaves, and two representing subtrees have a common host leaf if and only if the represented vertices are adjacent. (For $n=1$ one can use an arbitrary path of 3 vertices as host; our $P_{11}$ induced-subgraph witness below covers $n\ge 1$.) This additional path claim has an explicit witness, not an assertion about all feasible cycle cases under this additional restriction.
+
+\section{The obstruction from disjoint subtrees}
+
+Suppose $S_{u}$ and $S_{v}$ are disjoint. Let $p,\allowbreak \cdots ,\allowbreak q$ be the unique shortest tree path joining them, $p$ in $S_{u}$ and $q$ in $S_{v}$. Every subtree $S_{w}$ with $w\in N(u)\cap N(v)$ contains the full path. If the path has at least three nodes, every two such $w$ are adjacent; the complement of their induced graph is edgeless. Otherwise it is the edge pq. At $p$ there are at most two other neighbor nodes, say $p1,\allowbreak p2$; at $q$ at most two, say $q1,\allowbreak q2$. Any common-neighbor subtree must contain pq and at least one of $p1,\allowbreak p2$ and at least one of $q1,\allowbreak q2$, since it meets each disjoint endpoint subtree in at least three nodes. If it contains both extra neighbors on either side, it meets every common-neighbor subtree in at least three nodes ($p,\allowbreak q,$ a common extra neighbor). Such a vertex is isolated in the complement of the common-neighbor graph. All other common-neighbor subtrees are one of four types according to the unique $p_{i}$ and $q_{j}$ they contain (some choices can be impossible). Two same-type or sharing one index have intersection at least three. Two type-opposite subtrees share just $p$ and $q$: the tree property and their distinct branches prevent additional common nodes. Therefore the complement of the common-neighbor graph consists of isolates and at most two disjoint complete bipartite graphs (opposite-type pairs). In particular it has no induced $P_{4}$, since no complete bipartite graph contains an induced $P_{4}$ and $P_{4}$ is connected. This is the part of Lemma 4 needed.
+
+\section{Force a Common Tree Root}
+
+Suppose $G$ is complement $P_{n}$ for $n\ge 11$, or complement $C_{n}$ for $n\ge 8$. Adjacent vertices in $G$ have nonempty representing intersection. For a nonadjacent pair $u,\allowbreak v$ in $G$ they are consecutive in the original path/cycle. Remove $u,\allowbreak v$ and their original-path or original-cycle neighbors. In the path case this removes at most four vertices and leaves at most two contiguous runs of total order $\ge 7$, so at least one run contains four consecutive original vertices. In a cycle it removes exactly four consecutive original vertices and leaves a contiguous run of $\ge 4$ vertices. Those four consecutive original vertices are all common neighbors of $u,\allowbreak v$ in $G$; their induced graph in the complement of the common-neighbor graph is $P_{4}$. By Lemma $4's$ obstruction, $S_{u},\allowbreak S_{v}$ cannot be disjoint. Thus all representing subtrees pairwise intersect.
+
+Subtrees of a tree have the finite Helly property: root the host arbitrarily and choose among the subtrees the one whose minimum-depth node $p$ has greatest depth. For any other subtree intersecting it at $z$, the minimum-depth nodes of the two subtrees both lie on the root–$z$ path; the other minimum-depth node is no deeper than p. That subtree contains the path from its own minimum-depth node to $z$ and thus contains p. Therefore all share p.
+
+\section{Exact Finite Model}
+
+Replace every representing subtree by its intersection with the radius-2 ball around p. The truncation remains connected and contains p. For any two original subtrees, their intersection is a connected subtree containing p. If it has $\ge 3$ nodes, either it contains two neighbors of $p$ or a length-two path starting at $p (a$ unique first-depth node and a grandchild). In either case $\ge 3$ nodes survive truncation. Conversely truncation never increases intersection. Thus all adjacencies/nonadjacencies are preserved. The host ball embeds in the fixed 10-node tree with central node 0, its three children 1,4,7, each with exactly two children 2,3; 5,6; 8,9. Additional unused host nodes do not alter intersection. This is a finite canonical model independent of original graph order and original host size.
+
+A connected mask containing 0 consists of five independent choices per branch: absent, branch-root alone, branch-root plus first grandchild, branch-root plus second grandchild, or full three-node branch. There are $5^{3}=125$ masks, four have $<3$ nodes (central singleton and three central-edge masks), so 121 masks of $size\ge 3$. All graph vertices in the high-order cases have a neighbor in $G$, hence every representing mask must have $\ge 3$ nodes. Two identical masks of $size\ge 3$ represent adjacent true twins in G. This would imply they are false twins (nonadjacent equal open neighborhoods) in the original path/cycle; no $P_{n} n\ge 4$ and no $C_{n} n\ge 5$ except $C_{4}$ or its smaller path exception $P_{3}$ have such pairs. Directly, a pair of false twins in paths/cycles must have exactly matching predecessor/successor neighborhoods, possible only for the two leaves of $P_{3}$ or opposite vertices of $C_{4}$ in the relevant families. Therefore in high-order cases masks are distinct.
+
+On the 121 masks form a finite simple graph $F$ with edges if and only if bitwise intersection has cardinality $<3$. Thus original $P_{n}$ or $C_{n}$ must occur as an \emph{induced} path or cycle in F. Conversely an induced path or cycle in $F$ directly gives the requested complement representation in the fixed host. Small graphs not satisfying the force-root conditions are handled by witnesses below, and no assertion of Helly for their arbitrary representations is needed.
+
+\section{Complete Structural-Kernel Enumeration}
+
+For a simple graph $F$ on 121 masks, maintain an already selected path $(P_{0},\allowbreak \cdots ,\allowbreak P_{k-1})$ and a candidate bitset $C$ of unused vertices nonadjacent to all $P_{i}$ for $i\le k-2$. An extension $u$ must lie in $C\cap N(P_{k-1})$. Choose each such $u$, then recurse with candidate set $C$ minus $u$ and minus $N(P_{k-1})$; previously selected vertices have already been removed. The new candidate set is exactly the required set for the longer induced path. Singletons start with $C=$all except themselves. This enumerates every ordered induced path exactly once, with no random pruning.
+
+For cycles, fix initial oriented edge $(s,\allowbreak u)$. Permit adjacency to $s$ in the candidate set only for closing a cycle. The path-tail recursion excludes neighbors of all interior past vertices other than $s$. If new candidate is adjacent to $s$ and path already has $\ge 3$ vertices, close the cycle and never extend past that candidate, because $s$ adjacency would then be a chord. If only 2 vertices already selected, skip such neighbors (triangle; not needed). Start with $C=$all except $s,\allowbreak u$. This enumerates every induced cycle of length $\ge 4$ in both orientations and at all starting vertices. No graph on arbitrary order is being inferred from finite experimental trends; the rigorous reduction above bounds the representation universe by these 121 masks.
+
+The enumeration gives the following counts.
+
+\entry{763,381 path recursion states; maximum induced path order 11, witness LP below.}
+
+\entry{763,260 cycle recursion states; maximum induced cycle order 8; feasible induced cycle orders 4,5,6,7,8, with witnesses below.}
+
+\entry{$P_{11}$ witness mask tuple [63,977,55,395,753,391,123,647,433,95,945].}
+
+\entry{Cycles: $C_{4} [7,\allowbreak 11,\allowbreak 23,\allowbreak 139],\allowbreak C_{5} [15,\allowbreak 51,\allowbreak 391,\allowbreak 27,\allowbreak 433],\allowbreak C_{6} [15,\allowbreak 433,\allowbreak 87,\allowbreak 395,\allowbreak 55,\allowbreak 465],\allowbreak C_{7} [23,\allowbreak 433,\allowbreak 91,\allowbreak 903,\allowbreak 51,\allowbreak 399,\allowbreak 753],\allowbreak C_{8} [31,\allowbreak 433,\allowbreak 87,\allowbreak 395,\allowbreak 115,\allowbreak 391,\allowbreak 59,\allowbreak 465]$.}
+
+\entry{Stronger $P_{11}$ orthodox witness $OP=[63,\allowbreak 977,\allowbreak 55,\allowbreak 907,\allowbreak 87,\allowbreak 433,\allowbreak 647,\allowbreak 123,\allowbreak 391,\allowbreak 753,\allowbreak 399]$. Every mask has root degree $\ge 2$ within its own subtree, and all included branch-roots have an included grandchild, so every leaf of a mask is a host leaf (2,3,5,6,8,9). Every pair shares a host leaf exactly when their overlap has $\ge 3$ nodes, verified directly below. All positive smaller path cases follow by induced restriction; orthodox property is preserved.}
+
+\entry{Complement $C_{3}$ is empty on 3 vertices, trivially representable by three distinct singleton host nodes (no minimum subtree size mandated); if desired use three mutually disjoint length-two subtrees in a single sufficiently long host path.}
+
+Thus existence and nonexistence cover every $n$. $P_{12}+$ and $C_{9}+$ meet force-root hypotheses and fail the complete finite model. $P_{1}$..11 (prefix of LP/OP) and $C_{4}$..8 are explicitly represented, with $C_{3}$ as above.
+
+\section{Verification}
+
+The supplementary program enumerates the possibilities using exact integer arithmetic. It tests $763\,381$ candidates for paths and $763\,260$ for cycles.
+
+The computation is given in the supplementary material (Listing~1).
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.1016/S0012-365X(99)00231-9}{doi:10.1016/S0012-365X(99)00231-9}.
+\bibitem{ref2} \url{https://www.sciencedirect.com/science/article/pii/S0012365X99002319}.
+\bibitem{ref3} \url{https://www.academia.edu/124259682/Tolerance_intersection_graphs_on_binary_trees_with_constant_tolerance_3}.
+\bibitem{ref4} \url{https://www.researchgate.net/publication/249335754_Constant_tolerance_representations_of_graphs_in_trees}.
+\bibitem{ref5} \url{https://www.scribd.com/document/879788198/Constant-Tolerance-Intersection-Graphs-of-Subtrees-of-2005-Discrete-Mathemat}.
+\bibitem{ref6} \url{https://www.sciencedirect.com/science/article/pii/S0166218X12000042}.
+\end{thebibliography}
+\end{document}

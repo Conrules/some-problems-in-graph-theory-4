@@ -1,0 +1,169 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Matching Match on Short Spiders}{Matching Match on Short Spiders}
+\paperabstract{Matching Match is NP-complete for precolored spiders with arms of length two and uncolored spiders with arms of length three.}{Matching Match, spider}
+
+\section{Introduction}
+
+An instance of Matching Match consists of a graph with some vertices possibly precolored and a multiset of sticks, each with a color at each end. We ask whether the precoloring extends to all vertices so that the multiset of unordered color pairs on the edges is precisely the multiset of pairs on the sticks. Colors at the ends of an edge need not differ. A spider is a tree with one branching vertex, called the body. The paths from the body to the leaves are its legs.
+
+Iburi and Uehara~\cite{ref1} gave polynomial-time algorithms for precolored stars and uncolored spiders with legs of length at most two. Dumitru, Micl\u au\c s and Popa~\cite{ref2,ref3} proved NP-completeness for precolored spiders with legs of length three. For legs of length two, they obtained polynomial-time algorithms when all middle vertices or all leaves are precolored. They asked about arbitrary precolorings for length two and about uncolored spiders for length three.
+
+\begin{theorem}
+Matching Match is NP-complete on spiders with all legs of length two and exactly one precolored vertex on each leg other than the precolored body. It is also NP-complete on uncolored spiders with all legs of length three, even if the color pairs on the sticks are distinct. For legs of bounded length, the problem is fixed-parameter tractable with respect to the number of colors.
+\end{theorem}
+
+\section{An Edge Coloring Problem}
+
+By Fiala~\cite{ref4}, deciding whether a partial proper $3$-edge coloring of a cubic bipartite graph extends to a proper $3$-edge coloring is NP-complete. Delete the precolored edges and let $H$ be the remaining graph with bipartition $(L,R)$. For each vertex $v$, let $c_i(v)=1$ if no deleted edge incident with $v$ has color $i$, and put $c_i(v)=0$ otherwise. We must assign colors to the remaining edges so that exactly $c_i(v)$ edges incident with $v$ have color $i$. We have $\sum_i c_i(v)=d_H(v)$ and $\sum_{v\in L} c_i(v)=\sum_{v\in R}c_i(v)$, since the two parts of a cubic bipartite graph have equal size and each deleted edge affects one vertex in each part. We may assume $m=|E(H)|\ge7$ by adding disjoint edges each forced to a single color at both ends.
+
+For $u\in L$ and $v\in R$, orient and mark the edge $uv$ according to its color as follows.
+
+\[ 1:\ u\to v\ (T),\qquad 2:\ u\to v\ (H),\qquad 3:\ v\to u\ (T). \]
+
+Let $t,a,h,e$ count the edges incident with a vertex as a tail marked $T$, a tail marked $H$, a head marked $H$ and a head marked $T$, respectively. The prescribed counts are
+\[
+ (t(v),a(v),h(v),e(v))=\begin{cases}
+ (c_1(v),c_2(v),0,c_3(v))&v\in L,\\
+ (c_3(v),0,c_2(v),c_1(v))&v\in R.
+ \end{cases}
+\]
+Conversely, an orientation with these marks and counts determines the required coloring. Indeed, an edge marked $H$ must go from $L$ to $R$, while either direction is allowed for an edge marked $T$. We have $d_H(v)=t(v)+a(v)+h(v)+e(v)$ and $\sum_v(t(v)+a(v))=\sum_v(t(v)+h(v))=m$ since $\sum_va(v)=\sum_vh(v)$.
+
+\section{Precolored Spiders with Legs of Length Two}
+
+Give each vertex of $H$ its own color. Take a spider with $m$ legs of length two and precolor its body with a new color $R_0$. For each $v\in V(H)$, precolor the middle vertex of $t(v)$ legs and the leaf of $h(v)$ other legs with $v$. There are exactly enough legs since $\sum_v(t(v)+h(v))=m$. Take $t(v)+a(v)$ sticks of type $\{R_0,v\}$ for every $v$ and one stick of type $\{u,v\}$ for every edge $uv$ of $H$, giving $2m$ sticks.
+
+The $m$ edges incident with the body use all sticks containing $R_0$. Orient the edge of $H$ used on each remaining edge from the color of the middle vertex to that of the leaf. Mark it $T$ if the middle vertex is precolored and $H$ otherwise. At $v$, the first sticks give $t(v)+a(v)$ tails, of which exactly $t(v)$ are marked $T$. Exactly $h(v)$ heads are marked $H$, and the remaining $e(v)$ heads are marked $T$. Thus we have the required counts. Conversely, an edge marked $T$ determines a leg precolored at its tail and an edge marked $H$ determines a leg precolored at its head. The counts ensure that every leg and every stick is used. Since any coloring can be checked in polynomial time, this proves the first assertion.
+
+\section{Uncolored Spiders with Legs of Length Three}
+
+Use the same graph $H$ and take an uncolored spider with $m$ legs of length three. The color $R_0$ and all private colors below are distinct from each other and from the colors of $V(H)$. Take the following sticks.
+
+\entry{one $\{u,\allowbreak v\}$ per source edge;}
+
+\entry{for each of $t(v) T$-tail tokens at $v$, private label $P$, two sticks $\{R_{0},\allowbreak P\},\allowbreak \{P,\allowbreak v\}$;}
+
+\entry{for each of $a(v) H$-tail tokens, stick $\{R_{0},\allowbreak v\}$;}
+
+\entry{for each of $h(v) H$-head tokens, private label $Q$ and one stick $\{v,\allowbreak Q\}$.}
+
+There are $m+2\sum_v t(v)+\sum_v(a(v)+h(v))=3m$ sticks. The color $R_0$ occurs $m$ times, each private color $P$ occurs twice and each private color $Q$ occurs once. Each $v$ occurs $d_H(v)+t(v)+a(v)+h(v)\le6$ times. Since $m\ge7$, only $R_0$ can color the body. The edges at the body use all sticks containing $R_0$. A leg beginning with $R_0,P$ must therefore continue with $v$, since the only remaining stick containing $P$ is $\{P,v\}$. Every $Q$ occurs at a leaf.
+
+Consequently the possible legs, listed from the body to the leaf, are
+
+\[
+\begin{array}{lll}
+\text{type}&\text{colors}&\text{number of edges of }H\\\hline
+\text{good }T&(R_0,P,v,w)&1\\
+\text{bad }T&(R_0,P,v,Q)&0\\
+\text{good }H&(R_0,u,v,Q)&1\\
+\text{double }H&(R_0,u,v,w)&2.
+\end{array}
+\]
+
+Let $B_v$ count the bad $T$ legs containing $v$ and let $Z_v$ count the double $H$ legs in which $v$ lies between two edges of $H$. Let $E_v$ count the legs ending in an edge of $H$ at $v$. The good $T$ legs contribute $t(v)-B_v$ initial incidences at $v$. Legs starting with $R_0,v$ contribute $a(v)$, and the good $H$ legs ending in $v,Q$ contribute $h(v)-B_v$. Each of the $Z_v$ double $H$ legs contributes two more. Hence
+
+\[ d_H(v)=t(v)+a(v)+h(v)-2B_v+2Z_v+E_v. \]
+
+Thus $E_v=e(v)+2B_v-2Z_v$. Since $E_v\ge0$ and $e(v)\le1$, we have $Z_v\le B_v$. The $m$ edges of $H$ occur on $m$ legs, so the numbers of legs using zero and two edges of $H$ are equal. Hence $\sum_vB_v=\sum_vZ_v$, forcing $B_v=Z_v$ for every $v$.
+
+At each $v$, pair every bad $T$ leg with a double $H$ leg counted by $Z_v$. Replace the pair $(R_0,P,v,Q)$, $(R_0,u,v,w)$ by $(R_0,P,v,w)$, $(R_0,u,v,Q)$. This preserves the multiset of sticks and makes both legs good. We can now orient the unique edge of $H$ on each leg away from the body and give it the mark of the leg. The sticks containing $P$, the sticks of type $\{R_0,u\}$ and the sticks containing $Q$ give the required counts $t,a,h$, respectively. The degree then determines $e$. Conversely, any solution of the edge coloring problem supplies the good legs with exactly these counts. This proves NP-completeness.
+
+All the color pairs in this construction are distinct since $H$ is simple, $a(v)\le1$ and the private colors are distinct.
+
+\section{An Algorithm for a Bounded Number of Colors}
+
+We extend the integer programming formulation in~\cite[Theorem~4]{ref2}. Let $c$ be the number of colors and $\ell$ the maximum length of a leg. Try each possible body color $b$ consistent with the precoloring. For each length $d\le\ell$, group the legs by their precoloring pattern $p\in\{0,1,\ldots,c\}^d$, where $0$ denotes an uncolored vertex. Write $N_p$ for the number of legs with pattern $p$. For each sequence $\sigma\in\{1,\ldots,c\}^d$ extending $p$, introduce a nonnegative integer $x_{p,\sigma}$ and impose $\sum_{\sigma} x_{p,\sigma}=N_p$. If $m_{ij}$ sticks have colors $i,j$, let $a_{ij}(b,\sigma)$ be the number of occurrences of this unordered pair on the leg colored $(b,\sigma)$. Impose
+\[
+ \sum_{p,\sigma}a_{ij}(b,\sigma)x_{p,\sigma}=m_{ij}\qquad(1\le i\le j\le c).
+\]
+Each coloring determines such counts. Conversely, any feasible solution assigns the indicated sequences to the legs of each pattern and uses exactly the available sticks. There are at most $\sum_{d=1}^{\ell}(c+1)^dc^d$ variables. By Lenstra's theorem for integer programming in fixed dimension, this gives a fixed-parameter algorithm with parameters $c$ and $\ell$.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://drops.dagstuhl.de/storage/00lipics/lipics-vol291-fun2024/LIPIcs.FUN.2024.17/LIPIcs.FUN.2024.17.pdf}.
+\bibitem{ref2} \href{https://arxiv.org/pdf/2609.14113}{arXiv:2609.14113}.
+\bibitem{ref3} \href{https://arxiv.org/pdf/2609.26006}{arXiv:2609.26006}.
+\bibitem{ref4} \url{https://onlinelibrary.wiley.com/doi/10.1002/jgt.10088}.
+\end{thebibliography}
+\end{document}

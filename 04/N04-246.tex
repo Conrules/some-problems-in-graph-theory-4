@@ -1,0 +1,163 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Testing Minimal External Redundancy}{Testing Minimal External Redundancy}
+\paperabstract{The recognition problem is coNP-complete even on connected diameter-three graphs when the input set is promised to be an externally redundant clique.}{external redundancy, coNP-completeness}
+
+\section{Introduction}
+
+The problem is explicitly numbered \textbf{14, MINIMAL EXTERNALLY REDUNDANT SET [McRae, 1993]} on S. T. Hedetniemi's September 1998 Clemson open-problem list~\cite{ref1}. Input a graph $G$ and vertex set $S$; ask if $S$ is a minimal externally redundant set. The same source warns that one-deletion minimality is not enough. McRae's introduction is dated 1994 by Hedetniemi et al., \emph{Unsolved Algorithmic Problems on Trees} (2006), \S 2.3~\cite{ref2}. The published foundational paper is E. J. Cockayne, J. H. Hattingh, S. M. Hedetniemi, S. T. Hedetniemi, A. A. McRae, \emph{Using maximality and minimality conditions to construct inequality chains}, Discrete Math. 176 (1997) 43–61~\cite{ref3}. The 2006 survey reproduces the equivalent private-neighbor count formulation. This is the \textbf{given-set recognition problem on ordinary general finite simple graphs}, not optimization of ER$(G)$, not a tree-only algorithm, and not 1-deletion-minimality.
+
+\section{Definitions}
+
+Closed neighborhood $N[v]$. For $T\subseteq V$ and $t\in T$ define PN$(t,\allowbreak T)=N[t]\setminus N[T\setminus \{t\}]$. Define pnc$(T)=$number of $t\in T$ having PN$(t,\allowbreak T)\ne \varnothing$. A set $T$ is externally redundant (ER) if and only if for every $u\notin T$ one cannot increase pnc by adding $u$. Equivalently, either the new $u$ has no private neighbor, or some old $t$ with private neighbors loses all of them. More explicitly, let $Z(T)=V\setminus N[T]$ be the undominated vertices. The ER condition for every $u\notin T$ is
+
+$N[u]\cap Z(T)=\varnothing$ OR (there exists $t\in T$ with $\varnothing \ne PN$$(t,\allowbreak T)\subseteq N[u]$).
+
+This equality follows directly by checking private sets on addition: the new private set is $N[u]\cap Z(T)$, and each old private set loses exactly its intersections with $N[u]$. A minimal ER set is an ER set having no proper ER subset (tested against entire $G$, not the induced subgraph).
+
+\section{Construction}
+
+Reduce SAT ($n\ge 1$ variables, nonempty clauses; allow repeated literals by treating occurrences separately) to non-minimal ER. We write literal choices $x_{i}^{0}$ and $x_{i}^{1}$ (true assignments false/true; a negative literal is satisfied by $x_{i}^{0}$). Target $S$ is a clique consisting of:
+
+\entry{global switch $z$;}
+
+\entry{two vertices $x_{i}^{0},\allowbreak x_{i}^{1}$ per variable;}
+
+\entry{a vertex a per literal occurrence, called the occurrence anchor.}
+
+Every other vertex is outside S. For each variable create $w_{i}$ adjacent to both literal choices and to test $u_{i}$. For each clause $j$ create test $v_{j}$. For occurrence anchor a with clause $j$ and corresponding satisfying literal-choice vertex $x$, create $p_{a}$ adjacent to a and $v_{j}$; create $q_{a}$ adjacent to $a,\allowbreak x$ and $p_{a}$. Create switch witness $p_{z}$ adjacent to $z$ and \textbf{every other outside-$S$ vertex} (adjacent to no other $S$ point). For every $b\in S\setminus \{z\}$ create $q_{z,\allowbreak b}$ adjacent to $z,\allowbreak b,\allowbreak p_{z}$. No other edges beyond the $S$ clique and those described. Note every test has no $S$ neighbor. In particular $N[u_{i}]=\{u_{i},\allowbreak w_{i},\allowbreak p_{z}\}$; $N[v_{j}]=\{v_{j},\allowbreak p_{z}\}$ union the $p_{a}$ for its own clause. The graph is finite simple connected: all outside points adjacent to $p_{z}$, which attaches to $z\in S$. Any two outside points within two steps, any outside point to any $S$ point within three, $S$ clique. Size polynomial (linear vertices, quadratic $S$-clique edges).
+
+The designated set $S$ is always ER. Since $|S|\ge 3$, no private witness for any point of $S$ lies inside S. The only private witness of $z$ is $p_{z}$ (all $q_{z,\allowbreak b}$ also adjacent to $b\in S$). Every outside point $u$ has $p_{z}$ in its closed neighborhood, therefore adding any $u$ kills z's private-neighbor status. This is independent of formula satisfiability.
+
+\section{Exact Equivalence of Proper ER Subsets and Satisfying Assignments}
+
+\textbf{Every ER $T\subset S$ contains $z$.} Suppose $z$ missing. Choose any variable $i$. Test $u_{i}$ is undominated, hence can be added with a private neighbor (itself). To be blocked it must contain some old nonempty private set in $N[u_{i}]=\{u_{i},\allowbreak w_{i},\allowbreak p_{z}\}$. Neither $u_{i}$ nor $p_{z}$ is dominated by $T$ (their only possible $S$ neighbor is $z$ for $p_{z}$). The only possible old private witness there is $w_{i}$, which occurs as a private witness only when exactly one of $x_{i}^{0},\allowbreak x_{i}^{1}$ is selected. But that selected choice $x$ has another private witness $q_{z,\allowbreak x}$, which is not adjacent to $u_{i}$. Thus no old private set is contained in $N[u_{i}]$, contradiction. This argument also covers $T$ of size 0 or 1.
+
+\textbf{For proper ER $T\subset S$, exactly one choice of every variable is selected.} Since $z$ included but some $b\in S$ omitted, $q_{z,\allowbreak b}$ is private to $z$. All tests exclude $q_{z,\allowbreak b}$, so $z$ cannot block any test. Test $u_{i}$ is undominated and can only be blocked by the holder of $w_{i}$ as a private witness; this forces exactly one selected choice $x_{i}$ and PN$(x_{i},\allowbreak T)\subseteq \{w_{i}\}$. In particular PN$(x_{i},\allowbreak T)=\{w_{i}\}$. Since $n\ge 1,\allowbreak T$ now contains at least $z$ and one choice; $S$ clique implies no $S$ vertex is private for any $t\in T$.
+
+\textbf{All occurrence anchors belong to a proper ER $T\subset S$.} Suppose anchor a missing, corresponding satisfying literal choice $x$. If $x$ selected, $q_{a}$ is private to $x$ (its only $S$-neighbors $a,\allowbreak x$), distinct from $w_{i}$ and outside $N[u_{i}]$, contradiction. If $x$ omitted, $p_{a}$ and $q_{a}$ are both undominated. Adding $p_{a}$ has a private witness itself. Its closed neighborhood consists exactly of $p_{a},\allowbreak a,\allowbreak q_{a},\allowbreak v_{j},\allowbreak p_{z}$. Among these, a cannot be a private witness because $T$ contains at least two clique vertices; $p_{a},\allowbreak q_{a},\allowbreak v_{j}$ are undominated; $p_{z}$ is private to $z$ but $z$ also has $q_{z,\allowbreak a}$ private outside $N[p_{a}]$. Thus adding $p_{a}$ cannot kill any existing nonempty private set, contradiction. This proves anchor inclusion.
+
+\textbf{Every clause is satisfied.} For each occurrence anchor a now selected, its private set is $p_{a}$ plus $q_{a}$ if and only if the corresponding literal-choice vertex $x$ is omitted. (No $S$-private vertices; $q_{z,\allowbreak a}$ is dominated by both $z,\allowbreak a$; these are all neighbors in outside $S$.) Test $v_{j}$ is undominated. It cannot be blocked by $z$. Its only possible private witnesses are the $p_{a}$ of its own clause, so it is blocked exactly if some corresponding anchor has private set $\{p_{a}\}$, i.e. corresponding $x$ selected. This is the SAT condition.
+
+\textbf{Conversely, every satisfying assignment produces a proper ER subset.} Select $T=\{z\}$ union all occurrence anchors union exactly the true selected choice per variable. The exact private sets are:
+
+\entry{$z$: $\{p_{z}\}$ and every $q_{z,\allowbreak b}$ with omitted literal choice $b$;}
+
+\entry{each selected literal $x_{i}$: $\{w_{i}\}$;}
+
+\entry{each occurrence anchor a: $\{p_{a}\}$ and $q_{a}$ precisely when its literal is false.}
+
+Every test is undominated and blocked: $u_{i}$ kills the selected choice's $w_{i}$, and $v_{j}$ kills the $p_{a}$-only private set for any true literal in its clause. Check every remaining outside point:
+
+\entry{omitted literal choice $x$': kills its selected partner's sole witness $w_{i}$;}
+
+\entry{$w_{i}$: also kills the selected partner's sole witness $w_{i}$ by adding itself;}
+
+\entry{$p_{a}$: its closed neighborhood contains $p_{a},\allowbreak q_{a}$, so it kills all private witnesses of anchor a;}
+
+\entry{$p_{z}$: adjacent to every outside point, so kills all private witnesses of $z$;}
+
+\entry{$q_{a}$: its closed neighbors are $q_{a},\allowbreak a,\allowbreak x,\allowbreak p_{a},\allowbreak p_{z}$. All these are dominated by $T (a,\allowbreak z$ are selected, $S$ clique dominated), so it has no new private witness;}
+
+\entry{$q_{z,\allowbreak b}$: closed neighbors $q_{z,\allowbreak b},\allowbreak z,\allowbreak b,\allowbreak p_{z}$ all dominated by $T$, hence no new private witness.}
+
+These exhaust $V\setminus T$. Therefore $T$ is ER, and it is proper because exactly one of each variable's two choices is omitted $(n\ge 1)$.
+
+We have proved a bijection between satisfying truth assignments and proper ER subsets of $S$, not just an existence implication.
+
+\section{Complexity}
+
+SAT yes if and only if $S$ is \textbf{not} inclusion-minimal ER. Since $S$ itself always ER, UNSAT yes if and only if $S$ is minimal ER. Thus recognition is coNP-hard under polynomial many-one reductions, even restricted to connected diameter at most 3, target $S$ a clique and promised ER. Its complement is in NP: either $S$ is not ER, which can be checked polynomially, or provide a proper ER subset $T\subset S$ and check via the explicit pnc/private-set test in polynomial time. Hence it is coNP-complete. This is a full answer to Clemson 1998 \#14. It does not imply a complexity classification of unconstrained maximum cardinality minimal ER (a separate problem, trivially in $\sum _{2}P$).
+
+\section{Verification}
+
+The verifier constructs the graph from scratch, computes undominated and private vertices via arbitrary-size BigInt neighborhood masks and the explicit ER definition, and exhaustively checks every subset of $S$ against direct Boolean evaluation. It also checks $S$ itself ER and $\operatorname{diam}\le 3$ by BFS from every vertex. The all-order theorem does not depend on finite examples.
+
+The computation is given in the supplementary material (Listing~1).
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://people.computing.clemson.edu/~hedet/domination.html}.
+\bibitem{ref2} \href{https://doi.org/10.1080/09728600.2006.12088803}{doi:10.1080/09728600.2006.12088803}.
+\bibitem{ref3} \href{https://doi.org/10.1016/S0012-365X(96)00356-1}{doi:10.1016/S0012-365X(96)00356-1}.
+\end{thebibliography}
+\end{document}

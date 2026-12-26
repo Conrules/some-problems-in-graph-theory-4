@@ -1,0 +1,197 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{The Limiting Density for Point-Distinguishing Edge Colorings}{The Limiting Density for Point-Distinguishing Edge Colorings}
+\paperabstract{For balanced complete bipartite graphs the normalized extremal ratio tends to three minus the square root of five. The associated jumps are unbounded.}{point-distinguishing coloring, edge coloring}
+
+\section{Introduction}
+
+M. Horňák and R. Soták, “Localization of jumps of the point-distinguishing chromatic index of $K_{n,\allowbreak n}$”, Discussiones Mathematicae Graph Theory 17 (1997), 243–251, DOI 10.7151/dmgt.1051. Full primary author paper transcription~\cite{ref1}. Section $3 p250$ of the paper asks two independently explicit questions:
+
+1. Is lim $r_{k} = 3-\sqrt{5}$? (The authors prove the matching lower bound, but had no nontrivial upper bound.)
+
+2. Do $j\ge 7,\allowbreak q\ge 3$ exist such that $n_{k+1}-2n_{k}\le q$ for every $k\ge j$?
+
+Here $\chi _{0}(G)$ is the least number of edge colors (NOT required proper) for which the sets of incident colors are distinct at all vertices, $n_{k}=$max$\{n\ge 2$: $\chi _{0}(K_{n,\allowbreak n})=k\},\allowbreak r_{k}=n_{k}/2^{k-1}$. Their Theorem 1, citing Zagaglia Salvi 1988, establishes for $n\in [\lceil 2^{k}/3\rceil ,\allowbreak 2^{k-1}]$ equivalence of $\chi _{0}(K_{n,\allowbreak n})=k$ with two disjoint $n$-member families of nonempty subsets of $[k]$ cross-intersecting (each set of one meets each of the other). Their pp245–246 also recall $n_{k+1}\ge 2n_{k},\allowbreak n_{5}=11$, hence $x_{k}=n_{k}/2^{k}\ge \frac{1}{3}$ for all $k\ge 5$ and $x_{k}$ nondecreasing. Theorem 2 (pp246–249) gives lim $r_{k}\ge 3-\sqrt{5}$. The result below proves equality and gives a negative answer to the jump question. This does NOT solve exact all finite $n_{k}$.
+
+\section{Self-Contained Structural Upper Bound and Elementary Strict Quantitative Gap}
+
+Let $R,\allowbreak C$ be the families of row and column incident color sets in a distinguishing $k$-coloring of $K_{n,\allowbreak n}$. They are mutually disjoint, each $n$ sets. Every row and column meet at their matrix cell, so $R,\allowbreak C$ cross-intersect. Put $x=\frac{n}{2^{k}}$. Let $U=R\uparrow$ be the upward closure: all supersets of members of $R$; define its dual $D=\{S\subseteq [k]$:$[k]\setminus S\notin U\}$. Both $U,\allowbreak D$ are increasing families. Each $C$ member must be in $D$, since otherwise its complement belongs to $U$ and contains some $R$ member disjoint from it. We have $R\subseteq U,\allowbreak C\subseteq D$; write $a=\mu (U)$ under uniform measure on the cube, so $\mu (D)=1-a$ and $x\le a\le 1-x$. Let $f=1_{U},\allowbreak g=1_{D}$.
+
+\subsection{Harris Inequality and the Golden Constant}
+
+For increasing functions on an independent uniform Boolean cube, Cov$(f,\allowbreak g)\ge 0$. For completeness, induct on the number of coordinates: condition on one bit; the within-fiber covariances are nonnegative by induction, and the covariance of the two monotone conditional means on one bit is nonnegative. Base case the constant cube is immediate.
+
+Using mutual disjointness of $R$ and $C$,
+
+$2x \le  \mu (U\cup D) = a+(1-a)-a(1-a)-$Cov$(f,\allowbreak g)$
+
+\displaylineitem{$\le  1-x(1-x)-$Cov$(f,\allowbreak g)$.}
+
+The second bound uses $a\in [x,\allowbreak 1-x]$, and $a(1-a)\ge x(1-x)$ on that interval. Thus
+
+$x^{2}-3x+1 \ge\operatorname{Cov}(f,\allowbreak g) \ge  0$.
+
+Since $x\le \frac{1}{2}$, this implies $x\le x^*=(3-\sqrt{5})/2$. Apply to $n=n_{k}$. Combined with Horňák–Soták's matching lower limit, this proves their first conjecture:
+
+lim $r_{k} = 3-\sqrt{5}$.
+
+The proof works for every $k$ and all $n$ in a feasible $k$-coloring, without using the converse realization theorem.
+
+\subsection{Elementary Positive Covariance Lower Bound}
+
+Write $I_{i}(f)=$Pr[$f(X)\ne f(X$ with bit $i$ flipped)] with uniform X. Since $g(X)=1-f(1-X),\allowbreak I_{i}(g)=I_{i}(f)$. For monotone $f$, the difference of the two conditional means $f|X_{i}=1$ and $f|X_{i}=0$ is $I_{i}(f)$; similarly for $g$. Again condition on bit $i$ and apply Harris in both fibers, obtaining
+
+Cov$(f,\allowbreak g)\ge I_{i}(f)I_{i}(g)/4=I_{i}(f)^{2}/4$.
+
+Take two independent uniform cube points $X$,Y. Replace the coordinates of $X$, one-by-one, by the coordinates of Y. If $f(X)\ne f(Y)$, at least one replacement changes $f$. For step $i$ the probability is $I_{i}(f)/2$: the old and new coordinate are independent fair bits and differ with probability 1/2, independently of the other uniform coordinates. By a union bound,
+
+$2a(1-a)\le (\frac{1}{2})\sum _{i} I_{i}(f)$.
+
+Thus some $I_{i}(f)\ge 4a(1-a)/k$. For $n=n_{k}$ and $k\ge 5$ the cited old lower bound gives $x\ge \frac{1}{3}$, so $a(1-a)\ge \frac{2}{9}$. Hence
+
+Cov$(f,\allowbreak g)\ge 16/(81 k^{2})$,
+
+$x^{2}-3x+1\ge 16/(81 k^{2})$.
+
+Factoring the polynomial as $(x^*-x)(x^{+}-x),\allowbreak x^{+}=(3+\sqrt{5})/2<3$, gives
+
+$x^*-x_{k}\ge 16/(243 k^{2})$, for $k\ge 5$.
+
+\subsection{The Original Bounded-Jump Question}
+
+Put $d_{j}=n_{j+1}-2n_{j}\ge 0$. Because $x_{j}\to x^*$, telescoping $x_{j+1}-x_{j}=d_{j}/2^{j+1}$ yields
+
+$x^*-x_{k}=\sum _{j=k}^{\infty}  d_{j}/2^{j+1}$.
+
+If $d_{j}$ were bounded by a constant $Q$ for all large $j$, the tail would be at most $\frac{Q}{2^{k}}$, contradicting the elementary $\Omega (k^{-2})$ bound. Thus the second explicit question has a negative answer: $d_{k}$ is unbounded, no eventual upper constant exists. More quantitatively, infinitely many $j$ satisfy $d_{j}\ge (\frac{1}{100})\cdot 2^{j}/j^{3}$: otherwise for large $k$ the tail is bounded by $(\frac{1}{200})\sum _{j\ge k}j^{-3}\le 1/(400(k-1)^{2})$, again contradicting $16/(243k^{2})$.
+
+\section{Optional Sharper Rate (Uses Two Classical Analytical Inequalities)}
+
+We obtain the sharp order
+
+$x^*-n_{k}/2^{k} = \Theta (\log  k/k)$.
+
+This strengthens both original statements and is not needed to close them.
+
+\subsection{Lower Rate (Deficit Cannot Converge Faster)}
+
+Use M. Talagrand, “On Russo's approximate zero-one law”, Ann. Probab. 22 (1994), 1576–1587, Theorem 1.1 at the fair product measure $p=\frac{1}{2}$~\cite{ref2} (if that link encoding fails, title/DOI10.1214/aop/1176988612 specifies the original; original search source returns the actual theorem). It states for the indicator of a monotone family, with $p=\frac{1}{2}$, Var$(f)\le C \sum _{i} I_{i}/(\log (2/I_{i}))$, for a universal positive C. Thus $I=\Sigma  I_{i}\ge c$ Var$(f) \log (2/\max _{i} I_{i})$. Here f's mean lies between 1/3 and 2/3, so $Var\ge \frac{2}{9}$.
+
+The second input is Talagrand, “How much are increasing sets positively correlated?”, Combinatorica 16(2) (1996), 243–258. For increasing indicators $f,\allowbreak g$ and $S=\sum _{i} I_{i}(f)I_{i}(g)$, it gives Cov$(f,\allowbreak g)\ge c' S/\log (e/S)$ with universal $c'>0$. A primary later proof/generalization and exact theorem statement is Keller, Mossel and Sen, “Geometric influences II: Correlation inequalities and noise sensitivity”~\cite{ref3}, Theorem 1.1 (fair Bernoulli cube). Also see the independent primary Kalai, Keller, Mossel 2016 “On the correlation of increasing families”, DOI10.1016/j.jcta.2016.06.012~\cite{ref4}.
+
+Since $g$ is the dual, $S=\sum _{i} I_{i}(f)^{2}$; $S\le 1$ by orthogonality of the first-level Walsh functions (for monotone $f$, its first-level coefficient equals $I_{i}(f)/2$, and their squared sum is at most Var$(f)\le \frac{1}{4}$). It follows that $Cov\ge c'S/\log (e/S)$. If $S\ge k^{-\frac{1}{2}}$, monotonicity gives $Cov\ge \Omega (k^{-\frac{1}{2}}/\log  k)$, which is more than $\Omega (\log  k/k)$. Otherwise $\max _{i} I_{i}\le \sqrt{S}<k^{-\frac{1}{4}}$. The first input gives $I\ge \Omega (\log  k)$. By Cauchy–Schwarz, $S\ge I^{2}/k\ge \Omega (\log ^{2} k/k)$. Since $\log (e/S)=O(\log  k),\allowbreak Cov\ge \Omega (\log  k/k)$. Use the preceding polynomial inequality to obtain $x^*-x_{k}\ge \Omega (\log  k/k)$.
+
+\subsection{Matching Upper Rate from the Original Families}
+
+Theorem 2 of Horňák–Soták constructs disjoint cross-intersecting families on pq colors, from $q$ disjoint $p$-blocks. Take A all subsets having a block full; $B$ all subsets having every block nonempty and no block full. They are disjoint and cross-intersect, with normalized sizes
+
+$\alpha =1-(1-\varepsilon )^{q},\allowbreak \beta =(1-2\varepsilon )^{q},\allowbreak \varepsilon =2^{-p}$.
+
+Choose $q=q(p)$ minimal so $\alpha \ge \beta$, equivalently $(1-\varepsilon )^{q}+(1-2\varepsilon )^{q}\le 1$. Since the sum at $q=2^{p}$ is at most $e^{-1}+e^{-2}<1,\allowbreak q\le 2^{p}$. The drop in the sum on one increment of $q$ is at most $3\varepsilon$. Therefore the sum at this minimal $q$ is between $1-3\varepsilon$ and 1. Since $q\varepsilon \le 1$, logarithmic expansion gives $(1-\varepsilon )^{q}=e^{-q\varepsilon }+O(\varepsilon ), (1-2\varepsilon )^{q}=e^{-2q\varepsilon }+O(\varepsilon )$, uniformly. On $y\in [0,\allowbreak 1],\allowbreak F(y)=e^{-y}+e^{-2y}$ has derivative bounded away from zero; therefore $y=q\varepsilon =\theta +O(\varepsilon )$, where $\theta$ satisfies $F(\theta )=1$. We have $e^{-\theta }=(\sqrt{5}-1)/2$ and $e^{-2\theta }=x^*$. Consequently $\beta =x^*+O(\varepsilon )$, in particular $\beta >\frac{1}{3}$ for all sufficiently large p.
+
+The primary Theorem $1's n$-range condition applies to these families (take equally many subsets from A as in $B$), so $x_{pq}\ge \beta$. For a general sufficiently large $k$ set $p=\lfloor \log _{2}(k/\log _{2} k)\rfloor$. Then $p2^{p}\le k$ and $pq\le k$. By $n_{j+1}\ge 2n_{j},\allowbreak x_{k}\ge x_{pq}\ge x^*-O(2^{-p})=x^*-O(\log  k/k)$. One can alternatively freely add the unused $k-$pq coordinates to both families and use the same realization theorem, as cross-intersection and disjointness are preserved, and the normalized counts remain unchanged. This completes the sharp two-sided rate. In particular infinitely many $j$ have $d_{j}\ge c 2^{j} \log (j)/j^{2}$ for some absolute $c>0$ (otherwise the telescoping tail, bounded by half the sum of $c \log (j)/j^{2}$, would contradict the lower rate for sufficiently small $c$).
+
+\section{\texorpdfstring{Further Finite Reformulation (Not a Closed Formula for All $k$)}{Further Finite Reformulation (Not a Closed Formula for All k)}}
+
+The maximum size of two disjoint cross-intersecting families of each size $n$ on $2^{[k]}$ is exactly
+
+$\max_{U\text{ upward closed}} \min (|U|,\allowbreak 2^{k}-|U|,\allowbreak \lfloor |U\cup D(U)|/2\rfloor )$.
+
+Necessity follows by the upclosure/dual argument. Sufficiency for set families follows from elementary allocation: take up to $n$ private members of each family, then choose remaining shared members disjointly; total availability is $\ge 2n$. Upclosure $U$ and $D(U)$ cross-intersect by definition. This reformulation plus the cited realization theorem gives $n_{k}$ for $k\ge 5$ on taking the maximum, since the old lower bound $\ge \lceil 2^{k}/3\rceil$ then applies. This is an exact finite optimization over monotone Boolean functions, not an efficient all-$k$ formula. The independent verifier below checks all monotone functions at $k\le 4$ and recovers cross-family maxima 0,1,2,5, consistent with the known graph jumps $k=3,\allowbreak 4$. The graph invariant is distinct from proper vertex-distinguishing colorings (Burris–Schelp conjecture).
+
+\entry{Primary source full text $p250$ confirms both original explicit questions. Their lower limit is Theorem 2, and the $n_{5}$ bound and recurrence are pp245–246.}
+
+\entry{Search later citations including Horňák–Zagaglia Salvi 2006 (Ars Combinatoria 80,75–85~\cite{ref5}) determines exact $\chi _{0}(K_{m,\allowbreak n})$ only if $m\le 10$ or $n\ge 8m^{2}-2m+1$. Neither condition contains large balanced $m=n$.}
+
+\entry{Chen 2014 Czechoslovak Math $J 64(3),\allowbreak 629$–$640,\allowbreak p630$~\cite{ref6} still states the balanced problem is not easy. December 2025 paper “General Vertex-Distinguishing Total Colorings of Complete Bipartite Graphs”~\cite{ref7} likewise says this exact improper edge parameter is difficult especially when $m=n$ and cites Horňák–Soták.}
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.academia.edu/64248663/Localization_of_jumps_of_the_point_distinguishing_chromatic_index_of_K_n_n_}.
+\bibitem{ref2} \url{https://eclass.uoa.gr/modules/document/file.php/MATH654/04.%20%CE%98%CE%AD%CE%BC%CE%B1%CF%84%CE%B1%20%CE%A0%CE%B9%CE%B8%CE%B1%CE%BD%CE%BF%CF%84%CE%AE%CF%82/Russo.pdf#page=2}.
+\bibitem{ref3} \url{https://www.numdam.org/item/10.1214/13-AIHP557.pdf#page=2}.
+\bibitem{ref4} \href{https://arxiv.org/abs/1511.04600}{arXiv:1511.04600}.
+\bibitem{ref5} \url{https://combinatorialpress.com/ars-articles/volume-080-ars-articles/on-the-point-distinguishing-chromatic-index-of-complete-bipartite-graphs/}.
+\bibitem{ref6} \url{https://dml.cz/bitstream/handle/10338.dmlcz/144049/CzechMathJ_64-2014-3_4.pdf#page=3}.
+\bibitem{ref7} \url{https://www.mdpi.com/2227-7390/13/24/4020}.
+\end{thebibliography}
+\end{document}

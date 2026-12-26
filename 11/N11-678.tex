@@ -1,0 +1,117 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Distinct Neighborhoods in Line Graphs}{Distinct Neighborhoods in Line Graphs}
+\paperabstract{For orders $n$ at least six we show that a line graph with pairwise nonisomorphic open neighborhoods exists exactly when $n$ is at least seven. We also give a related construction comparing line graphs with other graphs.}{line graph, vertex neighborhood}
+
+\section{Introduction}
+
+Ľ. Šoltés, Neighborhoods in line graphs, Mathematica Slovaca 42 (1992), 427–436, \S 4 pp.434–435~\cite{ref1}. Finite simple undirected graphs, $N(v)$ means induced open neighborhood. Problem 1 asks whether a line graph and a non-line graph have isomorphic corresponding neighborhoods on a common vertex set; equivalently their neighborhood-isomorphism multisets agree. Problem 2 asks for which $n\ge 6$ a line graph exists with all neighborhoods pairwise nonisomorphic.
+
+\begin{theorem}
+For each $n\ge6$, a line graph of order $n$ with pairwise nonisomorphic open neighborhoods exists if and only if $n\ge7$. For every such $n\ge7$, the graph can be chosen connected.
+\end{theorem}
+
+\section{Problem 1: yes, infinitely many connected examples}
+
+For $r\ge 2$, form a simple root $F$ from $r$ disjoint triangles; each has two distinct ports, join these around a cyclic sequence with one edge per consecutive pair ($r=2$ uses the two separate pairs of ports). Let $G=L(F)$. Each triangle has two degree-3 and one degree-2 vertices; its internal edges yield one $P_{4}$ and two $P_{3}$ neighborhoods; external link edges yield $2K_{2}$. $G$ has $r P_{4},\allowbreak 2r P_{3}$ and $r 2K_{2}$ neighborhoods, order $4r$.
+
+On $Z_{4r}$ form $H$ by joining every consecutive pair and adding chord $\{i-1,\allowbreak i+1\}$ when $x_{i}=1$. The cyclic binary word $x$ consists of $r$ ones-runs of lengths $2,\allowbreak 4,\allowbreak 3,\allowbreak \ldots ,\allowbreak 3$ separated by single zeros. For vertex $i$ its neighbors are $i\pm 1$ and optionally $i-2$ if $x_{i-1}=1,\allowbreak i+2$ if $x_{i+1}=1$. Since $4r\ge 8$, the induced graph is just a path on the ordered available positions $-2,-1,+1,+2$, with middle edge present if and only if $x_{i}=1$. Every run endpoint has $P_{3}$; all inner positions $P_{4}$; zeros $2K_{2}$. Thus H's profile matches $G$. $H$ has an induced squared 6-vertex path along the six consecutive positions surrounding the length-four run; no wraparound edges exist between these six besides path-distance $\le 2$ edges because cyclic order is at least 8. $P_{6}^{2}$ is not a line graph: its consecutive maximal triangles $T_{i}=\{i,\allowbreak i+1,\allowbreak i+2\} (i=0,\allowbreak 1,\allowbreak 2,\allowbreak 3)$ meet adjacent triangles in two vertices. In any simple root, every three-edge clique either consists of three edges with common endpoint (star) or edges of a triangle. Two distinct overlapping maximal cliques sharing two edge-vertices cannot both be stars (same center makes union a clique) or both triangles (distinct root triangles cannot share two edges). Hence they alternate, and reversal lets $T_{0}$ be star. Write root edges $e0=ad,\allowbreak e1=ab,\allowbreak e2=$ac; $T_{1}$ forces $e3=bc,\allowbreak T_{2}$ forces $e4=ce,\allowbreak T_{3}$ forces $e5=$be. Then $e1,\allowbreak e5$ meet at $b$, contradiction. Line graphs are induced-hereditary by deleting root edges, so $H$ non-line. Connected counterexamples every $4r\ge 8$, notably order 8. No minimality claim.
+
+\section{\texorpdfstring{Problem 2: exactly $n\ge 7$}{Problem 2: exactly nge 7}}
+
+Define signature of root edge uv to be sorted reduced degrees $(d(u)-1,\allowbreak d(v)-1)$ followed by codegree $|N(u)\cap N(v)|$. Normalize (1,1,1) to (0,2,0), the only ambiguity. Distinct normalized signatures are equivalent to distinct open-neighborhood isomorphism types of line graph (Lemma 1 and preceding paragraph). A port is a leaf such that increasing its degree from 1 to 2 without changing old edge codegrees retains distinct normalized signatures; this is the effect of identifying it with a leaf of another disjoint root graph.
+
+For $t\ge 3$ define $B_{t}$: clique $c0,\allowbreak \ldots ,\allowbreak c_{t-1}$; independent $b_{i}$ with neighborhood $\{c_{t-i},\allowbreak \ldots ,\allowbreak c_{t-1}\}$ for $i=1,\allowbreak \ldots ,\allowbreak t-1$; and $l$ adjacent only $c0$. Connected, $m=t(t-1)+1$ edges, $\Delta =2t-2\le 2\sqrt{m}$. Clique degrees $t,\allowbreak t,\allowbreak t+1,\allowbreak \ldots ,\allowbreak 2t-2$; $b_{i}$ degree $i,\allowbreak l$ degree 1. Every edge has endpoint degree $\ge t$. Both $l$ and $b1$ are ports; their degrees may increase to 2 simultaneously and signatures remain distinct. Clique edges can only repeat degree pair by replacing $c0$ with $c1$. $c0$ and $c1$ have respectively no common independent neighbor and one $(b_{t-1})$ with $c_{j}$ for $j\ge 2$, hence codegrees differ. Independent endpoints have lower degree $\le t-1$ than clique endpoints. For degree-$t$ clique endpoints, $c0$ has only $l$ and $c1$ only $b_{t-1}$; low degrees differ unless raised $l$ is degree 2 and $t=3$, when codegrees0 and 1. At each other clique vertex, low endpoints have distinct degrees except raised $b1$ degree 2 coincides with $b2$; codegrees0 and 1. No low-low edges. Since every edge has endpoint degree $\ge 3,\allowbreak K_{2}$ ambiguity cannot collapse two distinct triples unless a degree-2 pair occurs, which does not. All four port-use combinations safe.
+
+Gluing lemma. Let A be connected $k$-edge root with distinct normalized signatures and designated port $w,\allowbreak \Delta (A)<t$. Identify $w$ with $l$ of disjoint $B_{t}$. Result connected, $m+k$ edges; degrees $w,\allowbreak l$ become2, all others unchanged. Old codegrees unchanged, so each block retains signature uniqueness. Cross-block signatures cannot coincide: $B_{t}$ edges have endpoint degree $\ge t$ and A edges have all endpoint degrees$<t (t\ge 3$, glued vertex degree 2). Maximum degree $2t-2,\allowbreak b1$ spare port by simultaneous-use property.
+
+For $8\le m\le49$, the supplementary edge lists specify a root and an available attachment vertex. In each case one checks connectivity, the normalized signatures before and after increasing the degree of that vertex, and $\Delta^2\le4m$. For $m=7$ take $B_3$. For $50\le m\le132$ consider the integers $t$ with $e=t(t-1)+1\le m$. If $k=m-e$ is zero, take $B_t$. Otherwise use the gluing above whenever a previously constructed root with $k$ edges has maximum degree less than $t$. Keeping a root of least maximum degree at every order gives a construction for each $7\le m\le132$.
+
+Induction maintain connected port root $A_{m}$ with $\Delta ^{2}\le 4m$. For $m\ge 133$ let $t\ge 12$ largest with $t(t-1)+1\le m$. Remainder $0\le k\le 2t-1$. If $k=0$ use $B_{t}$. If $k\ge 7$ then $4k\le 8t-4<t^{2}$ so glue $A_{k}$. If $1\le k\le 6$ reduce $t$ by 1, remainder $k'=k+2(t-1)\le 2t+4$ and $k'\ge 7$. Since $t\ge 12,\allowbreak 4k'\le 8t+16<(t-1)^{2}$, glue to $B_{t-1}$. In each case max degree $\le 2\sqrt{m}$ and spare port remains. All $m\ge 7$.
+
+No order 6 line graph: enumerate all simple connected root graphs with $m=2,\allowbreak \ldots ,\allowbreak 6$ edges, at most $m+1$ vertices; no root has distinct normalized signatures. Exhaustive finite proof (all edge subsets, connected cases checked, labeled counts). A disconnected root ignoring isolates has components with positive edge counts. Each line component individually must have distinct neighborhoods; any component with 2..6 edges impossible by check, and at most one $K_{2}$ root component allowed because line isolated vertices have identical empty neighborhood. Hence no six-edge root, connected or disconnected. Exact classification.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://dml.cz/bitstream/handle/10338.dmlcz/136562/MathSlov_42-1992-4_5.pdf}.
+\end{thebibliography}
+\end{document}

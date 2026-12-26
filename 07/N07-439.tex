@@ -1,0 +1,166 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Exhaustive Orientation Queries in Mycielski Graphs}{Exhaustive Orientation Queries in Mycielski Graphs}
+\paperabstract{The Mycielski graphs of odd cycles furnish exhaustive query examples, including the Grötzsch graph, and answer the triangle-free cover question negatively.}{graph orientation, Mycielski graph}
+
+\section{Introduction}
+
+M. Aigner, E. Triesch, Z. Tuza, \emph{Searching for acyclic orientations of graphs}, Discrete Mathematics 144 (1995), 3–10~\cite{ref1}. A hidden acyclic orientation of an undirected graph must be identified by adaptive queries to individual edges. Let $c(G)$ be the minimum worst-case number of queries. A graph is exhaustive if and only if $c(G)=|E(G)|$. Oleg Pikhurko's REGS 2010 presentation~\cite{ref2} (section after Conjecture 1), specifically asks:
+
+\entry{is every exhaustive triangle-free graph a cover graph?}
+
+\entry{as a first test, is the Grötzsch graph exhaustive?}
+
+The same page observes that every cover graph is exhaustive (Bill Kinnersley). A cover graph is a graph admitting an acyclic orientation with no dependent arc, i.e. no edge has an alternate directed path between its endpoints.
+
+We prove the 11-vertex Grötzsch graph \textbf{is exhaustive}, which negatively answers the general triangle-free question. We also construct infinitely many 2-connected triangle-free exhaustive noncover graphs. This is not a solution of the entire Tuza 2001 recognition complexity question, nor of the separate $O(n \log  n)$ random orientation-game or worst-case extremal bound questions.
+
+\section{Short Certificate Lemma}
+
+A directed arc $u\to v$ in a DAG is dependent if and only if there is another directed $u$–$v$ path not using the arc. If it is independent, reversing just that arc preserves acyclicity: any directed cycle after reversal would give an alternative directed $u$–$v$ path beforehand. Conversely a dependent arc cannot be independently reversed.
+
+\begin{lemma}
+If for every edge $e$ of $G$ there exists an acyclic orientation $D_{e}$ whose dependent arcs are all contained in $\{e\}$, then $G$ is exhaustive.
+\end{lemma}
+
+\emph{Proof.} wait for the first query $e$, select $D_{e}$, and consistently answer all queries using it. Each yet-unqueried edge $f\ne e$ can be reversed separately in $D_{e}$, yielding another acyclic orientation agreeing on every query made so far. Thus no edge can be omitted. Every query algorithm needs $|E(G)|$ queries in the worst case. This is an adaptive adversary: the selected orientation can depend on the first query, but afterwards it is a single fixed acyclic orientation. It gives a valid worst-case graph orientation for each deterministic decision tree.
+
+\section{Three 11-Point Orientation Certificates}
+
+Use the usual Mycielski construction of $C_{5}$. Vertices 0,...,4 form a five-cycle, 5,...,9 are their corresponding shadow vertices, 10 is the apex. For $i$ mod5 the four edges are
+
+$i$–$(i+1),\allowbreak i$–$(5+(i+1)),\allowbreak i$–$(5+(i-1)), (5+i)$–10.
+
+There are 20 edges. The graph is triangle-free: original $C_{5}$ is triangle-free, shadows are independent and have the two nonadjacent base neighbors, apex has only shadow neighbors.
+
+Dihedral automorphisms on the base and shadows give three edge orbits. It suffices to exhibit orientations with exactly one dependent edge representative of each orbit. Orient every edge forward in the following explicit vertex orders:
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}{>{\raggedright\arraybackslash}p{0.2275\linewidth}>{\raggedright\arraybackslash}p{0.2724\linewidth}>{\raggedright\arraybackslash}p{0.3801\linewidth}}\toprule
+representative edge & order (earlier to later) & alternate path for sole dependent arc\\\midrule\endhead
+0–1 & 0,10,5,6,7,8,9,2,4,1,3 & $0\to 6\to 2\to 1$\\
+0–6 & 6,10,2,5,7,9,8,0,3,1,4 & $6\to 10\to 9\to 0$\\
+5–10 & 10,6,7,8,9,1,3,0,5,2,4 & $10\to 7\to 1\to 5$\\
+\bottomrule\end{longtable}}
+
+Direct transitive-reachability computation (excluding each arc in turn) shows the only dependent arcs are respectively $0\to 1,\allowbreak 6\to 0$, and $10\to 5$. The certificate consists of the three orders and can be checked by hand or with the short verify.py. All 20 representatives checked under rotations/reflections (independent BFS). The lemma implies $c($Grötzsch$)=20$.
+
+Known noncover fact: the Grötzsch graph is explicitly identified as noncover in the original REGS question and in the Encyclopedia of Mathematics~\cite{ref3}. Independent exhaustive orientation census in census.cpp ($2^{20}$ full orientations) confirms 167400 acyclic, of which 1720 have exactly one dependent arc and none have zero. This census is supplementary; the exhaustive game proof uses only the three certificates and the published noncover fact. In particular deleting any one edge yields a cover graph, as the certificate for that edge becomes independent on all remaining arcs.
+
+\section{Infinite 2-Connected Counterexamples (Optional Strengthening)}
+
+For $k\ge 1$ take $k$ copies of the Grötzsch graph, identifying just one fixed edge uv in every copy, with all other vertices distinct, and no additional edges. The graph has $9k+2$ vertices and $19k+1$ edges, is 2-connected (each copy is 2-connected and they share two vertices), triangle-free, and contains an induced Grötzsch graph, thus noncover.
+
+Adversary: upon first query belonging to a previously untouched copy, choose its certificate orientation having queried edge sole dependent. If some copy has already been assigned, reverse the entire new orientation as necessary to agree with the previously fixed direction of uv. If the first query is uv itself, assign all copies with uv sole dependent. Otherwise each newly activated copy uses its own first private queried edge. If uv is queried later, its direction is the coordinated one. The union of such orientations is acyclic: any simple directed cycle involving more than one copy has to pass from $u$ to $v$ and back, and each copy only permits a directed path between them in the coordinated direction.
+
+Independent arcs remain independent in the union. A directed alternate path between vertices of a copy that leaves and reenters it must travel between $u$ and $v$ in another copy, necessarily in the common-edge direction; replace that portion with the common arc. If the target arc is a private edge, this yields a directed alternate path within the original copy. For the common edge itself, an alternate simple path between $u$ and $v$ must be wholly in one copy. Hence an independent common edge in each copy is independent globally.
+
+At any partial query history and any unqueried $f$, complete untouched-copy orientations consistently on uv so $f$ is independent in the full union. If $f$ is private in an untouched copy, choose a single dependent edge different from $f$ (and, if uv unqueried, different from uv too); if $f$ is uv, choose a private dependent edge in all untouched copies. All assigned copies have sole dependent edges already queried. This completion gives another completion on reversing $f$, proving its answer cannot be inferred. Thus every edge must be queried in the worst case, and all the edge bouquets are exhaustive. The argument does not assert arbitrary 2-sum trees or the general recognition complexity.
+
+\section{Stronger uniform result: all ordinary Mycielskians of odd cycles}
+
+Let $n=2k+1\ge 5$; use base vertices $v_{i}$, shadows $s_{i}$, apex a, indices modulo $n$. The same three orbits and certificate lemma apply. In fact the following three symbolic orders prove that \textbf{every} ordinary Mycielskian $M_{1}(C_{n})$ is exhaustive, with $c=4n$, and edge-minimal noncover. The noncover part for this entire family is known: K.-W. Lih, C.-Y. Lin and L.-D. Tong, \emph{Non-cover generalized Mycielski, Kneser, and Schrijver graphs}, Discrete Math. 308 (2008), 4653–4659~\cite{ref5}.
+
+I. Order $v0,$ a, all $s_{i}$, even $v2,\allowbreak v4,\allowbreak \cdots ,\allowbreak v_{(n-1)}$, odd $v1,\allowbreak v3,\allowbreak \cdots ,\allowbreak v_{(n-2)}$. Sole dependent arc $v0\to v1$.
+
+All outgoing base arcs after $v0$ go from the even class to the odd sinks. All shadow arcs go to later base neighbors except the two from $v0$ to $s1,\allowbreak s_{(n-1)}$. The apex can reach no shadow by an alternate path, since no later vertex reaches a shadow. From a shadow an alternate path to its other base neighbor could only use a further even-to-odd base edge. Those two neighbors have the same parity except $s0$ (neighbors $v1$ and $v_{(n-1)}$, nonadjacent) and $s_{(n-1)}$ (only its later neighbor is outgoing); $s1$ also has only one outgoing neighbor. Thus none is dependent. From $v0$, longer paths go via $v_{(n-1)}$ to $v_{(n-2)}$, via $s_{(n-1)}$ to $v_{(n-2)}$, or via $s1$ to $v2$ then $v1$ or $v3$. Of these reachable endpoints only $v1$ is a direct neighbor of $v0$, and $v0\to s1\to v2\to v1$ shows dependence.
+
+II. Order $s1,\allowbreak a,\allowbreak v2$, all $s_{i}$ except $s1,\allowbreak v0$, odd $v3,\allowbreak v5,\allowbreak \cdots ,\allowbreak v_{(n-2)},\allowbreak v1$, even $v4,\allowbreak v6,\allowbreak \cdots ,\allowbreak v_{(n-1)}$. Sole dependent arc $s1\to v0$.
+
+After the shadows, base arcs go from sources $\{v0,\allowbreak v3,\allowbreak v5,\allowbreak \cdots ,\allowbreak v_{(n-2)}\}$ to sinks $\{v1,\allowbreak v4,\allowbreak v6,\allowbreak \cdots ,\allowbreak v_{(n-1)}\}$. Every shadow except $s1$ points only to these later base neighbors ($s3$ has just $v4$ as an outgoing base neighbor, since $v2\to s3$). Hence a longer path from such a shadow to its other base neighbor would require adjacency of the two neighbors, impossible in the base cycle. The apex reaches no shadow other than by its direct edge, since $v2$ is earlier than all those shadows and cannot be reached from the apex. Vertex $v2$ has outgoing arcs to $v1,\allowbreak v3,\allowbreak s3$; paths through $v3$ or $s3$ can only further reach $v4$, not an out-neighbor of $v2$. From $s1$ the outgoing arcs go to $a,\allowbreak v2,\allowbreak v0$. The first two are independent because a and $v2$ occur immediately after $s1$, and a is not adjacent to $v2$. But $s1\to a\to s_{(n-1)}\to v0$ gives the required alternative for $s1\to v0$. No other possibilities remain.
+
+III. Order $a,\allowbreak s1,\allowbreak \cdots ,\allowbreak s_{(n-1)}$, odd $v1,\allowbreak v3,\allowbreak \cdots ,\allowbreak v_{(n-2)},\allowbreak v0,\allowbreak s0$, even $v2,\allowbreak v4,\allowbreak \cdots ,\allowbreak v_{(n-1)}$. Sole dependent arc $a\to s0$.
+
+All base odd vertices point to even neighbors; the only additional base arc is $v0\to v_{(n-1)}$. Shadow $s0$ has incoming arc $v1\to s0$ and outgoing $s0\to v_{(n-1)}$. From any odd base vertex the only potentially longer reachable vertex is $v_{(n-1)}$, via $v0$ or $s0$ when starting at $v1$, and it is not adjacent to $v1$. For a shadow other than $s0,$ a longer path using a normal source-to-sink base edge cannot reach its other base neighbor, since the two are nonadjacent. A longer path using $v0\to v_{(n-1)}$ or $s0\to v_{(n-1)}$ can only reach its other base neighbor if that other neighbor is $v_{(n-1)}$. The only such shadow besides $s0$ is $s_{(n-2)}$, whose two neighbors are the even sinks $v_{(n-3)},\allowbreak v_{(n-1)}$, so neither extended path can start there. The apex can reach no other earlier shadow by a longer path, but $a\to s2\to v1\to s0$ supplies the alternate path to $s0$. Thus exactly one dependent arc occurs.
+
+In all orders the shadow positions within the stated consecutive group do not matter. For $n=5$ the three given integer orders are instances (possibly with benign permutations of independent vertices). Rotations and reflections map these arcs to each edge of each respective orbit. Therefore for every $n\ge 5$ odd, each edge admits an orientation with exactly that edge dependent. The game lemma proves exhaustiveness. Removing that edge leaves a cover orientation, while the whole graph is noncover by the cited theorem. This gives a natural infinite 2-connected positive family, stronger than the edge-bouquet construction. 2-connectivity follows directly: removing a base vertex leaves a connected base path and every shadow has a surviving base neighbor; removing a shadow leaves the connected base and apex adjacent to other shadows; removing apex leaves the connected base plus shadows. These are arbitrary-order proofs, not interpolation from finite tests.
+
+Additional verification checks all three orders for every odd $n$ from 5 to 501, using arc-deletion reachability.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.1016/0012-365X(94)00281-M}{doi:10.1016/0012-365X(94)00281-M}.
+\bibitem{ref2} \url{https://dwest.web.illinois.edu/regs/aogame.html}.
+\bibitem{ref3} \url{https://encyclopediaofmath.org/index.php?title=Acyclic_orientation}.
+\bibitem{ref4} \href{https://doi.org/10.1017/S0963548309990289}{doi:10.1017/S0963548309990289}.
+\bibitem{ref5} \href{https://doi.org/10.1016/j.disc.2007.08.082}{doi:10.1016/j.disc.2007.08.082}.
+\end{thebibliography}
+\end{document}

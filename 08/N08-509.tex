@@ -1,0 +1,142 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Grounded $L$-Graphs from Priority-Queue Layouts}{Grounded L-Graphs from Priority-Queue Layouts}
+\paperabstract{We identify fixed-order conflict graphs with grounded $L$-graphs, giving a chromatic bound in terms of clique number and a polynomial algorithm for maximum clique.}{grounded L-graph, priority queue}
+
+\section{Introduction}
+
+Di Giacomo, Didimo, Förster, Ueckerdt, Zink, \emph{Linear Layouts of Graphs with Priority Queues}, WADS 2025, LIPIcs 349, 29:1–29:17, DOI {10.4230/LIPIcs.WADS.2025.29}~\cite{ref1}, full version~\cite{ref2}, Section 7, asks in item $(v)$ whether the fixed-order conflict graph $H$ is $\chi$-bounded in terms of $\omega (H)$, and whether computing $\omega (H)$ is NP-complete. Item $(ii)$ asks, among other variants, the complexity of fixed-$k$ recognition with a supplied edge weighting. The original Theorem 24 proves NP-completeness with a prescribed vertex order and $k$ part of the input.
+
+We prove:
+
+1. The fixed-order conflict graphs are precisely the grounded $L$-graphs, even when one restricts the host graph to a matching and weights to distinct positive integers for the reverse realization. By Davies–Krawczyk–McCarty–Walczak $(2023),\allowbreak \chi (H)\le 17\omega (H)^{4}$. This settles the first half of \S $7(v)$ affirmatively using a new model equivalence with a known theorem.
+
+2. Maximum clique in $H$ is computable constructively in $O(n m \log (m+1))$ comparison/arithmetic operations for an ordered weighted graph on $n$ vertices and $m$ edges, and linear extra space (apart from the input). Thus the second \S $7(v)$ problem is polynomial-time solvable, and not NP-complete unless $P=$NP. A direct shorter $O(nm^{2})$ DP is described too.
+
+3. For every fixed $k\ge 4$, weighted $k$-PQ-layout recognition with prescribed vertex order is NP-complete, even for a matching with positive distinct integer weights; for $k\le 2$ it is polynomial via ordinary conflict-graph bipartiteness/edgelessness. This answers these fixed-order cases of \S $7(ii)$; $k=3$ is not claimed, and the variable order or universal weighting problems are not closed here.
+
+\section{Conflict Rule}
+
+Index the supplied vertex order by $1,\allowbreak \cdots ,\allowbreak n$. Orient edge $e$ from $a_{e}$ to $b_{e}$ where $a_{e}<b_{e}$, and let $w_{e}$ be its numerical weight. The conflict graph $H$ has the $m$ edges as vertices. Its two vertices $e,\allowbreak f$ are adjacent exactly when (possibly interchanging $e$ and $f$)
+
+$b_{e}<b_{f},\allowbreak a_{f}<b_{e}$, and $w_{e}>w_{f}$.       (1)
+
+Indeed $a_{e}<b_{e}$ already, and these are precisely the source section $2 F$.1 conditions $a_{e},\allowbreak a_{f}<b_{e}<b_{f}$ and $w_{e}>w_{f}$. They permit $a_{e}=a_{f}$ (pseudo-nesting), forbid $b_{e}=b_{f}$, and disallow $a_{f}=b_{e}$ since edges ending at a vertex are removed before new edges at that vertex are inserted. They also disallow equal weights. This is an exact equivalence, not just a necessary condition: an edge page has no such pair precisely when all its earlier-extracted edges are minimum among other active edges, by the source definition. Coloring $H$ therefore gives exactly a PQ page assignment for the fixed order.
+
+\section{Exact Geometric Representation (Including All Ties)}
+
+Work above a horizontal grounding line $y=0$, using the horizontal reflection of the conventional grounded $L$ orientation. For each $e$, choose a distinct real number $R_{e}$ in the interval $(2b_{e},\allowbreak 2b_{e}+\frac{1}{2})$, ordered lexicographically by ($w_{e}$, edge ID) within each common-$b_{e}$ block. Define $L_{e}=2a_{e}+1$; thus $L_{e}<R_{e}$. Choose distinct positive heights $h_{e}$ ranked lexicographically by $(w_{e},\allowbreak R_{e})$, increasing in both keys. Represent $e$ by the two segments from $(R_{e},\allowbreak 0)$ to $(R_{e},\allowbreak h_{e})$ and from $(R_{e},\allowbreak h_{e})$ to $(L_{e},\allowbreak h_{e})$. There are no vertical-vertical or horizontal-horizontal intersections because all $R$ and all $h$ are distinct. For $R_{e}<R_{f}$ their $L$-shapes intersect exactly if $L_{f}<R_{e}$ and $h_{e}>h_{f}$; the horizontal arm of $e$ cannot reach the vertical segment of $f$ to its right. If $b_{e}=b_{f}$, then $R_{e}<R_{f}$ implies $w_{e}\le w_{f}$, and the prescribed height tie breaking guarantees $h_{e}<h_{f}$. Thus no false edge arises. If $b_{e}<b_{f},\allowbreak L_{f}<R_{e}$ is equivalent to $a_{f}<b_{e}$, because $L_{f}$ lies beyond every $R$ in its own vertex block. For this order $h_{e}>h_{f}$ is equivalent to $w_{e}>w_{f}$, with weight ties increasing in R. Hence intersection is precisely condition (1).
+
+Each $L$-coordinate can where necessary be perturbed within $(2a_{e}+\frac{3}{4},\allowbreak 2a_{e}+\frac{5}{4})$ to make $L_{e}$ distinct across all edges and preserve all intersections; only $R$ and $h$ had to be distinct in the argument. All coordinates can be chosen rational ranks of polynomial bit length, for example by separated blocks of width proportional to $m$ and small subindices. The reflecting map $x\mapsto -x$ turns these into the standard rightward horizontal grounded $L$-shapes. Thus $H$ belongs to the grounded $L$-graph class in exactly the usual sense.
+
+\textbf{Reverse realization.} Any grounded $L$-graph admits a representation with pairwise different heights and all distinct horizontal projection endpoints, as recorded (and used) by Davies et al., DCG $70 (2023),\allowbreak p1533$ under Flat $L$-Collections (~\cite{ref3}). Reflect if needed so all horizontal arms go left from the vertical segment. For each shape create a separate matching edge whose left and right endpoints occupy the positions of its horizontal projection left and right endpoints. Order the resulting $2m$ distinct positions by their coordinates and use the rank of its positive height as a distinct integer weight. For two edges with $b_{e}<b_{f}$, the geometric intersection occurs exactly when $a_{f}<b_{e}$ and $h_{e}>h_{f}$, hence (1). This gives all grounded $L$-graphs. When a generic geometric model is supplied the reduction consists only of sorting coordinates and heights and is polynomial; the claim is not a hypothetical efficient recognition algorithm from arbitrary $H$ alone. In particular, recognition of arbitrary graphs as this conflict-graph class is NP-complete by Chakraborty–Gajjar–Rusu (2024), TCS DOI10.1016/j.tcs.2024.114488; this is a corollary of existing geometric recognition hardness rather than an additional independently posed WADS question.
+
+\section{\texorpdfstring{$\chi$-boundedness}{chi-boundedness}}
+
+Davies, Krawczyk, McCarty and Walczak, \emph{Grounded $L$-Graphs Are Polynomially $\chi$-Bounded}, Discrete \& Computational Geometry 70 (2023), 1523–1550, DOI {10.1007/s00454-023-00592-z}~\cite{ref4}, arXiv:2108.05611, Theorem 1.1 establishes $\chi (J)\le 17\omega (J)^{4}$ for every grounded $L$-graph J. Apply this directly to $H$ using Section 2. This answers \S $7(v)'s \chi$-bounded question affirmatively with an explicit polynomial. Since the classes coincide, any improvement to the generic conflict-graph $\chi$-bound is exactly the corresponding improvement for grounded $L$-graphs; we do not claim here that exponent 4 is best possible.
+
+\section{\texorpdfstring{Maximum Clique $/ k$-Inversions}{Maximum Clique / k-Inversions}}
+
+Each clique of $H$ has distinct right endpoints. Order its edges by increasing right endpoints $b_{1}<\cdots <b_{s}$. From $(1),\allowbreak w_{1}>\cdots >w_{s}$, and all later left endpoints $a_{i}$ satisfy $a_{i}<b_{1}$; also $a_{1}<b_{1}$. Thus immediately before processing vertex $b_{1}$, all clique edges are active. Conversely if a set of edges is simultaneously active at some cut immediately before vertex $b$ and has strictly increasing distinct right endpoints and strictly decreasing weights, it forms a clique by (1). This is also exactly the paper's $k$-inversion in reverse indexing.
+
+For each cut immediately before $b\in \{1,\allowbreak \cdots ,\allowbreak n\}$, select the edges with $a_{e}<b\le b_{e}$. Sort them by their right endpoints. Compute the maximum strictly weight-decreasing subsequence using at most one edge from each common-right-endpoint block. A simple DP sets dp$(e)=1+$max\{dp$(f)$: $f$ is active, $b_{f}<b_{e},\allowbreak w_{f}>w_{e}\}$, using $\max$ (empty$)=0$, in $O(m^{2})$ time per cut; store a predecessor to reconstruct a clique. Maximize over all cuts. Every clique is considered at $b=$min right endpoint, and every found subsequence is a clique, proving optimality.
+
+For $O(m \log (m+1))$ per cut, globally sort and compress weights into ascending ranks $1,\allowbreak \cdots ,\allowbreak d\le m$ and sort all edges by right endpoint once. At a cut scan active edges in right-endpoint groups. Use a segment tree/Fenwick maximum query over ranks strictly larger than the current rank to find predecessors. Process an entire common-right-endpoint group before committing ANY updates for that group, disallowing $b_{f}=b_{e}$. Update tree at each edge's weight rank with its best dp value and witness index. For equal weight ranks strict comparison excludes ties from the same sequence. Each edge requires $O(\log (m+1))$ work and the tree/DP/active-list storage is $O(m+n)$. Retain the best sequence at the best cut, reconstruct using predecessor pointers for that cut. The total time including sorting and all cuts is $O($nm $\log (m+1))$ (edgeless input is handled separately), no explicit $O(m^{2})$-edge conflict graph required. Thus Clique for these supplied instances lies in $P$, not NP-complete unless $P=$NP.
+
+\section{\texorpdfstring{The weighted problem with a prescribed order}{The weighted problem with a prescribed order}}
+
+For every fixed $k\ge4$, deciding whether a circle graph is $k$-colorable is NP-complete~\cite{GJMP,ref5}. We may start with a chord diagram, since a circle representation can be found in polynomial time.
+
+Cut the circle between two consecutive endpoints and number the $M$ endpoints in the resulting order. Take a matching $G$ with one edge $e$ for each chord, joining its endpoints $a_e<b_e$, and give $e$ weight $M+1-a_e$. Two chords cross if and only if their endpoints alternate. When $b_e<b_f$, this is equivalent to $a_e<a_f<b_e<b_f$. As the weights decrease with the left endpoints, this is precisely the conflict condition in~(1). Thus the prescribed order admits an assignment to $k$ priority queues if and only if the circle graph is $k$-colorable.
+
+We can check a proposed assignment by testing~(1) on every pair. This proves NP-completeness for $k\ge4$. For $k=1$ and $k=2$, it suffices to test whether the conflict graph $H$ is edgeless or bipartite, respectively. The reduction uses both the weights and the prescribed order. If the order can be chosen freely, the endpoints of each edge of the matching can be put consecutively, and one queue suffices.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.4230/LIPIcs.WADS.2025.29}{doi:10.4230/LIPIcs.WADS.2025.29}.
+\bibitem{ref2} \href{https://arxiv.org/html/2506.23943v1}{arXiv:2506.23943v1}.
+\bibitem{ref3} \url{https://d-nb.info/1319124720/34#page=11}.
+\bibitem{ref4} \href{https://doi.org/10.1007/s00454-023-00592-z}{doi:10.1007/s00454-023-00592-z}.
+\bibitem{ref5} \url{https://jgaa.info/index.php/jgaa/article/view/2991}.
+\bibitem{GJMP} M. R. Garey, D. S. Johnson, G. L. Miller and C. H. Papadimitriou, \href{https://doi.org/10.1137/0601025}{The complexity of coloring circular arcs and chords}, \emph{SIAM J. Algebraic Discrete Methods} \textbf{1} (1980), 216--227.
+\end{thebibliography}
+\end{document}

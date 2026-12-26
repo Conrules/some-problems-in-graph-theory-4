@@ -1,0 +1,138 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Minimum-Difference Representations of Random Graphs}{Minimum-Difference Representations of Random Graphs}
+\paperabstract{For each fixed edge probability strictly between zero and one, the minimum difference threshold of a random graph has order $n$ divided by $\log  n$ with high probability.}{difference representation, random graph}
+
+\section{The Threshold in the Binomial Model}
+
+A representation of a graph assigns a finite set \(A_v\) to each vertex so that \(uv\) is an edge precisely when both directed set differences have cardinality at least \(k\). The least positive admissible \(k\) is \(f_{\min}(G)\). We answer Problem 18 of $Z$. Füredi and I. Kántor, {Kneser ranks of random graphs and minimum difference representations}~\cite{ref1}, SIAM J. Discrete Math. 32 (2018).
+
+\begin{theorem}
+For each fixed \(0<p<1\), with probability tending to one,
+\[   f_{\min}(G(n,p))=\Theta_p(n/\log n).  \]
+\end{theorem}
+
+Corollary 14 of the cited paper supplies the upper bound. We prove the lower bound by encoding the adjacency pattern on a large collection of pairs.
+
+\section{Blocks in the Complement}
+
+Write \(q=1-p\), \(H=\overline G\), \(s=\lceil64\ln n/q\rceil\) and \(L=\lceil24s/q\rceil\). With high probability every disjoint pair of vertex sets \(X,Y\) of sizes \(a,b\ge s\) satisfies
+
+\[   e_H(X,Y)\ge qab/2. \tag{1}  \]
+
+Indeed the Chernoff bound for a fixed pair is \(\exp(-qab/8)\). Since \(ab\ge s(a+b)/2\), the union bound over the at most \(n^{a+b}\) pairs of these sizes gives a total failure probability at most \(\sum_{a,b\ge s}n^{-3(a+b)}=o(1)\).
+
+Assume (1) and order the vertices by nondecreasing set size in a representation. For \(i<j\) the smaller difference has size \(|A_i\setminus A_j|\), which is at most \(k-1\) on edges of \(H\). Partition this order into full successive blocks of size \(L\), discarding a final short block. In each block remove any vertex with fewer than \(qL/2\) neighbors in \(H\) in either existing adjacent full block. Both tests use the original blocks. By (1) fewer than \(s\) vertices fail each test. In the retained blocks \(C_i\) each vertex has at least \(qL/2-2s\) neighbors in each adjacent retained block. Each block has more than \(2s\) vertices and altogether at least \(11n/12-L\) remain.
+
+Call a retained pair far if its block indices differ by at least three. At most \(3nL\) retained pairs are not far, so at least \(n^2/3\) pairs are far for large \(n\).
+
+\section{Encoding the Elements}
+
+For a ground element \(x\), its membership bits in a block have type 0 if fewer than \(s\) bits are one, type 1 if fewer than \(s\) are zero, and type $M$ otherwise. An inversion is an edge of \(H\) between successive retained blocks with left bit one and right bit zero. Summed over all elements, the inversion count satisfies \(I\le knL\), since there are at most \(nL\) such pairs.
+
+Cut the block sequence for \(x\) wherever the left type is different from 0 and the right type is different from 1. Each cut contributes at least \(qs^2/2\) inversions by (1). Thus the total number of cuts is
+
+\[   E\le 2knL/(qs^2)=O_p(kn/L).  \]
+
+Each resulting segment consists of a run of type 0, at most one $M$, and a run of type 1. Runs may be empty. Mark the last type 0 block, the $M$ block and the first type 1 block whenever present. These form at most three consecutive blocks.
+
+In unmarked blocks record exceptions to the constant bit of the type. An exceptional one in a type 0 block has a following block of type 0 in its segment, so it participates in at least \(qL/2-3s\ge3qL/8\) inversions there. The reverse argument applies to exceptional zeros with the preceding block. An inversion is charged at most twice, so the total number \(D\) of exceptions is at most \(16kn/(3q)\).
+
+Any element with neither cuts nor exceptions contributes zero to the left-to-right difference of every far pair. Indeed its only possible inversions in the full order are confined to the marked blocks. Omit such elements. At most \(T\le E+D\) elements remain, counting repetitions separately. For each one encode the cut positions, the length of the first run and presence of $M$ in every segment, the bits in marked blocks, and all exceptional positions. Use explicit list lengths. For \(k\le n\) all integers require \(O_p(\log n)\) bits and the total number of segments is \(E+T\). The encoding takes
+
+\[   O_p((E+T+D)\log n+L(E+T))=O_p(kn\log n)  \]
+
+bits. The order and retained flags cost another \(O(n\log n)\) bits. This determines every far pair and its original directed difference in the recorded order. No comparison of sizes after omitting elements is needed.
+
+\section{Counting Patterns}
+
+For fixed \(k\), there are at most \(\exp(C_p kn\ln n+O(n\ln n))\) such patterns including positions. A fixed pattern constrains at least \(n^2/3\) independent Bernoulli variables. Its unconditional probability is at most \(r^{n^2/3}\), where \(r=\max(p,q)\). Choose \(c_p>0\) with \(C_pc_p<-\ln(r)/6\). The probability that any \(1\le k\le c_p n/\ln n\) works is at most
+
+\[   \Pr[(1)\text{ fails}]+n\exp(C_pc_p n^2+O(n\ln n)+n^2\ln(r)/3)=o(1).  \]
+
+This proves the theorem. The worst-case question for arbitrary graphs is separate.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://arxiv.org/pdf/1701.08292\#page=15}{arXiv:1701.08292}.
+\end{thebibliography}
+\end{document}

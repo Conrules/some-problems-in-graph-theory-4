@@ -1,0 +1,116 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Connectivity of Weyl Group Graphs}{Connectivity of Weyl Group Graphs}
+\paperabstract{A parabolic coset argument proves the proposed connectivity assertion for Weyl group graphs across the root systems and yields a product extension.}{Weyl group, connectivity}
+
+\section{The Graph}
+
+We prove the conjecture on page 168 of S. A. Youssef and S. G. Hulsurkar, {On connectedness of graphs on Weyl groups of type A}~\cite{ref1} (1995). Among finite irreducible crystallographic root systems the exceptions to connectivity are \(A_1,A_2,A_3,B_2\), with \(C_2\) equivalent to the last.
+
+Use left actions, sending the original right action element \(\sigma\) to \(x:v\mapsto v\sigma^{-1}\). Let $D(x)$ consist of indices $i$ with \(x\alpha_i\) negative, let \(\delta_x\) sum their fundamental weights, and let \(\rho\) sum all fundamental weights. Write \(w_0\) for the longest element. It acts by a negative permutation on simple roots and weights, whence \(xw_0\delta_{xw_0}=-x(\rho-\delta_x)\). Thus the original directed test is regularity of
+
+\[  V(x,y)=x(\rho-\delta_x)+y\delta_y.  \]
+
+Regularity means nonzero pairing with every coroot. Either direction gives an undirected edge between distinct elements.
+
+\section{The Parabolic Coset Lemma}
+
+Choose the shortest representative $g$ of a left coset of a standard parabolic subgroup \(W_J\). It takes positive subsystem roots to positive roots. The induced directed graph on the coset is isomorphic to the subsystem graph via \(h\mapsto gh\).
+
+Indeed put \(x=gh,y=gk\). After acting by the inverse of $g$, the pairing against the coroot of a positive root \(\beta\) is
+
+\[  \langle\rho-\delta_x,h^{-1}\beta^\vee\rangle+\langle\delta_y,k^{-1}\beta^\vee\rangle.  \]
+
+In the subsystem this is the required local pairing, because descents restricted to $J$ agree with the subsystem descents and outside weights vanish on its coroots. Otherwise a positive coefficient outside $J$ survives every reflection used in $h$ and $k$. Both transformed roots are positive, as are their coroots, and both summands are nonnegative. If both vanish, the support of the first transformed root lies in $D(x)$, so \(g\beta=xh^{-1}\beta\) is negative. The second support avoids $D(y)$, making the same root positive. This contradiction proves the lemma.
+
+\section{Covering the Diagram}
+
+If connected subsystem graphs cover the diagram nodes, each simple reflection step from $x$ to \(xs_i\) can be replaced by a path inside the corresponding coset. These steps generate the group. In a simply laced connected diagram with at least four nodes, expand any node to a connected four-node subtree of type \(A_4\) or \(D_4\). In types $B$ and $C$ of rank at least five the single-edge path gives copies of \(A_4\), and the final three nodes give \(B_3\) or \(C_3\). For \(F_4\) the two three-node paths suffice.
+
+The remaining finite checks use the small types reported on pages 167–169 of the cited article. They can be reproduced by closing the identity under the simple reflections, computing $D$ by the signs of the simple-root images, testing the displayed pairing on all positive roots, and traversing the undirected graph. In order \(A_4,B_3,C_3,B_4,C_4,D_4,G_2\) there is one component in each case. The largest distances for a single generator step are respectively 7,4,5,3,4,4,4. For the four exceptional types in the order stated the component counts are 2,6,16,4. The coset argument now gives a distance bound of seven times the Coxeter length of \(x^{-1}y\). For a direct product the test splits factorwise and \(V(x,x)\) is regular, so the component counts multiply, in agreement with the authors’ {product theorem}~\cite{ref2}.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://dml.cz/dmlcz/107537}.
+\bibitem{ref2} \url{https://dml.cz/bitstream/handle/10338.dmlcz/107551/ArchMathRetro_031-1995-4_7.pdf#page=6}.
+\end{thebibliography}
+\end{document}

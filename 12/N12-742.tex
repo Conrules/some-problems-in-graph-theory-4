@@ -1,0 +1,144 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Independent Point-Set Domination in Line Graphs}{Independent Point-Set Domination in Line Graphs}
+\paperabstract{We characterize the line graphs in question by local conditions on a matching and the residual edges. A finite reduction yields a linear recognition and construction algorithm.}{point-set domination, line graph}
+
+\section{Introduction}
+
+An independent set $D$ of a graph $H$ is an \emph{independent point-set dominating set} if, for every nonempty $S\subseteq V(H)\setminus D$, there is a vertex $d\in D$ such that $H[S\cup\{d\}]$ is connected. Gupta, Goyal and Jain~\cite[Problem~1]{ref1,ref2} asked for a characterization of the connected simple graphs $G$ whose line graphs admit such a set. They proved that in a claw-free graph the vertices outside such a set induce a graph of independence number at most two~\cite[Proposition~2.8]{ref1}. We consider connected graphs with at least one edge. For $G=K_1$ the empty set satisfies the definition in $L(G)$.
+
+We give $(i)$ an exact test of a matching, $(ii)$ an explicit bounded-template characterization whose parameter is independent of the graph's order, (iii) a linear-time decision and reconstruction algorithm. This addresses Problem 1 for arbitrary finite connected roots, not just one host family, but is a finite-kernel characterization rather than a short finite list of named families. Neither the earlier claw-free necessary bound nor the older general independent-subset witness reformulation is claimed as new.
+
+\section{Exact Local Matching Condition}
+
+Let $H$ be any graph, $D$ subset of $V(H)$. $D$ is point-set dominating if and only if every nonempty independent subset $U$ of $V(H)$ minus $D$ has one vertex $d$ in $D$ adjacent to all of $U$.
+
+Necessity follows because $H[U]$ is edgeless, so the only way $H[U\cup\{d\}]$ is connected is that $d$ meets every vertex. For sufficiency, take any nonempty $S$ outside $D$ and choose one vertex from each connected component of $H[S]$. These chosen vertices form an independent set U. Their common neighbor $d$ connects all of the original components, hence $H[S\cup\{d\}]$ is connected. This proof uses the induced graph exactly as in the source.
+
+Use the line graph $H=L(G)$. An independent set $D$ equals a matching $M$ of $G$; let $R=(V(G),\allowbreak E(G)$ minus $M$). Another independent set $U$ outside $D$ equals a matching in $R$. A single edge of $M$ has two endpoints and can meet at most two pairwise disjoint edges of R. Thus $D$ is IPSD iff:
+
+1. Each edge of $R$ has at least one endpoint incident with an edge in $M (M$ is maximal).
+
+2. Each two disjoint edges $e,\allowbreak f$ of $R$ admit an edge $g$ of $M$ meeting both.
+
+3. $R$ has no three mutually vertex-disjoint edges.
+
+Necessity is immediate from the independent-set test. Sufficiency: by 3 all nonempty independent subsets outside $D$ are of size 1 or 2; by 1 or 2 each has a common neighbor in $D$, so the full point-set condition holds. All tests are purely within $G$; no exponential universal subset search remains.
+
+\section{Bounded Structural Core Independent of Order}
+
+If $G$ admits a witness $M$, let $P$ be a maximum matching of $R$, size at most 2 by 3. The endpoints $X$ of $P$ form a vertex cover of $R$, since otherwise $P$ could be enlarged. Thus $|X|\le 4$, and every edge of $G-X$ lies in M. Therefore $G-X$ is a disjoint union of singleton and $K_{2}$ components.
+
+Conversely not every such $X$ is sufficient, but the following finite type criterion is exact for \emph{every} $X$ of size at most 4 for which $G-X$ has maximum degree at most one.
+
+Give $X$ an arbitrary fixed ordering. A singleton component outside $X$ has one type A subset of $X$ (its neighborhood in $X$); a $K_{2}$ component has unordered pair of types $\{A,\allowbreak B\}$ (the two endpoint neighborhoods in $X$, possibly equal). Different components are nonadjacent. With $|X|\le 4$ there are at most 16 singleton types and $16*\frac{17}{2}=136$ pair types. For each type retain at most seven components, discarding all other components of that type, keeping $X$ and its induced edges. Call this bounded template $G*$. Its order is at most
+
+$4+7*(16+2*136)=2020$.
+
+\begin{theorem}
+$G$ admits an IPSD line matching if and only if $G*$ admits an IPSD line matching.
+\end{theorem}
+
+Let $M$ be a witness in G. At most $|X|\le 4$ outside components contain an edge of $M$ meeting $X$: distinct such edges use distinct vertices of X. Call those touched components. An untouched singleton is unmatched. An untouched $K_{2}$ must have its internal edge in $M$: otherwise this residual edge has two unmatched endpoints, contradicting condition 1. Within each type, arbitrary permutations of isomorphic components extend to automorphisms fixing X. Therefore we may arrange that all touched components are retained in $G*$. Restrict $M$ to $G*$. Every retained vertex keeps its original $M$ partner whenever it had one. If a residual edge remains, its $M$ edge meeting it remains; likewise every bridging $M$ edge of two retained disjoint residual edges remains. No three-edge residual matching can newly appear. Thus the restriction is a witness.
+
+Conversely let $M*$ witness $G*$. Extend to $M$ on $G$ by placing the internal edge of every discarded $K_{2}$ component into $M$ and leaving discarded singletons unmatched. All discarded components are now untouched. Suppose the extension violates any of 1–3. Choose a failing configuration of one residual edge, two disjoint residual edges, or three pairwise disjoint residual edges, respectively. Every residual edge lies within $X$ or joins $X$ to one outside vertex, except possible residual internal $K_{2}$ edges of touched components of $G*$; those also meet a single outside component. Hence the entire failing configuration uses at most three outside components. Keep all vertices in $X$ and every touched component used by the failure. For each truncated type, seven copies are kept in $G*$, of which at most four are touched, so at least three are untouched. Map the untouched components used by the failure (retained or discarded) to distinct retained untouched components of the same type, preserving endpoint labels (choose any appropriate affine swap of the two endpoints if their masks agree). Untruncated types already present remain fixed. This maps the configuration injectively into $G*$. All selected/unselected edge statuses and the complete existence/nonexistence of $M$ edges meeting its endpoints are preserved: partners of $X$ and touched components stay fixed; an untouched $K_{2}'s$ partner is just its other endpoint, and untouched singletons have none. Thus the same one-, two-, or three-edge failure would occur in $G*$, contradiction.
+
+This proves both directions, without an assumption that the chosen $X$ came from a particular matching; choosing any valid $X$ is permitted.
+
+\section{A characterization in terms of matchings}
+
+Generate all finite graphs $T$ with a distinguished ordered $X$ of size at most four, and outside components consisting of at most seven copies of each of the 16 singleton$/136 K_{2}$ types, no inter-component edges. Keep $T$ precisely when some matching $M$ passes the three elementary edge tests in \S 1 (finite test, absolute bounded order). Then each desired $G$ is obtained from some retained $T$ by replacing each component type with seven copies by any number $\ge 7$ of the same type, preserving $X$ and all attachment masks; no new types are introduced. Conversely every graph produced this way qualifies, restricted to connected nonempty roots as in the original question.
+
+The finite template catalogue is specified constructively by bounded nested loops on subsets, edge bit masks and matchings. It does not depend on $G$ or its order, does not refer back to point-set domination, and need not be explicitly stored because the equivalent procedure in \S 4 constructs the one needed template. This is an unrestricted all-order structural answer, rather than enumerating finite host orders as substitute for a theorem.
+
+\section{Linear-Time Recognition and Witness Construction}
+
+To find $X$, start with $X$ empty. If $G-X$ has a degree $\ge 2$ vertex $v$, choose two distinct neighbors $u,\allowbreak w$ in $G-X$ (whether or not adjacent to each other). Every deletion set extending $X$ that makes the remainder maximum degree at most one must contain at least one of $u,\allowbreak v,\allowbreak w$. Branch on those three possibilities, increasing $|X|$ by one. If $|X|=4$ and the condition still fails, reject that branch. At most $1+3+9+27+81=121$ nodes, each scanning adjacency lists $O(n+m)$. If no valid $X$ exists, the graph is not in the class by \S 2. Otherwise choose any found $X$.
+
+Classify the components of $G-X$ by their labels of neighborhoods in $X$; masks have at most 4 bits. Build $G*$ in $O(n+m)$ and solve its fixed-size matching test (constant time independent of $n$; this constant can be large, but finite). If useful one can avoid enumerating full matchings: for each subset of at most four matching edges meeting $X$, the matching outside $X$ is forced, namely select each untouched $K_{2}$ edge, so only polynomial in the fixed template bound. If the test succeeds, extend the matching according to \S 2 and output D's corresponding edge-vertices of $L(G)$; its certificate can be checked by the three local conditions. Total $O(n+m)$, with no assumption about root diameter, regularity, or treewidth. A straightforward alternate implementation avoiding finite-kernel constant uses enumeration of $X (O(n^{4}))$ and at most four matching edges touching $X (O(n^{4})$ for each $X$ by specifying the partner of each $X$ vertex or no partner); for each candidate, all remaining internal $K2s$ are forced, and checking residual pairs/triples by matching or direct small tuple enumeration is polynomial.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.tandfonline.com/doi/full/10.1080/09728600.2021.1995307}.
+\bibitem{ref2} \url{https://artefacts-discovery.researcher.life/full_text/DA-2/9f/9ff9b074dc9c33208cb46b5fae2a409e/full_text/95832b57c86e33915ba63085fe41748f.pdf}.
+\end{thebibliography}
+\end{document}

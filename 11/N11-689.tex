@@ -1,0 +1,119 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Common Neighbors in an Extension of Gallai’s Theorem}{Common Neighbors in an Extension of Gallai’s Theorem}
+\paperabstract{We test both implications of the proposed criterion. For every fixed $k$ at least four, sufficiency fails for arbitrarily large cores. The obstruction to necessity uses an empty degree layer.}{common neighbor, Gallai's theorem}
+
+\section{The Proposed Equivalence}
+
+In {Extended Gallai’s Theorem}~\cite{ref1}, Problem 1, Yared Nigussie asks about a core $H$, a graph whose endomorphisms are automorphisms. A graph $G$ is $H$-critical if it admits no homomorphism to $H$ but every proper subgraph does. Compare the following conditions.
+
+\entry{$P$ requires that the degree-$k$ vertices of every $H$-critical graph induce a Gallai graph, whose blocks are cliques or odd cycles.}
+
+\entry{$Q$ requires a common neighbor for every set of \(k-1\) vertices of $H$.}
+
+For \(k=3\) take the two-vertex complete graph. Its critical graphs are odd cycles, so the degree-three layer is empty and $P$ holds. $Q$ fails. This leaves the variant requiring a nonempty layer separate.
+
+\section{Target with Four Prescribed Pairs}
+
+Fix \(k\ge4\), put \(p=k-2\), and take four disjoint sets \(A_i\) of $p$ anchors and four disjoint two-point lists \(L_i\), indexed modulo four. The \(s=4k\) special vertices have the following edges. All anchors form an independent set. Join the members of each list to one another and to all anchors in the corresponding set. At each other anchor set the two members omit distinct single anchors and see the rest. Between lists use perfect matchings, preserving the binary labels on three consecutive pairs and reversing them on the fourth. Preserve labels on opposite pairs.
+
+Adjoin $N$ ordinary vertices with independent fair edges between them. Independently for each vertex and each $i$, omit a uniform single anchor of \(A_i\), see all the others, and see a uniform nonempty subset of \(L_i\). The common neighbors of \(A_i\) are exactly \(L_i\), and every vertex sees a member of each list.
+
+A set of \(k-1\) containing a full anchor set therefore has a common neighbor. For any other set each outside ordinary vertex is a witness independently with probability at least \(p^{-4}3^{-4}2^{1-k}\). A union bound gives $Q$ with probability tending to one.
+
+\section{Why the Target Can Be a Core}
+
+Let \(M=N+s\) and \(a=s+\lceil4\log_2 N\rceil\). With probability tending to one there is no independent set of size greater than a, by the bound \(\binom Nt2^{-\binom t2}\) with \(t=a-s\). A non-core has a retraction to a proper induced subgraph by iterating an endomorphism to its stable image and then fixing that image. It suffices to rule out such maps with fibres of size at most a.
+
+A map moving $r$ vertices has at most \(M^{2r}\) choices. Its fixed image contains \(u\ge M/a-s\) ordinary vertices. We estimate each fixed map without conditioning on the independence event. When \(r<4(s+1)a\), choose one moved $x$ with image $w$. For each fixed ordinary $v$ distinct from $w$ the event that $v$ sees $x$ but misses $w$ has probability bounded below by a positive constant depending only on $k$. This follows even within an anchor set by omitting $w$, or within a list by choosing only $x$. Different $v$ give independent tests, at least \(N-r-1\) in number. Their exponential decay dominates the sum of the map counts in this range.
+
+For larger $r$ at least \(g\ge(r-s)/a-s\ge r/(2a)\) ordinary targets receive moved ordinary vertices. Choose \(\min(g,\lfloor u/2\rfloor)\) of them and a moved ordinary preimage at each. Test the same implication against the other fixed ordinary vertices. Each test involves two independent ordinary edges and all tested edges are distinct. There are at least \(gu/6\ge rN/(24a^2)\) tests for large N. The sum of \(M^{2r}(3/4)^{rN/(24a^2)}\) over $r$ tends to zero. Thus arbitrarily large cores satisfying $Q$ exist.
+
+\section{Critical Obstruction}
+
+Add an induced four-cycle with vertices \(z_i\), joining each to all of \(A_i\). A map back to $H$ could be normalized by an automorphism to fix H. Then the four lists force three equalities and one inequality around the cycle, which is impossible. Deleting a cycle edge permits propagation along a path. Deleting an anchor edge permits us to color the other three cycle vertices first and then apply $Q$ to the at most \(k-1\) distinct images at the remaining vertex, padding if necessary. Every edge touching the cycle survives in any minimal nonmappable subgraph. Its four new vertices retain degree $k$. They induce a chordless even cycle, impossible in a Gallai graph, disproving sufficiency.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://kam.mff.cuni.cz/kamserie/clanky/2009/s918.pdf}.
+\end{thebibliography}
+\end{document}

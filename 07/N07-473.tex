@@ -1,0 +1,154 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Distance-Preserving Cuts from a Boundary Root}{Distance-Preserving Cuts from a Boundary Root}
+\paperabstract{In a plane bipartite graph we obtain edge-disjoint cuts preserving boundary distances and all distances from a designated boundary vertex.}{distance-preserving cut, shortest path}
+
+\section{Problem and Literature}
+
+A. Schrijver, \emph{Combinatorial Optimization: Polyhedra and Efficiency}, Springer (2003), Question 59 in Survey of Problems, Questions and Conjectures, p.1459 (refers to p.1320)~\cite{ref1}. The problem asks for pairwise edge-disjoint cuts in a plane bipartite graph such that the number separating any two outer-boundary vertices equals their graph distance, and also equals the distance between a specified outer-boundary vertex $q$ and \textbf{every} vertex. Distances implicitly finite; prove connected case, and treat separate components independently for finite-distance demands. Parallel edges, if present, can be suppressed initially and every cut lifted to all copies; no loops in a bipartite graph. Repeated outer-face vertices allowed. The author's corrections/updates at~\cite{ref2} do not list $Q_{59}$ as solved; other questions including $Q_{54}$–56 are explicitly updated.
+
+Two existing results used, not claimed new:
+
+1. C.A.J. Hurkens, A. Schrijver, É. Tardos, "On fractional multicommodity flows and distance functions", Discrete Mathematics 73 (1988/89), 99–109, DOI 10.1016/0012-365X(88)90137-9~\cite{ref3}. For a plane bipartite graph there are pairwise edge-disjoint cuts preserving all distances between outer-face vertices.
+
+2. A. Frank, D. Wagner, K. Weihe (1993), directed planar routing theorem. Explicit statement as Theorem 7.4 in A. Frank, "Applications of submodular functions", in K. Walker (ed.), Surveys in Combinatorics 1993, LMS Lecture Note Series 187, Cambridge UP pp.85–136. Author's online manuscript p.17–18 mirrored at~\cite{ref4} (Theorem 7.4). Bibliography lists joint paper \emph{Edge-disjoint paths in planar digraphs} as in preparation; the theorem is itself explicitly published as a theorem in Frank's survey, which says a greedy constructive proof is available. We use exactly the published theorem statement, not the different 1995 Wagner–Weihe undirected theorem. Statement (paraphrase): let $P$ be a plane digraph without clockwise directed circuits and $R$ the directed demand edges $t_{i}\to s_{i}$. If $P+R$ is balanced (Eulerian), every terminal is on the outer face and relative to some outer-boundary reference point $r$ the cyclic clockwise order includes $r,\allowbreak t_{i},\allowbreak s_{i}$ for each $i$, then arc-disjoint $s_{i}\to t_{i}$ paths exist if and only if the directed cut inequalities $\rho _{P}(X)\ge \delta _{R}(X)$ hold for every vertex subset X. No requirement that $P+R$ itself be planar. Distinct leaves on a common boundary circle give unambiguous cyclic order even if the supply boundary walk repeats vertices. Multiarcs can be subdivided if needed.
+
+Related 1989 "Distances and cuts in planar graphs" and 1990 two-face packing theorems preserve specified facial pairs, not $q$-to-every-vertex simultaneously. Hits were unrelated broad projects, cut references or planar $L_{1}$ constant distortion; that approximation assertion is not the present exact extension property. Search cannot prove absence.
+
+\section{Encode a Cut Packing by Subset Labels}
+
+For any pairwise disjoint cuts $\delta (S_{i})$, complement each side as necessary so $q$ is outside every $S_{i}$. Assign $f(v)=\{i$:$v\in S_{i}\}$. Each edge changes at most one coordinate, and therefore the Hamming distance $|f(x)\triangle f(y)|$ is at most $\operatorname{dist}_{G}(x,\allowbreak y)$ for any pair. Conversely, any such labels define pairwise edge-disjoint cuts and their separation counts are Hamming distances.
+
+Use the first old theorem to choose initial $f$ preserving all outer pairs. Set $h(v)=\operatorname{dist}_{G}(q,\allowbreak v)$; edge endpoints have heights differing by exactly 1, since $G$ is bipartite. Orient all primal edges from lower to higher height. Let $K$ be the union of all $q$-to-outer-vertex shortest paths, including their edges. Every vertex of $K$ is on such a path. Because $f$ realizes the full endpoint distance $d(q,\allowbreak t)$ on any $q$-to-outer-$t$ shortest path, every edge along it changes exactly one coordinate, and no coordinate repeats; since $f(q)=\varnothing$, every changed coordinate is added, not removed. Thus all edges of $K$ are increasing one-coordinate changes, and $|f(v)|=h(v)$ on K. Also $K$ contains all outer-boundary vertices and edges: orient an outer edge $u\to v$; a shortest $q\to u$ path followed by this edge is a shortest $q\to v$ path. $K$ is connected and acyclic in its height orientation, $q$ unique source; every sink of $K$ lies on the original outer boundary.
+
+\section{\texorpdfstring{Every Bounded Face of $K$ Has a Two-Chain Boundary}{Every Bounded Face of K Has a Two-Chain Boundary}}
+
+The unbounded face of $K$ equals the original unbounded face of $G$: $K$ contains the entire original outer-face boundary, so no curve in the complement of $K$ starting in that unbounded face can leave through its boundary. Thus all vertices and edges outside $K$ lie in bounded faces of $K$ (edge interiors, with endpoints on closures).
+
+Add a new vertex $t$ outside $K$, and a star of arcs from each sink of $K$ and also from $q$ to $t$, drawn only in the original unbounded face. Such a star is planar: the distinct attachment occurrences are on the boundary walk of a single face; route them radially within that face. The resulting plane acyclic digraph has unique source $q$ and sink $t$; every vertex is on a directed $q\to t$ path. In fact its underlying graph is 2-connected if it has at least 3 vertices, because it contains the arc $q\to t$ itself: after deleting $v$ other than $q,\allowbreak t$, any remaining vertex $w$ on a $q\to t$ path can still connect to $q$ or $t$ along the part avoiding $v$, and $q,\allowbreak t$ are adjacent; deleting $q$ or $t$ leaves all other vertices connected to the remaining endpoint by directed subpaths. The trivial graph without bounded faces needs no construction.
+
+Here is an elementary proof of the plane st-face property in this augmented graph. Its face boundaries are simple cycles (digons allowed in the parallel-edge case). Since it is acyclic, every face cycle has at least two same-polarity corners (both its incident arcs entering or both leaving the corner). At every vertex except $q$ and $t$, the incident arcs include an in-arc and an out-arc, so at least two mixed-polarity corners in the cyclic rotation. Total same-polarity corners are therefore at most $2m-2(n-2)=2f$ by Euler's formula. The prior lower bound gives at least $2f$. Hence every face has exactly two same-polarity corners, one source and one sink on its boundary. Its boundary consists of two directed paths $a\to b$. All original bounded $K$ faces are unchanged by the outer star, so they have this property, even if the original $G$ or $K$ was not 2-connected and the outer walk repeated vertices.
+
+For each bounded face $F$ of $K$, write its two boundary chains from $a=a_{F}$ to $b=b_{F}$. Let $G_{F}$ consist of all primal vertices and edges in the closure of $F$, including both chains. Its boundary is the simple cycle just proved. Any $G_{F}$ vertex $v$ is reachable from a by increasing-height arcs: take a global shortest $q\to v$ path, and consider its last entry at a boundary vertex $x$ of F. The final portion is in $G_{F}$, and the directed boundary chain $a\to x$ followed by this portion is the required path. Boundary vertices themselves are reachable along a chain. Thus a is an increasing-reachability root for $G_{F}$. (A path entering from outside must encounter a boundary vertex by planarity; a boundary edge lies in $K$.)
+
+\section{Correct Each Face via Directed Dual Paths}
+
+Keep labels $f$ on every vertex of K. Along each $a\to b$ chain, each edge adds one coordinate. Both chains have the same endpoints, so they introduce exactly the same set $U=f(b)\setminus f(a)$, each coordinate once on each chain. Coordinates outside $U$ are constant on the entire boundary of $F$.
+
+Construct the planar dual inside the closed disk $F$, splitting the outer-face dual vertex into separate degree-one leaves, one located on each boundary edge. Every primal edge has a dual edge crossing it once. An interior primal face gives a dual vertex; primal bridges correspond to dual loops, permissible or subdividable. All leaves are on the disk boundary. Orient each dual edge from the left face to the right face of the corresponding increasing primal edge.
+
+$(a)$ Every internal dual vertex is balanced: along the closed primal facial walk, the increments in $h$ are $+1$ or $-1$, summing zero. Thus the numbers of increasing and decreasing edges traversed agree, which is exactly the dual indegree/outdegree equality, including bridges counted on both incidences.
+
+$(b)$ There is no clockwise directed simple circuit in this split dual. Such a circuit is a Jordan curve with its bounded interior on its right. Every primal edge crossing it is oriented from inside to outside, by the left-to-right convention. Since each crossing edge has opposite-side endpoints, the bounded region contains a primal vertex. Root a lies on the disk boundary and outside the circuit; increasing reachability from a to every primal vertex would need an edge entering that region, impossible. Any directed circuit relevant to the theorem is simple, or decomposes into simple circuits; loops are included by their curve, none is forbidden to subdivide.
+
+$(c)$ For every $c\in U$, pair the two dual leaves of the boundary edges carrying coordinate $c$. The unsigned dual has edge-disjoint paths realizing all these pairs. In fact restrict the original cut $\delta (S_{c})$ to $G_{F}$. Its dual edges have even degree at every internal face vertex (a closed facial walk crosses a cut an even number of times), and exactly two odd leaves, the paired endpoints. They therefore lie in the same component and admit a path in that cut's dual edges. Distinct original cuts are edge-disjoint, so the paths are pairwise edge-disjoint. This argument does not require original cuts to be bonds or any interior monotonicity.
+
+$(d)$ Orient each demand path from its dual source leaf $s$ to dual sink leaf $t$, and add the reverse demand arc $t\to s$. Since every boundary edge has exactly one original coordinate introduced, every leaf is covered by one demand, and $P+R$ is balanced by $(a)$. The unsigned path packing from $(c)$ implies $|\delta _{P}(X)|\ge |\delta _{R}(X)|$ for all vertex subsets. Balance gives $\rho _{P}(X)-\delta _{R}(X)=(|\delta _{P}(X)|-|\delta _{R}(X)|)/2\ge 0$. Thus the directed cut condition in the second old theorem holds.
+
+$(e)$ Terminal order: traverse the boundary of $F$ clockwise. One chain runs from a to $b$ in this traversal (interior on the right), all its primal edges oriented along the traversal, so their dual arcs enter the disk from the leaves (sources). The other chain runs from $b$ to a in the traversal, but its primal orientation is opposite, so its dual arcs leave the disk (sinks). Choose the reference point at $b$, between the two chains' terminal groups; in clockwise order every sink lies before every source. In particular the order $r,\allowbreak t_{c},\allowbreak s_{c}$ required by Frank–Wagner–Weihe holds for every pair. This is why the face decomposition is important: for the original whole graph there is no reason for a single such reference point to exist.
+
+The directed theorem now yields pairwise arc-disjoint paths from each specified source leaf to its sink leaf. Choose the paths simple by deleting any directed cycles from a walk. All leaves' single arcs are used. Remove these paths. Every remaining dual vertex is balanced, so the remaining arcs partition into simple directed circuits. These paths and circuits partition every dual edge, hence every primal edge in $G_{F}$.
+
+\section{Lift to Monotone Cuts and Glue All Faces}
+
+A directed dual path for $c\in U$ is drawn as a simple curve across the disk from its source to sink leaves. Close it through the outside of the disk across the boundary interval that contains $b$, not a, making a simple Jordan curve. The primal vertices on the $b$-side of the path form a set $S_{c}^{F}$ whose edge cut in $G_{F}$ is precisely the dual path's primal edges. The boundary membership is exactly the original coordinate $c$: along each chain it starts absent at a and becomes present at the designated edge. At its source, the crossed boundary primal edge enters $S_{c}^{F}$, so by the left-to-right dual orientation the $S_{c}^{F}$ side lies on the left of the directed dual path. Hence every crossed primal edge enters $S_{c}^{F}$. Thus this cut is monotone in the increasing-height orientation.
+
+Any remaining internal directed circuit is simple and counterclockwise by $(b)$. The primal vertices in its bounded region form a cut whose edges are exactly those dualized by the circuit. Its interior is on the left, so the primal edges all enter it. Assign each such cut a fresh coordinate private to this face. It is absent from the boundary and from every other face. The Jordan curve argument applies separately to each path/circuit, even if different curves cross at dual vertices: they share no edges and can be drawn with only the relevant curve's passage made simple inside each primal face. For a loop the usual small circle around the bridge-side region does the same.
+
+For each original coordinate $c$ not varying on F's boundary $(c\notin U)$, give all interior vertices of $F$ its constant boundary membership, and hence no interior cut edges for that coordinate. For $c\in U$, use membership in $S_{c}^{F}$. This agrees with the kept labels on all boundary vertices, and the new private coordinates are zero there. Therefore the assignments over all bounded faces consistently define labels $F(v)$ on the entire graph. If a $K$ edge borders two bounded faces, both assign that same original boundary coordinate; it counts as one global edge, not two cuts. Distinct face interiors have disjoint non-$K$ edges. Along every primal edge the new labels increase by exactly one coordinate: for $K$ edges as before, for non-$K$ edges by the directed path/circuit partition just proved.
+
+Since $F(q)=\varnothing$, along every increasing shortest $q\to v$ path the set grows by one per edge, hence $|F(v)|=h(v)=\operatorname{dist}_{G}(q,\allowbreak v)$. All original outer-boundary labels unchanged (they lie in $K$), so their mutual Hamming distances remain the original graph distances. The cuts associated with F's coordinates are pairwise edge-disjoint, as each edge changes exactly one coordinate. They satisfy every required demand. This is the requested affirmative answer, including arbitrary graph order and non-2connected graphs.
+
+The construction uses only the published boundary-cut theorem and directed routing theorem, with planar dualization, geodesic union, Euler's formula, and elementary cut/cycle arguments. This is a constructive composition; using polynomial algorithms for the two input theorems yields a polynomial construction. The finite experiments are supplementary, not necessary for the mathematical proof.
+
+\section{Verification}
+
+The included graph6 data were generated with nauty 2.9.3 geng -qcb for connected bipartite graphs and NetworkX's exact planarity test, retaining planar graphs. This data is only for replaying finite tests; the theorem is not an extrapolation. Install NetworkX, then run python3 verify\_surgery.py: it performs an independent literal-cut face correction, not an implementation of FWW. It finds an arbitrary initial boundary-valid edge-cut partition, fixes all geodesic-hull labels, restricts the actual plane rotations, identifies the original subfaces by dual reachability through non-hull edges, enumerates local monotone cuts with the correct boundary coordinate masks and private coordinates, and joins the face assignments. Recorded canonical embedding tests: all $n\le 8$ and a seeded subset at $n9/10$ give 4,223 instances, 3,029 with initially nonmonotone root-distance labels, 4,329 nontrivial face corrections, all PASS. The two methods independently corroborate the construction. prepare\_data.py regenerates data with $GENG=/$path$/to/$geng; included data allows direct verification without nauty installation.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://homepages.cwi.nl/~lex/files/spqc.pdf}.
+\bibitem{ref2} \url{https://homepages.cwi.nl/~lex/co/}.
+\bibitem{ref3} \href{https://doi.org/10.1016/0012-365X(88)90137-9}{doi:10.1016/0012-365X(88)90137-9}.
+\bibitem{ref4} \url{https://www.academia.edu/74483512/Applications_of_submodular_functions}.
+\end{thebibliography}
+\end{document}

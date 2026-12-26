@@ -1,0 +1,129 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Arbitrarily Large Gaps in the Color Spectra of Hypertrees}{Arbitrarily Large Gaps in the Color Spectra of Hypertrees}
+\paperabstract{For every integer $k$ at least four, a two-colorable hypertree of rank at most nine has precisely two and $k$ as feasible color counts.}{hypertree, chromatic spectrum}
+
+\section{Introduction}
+
+C. Bujtás and Z. Tuza, Color-bounded hypergraphs IV: Stable colorings of hypertrees, Discrete Mathematics 310 (2010), 1463–1474, DOI10.1016/j.disc.2009.07.014, \S 6 Problem 7~\cite{ref1} (lines490–491 in indexed full text). It asks whether every 2-colorable $(S,\allowbreak A), (T,\allowbreak B)$, and $(A,\allowbreak B)$ hypertree has a gap-free chromatic spectrum. The latter two cases are directly negated by the interval gap witnesses (a host path is a tree); this note independently handles $(S,\allowbreak A)$, with arbitrarily large gaps and bounded edge rank. No duplicate count of the other two interval proofs.
+
+Definition: a hypertree admits a host tree on the same vertices in which each hyperedge induces a connected subtree. The only restrictions in $(S,\allowbreak A)$ are lower number $s$ of distinct colors and lower maximum color multiplicity a. For every $k\ge 4$ we construct a $2$-colorable example with feasible color counts exactly $\{2,\allowbreak k\},\allowbreak \max  s=2,\allowbreak \max  a\le 6,\allowbreak \operatorname{rank}\le 9$. Its vertex number is $6k^{2}-2k+1$.
+
+\section{\texorpdfstring{a finite mixed hypergraph with spectrum $\{2,\allowbreak k\}$}{a finite mixed hypergraph with spectrum 2, k}}
+
+On vertices $U_{1},\allowbreak \cdots ,\allowbreak U_{k},\allowbreak W_{1},\allowbreak \cdots ,\allowbreak W_{k}$ put binary $D$-edges $\{U_{i},\allowbreak W_{j}\}$ if and only if $i\ne j$, each requiring nonmonochromaticity. Put $C$-edges $\{U_{i},\allowbreak U_{j},\allowbreak W_{i}\}$ and $\{W_{i},\allowbreak W_{j},\allowbreak U_{i}\}$, for all $i\ne j$, requiring at least two equally colored vertices. Two proper colorings are obvious: one color on all $U$ and the other on all $W$; or $k$ colors, with each matched pair $(U_{i},\allowbreak W_{i})$ its own color.
+
+In any feasible coloring, either $U_{i},\allowbreak W_{i}$ share a color for every $i$, in which case every distinct pair $i,\allowbreak j$ have distinct colors by the $D$ edges, giving exactly $k$ colors; or some $i$ has different colors on $U_{i}$ and $W_{i}$. For every $j\ne i,\allowbreak W_{i}$ differs from $U_{j}$ by a $D$ edge. The $C$ triple $\{U_{i},\allowbreak U_{j},\allowbreak W_{i}\}$ then enforces $U_{i}=U_{j}$ in color. Similarly $W_{i}=W_{j}$ in color for every $j$. Thus exactly two colors occur. This elementary crown construction has full spectrum $\{2,\allowbreak k\}$.
+
+\section{\texorpdfstring{Faithful Embedding into an $(S,\allowbreak A)$-Hypertree}{Faithful Embedding into an (S, A)-Hypertree}}
+
+In fact every finite mixed hypergraph with binary $D$-edges and $C$-edges of cardinality $\ge 2$ can be modeled faithfully as follows. Let its vertex set be $V$, and designate one vertex $v0\in V$. Use integers $L=2,\allowbreak H=4$.
+
+Construct a host tree with central vertex $c$. For every $v\in V$ attach a separate path of $L$ vertices, called $P_{v}$, one endpoint adjacent to $c$. For each binary $D$-edge uv (orient arbitrarily solely for notation), attach to $c$ a separate path of $L+H$ vertices. Its first $L$ vertices form $I_{uv}$, its remaining $H$ vertices form $O_{uv}$. The tree has no further edges.
+
+Insert hyperedges with $a=$block length on each $P_{v},\allowbreak I_{uv},\allowbreak O_{uv}$, forcing the blocks monochromatic. Insert hyperedge $\{c\}\cup P_{v}0$ with $a=L+1$, forcing c's color to coincide with that representative.
+
+For each oriented $D$-edge uv:
+
+\entry{insert $\{c\}\cup P_{u}\cup I_{uv}$ with $a=2L$;}
+
+\entry{insert the pair of neighboring boundary vertices between $I_{uv}$ and $O_{uv}$ with $s=2$;}
+
+\entry{insert $\{c\}\cup P_{v}\cup I_{uv}\cup O_{uv}$ with $a=L+H$.}
+
+The first hyperedge forces $I_{uv}'s$ color to coincide with $P_{u}$: otherwise maximum monochromatic count $\le L+1<2$L. The boundary pair forces $O_{uv}$ different from $I_{uv}$. In the last hyperedge $O_{uv}$ must therefore coincide with $P_{v}$: if not, its color has at most $H+1$ vertices; any other color has at most $2L+1$ vertices. Both are $5<6$. Conversely if the representative colors are different, assigning $I_{uv}=P_{u}$ and $O_{uv}=P_{v}$ satisfies all these bounds.
+
+For each $C$-edge $F$ of the initial mixed hypergraph insert $\{c\}\cup \bigcup _{v\in F}P_{v}$ with $a=2$L. If two representative colors coincide the bound holds. If they are pairwise distinct, every color has at most $L+1$ vertices (even allowing $c$ to coincide), so fails. Thus the $C$ requirement is exact.
+
+Every hyperedge induces a connected subtree of the described host (a block itself is a subpath, boundary pair is a host edge, and all other hyperedges contain $c$ and all necessary arm segments). Only $s=2$ on the $D$-boundary pair is restrictive; maximum $a=H+L=6$. Every representative assignment extends uniquely in color-class membership to the entire host vertex set, and every proper coloring restricts to a valid mixed coloring. There are no extra colors because every auxiliary block and $c$ is forced to some representative. Thus feasible color counts are identical.
+
+For the crown mixed hypergraph, there are $2k$ representatives of length $2,\allowbreak k(k-1) D$ arms of length 6, and one center: $|V|=1+4k+6k(k-1)=6k^{2}-2k+1$. $C$-edges use center plus three representative blocks (size 7); largest $D$ edge spans center, representative length 2 and full arm length 6 (size 9). Hence $\operatorname{rank}\le 9$. The missing integer counts $3,\allowbreak \cdots ,\allowbreak k-1$ are a gap of length $k-3$, arbitrarily large. This answers Problem 7 for SA, not just a special small counterexample. It does not mean the analogous \emph{interval} SA case is 2-colorable: the host tree intentionally branches. Also note that this bounded-rank hypertree does not conflict with the interval-only no-gaps-above-rank theorem.
+
+The computation is given in the supplementary material (Listing~1).
+
+All proofs finite but valid for arbitrary $k$, not extrapolated enumeration.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.sciencedirect.com/science/article/abs/pii/S0012365X09003811}.
+\end{thebibliography}
+\end{document}

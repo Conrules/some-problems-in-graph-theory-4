@@ -1,0 +1,145 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Shortest Routing and the Forwarding Index of Circulants}{Shortest Routing and the Forwarding Index of Circulants}
+\paperabstract{A nine-vertex circulant answers the shortest-routing question negatively. We also determine the edge-forwarding index for ranges of longer circulants.}{forwarding index, circulant graph}
+
+\section{Introduction}
+
+Complete negative answer to the Cayley realization question as stated in Heydemann–Meyer–Sotteau–Opatrný (1994), \S 6 p.81; exact arbitrary-order region of the separate numerical edge-forwarding problem. Not a solution of diameter-two MCSEFI or arbitrary Cayley numerical computation.
+
+Let $D$ be a set of positive integer jumps, $1\in D,\allowbreak s=\max  D<\frac{n}{2}$, and $G=C_{n}(D)$ on $Z/$nZ with edges of differences $\pm d,\allowbreak d\in D$. Put
+
+$T=\lfloor \frac{n}{2}\rfloor  \lceil \frac{n}{2}\rceil ,\allowbreak W=\sum (D),\allowbreak K=\lceil T/W\rceil$.
+
+A routing assigns one simple path to each ordered distinct pair; edge load counts both directions; $\pi$ is minimum max edge load over all routings, $\pi _{m}$ over shortest routings. Consistency means every oriented contiguous subpath is the specified route for its endpoints. None of our unrestricted routing upper bounds impose consistency or shortestness.
+
+\section{Exact Two-Jump Formula over a Broad Two-Parameter Region}
+
+Let $D=\{1,\allowbreak s\},\allowbreak s\ge 2$. Let $L$ be one representative signed displacement for each nonzero residue, chosen of minimum absolute magnitude (arbitrary fixed sign for the unique antipode when $n$ even). Define
+
+$M=\sum _{t\in L} \lfloor |t|/s\rfloor$.
+
+If $(s+1)M\ge T$, then $\pi (G)=\lceil T/(s+1)\rceil$ exactly.
+
+Lower bound (indeed any $D$): take $U=\{0,\allowbreak \cdots ,\allowbreak \lfloor \frac{n}{2}\rfloor -1\}$. For a jump $d<\frac{n}{2}$ exactly $2d$ edges cross this cut: $d$ at each end of the cyclic interval. Distinct jumps generate disjoint sets of edges. There are $2T$ ordered demands crossing the cut. Every corresponding route crosses at least once, hence max edge load $\ge \lceil 2T/(2W)\rceil =K$.
+
+For each $t\in L$ choose any integer $b_{t}$ from 0 to $\lfloor |t|/s\rfloor$, and $a_{t}=|t|-s b_{t}$; use a template of $b_{t}$ jumps of signed size $s$ and $a_{t}$ jumps of signed size 1, in any order, all in the sign of $t$. This is a simple path (unwrapped strict monotonicity, total magnitude $\le \frac{n}{2}<n$). Translate it by every group element for demands of difference $t$. Every edge of jump $d$ is used exactly once by all translations of any one occurrence of a signed $d$ step, because each $d$ class has exactly $n$ undirected edges and translation acts regularly. Thus every $s$ edge has load $B=\sum  b_{t}$; every 1 edge has load $T-s$B. Every $B\in \{0,\allowbreak \cdots ,\allowbreak M\}$ is attainable by integer intervals. The assumed condition is precisely $M\ge K$. Choose $B=K$, giving $0\le T-sK\le K$. This proves equality. The construction produces directed ordered-pair routes, not necessarily symmetric (including the antipode). $O(n^{2})$ template output, $O(n^{3})$ expanded path output.
+
+In particular \textbf{all $n\ge 2s^{2}$} satisfy the hypothesis. For $m=\lfloor \frac{n}{2}\rfloor =s^{2},\allowbreak \sum _{t=1}^{m} \lfloor t/s\rfloor =s^{2}(s-1)/2+s$, while $\sum _{t=1}^{m} (t$ mod $s)=s^{2}(s-1)/2$. The difference equals $s$. For even $n$ subtract the one repeated antipodal term $\lfloor m/s\rfloor =s$ and residue 0, so signed sum difference is still $s\ge 0$. For odd $n$ double both, giving $2s\ge 0$. As $n$ increases one signed copy at a time of magnitude $m$ or $m+1$ is added, each contributing $\lfloor |t|/s\rfloor -(|t|$ mod $s)\ge 1$ for $|t|\ge s^{2}$; the difference cannot decrease. Since $T=$sM+sum residues, this is exactly $(s+1)M\ge T$.
+
+\section{Arbitrary Jump Collection Containing 1, Explicit Finite Threshold}
+
+For every $D$ with $1\in D$ and all $n\ge 4$Ws (and $n\ge 3$), we have $\pi (C_{n}(D))= K$. If $D=\{1\}$ the assertion follows immediately from circular shortest paths; otherwise $s\ge 2$ and $n>2s$.
+
+\emph{Proof.} start bins indexed by $t\in L$ with integer demands $|t|$ and total T. In \emph{decreasing} jump order $d\in D$ with $d>1$ allocate exactly $K$ copies (coins) of length $d$ among bins, without exceeding individual remaining demand. After all allocations, remaining total $A=T-K(W-1)=K-($KW$-T)\ge K-W+1$. Since $T\ge n(n-1)/4$ and $n\ge 4$Ws, $K\ge s(n-1)$. Therefore $A\ge (s-1)(n-1)$ (since $n\ge W$). In particular $A\ge 0$, and $A\le K$. Before allocating the last coin of any $d>1$ the total residual is strictly larger than A, hence strictly larger than $(n-1)(d-1)$. There are $n-1$ bins, so some bin has residual $\ge d$. Greedy allocation cannot fail. At end fill all residual demands with unit jumps. Each template is monotone in sign and simple as in \S 1; all $d>1$ edges have load $K$, all unit edges $A\le K$. Cut bound proves exactness. This is a deterministic polynomial constructive algorithm even when $D$ varies with $n$, subject to threshold. The threshold is sufficient, not necessary.
+
+\section{\texorpdfstring{Strict separation for Cayley graphs: no shortest routing attains $\pi$}{Strict separation for Cayley graphs: no shortest routing attains pi}}
+
+For $C_{n}(1,\allowbreak 2)$, write $t=|$signed minimum displacement|. Graph distance equals $l=\lceil \frac{t}{2}\rceil$: any walk with $l$ steps has absolute modular displacement $\le 2l$, hence $l\ge \lceil \frac{t}{2}\rceil$; monotone template achieves it. In ANY shortest path let $b$ be the number of length-2 edges. Its net signed integer displacement, possibly wrapped or with signs mixed, is a lift of the endpoint difference, so absolute magnitude at least $t$ and at most $l+b$. Thus $b\ge t-l=\lfloor \frac{t}{2}\rfloor$. Sum this over $n$ ordered pairs of each signed difference; there are exactly $n$ edges of jump2, so max edge load $\ge M=$sum $\lfloor |t|/2\rfloor$. Taking the shortest monotone templates gives type2 load $M$, type1 load $T-2$M. For $n\ge 8$, \S 1 proves $M\ge \lceil \frac{T}{3}\rceil$ so type$1\le M$, establishing $\pi _{m}=M$.
+
+For $n\ge 9,\allowbreak M>\lceil \frac{T}{3}\rceil$, so $\pi _{m}>\pi$. Here $M=2\sum _{t=1}^{m} \lfloor \frac{t}{2}\rfloor$ minus $\lfloor \frac{m}{2}\rfloor$ when $n$ even, with $m=\lfloor \frac{n}{2}\rfloor$. Direct evaluation at $n=9$ gives $M=8,\allowbreak K=7$; $n=10$ gives 10,9. To see all later $n$: $3M-T$ is sum over signs of $\lfloor \frac{t}{2}\rfloor -(t$ mod 2); by $n=9$ it is 4, and as $n$ increases the new signed-copy magnitude $t\ge 5$ contributes $\ge 1$. Hence $3M-T\ge 4$ and $M>\lceil \frac{T}{3}\rceil$. The smallest demonstrated witness is $C_{9}(1,\allowbreak 2)$, with $\pi =7$ and $\pi _{m}=8$, not a claim of smallest Cayley counterexample globally. Since NO shortest routing attains $\pi$, in particular no consistent shortest routing attains it. This answers the unrestricted Cayley realization assertion negatively without imposing symmetry.
+
+Further, for each fixed $s\ge 2,\allowbreak n\ge 4s(s+1)+4$ suffices for the same strict separation (and polynomial exact shortest-index formula). Define $L_{t}=\operatorname{dist}_{G}(0,\allowbreak t)$ and $b_{t}^{*} =$ min \#$s$-edges among shortest paths from 0 to $t$; these are computable by BFS then shortest-distance DAG dynamic programming. Put $Ltot=\sum  L_{t}$ and $B*=\sum  b_{t}^{*}$. Every shortest route has maximum edge load at least $B*$: translation invariance of input graph implies each demand with same difference has same lower bound $b_{t}^{*}$, and the $n s$-edges share their aggregate. Also $L_{t}\le \lfloor |t|/s\rfloor +(|t|$ mod $s) \le  |t|/s+s-1$. By absolute modular displacement, every shortest path with $b s$-edges has $|t|\le L_{t}+(s-1)b$, so $b\ge |t|/s-1$. Consequently
+
+$B* \ge  T/s-(n-1)$, Ltot $\le  T/s+(s-1)(n-1)$.
+
+Under the stated $n$ threshold, $T/s\ge (s+1)(n-1)$ since $T\ge n(n-1)/4$. Thus $2B*\ge$ Ltot, i.e. type1 load Ltot$-B*\le B*$. Translating individually $b_{t}^{*}$-optimal shortest templates proves \textbf{$\pi _{m}=B$}* exactly (arbitrary ordered routes). Moreover
+
+$B*-K\ge T/[s(s+1)]-(n-1)-1>0$
+
+at $n\ge 4s(s+1)+4$: the right side $\ge (n-1)/(s(s+1))-1>0$. \S 1 gives $\pi =K$ because $n\ge 2s^{2}$. This proves a whole infinite family for every fixed $s$, with shortest optimum computable exactly. For fixed $s,\allowbreak B*$ between $T/s-(n-1)$ and $Ltot=T/s+O_{s}(n)$, hence $\pi _{m}/\pi \to (s+1)/s$.
+
+\section{Further Remarks}
+
+The question in Section~6 of the 1994 paper concerns the unrestricted edge-forwarding index $\pi$. Our example shows that consistent shortest paths need not attain $\pi$. Whether they attain the restricted index $\pi_m$ is a separate question.
+
+\section{Verification}
+
+The supplementary program computes edge loads, shortest-path distances and cut sizes for the examples.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://onlinelibrary.wiley.com/doi/pdf/10.1002/net.3230240204}.
+\bibitem{ref2} \url{https://www.academia.edu/56755944/Forwarding_indices_of_consistent_routings_and_their_complexity}.
+\bibitem{ref3} \href{https://arxiv.org/html/1405.6848}{arXiv:1405.6848}.
+\end{thebibliography}
+\end{document}

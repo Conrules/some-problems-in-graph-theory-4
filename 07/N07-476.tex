@@ -1,0 +1,167 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Edge Rankings of Complete Bipartite Graphs and Matrix Search}{Edge Rankings of Complete Bipartite Graphs and Matrix Search}
+\paperabstract{We prove the proposed edge ranking formula for squares of power-of-two order and the corresponding sharp asymptotic estimate in the matrix search game.}{edge ranking, complete bipartite graph}
+
+\section{Introduction}
+
+We prove Hung's conjecture on the edge ranking of $K_{m,m}$ when $m$ is a power of two. More generally, we establish the lower bound proposed by Llewellyn, Tovey and Trick and characterize equality.
+
+\entry{D.C. Llewellyn, C.A. Tovey, M.A. Trick, \emph{Local optimization on graphs}, Discrete Applied Mathematics 23 (1989), pp157–178, DOI 10.1016/0166-218X(89)90025-5.~\cite{ref1} exposes a scan's OCR, including sections 2.3 and 3, the edge-game recurrence on page 164 and Conjecture 3.12 on page 167. Section 3 conjectures the bound (2/3)mn$+(\frac{1}{3})n/m$ for $m\le n$; the OCR fraction glyphs are poor, but the preceding power-of-two upper formula and worked examples $f(2,\allowbreak 3)=5,\allowbreak f(3,\allowbreak 16)$ comparison with 33 determine the reading. Publisher PDF endpoint returned HTML rather than the PDF; we do not represent OCR as a visual glyph inspection. The authors explicitly conjecture the sharp asymptotic 2/3 coefficient for matrix local minimization.}
+
+\entry{Important one-unit convention discrepancy in this paper: its original vertex game in \S 2.3 stops when at most one vertex remains, while its \S 3 recurrence explicitly sets $f(1,\allowbreak n)=n$. The latter is the edge-ranking (delete through last vertex) convention. Conjecture 3.12 uses $\sigma$ notation, but the stated recurrence and worked examples use $f$. The theorem here proves the intended $f$ lower bound, gives $\sigma =f-1$ exactly under \S 2.3, and thus also records the corrected literal vertex-game formulation. $E$.$g$. at $m=n=2,\allowbreak f=3$ and $\sigma =2$, so the unshifted bound on the literal stop-at-one game is false.}
+
+\entry{Ruo-Wei Hung, \emph{Optimal Edge Ranking of Complete Bipartite Graphs in Polynomial Time}, Discussiones Mathematicae Graph Theory 26 (2006), 149–159~\cite{ref2}; $p157$ \S 4 explicitly conjectures edge-ranking number $(2n^{2}+1)/3$ when $n=2^{k}$ (power of two$),\allowbreak k\ge 1$. His Theorem 3.2 and Lemma 3.1 give the same recurrence and base $f(1,\allowbreak n)=n$. This is an independently unambiguous published conjecture, and the theorem below proves it and more.}
+
+\entry{1993 erratum to the 1989 paper, DOI 10.1016/0166-218X(93)90161-G, corrects the local-search divide-and-conquer algorithm by retaining an incumbent; its statements of lemmata, propositions and theorems are unchanged. We use the corrected invariant.}
+
+\section{Exact Structural Bound}
+
+Let $f(m,\allowbreak n)$ be the edge-ranking number of complete bipartite $K_{m,\allowbreak n}$; equivalently the treedepth of its line graph, the rook graph of an $m$ by $n$ matrix (all pairs in any row or any column adjacent). An edge ranking assigns labels such that any two edges with equal label have a larger label on every connecting edge path; materializing an elimination tree of the line graph gives the same number. Symmetry $f(m,\allowbreak n)=f(n,\allowbreak m)$. Base $f(1,\allowbreak n)=n$ since all edges meet. For $m,\allowbreak n>1$, the exact recurrence is
+
+$f(m,\allowbreak n) = \min _{1\le a<m,\allowbreak 1\le b<n} [a(n-b)+(m-a)b + \max (f(a,\allowbreak b),\allowbreak f(m-a,\allowbreak n-b))]$.
+
+This is Hung's Thm3.2 and the 1989 \S 3 recurrence. It also follows from the first genuine split in a vertex-elimination strategy on the rook graph: the resulting components occupy disjoint row/column sets, and unneeded deletions can be deferred. A minimal separating set produces two complete bipartite blocks with all four shore sizes positive. Conversely deleting their crossing entries and playing in whichever block is harder produces the claimed cost. If there is never a split, cost mn, no less than any of the listed choices (split off a $K_{1},\allowbreak 1$).
+
+\begin{theorem}
+For all positive integers $m\le n$, we have
+\[ f(m,n)\ge\frac{2mn}{3}+\frac{n}{3m}, \]
+with equality if and only if $m$ is a power of two and $m$ divides $n$.
+\end{theorem}
+
+\emph{Proof.} Induct on $m+n$, the $m=1$ base exact. Consider any first split $a,\allowbreak b$ in the recurrence, choosing the notation so $A=ab \ge  B=(m-a)(n-b)$. Set $x=a/m,\allowbreak y=b/n$. Then $x+y\ge 1$ and
+
+\[ L=mn-A-3B=mn\bigl((x+y-1)(2-x-y)+(x-y)^2\bigr)\ge0. \]
+
+By induction in the larger-area block, its recursive cost is $\ge (2A+\max (a/b,\allowbreak b/a))/3$. The total cost minus $\frac{2mn+n/m}{3}$ is at least
+
+$[L+\max (a/b,\allowbreak b/a)-n/m]/3$.
+
+If $b/a\ge n/m$, this is nonnegative immediately. Otherwise $x>y$, and as $x+y\ge 1$ we have $a>\frac{m}{2}$. The integer $d=2a-m$ is at least 1. For fixed a, both $L$ and $n/m-b/a$ are affine functions of $b$, and $b$ is in the interval
+
+\[ \left[n\left(1-\frac{a}{m}\right),\frac{na}{m}\right]. \]
+
+At its upper endpoint $L\ge 0$ equals/exceeds the zero right side. At its lower endpoint
+
+\[ L=\frac{nd^2}{m}\ge\frac{nd}{ma}=\frac{n}{m}-\frac{b}{a}, \]
+
+since $d\ge 1$ and $a\ge 1$. Thus $L\ge n/m-b/a$ throughout and the claimed lower bound follows.
+
+For equality with $m>1$: in the case $x>y$ and $b/a<n/m$ the endpoint lower inequality is strict because $a\ge 2$ (as $m\ge 2,\allowbreak a>\frac{m}{2}$). At the upper endpoint $x=y>\frac{1}{2},\allowbreak L>0$ since both block sizes are proper; hence it is strict throughout. In the other case equality requires $L=0$, which for proper splits forces $x=y=\frac{1}{2}$. Thus both $m,\allowbreak n$ even and equality recursively requires the bound tight for $(\frac{m}{2},\allowbreak \frac{n}{2})$. This iterates to $m=1$ precisely when $m=2^{k}$ divides $n$. Conversely balanced splitting of both shores at every step attains the stated bound exactly in those cases. \hfill\(\square\)
+
+In particular Hung's conjecture holds, and the unique pair of separator sizes for $m=n=2^{k}$ is $(\frac{n}{2},\allowbreak \frac{n}{2})$. The additive term $n/(3m)$ is sharp on all rectangular instances where $m$ is a power of two dividing $n$. Under \S $2.3's$ vertex game convention stop at one, $\sigma =f-1$ and the bound is $\sigma \ge \operatorname{ceil}(2$mn$/3+n/(3m))-1$. This identity follows from the same elimination game recurrence with the one-vertex base shifted from 1 to 0; in a nonempty active component the last deletion is exactly the extra unit.
+
+\section{Sharp Deterministic Matrix Query Leading Coefficient}
+
+The 1989 Lemma 2.3 lower bound by the separation game gives $Q(m,\allowbreak n)\ge \sigma =f-1$ (we use the conservative one-unit convention). One can directly see why: at every queried vertex in the currently active connected induced subgraph, assign a value below prior active query values, then retain an unqueried component of largest remaining elimination-game value. Each discarded component can be assigned values descending along a spanning tree to the just-queried vertex, and above that queried value; all vertices outside the retained component have a smaller neighbor along their fixed descending path (the earlier queried cut vertex has a neighbor in the retained component with value not yet assigned and guaranteed smaller). The active component's entire values can be made smaller than every queried boundary value and oriented toward any chosen local minimum there. As long as it has two vertices the algorithm cannot identify a unique output correct for all completions. Inactive queries cannot improve the information about the active component. The minimax \#active queries to reach a singleton is $\sigma$. Thus $Q(n,\allowbreak n)\ge (2n^{2}+1)/3-1$.
+
+For an upper bound, use balanced row/column split of the current rectangle indexed by R×C, and query both off-diagonal blocks (at most $(ab+1)/2$ queries at size a×b, taking floors/ceilings). The two remaining diagonal blocks have disjoint row sets and column sets, hence no mutual rook edges. Keep an incumbent inside the active rectangle whose value is smaller than every previously removed boundary entry; initially none (value +infinity). Break ties using lexicographic vertex ID in every comparison, so a strict local minimum in perturbed order is a valid non-strict original minimum. If incumbent is below all newly queried separator entries, descend into its block. Otherwise take the smallest separator entry $v$, querying all its remaining neighbors inside current rectangle (at most $a+b$ additional queries). All its external neighbors lie in previously queried separator blocks and have larger value, because $v$ is no larger than incumbent. If $v$ has no smaller neighbor, return $v$. Otherwise select a smaller neighbor in one diagonal block as the new incumbent and descend there. For the final one-row or one-column rectangle query all entries and output its minimum. The final answer is a global rook-local minimum by the invariant and the fact that discarded rectangles never have rook edges to the active rectangle except through previously queried separators.
+
+From square size $n,\allowbreak a_{i},\allowbreak b_{i}\le \lceil \frac{n}{2^{i}}\rceil \le \frac{n}{2^{i}}+1$. The total separator queries is bounded above by $\sum _{i} [(\frac{n}{2^{i}}+1)^{2}+1]/2 = (\frac{2}{3})n^{2}+O(n)$, because the sum of the cross terms is $O(n)$ and there are $O(\log  n)$ levels. Queried neighbor cost is at most $\sum _{i}(a_{i}+b_{i})=O(n)$, and the final line scan is $O(n)$. Consequently
+
+$Q(n,\allowbreak n)=(\frac{2}{3})n^{2}+O(n)$.
+
+This proves the 1989 asymptotic conjecture with an $O(n)$ upper remainder. The theorem is purely deterministic; randomized algorithms may be much faster.
+
+\section{Exact Leading Coefficient at Every Fixed Row Count}
+
+For fixed $m\ge 1$ define rational $C_{1}=1$. For $m\ge 2$ set
+
+$C_{m}=\min _{1\le a<m; b=m-a}$ min$\{ a+C_{b},\allowbreak b+C_{a},\allowbreak a+(b-a+C_{a})C_{b}/(C_{a}+C_{b}) \}$.
+
+Then $f(m,\allowbreak n)=C_{m} n+O_{m}(1)$ as $n\to \infty$, and $f(m,\allowbreak n)\ge C_{m} n$ for all positive $n$.
+
+\emph{Proof.} induct on $m$ using exact recurrence. For a split of the $n$-side into $z,\allowbreak n-z$, put $t=z/n$. Its cost is at least
+
+$n[a+(b-a)t+\max (C_{a} t,\allowbreak C_{b}(1-t))]$.
+
+The expression in brackets is piecewise linear convex over [0,1]; its minimum is at $t=0,\allowbreak 1$ or $C_{b}/(C_{a}+C_{b})$, giving the displayed recurrence. For $n=1$ base, $f(m,\allowbreak 1)=m\ge C_{m}$ (the recurrence inductively bounds $C_{m}\le m$), so the lower inequality holds. In the upper direction select a minimizing $a,\allowbreak t$ and round $z$ to a valid integer between 1 and $n-1$, within 1 of tn. By induction the two child costs exceed their linear leading estimates by bounded constants depending only on their fixed row counts. The expression as a function of $z$ is Lipschitz with constant at most $2m$, so rounding adds at most $2m$. Recursion terminates at $m=1$, giving $O(m^{2})$ additive bound (sum along any strictly decreasing row count sequence at most $2m^{2}$, plus small $n$ base). This is an effective exact leading coefficient for every fixed $m$, computable using $O(m^{2})$ rational arithmetic operations, without any claim of a simple closed form or bit-polynomial complexity in $\log  m$.
+
+Examples $C_{1}=1,\allowbreak C_{2}=\frac{3}{2},\allowbreak C_{3}=\frac{11}{5},\allowbreak C_{4}=\frac{11}{4},\allowbreak C_{5}=\frac{129}{37},\allowbreak C_{6}=\frac{41}{10},\allowbreak C_{7}=\frac{43}{9},\allowbreak C_{8}=\frac{43}{8}$.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.academia.edu/47098155/Local_optimization_on_graphs}.
+\bibitem{ref2} \url{https://www.dmgt.uz.zgora.pl/publish/pdf.php?doi=1309}.
+\bibitem{ref3} \url{https://eti.pg.edu.pl/documents/174618/23783336/Cholesky%20factorization%20of%20matrices%20in%20parallel%20and%20ranking%20of%20graphs.pdf}.
+\end{thebibliography}
+\end{document}

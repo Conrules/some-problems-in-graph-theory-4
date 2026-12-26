@@ -1,0 +1,113 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Bisecting Complete Tripartite Graphs for Super Line Indices}{Bisecting Complete Tripartite Graphs for Super Line Indices}
+\paperabstract{We determine the super line completion indices in the seven remaining conjectures of Bagga and Beineke. The proof uses integer deviations of the part sizes.}{super line graph, bisection}
+
+\section{From Super Line Graphs to Cuts}
+
+J. Bagga and L. W. Beineke, {New results and open problems in line graphs}~\cite{ref1}, Section 3, give eight conjectures on complete tripartite graphs. Their Theorems 3.8 and 3.9 already cover the first and the equal odd case. We establish all remaining identities.
+
+For a complete multipartite graph let \(\beta\) be the maximum, over vertex bipartitions, of the smaller internal edge count. The line completion number is \(\beta+1\). Indeed vertices of the $j$-th super line graph are $j$-edge sets. Two such sets are adjacent when distinct edges, one from each, meet. Disjoint shores each supporting $j$ edges therefore witness noncompleteness. Conversely, two nonadjacent $j$-sets have exclusive parts with disjoint endpoint sets and an intersection consisting of isolated edges in their union. Split the ends of each common edge between the shores. Each end has a neighbor among the existing exclusive endpoints on its shore, since that shore contains an edge between different parts. This produces at least $j$ internal edges on each side.
+
+\section{Optimizing Three Deviations}
+
+Write \(r_i=2k+\epsilon_i\), with \(k\ge1\), and let \(x_i=2a_i-r_i\) when the left side contains \(a_i\) vertices of part $i$. Put \(E=\sum_{i<j}r_ir_j\), \(N=\sum r_i\), \(S=\sum x_i\), \(u=\sum\epsilon_i\), and \(v=\sum\epsilon_i^2\). Exchanging sides permits \(S\ge0\). Expanding the two internal counts gives
+
+\[   4\beta=E+\max F,\qquad  F=\frac{S^2-\|x\|^2}{2}-|(4k+u)S-\epsilon\cdot x|.  \]
+
+The table gives the exact answers. The entries in the first column concatenate the three offsets.
+
+\[  \begin{array}{c|c|c|c} \epsilon&\beta&\max F&x\\\hline 000&3k^2&0&(0,0,0)\\ 001&3k^2&-4k&(0,0,1)\\ 012&3k^2+2k&-4k-2&(0,1,0)\\ 011&3k^2+2k&-1&(0,-1,1)\\ 122&3k^2+4k+1&-4k-4&(1,0,0)\\ 123&3k^2+6k+2&-3&(-1,0,1)\\ 112&3k^2+4k+1&-1&(-1,1,0)\\ 111&3k^2+2k&-4k-3&(-1,1,1) \end{array}  \]
+
+To prove optimality put \(g(S)=(S^2+v)/2-(4k+u)S\). Then \(F\le g(S)-\|x-\epsilon\|^2/2\). Let \(s_0\) be zero or one according to the parity of $u$. Every larger feasible $S$ belongs to \([s_0+2,N]\), on which $g$ is maximized at an endpoint. In table order the first endpoint values are
+
+\[   2-8k,\ 2-12k,\ -2-12k,\ -1-8k,\ -6-12k,\ -3-8k,\ -3-8k,\ -3-12k.  \]
+
+Each lies below the candidate. Substituting \(N=6k+u\) gives \(g(N)=-(6k+u)(k+u/2)+v/2\), also strictly below each candidate for positive $k$.
+
+When $S=0$ the objective is \(-\|x\|^2/2-|\epsilon\cdot x|\). The cases 011 and 112 require two odd coordinates. For 123, squared norm two forces \(x=(\pm1,0,\mp1)\) and absolute dot product two. Every other possibility has squared norm at least six. These bounds and the zero vector for 000 prove the even rows. When $S=1$ the integral vector \(z=(x-\epsilon)/2\) has coordinate sum \((1-u)/2\), hence squared norm at least its absolute value. The displayed vectors attain this bound and have positive expression inside the absolute value. Substitution proves the odd rows, completing Conjectures 2 through 8 in the stated families.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.1080/09728600.2022.2093146}{doi:10.1080/09728600.2022.2093146}.
+\end{thebibliography}
+\end{document}

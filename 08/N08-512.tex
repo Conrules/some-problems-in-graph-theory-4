@@ -1,0 +1,126 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Computing the Tutte Polynomial of a Connected Cograph}{Computing the Tutte Polynomial of a Connected Cograph}
+\paperabstract{Computing the full Tutte polynomial is \#$P$-hard under polynomial-time Turing reductions even for connected cographs. This gives hardness at bounded clique-width.}{Tutte polynomial, cograph}
+
+\section{The Computational Problem}
+
+O. Giménez, P. Hliněný and M. Noy ask in the concluding remarks of {Computing the Tutte Polynomial on Graphs of Bounded Clique-Width}~\cite{ref1} whether the entire polynomial can be recovered in polynomial time at fixed clique-width. We give a polynomial-time Turing reduction from counting three-partitions. Every query is a connected cograph, hence has clique-width at most two. This leaves open the complexity at individual evaluation points.
+
+We use the parsimonious strong hardness of three-partition with distinct integers from {MIT Hardness Group, Demaine, Hall and Li, Theorem 3}~\cite{ref2}. There are $3q$ distinct sizes \(B/4<a_i<B/2\) of sum \(n=qB\), with $n$ polynomially bounded. We count unordered partitions into triples summing to $B$.
+
+\section{Moments from Connected Queries}
+
+Take $G$ to be the disjoint union of cliques of orders \(a_i\), with $m$ edges. For any assignment of $q$ colors, let $E$ be its number of monochromatic edges. Summing over all assignments, the Potts identity gives
+
+\[   Z_G(q,1+z)=\sum_\sigma(1+z)^{E_\sigma}  =q^{c(G)}z^{n-c(G)}T_G(1+q/z,1+z).  \]
+
+Indeed, expanding the edge factors gives \(q^{c(A)}z^{|A|}\) for each edge subset A with $c(A)$ spanning components. Use formal polynomials throughout.
+
+Write \(s_c\) for color sizes and set
+
+\[   S_\sigma=\sum_c (1+z)^{s_c},\qquad  D_\sigma=(S_\sigma-q-nz)/z^2.  \]
+
+The latter is integral with constant \(\sum_c\binom{s_c}{2}\). By strict discrete convexity this constant has minimum \(C=q\binom B2\) exactly for balanced assignments. It never exceeds \(M=\binom n2\).
+
+Join $G$ to $j$ new independent vertices to form \(G_j\). For positive $j$ these are connected cographs. Each new vertex contributes an independent choice of color, so the oracle supplies \(\sum_\sigma(1+z)^{E_\sigma}S_\sigma^j\). Binomial expansion now gives
+
+\[   R_j=z^{-2j}\sum_{\ell=0}^{j}\binom j\ell(-q-nz)^{j-\ell}Z_{G_{\ell+1}}(q,1+z)  =\sum_\sigma (1+z)^{E_\sigma}S_\sigma D_\sigma^j.  \]
+
+The extra power of $S$ ensures connectivity of every query. Division removes identically zero leading coefficients.
+
+\section{Separating the Balanced Assignments}
+
+Put \(Q(X)=\prod_{c=C+1}^M(X-c)^{m+1}=\sum_j Q_jX^j\). For every unbalanced assignment, \(Q(D_\sigma)\) is divisible by \(z^{m+1}\). For balanced assignments $S$ and $D$ have the common values \(S_0=q(1+z)^B\) and \(D_0=(S_0-q-nz)/z^2\). Therefore
+
+\[   \sum_j Q_jR_j\equiv S_0Q(D_0)\sum_{\sigma\ \mathrm{balanced}}(1+z)^{E_\sigma}  \pmod{z^{m+1}}.  \]
+
+The factor outside the sum has nonzero constant. Formal division recovers the balanced sum in full since it has degree at most $m$. Its leading coefficient at degree $m$ counts precisely the assignments constant on each clique. Each color bin has weight $B$ and thus three items. Dividing by \(q!\) removes bin labels and gives the required answer.
+
+The degree of $Q$ is at most \((m+1)M=O(n^4)\), so the number of queries and the size of every graph are polynomial. Coefficients of $Q$ have at most \(O(n^4\log n)\) bits by the product bound. Potts coefficients are bounded in sum by \(q^{|V|}2^{|E|}\) after substitution. Retaining terms through degree \(2j+m\) suffices for each numerator. In formal division the denominator of the coefficient at degree $i$ divides the constant divisor raised to \(i+1\), giving polynomial bit cost. Conversely a counting oracle can count spanning edge subsets by rank and size, from which the full polynomial follows.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://web.mat.upc.edu/marc.noy/uploads/2013/05/Tutte-Clique-width.pdf}.
+\bibitem{ref2} \url{https://erikdemaine.org/papers/TetrisPieces_FUN2024/paper.pdf}.
+\end{thebibliography}
+\end{document}

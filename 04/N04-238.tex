@@ -1,0 +1,174 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Positive Minimal Dominating Functions on Trees}{Positive Minimal Dominating Functions on Trees}
+\paperabstract{We give a polynomial algorithm for the decision problem with a strict positivity requirement and an integer threshold.}{minimal dominating function, tree}
+
+\section{Introduction}
+
+Stephen T. Hedetniemi's 1998 open-problems list, Question 7~\cite{ref1}, attributes to Cockayne, Fricke, Hedetniemi and Mynhardt (1995). For a tree $T$ and positive integer $K$, ask whether a \textbf{strictly positive real-valued} minimal dominating function $f:V\to (0,\allowbreak 1]$ with $\sum \le K$ exists. Explicit closed neighborhood definition: $f(N[v])\ge 1$, and every vertex has a vertex $w$ in its closed neighborhood with $f(N[w])=1$. The cited primary paper E.J. Cockayne, G. Fricke, S.T. Hedetniemi, C.M. Mynhardt, \emph{Properties of Minimal Dominating Functions of Graphs}, Ars Combinatoria 41 (1995), 107–115~\cite{ref2}, establishes positive MDF existence for every graph, not the optimization question.
+
+\section{Denominator Theorem}
+
+Let $n=|V(T)|\ge 1$. There is a positive MDF of weight $\le K$ \textbf{if and only if} there is one whose values are integer multiples of $1/n^{2}$. More generally the same statement holds for any graph with integral domination covering polyhedron.
+
+Let $N$ be the closed-neighborhood 0–1 matrix, and define $P=\{x\ge 0,\allowbreak Nx\ge 1\}$. Since a tree is strongly chordal, its closed-neighborhood matrix is totally balanced (Farber 1983: \emph{Characterizations of strongly chordal graphs}~\cite{ref3}). The balanced/totally balanced covering theorem makes $P$ integral; see Farber 1984, \emph{Domination, independent domination, and duality in strongly chordal graphs}, DAM7, 115–130~\cite{ref4}, $p127$–128 discusses integral covering solutions for balanced matrices, including closed-neighborhood matrices. Standard theorem on integral set-covering polyhedra, not a total-unimodularity claim.
+
+Suppose a positive MDF $f$ exists. Its boundary $D=\{v$: $f(N[v])=1\}$ dominates all vertices by strict positivity and minimality. Face $P_{D}$ of $P$ is defined by equality (Nx$)_{v}=1$ for every $v\in D$. Every variable appears in at least one tight $D$ row, hence bounded by 1; therefore face $P_{D}$ is a bounded integral polyhedron. In particular, its vertices are 0–1 vectors of dominating sets meeting every $N[v],\allowbreak v\in D$, exactly once. Call these $D$-compatible dominating sets. Because $D$ dominates $V$, every vector of $P_{D}$ is a minimal dominating function, and any strictly positive vector of $P_{D}$ is a positive MDF.
+
+Since $f$ is in the convex hull of those 0–1 vectors, for every vertex $u$ some compatible dominating set $S_{u}$ contains $u$. Let $m$ be the minimum size of a compatible dominating set. It is an integer, $m\le K$.
+
+\entry{If $m<K$, select a minimum compatible set $S_{0}$, and for each $u$ choose any compatible $S_{u}$ containing $u$. Define}
+
+$f'=(1-1/n)\chi _{(S_{0})}+(1/n^{2})\sum _{u} \chi _{(S_{u})}$.
+
+These coefficients sum1; $f'\in P_{D}$, each coordinate $\ge 1/n^{2}$, and total $\le m+(1/n^{2})\cdot n^{2}\le m+1\le K$. Values are integer multiples of $1/n^{2}$.
+
+\entry{If $m=K$, every compatible set has $size\ge K$; since $f$ has weight $\le K$, every compatible set occurring with positive coefficient in f's convex decomposition must have size exactly K. Thus for each $u$ choose one such $S_{u}$ containing $u$. Their average $f'=(1/n)\sum _{u} \chi _{(S_{u})}$ is positive, minimal, size $K$, denominator $n$ (divides $n^{2}$).}
+
+\entry{If $m>K$, impossibility already follows.}
+
+Conversely any such denominator-bounded positive MDF is a positive real-valued MDF. $n=1$ is included: $K\ge 1$ and the sole value1; $n=0$ trivial if empty tree convention used. We can cap $K$ at $n$, since all coordinates $\le 1$.
+
+This establishes an exact \textbf{uniform finite quantization}, not an approximation or assumption about the unknown optimal denominator.
+
+\section{Polynomial Finite-State Recurrence}
+
+Set $L=n^{2}$. Multiply $f'$ by L. We seek a positive integer function $a(v)\in \{1,\allowbreak \ldots ,\allowbreak L\}$, with $N[v]-\sum \ge L$; every vertex is in a tight closed neighborhood (sum exactly $L$); total weight $\le KL$.
+
+Root the tree. For each vertex $v$, table $T_{v}(p,\allowbreak a,\allowbreak b,\allowbreak c)$ is the minimum total integer weight in v's descendant subtree, subject to all constraints in that subtree, assuming:
+
+\entry{parent weight $p\in \{0,\allowbreak \ldots ,\allowbreak L\}$; $p=0$ for nonexistent root parent;}
+
+\entry{own weight $a\in \{1,\allowbreak \ldots ,\allowbreak L\}$;}
+
+\entry{parent tight bit $b\in \{0,\allowbreak 1\}$; $b=0$ at root;}
+
+\entry{own tight bit $c\in \{0,\allowbreak 1\}$.}
+
+Inconsistent entries $+\infty $ (can use nL$+1$ sentinel for total cost). A table stores feasibility of v's witness condition including external parent tight bit; computations in descendants depend only on v's weight and tight bit.
+
+Fix $a,\allowbreak c$. Combine children one at a time in a min-plus table $H(s,\allowbreak r)$, where $s=\min (L+1$,total child weights), and $r$ is OR of children's tight bits. Start $H(0,\allowbreak 0)=0$, all other entries$\infty$. For each child $u$, choose own weight $q$ and tight bit $d$, use $T_{u}(a,\allowbreak q,\allowbreak c,\allowbreak d)$, and update
+
+$(s,\allowbreak r)\to (\min (L+1,\allowbreak s+q),\allowbreak r\vee d)$
+
+at added cost $T_{u}(a,\allowbreak q,\allowbreak c,\allowbreak d)$. The root/parent weight is not part of this merge.
+
+After all children, inspect each pair $p,\allowbreak b$. An aggregate state is admissible iff
+
+$p+a+s\ge L,\allowbreak c=(p+a+s=L),\allowbreak b\vee c\vee r=1$.
+
+Capping $s$ at $L+1$ is exact because larger sums can only make $v$ slack. Set $T_{v}(p,\allowbreak a,\allowbreak b,\allowbreak c)=a+$minimum admissible H. Leaves use the initial aggregate. At root answer yes if and only if min over $a,\allowbreak c$ of $T_{root}(0,\allowbreak a,\allowbreak 0,\allowbreak c)\le KL$.
+
+Inductively the recurrence enforces each domination and tight-witness condition exactly once at the correct boundary. Conversely any valid subtree assignment yields its child choices and aggregate, so no solution is lost. Standard traceback yields witness $f(v)=a(v)/L$.
+
+State table size $O(L^{2})$ per vertex. For each own $a,\allowbreak c$, each child convolution costs $O(L^{2}) (O(L)$ aggregate states up to flag, $O(L)$ child choices with tight bit), total $O(n L^{3})$. Inspecting every $p,\allowbreak b$ and aggregate also $O(n L^{3})$, or use suffix minima to reduce that part. Space $O(n L^{2})$. With $L=n^{2}$, deterministic time $O(n^{7})$ arithmetic operations (integer costs $O(\log  n)$ bits after capping $K$), memory $O(n^{5})$. No efficiency claim of near-linear practical runtime; this proves polynomial decidability. Exact minimum positive-real weight need not be attained, and may not equal a grid optimum when $K$ is noninteger; theorem applies to the original integer threshold and handles strict positivity correctly. For example $P_{3}$ has positive MDF weights approaching1 but not attaining1, so $K=1$ correctly rejected.
+
+\section{A Second Algorithm}
+
+This is useful as a logically independent verification using the same integrality theorem, no quantization grid. For $D$ dominating, define $m_{u}(D)$ the minimum size of $D$-compatible dominating set containing $u (\infty$ if none$),\allowbreak m(D$) unrestricted minimum. The face proof gives exact criterion:
+
+$(A) m(D)<K$ and all $m_{u}(D)$ finite; or
+
+$(B)$ all $m_{u}(D)\le K$.
+
+Conversely take same convex mixtures as denominator theorem. We can search $D$ by bidirectional directed-edge finite-cost table CSP, as follows. For directed edge $u\to v$, message $M_{u\to v}(a,\allowbreak b)$ is min size of compatible $S$ in $u$-side component, with $u$-bit a, external $v$-bit $b$. Fixing $D$, recurrence combines child incoming messages' costs by truncated selected-neighbor count $c\in \{0,\allowbreak 1,\allowbreak 2\}$; if $D_{u}=1$ require $a+b+c=1$, else $\ge 1$. This uniquely determines every directed message by induction on component order. Each table has 4 integer entries 0..$n$ or$\infty$. Precompute possible pairs ($D_{u}$ bit, $M_{u\to v}$) over arbitrary $D$ on that component by combining possible incoming pairs over the constant-length capped count vectors, deduplicating after every neighbor. This is polynomial because aggregate vectors have 6 numeric entries plus optional OR bit, each $\le n$ or$\infty$. At each undirected edge, the product of the two possible-message sets gives polynomial-size paired domain (both directions and endpoint $D$ bits).
+
+Now root tree and do DP over parent-edge paired state. Each vertex chooses consistent own $D$ bit and child-edge states whose child subtrees are feasible. Its local recurrence needs all outgoing messages simultaneously, but this is still polynomial degree-independent. Order all neighbors, including fixed parent state. Aggregate incoming table for each neighbor via two $a=0,\allowbreak 1$ capped-count min-plus vectors; track OR of $D$-neighbor bits. Let $pre_{i}$ and $suf_{i}$ be prefix/suffix aggregates. First compute possible suffix aggregate sets by combining independently available options backward. Then run a chain DP starting $pre_{0}=$identity and guessing $suf_{0}$ from its feasible set. At step $i$ choose edge-paired state and next suffix; check old suffix is convolution(single chosen incoming,next suffix), then combine $pre_{i}$ and next suffix (excluding $i$) to compute exact required outgoing message, compare with selected state's outgoing table. Advance prefix by convolving chosen incoming. End at empty suffix. The full aggregate gives $m_{u}(D)$ (force $u$-bit1) and $m(D)$ (minimum over both bits), and $D$ domination via OR or self bit. Enforce case A (finite $m_{u},\allowbreak m<K$) or case $B (m_{u}\le K)$ at every vertex; true global minima agree across nodes because directed-message recurrence is unique. Child recursion memoized by parent paired edge-domain state. All local numeric tuple dimensions are constant, so polynomial $n^{O(1)}$ even for unbounded degree. This algorithm independently solves original integer-threshold question and explicitly searches D. It has a much larger worst-case polynomial exponent than the quantization DP, but practical sparse state tables in small tests often run faster.
+
+\section{Verification}
+
+Node.js validates against brute $D$-compatible dominating-set enumeration on all 48 nonisomorphic trees orders1..8, all integer $K$ in 1..$n,\allowbreak 326$ threshold instances. Tree generator recursively enumerates all rooted unordered tree codes and deduplicates unrooted canonical form obtained by rooting at every vertex. Code:
+
+The computation is given in the supplementary material (Listing~1).
+
+Node.js compares alternate polynomial directed-edge CSP with exact brute $D$-face criterion on all 201 trees orders1..10. The supplementary program is not just brute enumeration of $D$ in the proposed algorithm: it constructs possible directed-state domains and uses prefix/suffix local-chain DP as described.
+
+The computation is given in the supplementary material (Listing~2).
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://people.computing.clemson.edu/~hedet/domination.html}.
+\bibitem{ref2} \url{https://combinatorialpress.com/article/ars/Volume%20041/volume-41-paper-10.pdf}.
+\bibitem{ref3} \href{https://doi.org/10.1016/0012-365X(83)90154-1}{doi:10.1016/0012-365X(83)90154-1}.
+\bibitem{ref4} \href{https://doi.org/10.1016/0166-218X(84)90061-1}{doi:10.1016/0166-218X(84)90061-1}.
+\end{thebibliography}
+\end{document}

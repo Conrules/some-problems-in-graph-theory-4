@@ -1,0 +1,150 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Separating Group Coloring and DP-Coloring Thresholds}{Separating Group Coloring and DP-Coloring Thresholds}
+\paperabstract{For an independent set of order four the group threshold is sixteen. Its known DP threshold is twelve, establishing strict separation.}{group coloring, DP-coloring}
+
+\section{Introduction}
+
+For an Abelian group $A$ and a fixed orientation of $G$, an $A$-coloring for an edge labeling $f:E(G)\to A$ assigns colors $c:V(G)\to A$ such that $c(u)-c(v)\ne f(uv)$ on each oriented edge $uv$. Denote by $\chi_1(G)$ the least $k$ for which every such labeling admits a coloring for every Abelian group of order at least $k$. For a graph $H$, let $f_1(H)$ be the smallest $t$ for which $\chi_1(H\vee I_t)>|V(H)|$, where $I_t$ is an independent set of order $t$. Define $f_{\mathrm{DP}}(H)$ similarly using the DP-chromatic number. Bickle and Mazza~\cite{ref1} asked whether $f_1(H)>f_{\mathrm{DP}}(H)$ is possible.
+
+\begin{theorem}
+We have $f_1(I_4)=16$ and $f_{\mathrm{DP}}(I_4)=12$. In particular, $\chi_{\mathrm{DP}}(K_{4,12})=5$ and $\chi_1(K_{4,12})\le4$.
+\end{theorem}
+
+\section{The Group Coloring Threshold}
+
+Let A be an Abelian group of order 4, thus either $Z_{4}$ or $V4$ (both additive). Orient each edge from left to right. A fixed color assignment on the four left vertices gives one forbidden right color at each incident edge, namely left color minus $f(e)$. Right side independent, so it extends if and only if no right vertex sees all four group elements forbidden.
+
+Translate all left colors by the same group element: the obstruction is unchanged. Normalize first left color to 0. Independently at each right vertex translate its four forbidden colors (subtract the first forbidden value), again not changing whether they exhaust A. Thus a right vertex with its edge labels arbitrary can forbid exactly a set $B(a,\allowbreak b,\allowbreak c)$ of normalized left tuples $(x,\allowbreak y,\allowbreak z)\in A^{3}$ satisfying that $0,\allowbreak x+a,\allowbreak y+b,\allowbreak z+c$ are pairwise distinct. Each shift triple $(a,\allowbreak b,\allowbreak c)$ is realizable simply by taking the four edge labels $0,-a,-b,-c$.
+
+Let $s_{A}=$sum of the four group elements. Any tuple in $B(a,\allowbreak b,\allowbreak c)$ lies in the affine plane $x+y+z=s_{A}-a-b-c$, of cardinality 16. Four planes indexed by $s=x+y+z$ partition $A^{3}$. Inside a fixed plane, projection to $(x,\allowbreak y)$ is bijective; $B(a,\allowbreak b,\allowbreak c)$ projects to the translate of $D=\{(x,\allowbreak y)\in A^{2}$:$x,\allowbreak y\ne 0$ and $x\ne y\}$ given by $(x+a,\allowbreak y+b)\in D$. Conversely for a fixed plane $s$, any $a,\allowbreak b$ are possible by choosing $c=s_{A}-s-a-b$. Hence covering all left tuples requires independently covering each of four copies of $A^{2}$ by translates of $D$.
+
+$D$ has six points. Every two distinct translates intersect in exactly two points. Here is a direct proof valid for either group. Let $U=A^{2}-D$ be the union of the three lines $x=0,\allowbreak y=0,\allowbreak x=y$, each of size 4 and pairwise intersect only at origin, so $|U|=10$. For a nonzero shift $h=(a,\allowbreak b),\allowbreak U+h$ is the union of the three translates through $h$. If $a,\allowbreak b,\allowbreak a-b$ are all nonzero, no parallel lines coincide; each of the six nonparallel cross pairs meets at a unique point, and these six meetings are distinct (a repeated meeting would be at 0 or $h$, but neither lies on the other's line-star). Thus $|U\cap (U+h)|=6$. If one of $a,\allowbreak b,\allowbreak a-b$ vanishes, exactly one vanishes. The symmetry maps $(x,\allowbreak y)\to (y,\allowbreak x)$ and $(x,\allowbreak y)\to (x,\allowbreak x-y)$ permute the three lines, so reduce to $a=0,\allowbreak b\ne 0$. Then the common vertical line contributes 4 points, and exactly two further points come from $y=0$ meeting $y-b=x$ (point $(-b,\allowbreak 0)$), and $y=x$ meeting $y=b$ (point $(b,\allowbreak b)$); both off common vertical and distinct. Thus the intersection always has 6 points, and $|D\cap (D+h)|=16-2\cdot 10+6=2$.
+
+It follows that any three distinct translates of $D$ cover at most $3\cdot 6-3\cdot 2+2=14<16$ points; with duplicates fewer. Every plane needs at least four right vertices, so any $t\le 15$ leaves a normalized left tuple uncovered, giving an A-coloring. This is true for both groups of order 4. For any group $|A|\ge 5$, we always extend arbitrary left colors because right degrees are 4; hence $\chi 1(K_{4},\allowbreak t)\le 4$ for all $t\le 15$.
+
+Four shifts $(a,\allowbreak b)$ covering $D$ in each plane are as follows (group operation ordinary mod4 or bitwise XOR as applicable):
+
+$Z_{4}$: (0,0),(0,1),(1,1),(3,2).
+
+$V4$: (0,0),(0,1),(2,0),(2,1).
+
+These tiny four translates can be checked row by row, or by the exact verification below. Set $c=s_{A}-s-a-b$ for each plane $s$. The resulting sixteen right vertices cover all normalized left tuples, so no A-coloring exists for $t=16$; for $t>16$ extend arbitrarily on extra vertices. Since groups of $size\ge 5$ always color, $\chi 1=5$. This establishes $f1(I4)=16$, and even the same sharp obstruction threshold for each of the only two order-4 Abelian groups separately.
+
+\section{DP Witness from Published Proposition 13}
+
+The twelve right vertices specify four bijections per vertex from $\{1,\allowbreak 2,\allowbreak 3,\allowbreak 4\}$ (left colors) to its four local colors, matching each left color to the unique forbidden local right color. The first bijection is always the identity. For every tuple of four left colors, at least one right vertex sees four mutually distinct forbidden values. Here are the other three bijections in one-line notation (data from Prop13, not novel):
+
+3241 3214 3142
+
+1324 3214 1423
+
+1324 1432 2413
+
+4321 2341 1234
+
+2134 3214 2134
+
+4213 3214 4213
+
+4213 1432 1243
+
+2134 1432 3124
+
+2143 2143 1432
+
+4123 4321 3412
+
+2341 4123 3214
+
+3241 1432 4132
+
+The 256 tuples have coverage multiplicities exactly 240 once and 16 three times, reproduced independently below. Thus $\chi _{DP}(K_{4},\allowbreak 12)\ge 5$, and reverse bound by 4-degeneracy. General result µ$(4)=12$ from same proposition includes nonexistence with 11, using IP; we do not claim independent DP lower bound and do not need it for strictness.
+
+The computation is given in the supplementary material (Listing~1).
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://allanbickle.wordpress.com/wp-content/uploads/2016/05/ngdppaperdam.pdf}.
+\bibitem{ref2} \href{https://arxiv.org/pdf/2609.33966\#page=10}{arXiv:2609.33966}.
+\end{thebibliography}
+\end{document}

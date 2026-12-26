@@ -1,0 +1,184 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{A Circulant Routing for the Xu–Xu Conjecture}{A Circulant Routing for the Xu–Xu Conjecture}
+\paperabstract{At order $14k+6$ and degree bound $8k+3$ the minimum edge-forwarding index is five. We give shortest-path routings with load four on the antipodal edges.}{edge-forwarding index, circulant graph}
+
+\section{Introduction}
+
+Jun-Ming Xu and Min Xu, The forwarding indices of graphs – a survey, Opuscula Mathematica 33(2) (2013), 345–372, DOI 10.7494/OpMath.2013.33.2.345, \S $4.3 p357$ Conjecture 4.11.~\cite{ref1}; earlier arXiv~\cite{ref2} has different numbering. The conjecture states that the minimum possible edge-forwarding index $\pi _{n-2p-1,\allowbreak n}$ is 5 throughout the interval $4p+\lceil 2p/3\rceil +1 \le  n \le  4p+2\lceil \frac{p}{3}\rceil ,\allowbreak p\ge 1$. The extremal minimum is over connected simple graphs of order $n$ with maximum degree at most $\Delta =n-2p-1$, and routing is one fixed simple path for each ordered pair of distinct vertices. It is not required that the routing be symmetric. The interval is empty unless $p=3k+1,\allowbreak k\ge 0$, when its sole integer is $n=14k+6$ and $\Delta =8k+3$.
+
+1993 Bouabdallah and Sotteau, Networks 23, 249–255, raised the broader fixed-degree problem. Min Xu, Xinmin Hou and Jun-Ming Xu, The proof of a conjecture of Bouabdallah and Sotteau, Networks 44(4), 292–296 (2004), DOI 10.1002/net.20041~\cite{ref3}; full author paper accessible~\cite{ref4} (Case 2.1–2.2 are the exact pair families used below). The 2004 theorem does not cover $n=14k+6$, since its upper regime starts $n=14k+7$ here. The 2013 survey explicitly records this gap and conjectures 5.
+
+\section{Theorem and Lower Bound}
+
+\begin{theorem}
+For every $k\ge 0,\allowbreak \pi _{8k+3,\allowbreak 14k+6}=5$. In fact there is a $(8k+3)$-regular circulant and a shortest-path all-pairs routing in which every non-antipodal edge has load 5 and every antipodal edge has load 4.
+\end{theorem}
+
+If a graph on $n$ vertices has $e$ edges, every ordered endpoint pair not connected by an edge requires a path of length $\ge 2$. Thus the sum of edge loads is $\ge 2n(n-1)-2e$. Since $e\le n\Delta /2$, max load is $\ge 4(n-1)/\Delta -2$. At the stipulated $n,\allowbreak \Delta$ this exceeds 4 because $56k+20>48k+18$, proving integer lower bound 5.
+
+\section{Circulant Reduction}
+
+Write $p=3k+1,\allowbreak n=14k+6,\allowbreak M=\frac{n}{2}=7k+3$. For $k\ge 1$ define the graph on $Z_{n}$ with permitted positive magnitudes
+
+$S=\{p\} \cup  \{p+2,\allowbreak p+3,\allowbreak \ldots ,\allowbreak M\}$.
+
+The number of ordinary magnitudes is $4k+1$ and $M$ is the singleton antipodal magnitude, so degree $8k+3$. The missing positive magnitudes are $T=\{1,\allowbreak \ldots ,\allowbreak 3k\}\cup \{3k+2\}$. It is connected as the consecutive allowed magnitudes $p+2,\allowbreak p+3$ generate $Z_{n}$.
+
+A sufficient certificate is a multiset of $6k+2$ pairs $[x,\allowbreak y]$ of integer offset labels (magnitudes $p+x,\allowbreak p+y$) with label multiplicity exactly 3 for $x$ in $\{0,\allowbreak 2,\allowbreak \ldots ,\allowbreak 4k+1\}$, exactly 1 for $x=4k+2$, and no $x=1$. Each pair is assigned a target $d\in T$, and each target occurs exactly twice. Normally $d=y-x>0$. One pair in even $k$ uses instead $d=n-2p-x-y$.
+
+Route adjacent ordered endpoints directly. A pair of actual magnitudes $a,\allowbreak b$ with $b-a=d$ allows steps $-a,\allowbreak b$ from 0 to $d$; a pair satisfying $a+b=n-d$ allows steps $-a,-b$ from 0 to $d$; a pair with $a+b=d$ allows steps $a,\allowbreak b$. Take one of the two pairs for target $d$ as template for displacement $+d$ and the other, with signs negated, for displacement $-d$. Translate both templates by every source in $Z_{n}$. Every path has length two and distinct vertices because its steps are nonzero and its displacement is nonzero. Every occurrence of a non-antipodal magnitude in a template, translated over $n$ sources, uses each of its $n$ undirected edges exactly once. Each occurrence of $M$ uses every one of its $\frac{n}{2}$ undirected edges exactly twice. Adding load 2 for direct adjacent communications gives load 5 (ordinary) or 4 (antipodal). This is valid ordered routing, not assumed bidirectional.
+
+\section{Related Work}
+
+The following is exactly Xu–Hou–Xu 2004, proof Theorem 1 Case 2, using shifted labels $1,\allowbreak \ldots ,\allowbreak 4k+2$. It has two pairs per difference $d$ in $[1,\allowbreak 3k+1]$. For odd $k$, its multiset is 3 copies of $[1,\allowbreak 4k+2]$ with one occurrence of each $4k+1$ and $4k+2$ unused. For even $k$ it leaves one occurrence each of $(k+2)/2$ and $(7k+4)/2$ unused. All formulas below denote pairs for every integer $i$ within the given inclusive range.
+
+Odd $k$:
+
+• $[i,\allowbreak 3k+2-i], [i+k+1,\allowbreak 4k+3-i],\allowbreak i=1,\allowbreak \ldots ,(3k+1)/2$.
+
+• $[i,\allowbreak 3k+1-i], [i+k,\allowbreak 4k+1-i],\allowbreak i=1,\allowbreak \ldots ,\allowbreak k$.
+
+• $[i+1,\allowbreak k+2-i], [i+3k+2,\allowbreak 4k+3-i],\allowbreak i=1,\allowbreak \ldots ,(k-1)/2$.
+
+• $[(k+3)/2,(7k+5)/2], [1,\allowbreak 3k+2]$.
+
+Even $k$:
+
+• $[i,\allowbreak 3k+3-i], [i+k,\allowbreak 4k+3-i],\allowbreak i=1,\allowbreak \ldots ,(3k+2)/2$.
+
+• $[i,\allowbreak 3k+2-i], [i+k+1,\allowbreak 4k+3-i],\allowbreak i=1,\allowbreak \ldots ,\allowbreak k$.
+
+• $[i,\allowbreak k+2-i], [i+3k+1,\allowbreak 4k+3-i],\allowbreak i=1,\allowbreak \ldots ,\allowbreak \frac{k}{2}$.
+
+These explicit old families can be used directly under their published verified theorem; the verifier also checks final counts independently. Their differences run in two identical arithmetic progressions (step $-2$) across paired families; endpoint occurrences are counted by intervals of consecutive integers. Note all offset labels are distinct within each old pair.
+
+\section{\texorpdfstring{repair for odd $k\ge 3$}{repair for odd kge 3}}
+
+Remove one occurrence of each of the following nine pairs from $P(k)$:
+
+$R$: $[1,\allowbreak 3k+1]$; $[k+2,\allowbreak 4k+2]$; $[1,\allowbreak 3k]$; $[3k+3,\allowbreak 4k+2]$; $[(k+3)/2,(7k+5)/2]$; $[1,\allowbreak 3k+2]$; $[(k+1)/2,(5k+3)/2]$; $[k,\allowbreak 2k+2]$; $[(3k-1)/2,(7k+3)/2]$.
+
+Insert $Q$: $[k+2,\allowbreak 4k+1]$; $[k,\allowbreak 3k+1]$; $[3k+3,\allowbreak 4k+2]$; $[(3k-1)/2,(5k+3)/2]$; $[0,\allowbreak 2k+2]$; $[0,\allowbreak 3k]$; $[(k+3)/2,(7k+3)/2]$; $[0,\allowbreak 3k+2]$; $[(k+1)/2,(7k+5)/2]$.
+
+Membership in the old list: the removed pairs are respectively first family left $i=1$; first right $i=1$; second left $i=1$; third right $i=1$; exceptional first; exceptional second; first left $i=(k+1)/2$; first left $i=k$; second right $i=(k-1)/2$. These instances are distinct for $k\ge 3$, even when numerical pairs from different indexed families coincide.
+
+The net change of label occurrences ($Q$ minus $R$) is $+3$ at $0, -3$ at $1, +1$ at $4k+1, -1$ at $4k+2$, zero elsewhere, by cancellation. The removed differences equal the inserted differences except the two occurrences of $3k+1$ are replaced by two $3k+2$. For explicit check $R$ differences: $R$ differences in sequence: $3k,\allowbreak 3k,\allowbreak 3k-1,\allowbreak k-1,\allowbreak 3k+1,\allowbreak 3k+1,\allowbreak 2k+1,\allowbreak k+2,\allowbreak 2k+2$.
+
+$Q$ differences: $3k-1,\allowbreak 2k+1,\allowbreak k-1,\allowbreak k+2,\allowbreak 2k+2,\allowbreak 3k,\allowbreak 3k,\allowbreak 3k+2,\allowbreak 3k+2$.
+
+Thus desired certificate holds.
+
+\section{\texorpdfstring{repair for even $k\ge 4$}{repair for even kge 4}}
+
+Remove $R$: $[1,\allowbreak 3k+2]$; $[k+1,\allowbreak 4k+2]$; $[1,\allowbreak 3k+1]$; $[k+2,\allowbreak 4k+2]$; $[1,\allowbreak k+1]$; $[3k+2,\allowbreak 4k+2]$; $[2k+1,\allowbreak 3k+2]$; $[(3k+4)/2,(7k+2)/2]$.
+
+Insert $Q$: $[0,\allowbreak 3k+2]$ twice; $[k+2,\allowbreak 3k+1]$; $[(k+2)/2,(7k+2)/2]$; $[(3k+4)/2,(7k+4)/2]$; $[0,\allowbreak k+1]$; $[k+1,\allowbreak 2k+1]$; $[3k+2,\allowbreak 4k+2]$.
+
+All targets are $y-x$ except the pair $[(3k+4)/2,(7k+4)/2]$, whose target is $3k$ via $n-2p-x-y=8k+4-(5k+4)=3k$. This is a genuinely modular signed sum, not an ordinary difference.
+
+$R$ membership in old list: first left $i=1$, first right $i=1$, second left $i=1$, second right $i=1$, third left $i=1$, third right $i=1$, first right $i=k+1$, first right $i=(k+4)/2$. These instances are distinct since $k\ge 4$. Net changes in endpoint labels: $+3$ at $0, -3$ at $1, +1$ at $(k+2)/2, +1$ at $(7k+4)/2, -2$ at $4k+2$. $R$ differences: $3k+1,\allowbreak 3k+1,\allowbreak 3k,\allowbreak 3k,\allowbreak k,\allowbreak k,\allowbreak k+1,\allowbreak 2k-1$. $Q$ targets: $3k+2,\allowbreak 3k+2,\allowbreak 2k-1,\allowbreak 3k,\allowbreak 3k,\allowbreak k+1,\allowbreak k,\allowbreak k$. This gives exact required occurrences and targets.
+
+\section{\texorpdfstring{Small $k$}{Small k}}
+
+$k=0$: $n=6$, choose $S=\{1,\allowbreak 3\}$, missing $T=\{2\}$; pairs of actual magnitudes (1,1) for sum 2 and (1,3) for difference 2. Multiplicities as required.
+
+$k=1$: from odd $P(1)$, remove offset pairs [1,4],\allowbreak [3,6],\allowbreak [1,3],\allowbreak [2,6],\allowbreak [1,5], insert [0,5] twice,[0,3],\allowbreak [3,6],\allowbreak [2,4].
+
+$k=2$: from even $P(2)$, remove [1,8],\allowbreak [3,10],\allowbreak [1,7],\allowbreak [4,10],\allowbreak [1,3],\allowbreak [8,10],\allowbreak [5,8], insert [0,8] twice,[2,8],\allowbreak [4,10],\allowbreak [0,3],\allowbreak [3,5],\allowbreak [7,9]. All targets by difference. These finite explicit tables prove the only remaining $k$.
+
+The theorem covers precisely every nonempty parameter interval of original Conjecture 4.11.
+
+\section{Verification}
+
+The supplementary program checks the degree of each offset and the multiplicity of each target for $0\le k\le1000$. It also constructs all ordered routes and computes the load of every edge for $0\le k\le40$.
+
+The computation is given in the supplementary material (Listing~1).
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.opuscula.agh.edu.pl/vol33/2/art/opuscula_math_3323.pdf#page=13}.
+\bibitem{ref2} \href{https://arxiv.org/abs/1204.2604}{arXiv:1204.2604}.
+\bibitem{ref3} \url{https://onlinelibrary.wiley.com/doi/pdf/10.1002/net.20041}.
+\bibitem{ref4} \url{https://www.academia.edu/20937384/The_proof_of_a_conjecture_of_Bouabdallah_and_Sotteau}.
+\end{thebibliography}
+\end{document}

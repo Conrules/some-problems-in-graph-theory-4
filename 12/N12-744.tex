@@ -1,0 +1,150 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{The Orders of Four-Regular Handicap Graphs}{The Orders of Four-Regular Handicap Graphs}
+\paperabstract{A four-regular handicap graph exists precisely at order nine and at odd orders at least nineteen. The construction combines signed triples and Langford sequences with finite certificates.}{handicap labeling, regular graph}
+
+\section{Introduction}
+
+Kov\'a\v r, Kravcenko, Krbecek and Silber~\cite{ref1,ref2} constructed $4$-regular handicap graphs of order $n$ for every $n\equiv9\pmod{18}$. They also gave examples of each odd order between $19$ and $41$ and determined the possible orders below $19$.
+
+We prove their Conjecture~1. This also settles the case $r=4$ of Froncek's Problem~6.1 on handicap distance antimagic graphs and Problem~2.2 of Arumugam et al.\ on graph labelings. We allow disconnected graphs.
+
+\begin{theorem}
+A simple 4-regular graph with handicap labeling exists exactly at $n=9$ and every odd integer $n\ge 19$.
+\end{theorem}
+
+\section{Reduction to Centered Integer Weights}
+
+Let $f$ be a bijection from $V(G)$ to $\{1,\ldots,n\}$. A handicap labeling satisfies $\sum_{u\in N(v)} f(u)=f(v)+\ell$ for some integer $\ell$ and every $v$. Summing over all vertices of a $4$-regular graph gives $n\ell=3n(n+1)/2$, so $\ell=3(n+1)/2$ and $n$ is odd. Write $n=2m+1$ and subtract $m+1$ from each label. The required condition becomes
+\[
+ \sum_{y\in N(x)} y=x\qquad(-m\le x\le m)
+\]
+on the vertex set $\{-m,\ldots,m\}$. Conversely, adding $m+1$ to all labels recovers a handicap labeling.
+
+\section{Extension by Schur triples}
+
+Suppose that $S$ is a finite set of positive integers and a $4$-regular graph on $\{0\}\cup\{\pm s:s\in S\}$ satisfies the centered equations above. Let $X$ be a disjoint set of positive integers partitioned into an even number $k$ of triples $(a,b,c)$ with $a+b=c$. On the six vertices $\pm a,\pm b,\pm c$ associated with one triple, take the edges
+\[
+ (c,a),\quad(c,b),\quad(-c,-a),\quad(-c,-b),\quad(a,-b),\quad(-a,b).
+\]
+Every vertex has degree two. The sums of the neighboring labels at $c,a,b$ are $a+b,c-b,c-a$, respectively, and the other three equations follow by negating all labels.
+
+Arrange the $k$ triples in any fixed order and pair triple $i$ with triple $i+\frac{k}{2}$ for $1\le i\le \frac{k}{2}$. Within each pair, match corresponding magnitudes in the displayed triple order (three disjoint pairs). For each paired magnitudes $u,\allowbreak v$ add the four edges of the complete bipartite graph between $\{+u,-u\}$ and $\{+v,-v\}$. Each vertex receives precisely two new neighbors whose labels sum to zero; edges go between distinct triples so no repeats. Every exterior signed vertex now has degree 4 and desired sum. Disjoint union with the original seed produces the desired graph on the combined label set. A scaled seed $dS$ is also legal for any positive integer $d$, since multiplying every label multiplies both sides of neighbor-sum equations.
+
+\section{Langford sequences}
+
+A perfect Langford sequence of defect $d$ and length $k$ is a partition of $\{1,\ldots,2k\}$ into pairs whose differences are $d,\ldots,d+k-1$. By Simpson's theorem~\cite{ref3,ref4} such a sequence exists whenever $k\ge2d-1$ and $k\equiv0\pmod4$.
+
+For each $9\le b\le20$ we use the graph on $\{-b,\ldots,b\}$ given in the next section. If $m\ge141$, choose the unique $b$ in this range with $b\equiv m\pmod{12}$. Then $k=(m-b)/3$ is a multiple of four. Also $k\ge2b+1$, since the largest $m$ in this residue class failing the inequality is
+\[
+ b+12\left(\left\lceil\frac{2b+1}{4}\right\rceil-1\right)\le140.
+\]
+Take a Langford sequence of defect $b+1$ and length $k$. For each pair $i<j$, set $a=j-i$ and form the triple $(a,b+k+i,b+k+j)$. The first entries run through $b+1,\ldots,b+k$, and the remaining entries run through $b+k+1,\ldots,b+3k=m$ exactly once. Since $a+(b+k+i)=b+k+j$, these are Schur triples. Their number is even, so the preceding construction gives every odd order $n\ge283$.
+
+\section{The remaining constructions}
+
+For $9\le m\le140$ the same argument applies whenever $k\ge2b+1$. For the remaining values and for $m=4$ the supplementary data specify the following constructions. In each case one checks that the labels are precisely $-m,\ldots,m$, that each vertex has four distinct neighbors and that their sum at $x$ equals $x$.
+
+\entry{direct edges;}
+
+\entry{scaled base interval seed plus even signed Schur triples (from \S 2);}
+
+\entry{a nonconsecutive signed exact seed plus even signed Schur triples;}
+
+\entry{the preceding construction together with a pair of opposite $3\times3$ zero-sum arrays. For a $3\times3$ integer array with every row and column summing zero, all nine entries nonzero with distinct absolute values, take the graph connecting two entries if and only if their rows and columns both differ. There are exactly four neighbors at each entry $x$, with neighbor sum equal to total array sum minus its row sum minus its column sum plus $x$, i.e. $x$. Apply same construction to negated array. The two graphs are vertex-disjoint because absolute values are pairwise distinct, and they use exactly eighteen signed labels, nine magnitudes. Combine this with other seed and Schur components, all magnitude sets disjoint.}
+
+\section{Orders below nineteen}
+
+For $n<5$ a simple graph cannot be $4$-regular. For the remaining odd orders below nineteen, form for each $x\in\{-m,\ldots,m\}$ the family $\mathcal F_x$ of all four-element subsets of $\{-m,\ldots,m\}\setminus\{x\}$ with sum $x$. These are precisely the candidates for $N(x)$ allowed by the equation at $x$.
+
+The choices must satisfy $y\in N(x)$ if and only if $x\in N(y)$. Hence if every set in $\mathcal F_x$ contains $y$, we delete from $\mathcal F_y$ all sets omitting $x$. If no set in $\mathcal F_x$ contains $y$, we delete from $\mathcal F_y$ all sets containing $x$. We repeat until no further deletion is possible. An empty family excludes the branch. If all families have one member, their mutual consistency gives the required graph. Otherwise choose a smallest family having more than one member and branch on every member as the choice for that neighborhood. Each deletion is necessary and every possible choice occurs in a branch, so this procedure is exhaustive.
+
+For $m=2,3,5,6,7,8$ the respective search node counts are $0,0,4,90,1326,35057$, with no feasible assignment. The graph for $m=4$ gives order nine. This proves the theorem.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://advances.vsb.cz/data/articles/2017/Vol%2015%2C%20No%202/Applied%20Mathematics/Handicap%20Labelings%20of%204-Regular%20Graphs.pdf#page=4}.
+\bibitem{ref2} \url{https://www.academia.edu/182707381/Handicap_Labelings_of_4_Regular_Graphs}.
+\bibitem{ref3} \url{https://www.sciencedirect.com/science/article/pii/0012365X83900080}.
+\bibitem{ref4} \href{https://doi.org/10.2478/s12175-008-0110-3}{doi:10.2478/s12175-008-0110-3}.
+\end{thebibliography}
+\end{document}

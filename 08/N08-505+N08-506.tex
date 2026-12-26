@@ -1,0 +1,210 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Recognizing Last-In Trees of Generic Search}{Recognizing Last-In Trees of Generic Search}
+\paperabstract{For a given rooted spanning tree, we determine the complexity of deciding whether it is a last-in tree of Generic Search. The problem is solvable in linear time at height at most two and is NP-complete at height three. For bipartite graphs the corresponding heights are three and four. We also give a linear-time algorithm for threshold graphs with no restriction on the height.}{Generic Search, last-in tree, bipartite graph, threshold graph}
+
+\section{Introduction}
+
+Let $G$ be a connected graph on $n$ vertices with $m$ edges. A \emph{Generic Search ordering} of $G$ is an ordering of $V(G)$ in which every nonempty initial segment induces a connected graph. Its \emph{last-in tree} is rooted at the first vertex, and the parent of each subsequent vertex is its last preceding neighbor. Given a spanning tree $T$ of $G$, we ask whether there is a Generic Search ordering with last-in tree $T$. In the rooted version the first vertex is prescribed. We measure the height of a rooted tree by the maximum number of edges on a path from the root to a leaf.
+
+Beisegel, K\"ohler, Ratajczak, Scheffler and Strehler~\cite{BKRSS} proved that the rooted problem is NP-complete even for trees of height five. They asked whether this bound is best possible, whether the problem is NP-complete on bipartite graphs and whether it is polynomial-time solvable on threshold graphs~\cite[Section~5]{BKRSS}. We answer these questions as follows.
+
+\begin{theorem}\label{thm:height}
+Let $h=3$ for general graphs and $h=4$ for bipartite graphs. For a rooted spanning tree of height less than $h$, last-in tree recognition takes $O(n+m)$ time. For trees of height $h$ the problem is NP-complete, even when every vertex other than the root has at most one child.
+\end{theorem}
+
+\begin{theorem}\label{thm:threshold}
+For a threshold graph and a rooted spanning tree of arbitrary height, last-in tree recognition takes $O(n+m)$ time.
+\end{theorem}
+
+We first show when it suffices to order the children of each vertex independently. The two height bounds then follow from the same reduction, in which two paths for each vertex of a digraph determine a partition into two acyclic sets. For threshold graphs the nested neighborhoods force the order in which the vertices of a clique are visited.
+
+\section{Ordering the children of a vertex}
+
+Let $r$ be the root of $T$ and let $p(v)$ denote the parent of $v\ne r$. Write $x<y$ if $x$ precedes $y$. An ordering realizes $T$ if and only if it places each parent before its children and satisfies
+\begin{equation}\label{eq:last}
+ xy\in E(G)\setminus E(T),\quad x<y\quad\Longrightarrow\quad x<p(y).
+\end{equation}
+Indeed, the parent condition ensures that every prefix is connected, and~\eqref{eq:last} ensures that the parent is the last preceding neighbor.
+
+For each vertex $u$, form a digraph $D_u$ on its children. For distinct children $a,b$, add the arc $ab$ if $a$ has a neighbor in $G$ that is a child of $b$ in $T$.
+
+\begin{lemma}\label{lem:branches}
+Suppose that whenever $a,b$ are distinct children of $u$, every neighbor of $a$ in the subtree rooted at $b$ is either $b$ or a child of $b$. Then $T$ is realizable if and only if no two siblings are adjacent in $G$ and each $D_u$ is acyclic.
+\end{lemma}
+
+\begin{proof}
+An edge between siblings violates~\eqref{eq:last}. If $ab$ is an arc of $D_u$, let $y$ be a child of $b$ adjacent to $a$. Since $u<b<y$, the order $y<a$ would give $y<u$ by~\eqref{eq:last}. Thus $a<y$, and applying~\eqref{eq:last} to $ay$ gives $a<b$. Consequently every $D_u$ is acyclic.
+
+Conversely, list each vertex before its descendants and list the subtrees of its children consecutively in a topological order of $D_u$. Consider a non-tree edge $xy$ with $x<y$. If $x$ is an ancestor of $y$, then $x<p(y)$. Otherwise let $u$ be their lowest common ancestor, and let $a,b$ be its children on the paths to $x,y$, respectively. The entire subtree of $a$ precedes that of $b$. If $y\ne b$, then $p(y)$ belongs to the latter subtree and $x<p(y)$. If $y=b$, the hypothesis and the absence of adjacent siblings imply that $x$ is a child of $a$. But then $ba$ is an arc of $D_u$, contrary to the chosen order.
+\end{proof}
+
+The hypothesis holds when $T$ has height at most two. At height three the only additional possibility is an edge from $a$ to a grandchild of $b$. Such an edge joins vertices at even distance in $T$, so it cannot occur in a bipartite graph. To construct the digraphs, scan the edges $xy$ in both directions. Test whether $x$ and $y$ are siblings, and add $xp(y)$ whenever $x$ and $p(y)$ are siblings. The total number of arcs, including repetitions, is at most $2m$. Topological sorting and the construction of the ordering therefore take $O(n+m)$ time.
+
+\section{The height bounds}
+
+We use the problem of partitioning the vertices of a loopless digraph $D$ into two sets $A,B$ such that $D[A]$ and $D[B]$ are acyclic. For completeness, its NP-hardness follows from monotone not-all-equal satisfiability~\cite{PSSW}. Each clause must contain both truth values. We may assume that each clause has at least two variables, since a shorter clause makes the instance unsatisfiable. For each clause form a directed cycle on its occurrences, using a distinct vertex for every occurrence. For each variable, order its occurrences arbitrarily. For each consecutive pair $x,y$ introduce a new vertex $w$ and add both arcs between $x,w$ and both arcs between $w,y$. A directed cycle of length two forces its vertices into different sets. Hence $x,y$ belong to the same set, and all occurrences of a variable receive the same value. Conversely, given a satisfying assignment, put each $w$ in the set opposite its two neighbors. No arc incident with $w$ lies within a set, and each clause cycle meets both sets. Thus both sets induce acyclic digraphs.
+
+\begin{proof}[Proof of Theorem~\ref{thm:height}]
+It remains to prove NP-completeness. An ordering is a certificate by~\eqref{eq:last}. Put $d=h-2$, so $d\in\{1,2\}$. For each vertex $i$ of $D$ take two paths starting at a common root $r$,
+\[
+ r\,x_i^1\cdots x_i^{d+1}
+ \qquad\text{and}\qquad
+ r\,y_i^1\cdots y_i^d z_i w_i .
+\]
+All vertices other than $r$ are distinct. These paths form $T$. To obtain $G$, add the edge $x_i^2z_i$ for each $i$. For every arc $ij$ of $D$, add the edges
+\[
+ y_i^s x_j^{s+1}\quad (1\le s\le d),
+ \qquad x_i^1w_j .
+\]
+The tree has height $d+2$. When $d=2$ all the added edges join vertices of opposite depth parity, so $G$ is bipartite.
+
+Suppose that an ordering realizes $T$. For every arc $ij$ we claim that
+\begin{equation}\label{eq:arc}
+ y_i^s<x_j^s\quad(1\le s\le d),\qquad x_i^1<z_j .
+\end{equation}
+Indeed, $x_j^2$ cannot precede $y_i^1$, since~\eqref{eq:last} would place it before $r$. Thus $y_i^1<x_j^2$, which forces $y_i^1<x_j^1$. The edge $x_i^1 w_j$ similarly gives $x_i^1<z_j$. When $d=2$, if $x_j^3<y_i^2$, then $x_j^3<y_i^1<x_j^1$, which is impossible. Hence $y_i^2<x_j^3$, giving $y_i^2<x_j^2$.
+
+Let $A=\{i:x_i^2<z_i\}$ and $B=V(D)\setminus A$. By the edge $x_i^2z_i$ and~\eqref{eq:last}, we have $x_i^2<y_i^d$ for $i\in A$ and $z_i<x_i^1$ for $i\in B$. For an arc $ij$ with both ends in $A$, it follows from~\eqref{eq:arc} that
+\[
+ x_i^2<y_i^d<x_j^d\le x_j^2 .
+\]
+For an arc $ij$ with both ends in $B$, we have $z_i<x_i^1<z_j$. Thus each of $D[A]$ and $D[B]$ is acyclic.
+
+Conversely, suppose we have such a partition. Choose topological orders of $D[A]$ and $D[B]$. Write $X_i=(x_i^1,\ldots,x_i^{d+1})$, $Y_i=(y_i^1,\ldots,y_i^d)$ and $Z_i=(z_i,w_i)$. Starting with $r$, concatenate the following sequences, using the chosen topological order within each set of indices.
+\[
+ (Y_i)_{i\in B},\qquad
+ (X_i,Y_i)_{i\in A},\qquad
+ (Z_i,X_i)_{i\in B},\qquad
+ (Z_i)_{i\in A}.
+\]
+Each parent precedes its children. For $i\in A$ the whole of $X_i$ precedes $Y_i$, and for $i\in B$ the whole of $Z_i$ precedes $X_i$. This verifies~\eqref{eq:last} for $x_i^2z_i$. For every arc $ij$, the sequence $Y_i$ precedes $X_j$ and $X_i$ precedes $Z_j$. Indeed, for ends in different sets this follows from the four displayed groups, and for ends in the same set it follows from the topological order. These two precedences verify~\eqref{eq:last} for every edge added for $ij$. The construction has size linear in the size of $D$, completing the reduction.
+\end{proof}
+
+The bipartite construction above gives the sharp height bound. There is also a direct way to convert any rooted instance of height $h$ into a bipartite instance of height $2h+1$. Replace each vertex $v$ by the tree edge $v_1v_2$, replace $p(v)v$ by $p(v)_2v_1$, and replace every non-tree edge $xy$ by $x_1y_2$ and $x_2y_1$. Root the new tree at $r_1$. Expanding each vertex of a realizing order into the consecutive pair $v_1,v_2$ preserves~\eqref{eq:last}. Conversely, restrict a realizing order to the second vertices. If $x_2<y_2$ for a non-tree edge $xy$, then $x_1<y_2$ forces $x_1<y_1$. Now $y_1<x_2$ would force $y_1<x_1$. Hence $x_2<y_1$, which forces $x_2<p(y)_2$ as required.
+
+\begin{corollary}
+Without a prescribed root, last-in tree recognition is NP-complete even for bipartite graphs with a spanning tree of diameter eight.
+\end{corollary}
+
+\begin{proof}
+Take two copies of a rooted instance from Theorem~\ref{thm:height} with $h=4$ and identify their roots, making no other identifications or additions. The resulting graph is bipartite and the tree has diameter eight. A realizing order of the rooted instance can be followed by the same order in the second copy with the common root omitted. Conversely, in any realizing order of the new instance, at least one copy is entered through the common root in the tree. Restriction to this copy preserves all its parent relations and~\eqref{eq:last}, giving a realizing order with the prescribed root.
+\end{proof}
+
+\section{Threshold graphs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:threshold}]
+Assume $n\ge2$. We use the definition of a threshold graph by successive additions of isolated or universal vertices. Thus $V(G)$ can be partitioned into a clique $K$ and an independent set $I$, with a ranking $a:K\to\{1,\ldots,|K|\}$ such that for each $u\in I$,
+\[
+ N(u)=\{v\in K:a(v)\ge c(u)\}
+\]
+for some integer $c(u)$. Indeed, delete an isolated or universal vertex at each stage, choosing an isolated vertex at the last stage. Put the vertices deleted as universal vertices in $K$ and rank them in reverse deletion order. A vertex deleted as an isolated vertex is adjacent precisely to the previously deleted universal vertices. This representation takes linear time. Sort the vertices by degree using buckets. Deleting an isolated vertex leaves all remaining degrees unchanged, and deleting a universal vertex decreases all of them by one. Hence it suffices to remove a vertex at one end of the sorted list and keep a common offset for the degrees.
+
+If some $u\in I$ has two children in $T$, they are adjacent vertices of $K$, which is impossible by~\eqref{eq:last}. Thus an independent root, if present, has just one child. Delete this root and all leaves in $I$ and suppress each remaining vertex of $I$, replacing the two edges through it by one edge. This gives a rooted tree $S$ on $K$.
+
+For an arc $e=wv$ from parent to child in $S$, put $d(e)=1$ if $wv$ is an edge of $T$, and $d(e)=c(u)$ if $wuv$ is the corresponding path of $T$. In either case $a(v)\ge d(e)$. In any realizing order, the order on $K$ extends the ancestry of $S$ and satisfies
+\begin{equation}\label{eq:rank}
+ w<x<v,\quad x\in K\quad\Longrightarrow\quad a(x)<d(e).
+\end{equation}
+For a direct edge $wv$, no vertex of $K$ can occur between $w$ and $v$, since it would be a later neighbor of $v$ than $w$. For the path $wuv$, the same reason excludes clique vertices between $u$ and $v$, and a clique vertex between $w$ and $u$ must be a nonneighbor of $u$.
+
+Begin with the root of $S$. At any subsequent stage, call an arc active if its parent has been listed and its child has not. The next vertex must be the child $v$ of an active arc $e$. By~\eqref{eq:rank} it satisfies $d(e)\le a(v)<d(f)$ for every other active arc $f$. Thus $e$ must have the unique smallest value of $d$. Reject if the minimum is tied or if its child fails the displayed comparison. Otherwise list that child and update the active arcs. Every choice is forced. If the procedure finishes, then~\eqref{eq:rank} holds since each intervening clique vertex was tested while the corresponding arc was active.
+
+There is one further obstruction. If $x\in I$ is a leaf with parent $w$, and the next clique vertex $v$ has parent $w$ in $T$ and is adjacent to $x$, then $x,v$ are adjacent siblings. Reject in this case. Otherwise place the independent root first if it exists, put each independent leaf immediately after its parent together with all such leaves, and insert each suppressed vertex immediately before its child.
+
+Each independent leaf now has its parent as its latest preceding neighbor. For a suppressed vertex this follows from~\eqref{eq:rank}, and it immediately precedes its child. For a direct edge $wv$ in $S$, only independent leaves of $w$ can intervene, none adjacent to $v$. The first clique vertex also has the required parent if the root belongs to $I$. Thus the resulting order realizes $T$.
+
+The active arcs can be scanned in $O(|K|^2)$ total time, which is $O(m+1)$ since $K$ is a clique. All other tests and insertions take $O(n+m)$ time, using the ranks to test adjacency to independent leaves. This proves the theorem.
+\end{proof}
+
+Trying all choices of the root gives a polynomial-time algorithm on threshold graphs when the root is not prescribed.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{BKRSS}
+J. Beisegel, E. K\"ohler, F. Ratajczak, R. Scheffler and M. Strehler,
+Graph search trees and the Intermezzo problem, in \emph{49th International Symposium on Mathematical Foundations of Computer Science}, LIPIcs \textbf{306} (2024), 22:1--22:18. \href{https://doi.org/10.4230/LIPIcs.MFCS.2024.22}{doi:10.4230/LIPIcs.MFCS.2024.22}.
+\bibitem{PSSW}
+S. Porschen, T. Schmidt, E. Speckenmeyer and A. Wotzlaw,
+XSAT and NAE-SAT of linear CNF classes, \emph{Discrete Appl. Math.} \textbf{167} (2014), 1--14. \href{https://doi.org/10.1016/j.dam.2013.10.030}{doi:10.1016/j.dam.2013.10.030}.
+\end{thebibliography}
+\end{document}

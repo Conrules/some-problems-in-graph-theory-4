@@ -1,0 +1,119 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Embedding Graphs in Distance Degree Injective Graphs}{Embedding Graphs in Distance Degree Injective Graphs}
+\paperabstract{Every graph of order $n$ embeds as an induced subgraph of a distance degree injective graph with overhead of order at most the square of $\log  n$.}{distance degree sequence, graph embedding}
+
+\section{The Embedding Question}
+
+M. I. Huilgol, M. Rajeshwari and S. Syed Asif Ulla, \emph{Embedding in distance degree regular and distance degree injective graphs}~\cite{ref1}, Problem 2 (2013), ask whether every graph embeds in a distance degree injective graph. We construct an induced embedding. A graph has this property when the counts of vertices at successive distances distinguish all vertices.
+
+\section{Separating Core Vertices}
+
+Let \(H\) have diameter at most \(D\), minimum degree at least three and resolving landmarks \(m_1,\ldots,m_k\). At each \(m_j\) attach a private path of length \(L_j=(D+1)j\). Write \(F\) for the resulting graph and
+
+\[ Q_v(X)=(1-X)\sum_{w\in V(F)}X^{d(v,w)}. \]
+
+If \(v\) is in the core and \(d_j=d_H(v,m_j)\), then with \(M\) the landmark set,
+
+\[ Q_v=(1-X)\sum_{w\in H\setminus M}X^{d_H(v,w)}+\sum_j(X^{d_j}-X^{d_j+L_j+1}). \]
+
+The disjoint intervals \([L_j+1,L_j+D+1]\) start above \(D+1\). Each has exactly one negative coefficient, recovering \(d_j\) and therefore \(v\).
+
+\section{Separating Path Vertices}
+
+Degree separates all new vertices from the core. For a new vertex at distance \(t\) from its landmark and \(s\) from its leaf, the first \(\min(s,t)\) positive layers have size two. If \(s<t\), sizes then drop to one up to layer \(t\), then rise to at least three. If \(s\ge t\), the first change is an increase at \(t+1\). Thus the layer counts recover \(t\).
+
+Suppose two vertices at equal depth on distinct paths \(i>i'\) have the same counts. For the vertex on path \(i'\), the terminal contribution of path \(i\) to \(Q_v\) is minus one at degree
+
+\[ e=t+d_H(m_{i'},m_i)+L_i+1. \]
+
+All other paths, except the vertex's own path, have disjoint shifted intervals for their terminal terms. The own path including its root contributes \(1+X-X^{t+1}-X^{s+1}\), entirely below \(e\). The remaining core terms have degree at most \(t+D+1\). For the vertex on path \(i\) the same interval has no terminal term since that path is now its own, and its own leaf term is below \(e\). This contradiction proves separation.
+
+\section{Small Resolving Core}
+
+Given any graph on \(n\ge1\) vertices, introduce a clique of \(k=3+\lceil\log_2 n\rceil\) landmarks. Join the first three to all original vertices and connect to the others according to distinct binary labels. The core has diameter at most two and minimum degree at least three. Distances to the landmarks recover each binary label and distinguish the landmarks by their zero coordinates. Applying the construction with \(D=2\) adds exactly \(k+3k(k+1)/2\) vertices in total. The original edges and nonedges are preserved.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.26637/mjm104/015}{doi:10.26637/mjm104/015}.
+\end{thebibliography}
+\end{document}

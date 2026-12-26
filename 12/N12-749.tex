@@ -1,0 +1,145 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Multiplicative Inequalities for Graph Products}{Multiplicative Inequalities for Graph Products}
+\paperabstract{We give seven counterexamples concerning adomatic number, achromatic number and upper domination. A related upper bound for irredundance completes the comparison.}{graph product, adomatic number, upper domination}
+
+\section{Introduction}
+
+Nowakowski and Rall~\cite[Table~2]{ref1,ref2,ref3} asked which graph parameters satisfy multiplicative inequalities for nine associative graph products. We consider upper bounds on the adomatic number for the lexicographic, symmetric-difference and disjunction products and on the achromatic number for the latter two products. We also study lower bounds on the upper domination number for the complementary Cartesian and complementary categorical products, and an upper bound on the upper irredundance number for the complementary categorical product.
+
+\section{Definitions}
+
+For a graph $X$, ad$(X)$ is the smallest number of classes in a partition of $V(X)$ into indivisible dominating sets. A dominating set is indivisible if it contains no two disjoint dominating subsets. Equivalence: if there are two disjoint dominating subsets, leftover vertices may be distributed arbitrarily, so the class is splittable. Let $\psi (X)$ be the greatest number of colors in a proper complete coloring (every unordered pair of distinct colors realized on an edge).
+
+Write $E_{t}$ for the edgeless graph on $t$ vertices. Lexicographic product $G[H]$ joins $(g,\allowbreak h)$ to $(g',\allowbreak h')$ if gg' is an edge or $g=g$' and hh' is an edge. Symmetric-difference product joins if exactly one factor pair is adjacent; disjunction joins if either pair is adjacent. In particular $E_{2}$ XOR $H = E_{2}$ OR $H = H$ with each vertex replaced by a pair of nonadjacent twins and each original edge replaced by $K_{2,\allowbreak 2}$.
+
+\section{Two Adomatic Counterexamples on Ten Vertices}
+
+Take $H = K_{2}$ join ($K_{2}$ disjoint union $K_{1}$). Number the two universal vertices 0,1, the adjacent pair 2,3, and the remaining vertex 4. Then ad$(E_{2})=1$ and ad$(H)=2$. The former is immediate from isolation; the latter is at least 2 since disjoint singleton universal vertices exist, and the partition $\{0,\allowbreak 2,\allowbreak 3\},\allowbreak \{1,\allowbreak 4\}$ is indivisible: each remainder after the universal vertex is removed fails to dominate $H$. A set containing a universal vertex is indivisible exactly when the remaining vertices do not dominate.
+
+Let $J$ be the independent double blowup of H. There are four vertices of universal-base type A (two copies each of 0,1), and six vertices of types $B_{1},\allowbreak B_{2},\allowbreak C$ (each of size 2). Any two A vertices dominate $J$, including ones that are twins. Also a pair consisting of one A vertex and any other vertex dominates $J$: the only possible missing neighbor of the A vertex is its twin, which is either selected or adjacent to the other vertex.
+
+Consequently an indivisible set containing at least two of the four A vertices has size at most 3: if the set has at least four vertices, form two disjoint pairs each with an A vertex. Suppose a partition of $J$ into two indivisible dominating sets exists. A $2+2$ distribution of A would cover at most 6 vertices total; a $4+0$ distribution is impossible since the class with four A is divisible. A $3+1$ distribution forces the first class to contain exactly three A and no others. The other class contains the fourth A and all six non-A vertices. It is divisible: the two $C$ vertices and two $B_{1}$ vertices form a dominating set of $J$, and the remaining A together with a $B_{2}$ vertex also dominate. A one-class partition is impossible (two disjoint A pairs dominate). Thus ad$(J)\ge 3$.
+
+For completeness index vertices as $5i+j$ where $i=0,\allowbreak 1$ and $j=0,\allowbreak \cdots ,\allowbreak 4$. The three classes $\{0,\allowbreak 1\},\allowbreak \{2,\allowbreak 3,\allowbreak 5\},\allowbreak \{4,\allowbreak 6,\allowbreak 7,\allowbreak 8,\allowbreak 9\}$ are indivisible dominating sets (see exact subset verifier; the first two are immediate by size and no singleton universal vertex, and the last contains one A, both $C$ vertices and two $B$ vertices; every non-A dominating subset must include both $C$ and at least two $B$ vertices, leaving the A singleton, which is not dominating). Hence ad$(J)=3>$ad$(E_{2})$ad$(H)=2$. This refutes both upper inequalities.
+
+\section{Lexicographic Adomatic Counterexample on Sixteen Vertices}
+
+Take $D=K_{4}$ with edge 23 removed. Its adomatic number is 2: universal vertices 0,1 give two disjoint singleton dominating subsets, and $\{0,\allowbreak 2\},\allowbreak \{1,\allowbreak 3\}$ is an indivisible dominating partition.
+
+In $D[D]$, the four pairs whose two coordinates are universal in $D$ are globally universal. No indivisible class contains two of these, since each independently forms a dominating singleton. If at most four classes existed, each would contain exactly one universal vertex and a residual set which is nondominating.
+
+Consider the four nonuniversal vertices $(g,\allowbreak h)$ where $g\in \{0,\allowbreak 1\}$ and $h\in \{2,\allowbreak 3\}$. Each has just one nonneighbor in the whole product, namely its partner inside the same $D$-fiber. Any set containing such a vertex and any other vertex dominates, because the partner is either selected or adjacent to the second vertex. Thus a nondominating residual containing one of these four can contain nothing else. They occupy all four residuals and leave eight other vertices unassigned, contradiction. Therefore ad$(D[D])\ge 5>4$.
+
+Using row-major labels $4g+h$, the five classes $\{0\},\allowbreak \{1,\allowbreak 2\},\allowbreak \{3,\allowbreak 6,\allowbreak 7\},\allowbreak \{4,\allowbreak 8,\allowbreak 9,\allowbreak 10\},\allowbreak \{5,\allowbreak 11,\allowbreak 12,\allowbreak 13,\allowbreak 14,\allowbreak 15\}$ are indivisible dominating sets, as directly verified. So the value is exactly 5.
+
+\section{Two Achromatic Counterexamples on Eight Vertices}
+
+Take $F=2K_{2}$. Then $\psi (E_{2})=1$ and $\psi (F)=2$ from the edge-count bound $\binom{\psi }{2}\le |E|$. Both $E_{2}$ XOR $F$ and $E_{2}$ OR $F$ are two disjoint $C_{4}$. Color the first cyclically 1,2,3,4 and the second 1,3,2,4. This is proper; all six color pairs occur. The edge bound from eight edges gives $\psi \le 4$. Thus $\psi$ of both products is $4>2$.
+
+\section{Two Upper-Domination Counterexamples with Connected Factors}
+
+Let $\Gamma (X)$ denote the maximum cardinality of an inclusion-minimal dominating set. Let $P=P_{3}$, with $\Gamma (P)=2$ (both leaves form a minimal dominating set; no three-set is minimal). The complementary product as in \S 1 is $G\otimes^c H=\overline{\bar G\otimes\bar H}$. Then $\bar P$ is $K_{2}$ plus a single isolated vertex. In the ordinary Cartesian product of $\bar P$ with itself, the components are $C_{4}$, two $K_{2}$ and one $K_{1}$; in the ordinary categorical product they are two $K_{2}$ and five $K_{1}$. Thus each of $P \square ^{c} P$ and $P \times ^{c} P$ is a join of the complements of these components. For any join with at least two nonempty factors, a minimal dominating set of size at least three is confined to a single factor: any vertices in distinct factors together dominate the join. A minimal dominating set confined to one factor must dominate that factor and be minimal there. The components' complements all have upper domination number at most two: bar $C_{4}=2K_{2}$ has upper domination two; bar $K_{2}=E_{2}$ has upper domination two; $K_{1}$ has value one. Some factor has upper domination two, so $\Gamma$ of both products equals $2 < \Gamma (P)^{2}=4$. These refute both row 5 questions with connected factors. The direct-product $\Gamma$ inequality was already established by Brešar, Klavžar, Rall (2007), DOI 10.1016/j.disc.2006.09.013, and the ordinary Cartesian case by Brešar (2005); neither is claimed here. Further literal
+
+\section{Complementary Categorical Upper Irredundance is Submultiplicative}
+
+Let IR$(G)$ be the largest size of an irredundant vertex set: for each member $s$ of such a set $S$ there is a private witness $w$, possibly $s$ itself, with $N[w]\cap S=\{s\}$. For the complementary categorical product $P=G\times^c H$,
+
+\[ N_P[(a,b)]=(N_G[a]\times V(H))\cup(V(G)\times N_H[b]). \]
+
+This identity includes the vertex itself. If $S$ is irredundant in $P$ and $(p,\allowbreak q)$ is private for $(a,\allowbreak b)\in S$, then at least one of $p\in N_{G}[a]$ and $q\in N_{H}[b]$ holds. In the former case a occurs only once as a first coordinate of $S$ (else the witness covers two members), and $p$ is a closed private witness for a in the first projection of S. The latter case analogously holds in H. Assign each $(a,\allowbreak b)$ to one of the two cases, choosing arbitrarily if both. The first projections of the first-assigned pairs are all distinct, and form an irredundant set in $G$ using their private witnesses; similarly the second projections of the second-assigned pairs in H. Consequently
+
+$|S| \le$ IR$(G)+$IR$(H)$.
+
+If both factors have IR at least 2, the sum is at most their product. If a nonempty factor has $IR=1$, it is complete, since any two nonadjacent vertices would form an irredundant set. The complementary categorical product then is complete by its neighborhood identity, with $IR=1$. Empty factors give the trivial zero case. Hence in all finite simple graphs
+
+\[\operatorname{IR}(G\times^c H)\le\operatorname{IR}(G)\operatorname{IR}(H).\]
+
+This answers row 8, column 9 positively for arbitrary orders.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.7151/dmgt.1023}{doi:10.7151/dmgt.1023}.
+\bibitem{ref2} \url{https://bibliotekanauki.pl/articles/972041.pdf}.
+\bibitem{ref3} \url{https://bibliotekanauki.pl/articles/972041.pdf#page=13}.
+\end{thebibliography}
+\end{document}

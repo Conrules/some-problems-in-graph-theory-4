@@ -1,0 +1,156 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Edge-Antimagic Total Labelings of Paths with Difference Five}{Edge-Antimagic Total Labelings of Paths with Difference Five}
+\paperabstract{An explicit recursion constructs a labeling at every admissible order with common difference five.}{edge-antimagic labeling, path}
+
+\section{Introduction}
+
+Original: D. R. Silaban and K. A. Sugeng, Edge antimagic total labeling on paths and unicycles, J. Combin. Math. Combin. Comput. 65 (2008), 127–132. \S 2 credits Bača et al. (2006), Survey of edge antimagic labelings of graphs, J. Indones. Math. Soc. 12, 113–130. \S 5, p.132, Conj.1: $P_{n}$ has $(a,\allowbreak 5)$-EAT labelings for feasible values of a.~\cite{ref1}. Gallian 2024 (~\cite{ref2}) and indexed 2025 version (~\cite{ref3}) retain the existential statement for $n\ge 3$. The original paper only found small-order labelings up to $n=9$. The author Kiki A. Sugeng is also listed as Kiki Ariyanti in her university bibliography~\cite{ref4}.
+
+We prove for every $n\ge 3$ a bijection from the vertices and edges of $P_{n}$ to $1,\allowbreak \cdots ,\allowbreak 2n-1$ such that edge weights, along the natural order of the path itself, are $a,\allowbreak a+5,\allowbreak \cdots ,\allowbreak a+5(n-2)$. This is stronger than the requirement that the weights appear in any order. No claim is made to determine the complete spectrum of a. If the phrase “feasible values” is interpreted as every integer in the necessary range $6\le a\le n+4$, that stronger interpretation is false: see the final paragraph below.
+
+\section{\texorpdfstring{Base construction: $n=5m+3,\allowbreak m\ge 0$}{Base construction: n=5m+3, mge 0}}
+
+Number vertices $v_{0},\allowbreak \cdots ,\allowbreak v_{n-1}$, edges $e_{i}=v_{i} v_{i+1}$ for $i=0,\allowbreak \cdots ,\allowbreak n-2$. Define $V0(m,\allowbreak i)$ by
+
+\entry{$i\le m+1$: $i+1$;}
+
+\entry{$m+2\le i\le 3m+1$: $m+4+3 \lfloor (i-m-2)/2\rfloor +(i-m-2$ mod 2);}
+
+\entry{$3m+2\le i\le 5m+2$: $4m+4+2(i-3m-2)$.}
+
+Let $E0(m,\allowbreak i)=m+6+5i-V0(m,\allowbreak i)-V0(m,\allowbreak i+1)$. For $m\ge 1$ the labels split into:
+
+\entry{prefix vertices $1,\allowbreak \cdots ,\allowbreak m+2$ and prefix edges $m+3,\allowbreak m+6,\allowbreak \cdots ,\allowbreak 4m+3$;}
+
+\entry{intermediate vertices $m+4+3j$ and $m+5+3j,\allowbreak j=0,\allowbreak \cdots ,\allowbreak m-1$, filling the prefix-edge gaps;}
+
+\entry{the two transition edges plus all middle edges form $4m+5,\allowbreak 4m+7,\allowbreak \cdots ,\allowbreak 8m+5$;}
+
+\entry{terminal vertices $4m+4,\allowbreak 4m+6,\allowbreak \cdots ,\allowbreak 8m+4$, alternating with those middle edges;}
+
+\entry{terminal edges $8m+6,\allowbreak \cdots ,\allowbreak 10m+5$.}
+
+Hence all labels are distinct, complete, and have the desired weight. For $m=0$ the interleaved sequence 1,3,2,5,4 works (weights 6,11).
+
+\section{\texorpdfstring{Remaining Classes $n=5m+r,\allowbreak r=1,\allowbreak 2,\allowbreak 4,\allowbreak 5$}{Remaining Classes n=5m+r, r=1, 2, 4, 5}}
+
+The integer parameters $K,\allowbreak l1,\allowbreak l2,\allowbreak l3,\allowbreak u1,\allowbreak u2$ are listed in the machine-readable data in the supplementary program, along with a fixed-size list of exceptional vertex and edge assignments. For each of the three intervals of base edge indices
+
+$A=[0,\allowbreak m-K],\allowbreak B=[m+2+K,\allowbreak 3m-K],\allowbreak C=[3m+2+K,\allowbreak 5m+1-K]$,
+
+use respectively offsets $(u,\allowbreak x,\allowbreak y)=(0,\allowbreak 0,\allowbreak l1),(u1,\allowbreak l1,\allowbreak l2),(u2,\allowbreak l2,\allowbreak l3)$. For every base edge index $i$ in the interval, assign new vertex labels $V[i+u]=V0(m,\allowbreak i)+x,\allowbreak V[i+u+1]=V0(m,\allowbreak i+1)+x$ and edge $E[i+u]=E0(m,\allowbreak i)+y$. The identities $2l1+l2=l1+5u1,\allowbreak 2l2+l3=l1+5u2$ ensure every such edge has its correct new weight $a+5(i+u),\allowbreak a=m+6+l1$. Fill in the remaining positions by the arrays pV,pE: each row $[p,\allowbreak q,\allowbreak s,\allowbreak t]$ means position pm$+q$ receives label sm$+t$. The cutoffs are $m\ge 5,\allowbreak 2,\allowbreak 4,\allowbreak 5$ respectively; finite remaining $n$ are explicitly stored.
+
+\subsection{Exact Certificate of All-Order Validity}
+
+The construction's label and position partition are proved by elementary affine arithmetic, not extrapolated from tested orders. Core positions are the three shifted consecutive intervals, with the vertex interval extending one position farther than its edge interval. The occupied label sets are arithmetic progressions with step 1,2 or 3, as follows:
+
+1. A vertex labels 1 through $m-K+2$;
+
+2. A edge labels $m+3+l1$ through $4m+3+l1-3K$, step3;
+
+3. $B$ vertices, one progression step3 for each $\varepsilon$ in $\{0,\allowbreak 1\}$: $m+4+3k+\varepsilon +l1,\allowbreak \lceil (K-\varepsilon )/2\rceil \le k\le \lfloor (2m-K-1-\varepsilon )/2\rfloor$;
+
+4. $B$ edges $4m+7+l2+2K$ through $8m+3+l2-2K$, step2;
+
+5. $C$ vertices $4m+4+l2+2K$ through $8m+4+l2-2K$, step2;
+
+6. $C$ edges $8m+6+K+l3$ through $10m+5-K+l3$, step1;
+
+7. all exceptional labels, as singleton affine progressions.
+
+For each $r$, each $m=12,\allowbreak \cdots ,\allowbreak 17$ gives a residue class $m+6t,\allowbreak t\ge 0$. Within each such class and each label residue mod6, every listed progression becomes an interval of step6 with affine endpoints in $t$. Restriction to the residue is independent of $t$ because all endpoint slopes in $t$ are multiples of 6. The certificate sorts these intervals by their start at $t=0$ and checks start/end slopes, nonshrinking length, and that every successive start equals the preceding end$+6$ identically (constant and linear coefficients). Empty restrictions are certified to stay empty. This is an exact proof that the intervals partition $[1,\allowbreak 2n-1]$ in that residue for all $t\ge 0$, without any assumption of order stability beyond the certified adjacency equalities. The analogous argument modulus1 proves vertex/edge position coverage. Adjacent patch-edge endpoints remain in the same affine position pieces by direct inequality on the interval endpoints' slopes and intercepts, and their parity in the base $B$ region is constant over $a +6$ step. Hence their labels are affine. Checking the weight equality at $t=0$ and $t=1$ proves it identically. Core weights already proved above. Direct checking covers all $m<12$. Thus an ordinary finite exact arithmetic certificate proves every order $n\ge 3$; verification to $n=1502$ is additional redundant validation.
+
+\section{The initial term}
+
+All edge-weight sums lie between 6 and $6n-6$; $d=5$ therefore entails $6\le a\le n+4$. These bounds alone are not sufficient for every a even at $n=4$. For $P_{4}$ and $a=7$, total weights $7+12+17=36$, while the sum of all seven labels is 28, so the two internal vertex labels sum8. The middle edge cannot have weight7 or 17 because its label must be between1 and 7. Hence its weight12 forces label4. The internal labels must be (1,7),(2,6), or (3,5). For each possibility the 7-weight end edge is adjacent to one of that pair, and its remaining endpoint+edge labels must sum $7-$that internal label. In (1,7) the available $\{2,\allowbreak 3,\allowbreak 5,\allowbreak 6\}$ cannot sum6 or 0; in (2,6) the available $\{1,\allowbreak 3,\allowbreak 5,\allowbreak 7\}$ cannot sum5 or 1; in (3,5) the available $\{1,\allowbreak 2,\allowbreak 6,\allowbreak 7\}$ cannot sum4 or 2 with distinct labels. Contradiction. Consequently our all-order existential answer is unambiguous, and the naive stronger interval assertion is independently false.
+
+The computation is given in the supplementary material (Listing~1).
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://combinatorialpress.com/article/jcmcc/Volume%20065/vol-065-paper%2013.pdf}.
+\bibitem{ref2} \url{https://www.combinatorics.org/files/Surveys/ds6/ds6v27-2024.pdf#page=247}.
+\bibitem{ref3} \url{https://www.combinatorics.org/ojs/index.php/eljc/article/download/DS6/pdf/%5B#page=255}.
+\bibitem{ref4} \url{https://scholar.ui.ac.id/en/publications/edge-antimagic-total-labeling-on-paths-and-unicycles/}.
+\end{thebibliography}
+\end{document}

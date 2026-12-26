@@ -1,0 +1,140 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Coloring Graphs Near Comparability Graphs}{Coloring Graphs Near Comparability Graphs}
+\paperabstract{We classify coloring on graphs obtained from comparability graphs by deleting edges or by adjoining vertices. Each problem is polynomial at budget one and NP-complete for every fixed budget of at least two. The latter hardness for added vertices follows from Cai.}{comparability graph, graph coloring}
+
+\section{Introduction}
+
+Paulusma~\cite[Open Problem~10]{ref1} asked for the complexity of coloring graphs close to comparability graphs. See also~\cite{ref2}. For a graph class $\mathcal F$, write $\mathcal F-pe$ for graphs which can be made members of $\mathcal F$ by adding at most $p$ edges and $\mathcal F+pv$ for graphs which can be made members of $\mathcal F$ by deleting at most $p$ vertices.
+
+Takenaga and Higashide~\cite{ref3,ref4} studied graphs obtained from comparability graphs by edge additions and deletions. They solved the case of one missing edge and formulated the corresponding pair coloring problem. For vertex additions we use the hardness result of Cai, \emph{Discrete Appl. Math.} \textbf{127} (2003), 415--429.
+
+\begin{theorem}
+Let $\mathcal F$ be the class of comparability graphs. On each of $\mathcal F-pe$ and $\mathcal F+pv$, Coloring is polynomial-time solvable for $p\le1$ and NP-complete for every fixed $p\ge2$. On $\mathcal F-2e$, even $3$-Coloring is NP-hard when the two missing edges are specified.
+\end{theorem}
+
+For $\mathcal F+2v$ the hardness follows from Cai's result, since every bipartite graph is a comparability graph.
+
+\section{List coloring with restrictions on one part}
+
+Input finite bipartite graph $H=(U,\allowbreak V$;$E$), colors 0,1,2, all $V$ lists full, all $U$ lists nonempty. NP membership immediate. NP-complete by reduction from NAE-3SAT. For each Boolean variable or occurrence introduce a $U$ vertex with one of three ordered two-color lists (types$) T_{0}=(0,\allowbreak 1),\allowbreak T_{1}=(1,\allowbreak 2),\allowbreak T_{2}=(2,\allowbreak 0$). Bit $b$ chooses $T_{i}[b]$. For any three $U$ vertices, adding a $V$ vertex adjacent to precisely those three imposes the "not rainbow" constraint: at least one of the three colors is absent. Fixing singleton-colored helpers in $U$ is allowed; no restriction on $V$.
+
+A three-literal NAE clause has its three distinct occurrence vertices of types 0,1,2. The no-rainbow constraint forbids exactly bits 000 and 111 (direct table).
+
+Consistency gadgets: for two vertices of same type, one no-rainbow constraint with a singleton helper of the missing third color enforces equality of bits. For two DIFFERENT types $i\ne j$, equal-bit assignments choose distinct colors, so use TWO constraints, one for each $b=0,\allowbreak 1$, with a helper fixed to the remaining color outside $\{T_{i}[b],\allowbreak T_{j}[b]\}$. The two remaining-color values are distinct, and the unequal assignments either choose a shared color or the pair of the two other colors (for which the missing helper is not used); hence exactly opposite bits permitted. This proves the gadget by checking the four assignments (cyclic symmetry). Equality of different types via two successive opposite gadgets through a fresh third-type vertex; negation of same type via three successive opposite gadgets through fresh vertices of the two other types. Same-type equality and different-type negation direct. Choose each variable master type0, each clause's occurrences types0/1/2, connect master to occurrence with equality or negation as required. Fresh helper/aux vertices avoid collisions, graph simple, size linear. Thus solution if and only if NAE-SAT. Standard NP-completeness source Schaefer, The complexity of satisfiability problems, STOC1978, DOI 10.1145/800133.804350; can also obtain NAE3 from 3SAT by common $z$ and NAE$4(a,\allowbreak b,\allowbreak c,\allowbreak z)$, splitting NAE4 into NAE$(a,\allowbreak b,\allowbreak y)$ and NAE$(\neg y,\allowbreak c,\allowbreak z)$ for fresh $y$; by global complement assume $z=0$, giving original $O$R. This establishes NP-hard one-shore list coloring without relying on that variant in literature.
+
+\section{Comparability Minus Two Edges}
+
+Given instance $H(U,\allowbreak V)$ above, create three palette vertices $c0,\allowbreak c1,\allowbreak c2$ forming clique, and three pairwise nonadjacent copies $b0,\allowbreak b1,\allowbreak b2$. Join $b_{i}$ to $c_{j}$ if and only if $i\ne j$, forcing same color $b_{i}$ and $c_{i}$ in any proper 3-coloring. Keep all base $H$ edges and join $u\in U$ to $b_{i}$ if and only if $i$ not in $L(u)$. No other edge. Relative to the colors of the palette clique, any proper 3-coloring of $G$ gives exactly a list coloring of $H$, and conversely (use each $b_{i}$ its palette color).
+
+Let $G+$ be obtained by adding missing edges $c0b0$ and $c1b1$. Orient $c0<c1<c2$, orient $b_{i}'s$ incident palette edges forward from $c$ to $b$, orient every base edge $U\to V$, and every edge $U\to b_{i}$. Now $U$ consists of sources, $V$ and $B$ of sinks. $b0,\allowbreak b1$ have all three $c$ predecessors, $b2$ only prefix $c0,\allowbreak c1$. Every directed path of length 2 must have intermediate palette vertex and is either entirely palette chain or starts in chain and ends at some $b_{i}$; corresponding shortcut exists by prefix property. Hence orientation transitive: $G+$ comparability and $G$ at distance at most 2 by adding edges. All claimed absent edges actually absent. Thus fixed $p=2$ NP-hard with explicit modulator. Membership in NP is clear (even recognition of modulator can enumerate $O(n^{4})$ candidates at fixed2); broader $p\ge 2$ classes include these. Comparability$-0$ edge case $P$ by transitive orientation/height. $p1 P$ by Takenaga–Higashide2006; with unknown modulator enumerate nonedges and recognize.
+
+\section{Comparability plus one vertex: constructive implication algorithm}
+
+Given $G,\allowbreak z$ with $H=G-z$ a comparability graph, take a transitive orientation (polynomially computable), viewed as a poset P. Let $h$ be maximum chain length ($\chi (H)=h$ by rank coloring; no need full perfect graph theorem). If $H$ empty then $\chi (G)=1$. Otherwise $\chi (G)\in \{h,\allowbreak h+1\}$. To be $h$-colorable, z's color may be used on some antichain A of $H$ disjoint from $N_{G}(z)$, leaving $H-A$ height $\le h-1$. Equivalently A meets every $h$-chain. Conversely such antichain yields an $h$-color rapidly by assigning $z$ and A its own color, and ranking $H-A$ with $h-1$ others. We can discard from consideration of A every vertex not on an $h$-chain; none is necessary for hitting $h$-chains.
+
+For each live vertex $v$ (lies on at least one $h$-chain), rank $r(v)=$max prefix chain length and suffix $t(v)$ satisfy $r+t=h+1$. Along any $h$-chain its index equals $r$. If $x<y$ live and $r(y)=r(x)+1$ then concatenating a max prefix through $x$ and a max suffix through $y$ gives an $h$-chain.
+
+An antichain A hitting all $h$-chains defines an unambiguous phase $p_{v}$ in $\{0,\allowbreak 1,\allowbreak 2\}$: for $v\in A$ phase1; otherwise phase0 if $v$ is below an A point from a max chain, phase2 if above. At least one of these occurs by membership in max chain. Both are impossible since A antichain. The conditions below are necessary and sufficient:
+
+\entry{For any comparable live $x<y$, if $p_{x}\ge 1$ then $p_{y}\ge 2$. (If $x\in A$ or above an A point, $y$ must be strictly above an A point.)}
+
+\entry{For any comparable consecutive-rank live $x<y$, if $p_{y}=2$ then $p_{x}\ge 1$ (otherwise some full $h$-chain through this pair would jump phase$0\to 2$ without meeting A, contradiction). Equivalence $p_{x}\ge 1$ if and only if $p_{y}\ge 2$ holds for this pair.}
+
+\entry{At minimum rank1 phase2 forbidden; at maximum rank $h$ phase0 forbidden; on $z$-neighbors phase1 forbidden.}
+
+Write $B_{v}=[p_{v}\ge 1],\allowbreak C_{v}=[p_{v}\ge 2]$. Allowed phase order encoded by $C_{v}\Rightarrow B_{v}$, first pair $B_{x}\Rightarrow C_{y}$, consecutive pair additionally $C_{y}\Rightarrow B_{x}$, boundary units $C_{v}=0 / B_{v}=1$, forbidden vertex $B_{v}\Rightarrow C_{v}$. These are all positive implications and unit clauses: compute forward closure of variables forced true and check no false-unit reached. If compatible, assign all unreachable false, yielding actual phases. This is even cheaper than general 2SAT. Sufficiency: $A=$phase1 is an antichain by comparable implication, no $z$-neighbor used; each $h$-chain begins non2 ends non0, transitions cannot jump $0\to 2$, and cannot leave 2 for 0/1. Therefore it contains exactly one phase1, so A meets all chains. Thus polynomial time, output actual optimal coloring by rank. If apex $z$ unknown, test candidates via comparability recognition and use any witnessing one. $p0 P$; $p\ge 2$ NP-hard by Cai 2003 bipartite$+2v$ already, since all bipartite graphs comparability by height2 orientation. Membership $N$P. This completes both classifications in original survey.
+
+\section{Verification}
+
+The supplementary program compares the implication algorithm with exhaustive antichain search and checks the two-edge reduction on small bipartite list-coloring instances.
+
+The computation is given in the supplementary material (Listing~1).
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://danielpaulusma.github.io/Papers/Submitted/survey2.pdf}.
+\bibitem{ref2} \url{https://durham-repository.worktribe.com/OutputFile/1152195}.
+\bibitem{ref3} \url{https://www.nzdr.ru/data/media/biblio/kolxoz/Cs/CsLn/Graph-Theoretic%20Concepts%20in%20Computer%20Science%2C%2032%20conf.%2C%20WG%202006%28LNCS4271%29%2C%20Springer%2C%202006%28ISBN%203540483810%29%28367s%29.pdf#page=113}.
+\bibitem{ref4} \url{https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/1489-37.pdf}.
+\end{thebibliography}
+\end{document}

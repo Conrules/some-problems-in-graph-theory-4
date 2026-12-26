@@ -1,0 +1,206 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{The Outercoarseness of the $n$-Cube for $n\ge8$}{The Outercoarseness of the n-Cube for n at Least Eight}
+\paperabstract{We prove that the outercoarseness of the $n$-cube is $n2^{n-4}$ for every $n\ge8$. We construct edge decompositions in five dimensions by lifting edge sets from quotients of the cube and use Cartesian products to obtain all remaining dimensions. The same construction gives $22\le\xi_o(Q_6)\le23$.}{outercoarseness, hypercube, outerplanarity, edge decomposition}
+
+\section{Introduction}
+
+The \emph{outercoarseness} $\xi_o(G)$ of a graph $G$ is the maximum number of pairwise edge-disjoint nonouterplanar subgraphs of $G$. For the $n$-cube $Q_n$, Fink and Guy~\cite{ref1} proved that $\xi_o(Q_n)\le n2^{n-4}$ and established equality for all $n\ge8$ except possibly $9,10,11,14,15,19$ and $23$. We settle these cases.
+
+\begin{theorem}\label{thm:cube}
+For every integer $n\ge8$, we have $\xi_o(Q_n)=n2^{n-4}$.
+\end{theorem}
+
+To see the upper bound, recall that a nonouterplanar graph contains a subdivision of $K_4$ or $K_{2,3}$. With at most seven edges a subdivision of $K_4$ still contains a triangle. A subdivision of $K_{2,3}$ with just one edge subdivided once contains an odd cycle, while $K_{2,3}$ itself contains two vertices with three common neighbors. The cube is bipartite and two distinct vertices have at most two common neighbors. Thus each nonouterplanar subgraph uses at least eight of the $n2^{n-1}$ edges.
+
+\section{Lifting copies of a subdivision}
+
+Write $V(Q_n)=\mathbb F_2^n$, with unit vectors $e_i$. For distinct directions $i,j,k$ and a vertex $v$, we use the eight-edge subdivision of $K_{2,3}$ called a tepee in~\cite{ref1}. Its two vertices of degree three are $v+e_i+e_k$ and $v+e_j+e_k$. They are joined by paths of length two through $v+e_k$ and $v+e_i+e_j+e_k$, respectively, and by a path of length four with internal vertices $v+e_i,v,v+e_j$ in this order.
+
+Let $\pi:\mathbb F_2^n\to\mathbb F_2^d$ be a surjective linear map with nonzero columns $A_i=\pi(e_i)$. The kernel acts by translations on the edges. An edge with endpoints $w,w+e_s$ has label
+\[
+ [s,z]=(s,\{z,z+A_s\}),\qquad z=\pi(w).
+\]
+Two edges have the same label precisely when they lie in the same orbit. Indeed, if their labels agree, orient the two edges so that their initial vertices have the same image. The difference of these vertices is a kernel element mapping one edge to the other. No nonzero kernel element fixes an edge, since it would have to be $e_s$ for some $s$.
+
+For a quadruple $(i,j,k,t)$, take the tepee above at any $v$ with $\pi(v)=t$. Its eight edge labels are
+\[
+\begin{array}{llll}
+ [i,t],&[j,t],&[k,t+A_i],&[k,t+A_j],\\
+ {}[i,t+A_k],&[j,t+A_k],&[j,t+A_i+A_k],&[i,t+A_j+A_k].
+\end{array}
+\]
+
+\begin{lemma}\label{lem:lift}
+If all $8m$ labels from $m$ quadruples are distinct, then $Q_n$ contains $m2^{n-d}$ pairwise edge-disjoint tepees. If $8m=n2^{d-1}$, they form an edge decomposition.
+\end{lemma}
+\begin{proof}
+Translate each chosen tepee by all $2^{n-d}$ elements of the kernel. Each original edge gives all edges of its orbit exactly once. Distinct labels correspond to disjoint orbits, and there are $2^{d-1}$ orbits in each direction.
+\end{proof}
+
+\section{Decompositions in the remaining dimensions}
+
+For $n=9,10,11,14$ take $d=4$. We identify a binary vector with the integer having these binary digits, so addition is coordinatewise modulo two. In each case the columns $A=(A_0,\ldots,A_{n-1})$ and the quadruples $(i,j,k,t)$ are given below. The columns span $\mathbb F_2^4$ in every case. To check the labels, in direction $s$ record the lesser of $z$ and $z+A_s$ in the binary integer order. The eight entries in each direction are distinct by substitution in the displayed formula. For instance, for $n=9$ the entries in direction $0$ are $4,5,7,0,3,2,6,1$ in order of appearance.
+
+\[
+\begin{gathered}
+n=9,\qquad A=(11,3,13,4,15,1,5,14,12)\\
+(3,7,0,0),\quad (0,1,8,12),\quad (0,8,4,2),\quad (2,8,3,0) ,\\
+(4,6,5,4),\quad (2,5,1,12),\quad (1,5,7,9),\quad (3,6,2,14) ,\\
+(4,7,6,7)
+\end{gathered}
+\]
+
+\[
+\begin{gathered}
+n=10,\qquad A=(11,3,13,4,15,1,5,14,12,8)\\
+(0,8,4,2),\quad (4,6,5,4),\quad (4,7,6,7),\quad (2,6,3,7) ,\\
+(1,5,2,3),\quad (1,9,7,7),\quad (5,8,1,7),\quad (2,3,9,9) ,\\
+(0,3,8,7),\quad (7,9,0,11)
+\end{gathered}
+\]
+
+\[
+\begin{gathered}
+n=11,\qquad A=(13,2,3,7,12,9,15,1,11,10,14)\\
+(6,8,0,0),\quad (0,9,7,1),\quad (0,8,9,4),\quad (5,6,8,3) ,\\
+(3,5,6,13),\quad (2,4,5,10),\quad (9,10,1,4),\quad (2,7,10,8) ,\\
+(1,3,4,15),\quad (1,4,3,2),\quad (7,10,2,3)
+\end{gathered}
+\]
+
+\[
+\begin{gathered}
+n=14,\qquad A=(14,6,13,9,11,15,1,2,5,3,4,12,7,8)\\
+(8,11,0,0),\quad (3,9,8,5),\quad (0,8,7,8),\quad (0,10,12,0) ,\\
+(7,13,10,7),\quad (7,10,13,2),\quad (5,13,6,4),\quad (2,12,3,6) ,\\
+(3,4,9,7),\quad (1,9,11,11),\quad (2,12,4,12),\quad (1,11,5,10) ,\\
+(5,6,1,7),\quad (4,6,2,5)
+\end{gathered}
+\]
+
+For $n=15$, identify $\mathbb F_2^4$ with $\mathbb F_{16}=\mathbb F_2[x]/(x^4+x+1)$, using the coefficient of $x^j$ as bit $j$. Label the directions by the nonzero field elements $1,\ldots,15$ and take $A_i=i$. The subgroup generated by $x^3$ is $U=\{1,8,12,10,15\}$. Multiply all four entries of each of
+\[
+ (2,4,1,3),\qquad (2,12,4,13),\qquad (9,15,2,5)
+\]
+by each $g\in U$. This gives fifteen quadruples. Since multiplication by $g$ also multiplies both entries of each unordered pair in the edge label by $g$, it suffices to check one direction per coset of $U$. In the three representative directions the formula gives
+\[
+\begin{array}{c|rrrrrrrr}
+ 1&0&6&10&4&2&14&12&8\\
+ 2&1&0&4&13&9&5&12&8\\
+ 4&3&2&0&11&1&10&9&8
+\end{array}
+\] Thus all $120$ labels are distinct.
+
+\begin{proof}[Proof of Theorem~\ref{thm:cube}]
+Each construction uses $m=n$ quadruples with $d=4$, so Lemma~\ref{lem:lift} gives the required decompositions. Together with the results for $n=8,12,13$ in~\cite{ref1}, this gives the theorem for $8\le n\le15$.
+
+The edges of $Q_{a+b}=Q_a\square Q_b$ partition into $2^b$ copies of $Q_a$ and $2^a$ copies of $Q_b$, by fixing one factor in turn. Thus decompositions in dimensions $a,b$ give one in dimension $a+b$. Since every $n\ge8$ is the sum of an integer in $[8,15]$ and a nonnegative multiple of eight, the theorem follows.
+\end{proof}
+
+In particular, the seven values left open for $n\ge8$ in~\cite{ref1} are
+\[
+\begin{array}{c|rrrrrrr}
+ n&9&10&11&14&15&19&23\\\hline
+ \xi_o(Q_n)&288&640&1408&14336&30720&622592&12058624
+\end{array}
+\]
+
+\section{The six-dimensional cube}
+
+Fink and Guy~\cite{ref1} proved $21\le\xi_o(Q_6)\le23$. Taking $d=5$ and indexing the directions from $0$ again, we use the following columns and quadruples.
+\[
+\begin{gathered}
+n=6,\qquad A=(1,2,4,8,16,31)\\
+(1,2,0,2),\quad (3,4,0,0),\quad (2,5,0,26),\quad (3,5,2,6) ,\\
+(3,4,1,5),\quad (2,5,0,17),\quad (0,4,1,24),\quad (1,3,2,20) ,\\
+(1,4,3,6),\quad (0,4,5,29),\quad (2,5,0,9)
+\end{gathered}
+\]
+
+The first five columns form a basis. The $88$ labels are distinct, so Lemma~\ref{lem:lift} gives $11\cdot2=22$ edge-disjoint tepees. Consequently $22\le\xi_o(Q_6)\le23$.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} A. Fink and R. K. Guy, \href{https://doi.org/10.55016/ojs/cdm.v12i2.62342}{The outercoarseness of the $n$-cube}, \emph{Contrib. Discrete Math.} \textbf{12} (2017), no.~2, 22--32.
+\end{thebibliography}
+\end{document}

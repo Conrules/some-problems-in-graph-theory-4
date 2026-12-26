@@ -1,0 +1,113 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Twelve Geodetic Petersen Subdivisions of Diameter Eight}{Twelve Geodetic Petersen Subdivisions of Diameter Eight}
+\paperabstract{We give twelve nonisomorphic examples where the partition count suggested by Frasser and Vostrov gives eleven. A finite certificate checks the diameter and uniqueness of shortest paths.}{geodetic graph, Petersen graph, subdivision}
+
+\section{The Proposed Enumeration}
+
+A graph is geodetic if every pair of vertices has a unique shortest path. Carlos E. Frasser and George N. Vostrov, {Geodetic graphs homeomorphic to a given geodetic graph}~\cite{ref1}, International Journal of Graph Theory and its Applications 3 (2020), 13–44, Remark 4 on p. 42, suggest that the number of isomorphism types of geodetic subdivisions of the Petersen graph of diameter $d$ might be \(p_6(d+4)\), the number of partitions into six positive parts. They present this as a possible consequence of the characterization proposed in Remark 3. Their data through diameter seven agree with the prediction.
+
+At diameter eight the prediction is eleven, since subtracting one from each part leaves an ordinary partition of six. We exhibit twelve types. The count fails regardless of whether the proposed characterization is necessary. We make no assertion against the authors' sufficient conditions, their count for fixed labels, or the necessity conjecture itself.
+
+\section{Finite Certificate}
+
+Number the two-element subsets of \(\{0,1,2,3,4\}\) from zero in lexicographic order. Join disjoint pairs. The Petersen edges in lexicographic order are
+
+\[  07,\ 08,\ 09,\ 15,\ 16,\ 19,\ 24,\ 26,\ 28,\ 34,\ 35,\ 37,\ 49,\ 58,\ 67.  \]
+
+Each digit in a word replaces the corresponding edge by a path of that length. Internal vertices are new and disjoint across edges. Here are the words, each followed by its orbit size.
+
+\[  \begin{array}{rr|rr}117171711117171&6&117261612216162&30\\117351513315153&30&117441414414144&15\\126252612225153&60&126342513324144&120\\135333513333135&20&135342522225243&60\\135432423324234&60&144333522234234&30\\234333432324243&30&333333333333333&1\end{array}  \]
+
+Any isomorphism preserves the original degree-three vertices. Suppressing degree-two paths therefore gives an automorphism of the core preserving lengths. The four-vertex independent sets of the core are exactly the five stars of pairs containing one fixed element. Indeed a pairwise intersecting family without a common element is confined to a triangle. The action on the stars is faithful because each vertex is the intersection of two stars. Thus the full group consists of the 120 permutations of the five elements.
+
+\section{Verification}
+
+The following finite calculation gives the table. Enumerate the five-edge subsets meeting every vertex. There are six perfect matchings. For every multiset of six of these matchings, add one to the initial unit length of each edge for every occurrence of a matching containing it. The 462 multisets produce paths with thirty internal vertices in total for each graph. Permute each length vector by the 120 actions above and retain its lexicographic minimum. Counting the occurrences gives the twelve distinct minima and multiplicities displayed.
+
+For each graph run breadth-first search from each of the forty vertices. Set the initial count at the source to one. At every subsequent distance layer give each vertex the sum of the counts of its neighbors in the preceding layer. Induction on distance shows that this counts all shortest paths exactly once. In each graph every count is one and the largest distance is eight. The accompanying program verify364.py reproduces the table and both checks. The twelve examples already disprove the predicted count, even if other examples exist.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.mililink.com/upload/article/107744499ijgta_v3i1_13-44.pdf#page=30}.
+\end{thebibliography}
+\end{document}

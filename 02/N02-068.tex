@@ -1,0 +1,132 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Thickness Guarantees for Defective Coloring}{Thickness Guarantees for Defective Coloring}
+\paperabstract{We give affirmative answers to three questions on thickness and improper coloring, treating defects two and three.}{thickness, defective coloring}
+
+\section{Introduction}
+
+Matthew Yancey, “Thickness for Improper Colorings,” REGS 2012~\cite{ref1}. The source defines thickness as the least number of planar graphs whose union is $G$, and a $(d_1,\allowbreak \cdots ,\allowbreak d_k)$-improper coloring as a partition into vertex sets whose induced maximum degrees are at most the respective $d_{i}$. It explicitly asks whether a graph of thickness 2 can fail (2,2,2,2,2)-colorability $(Q_{1})$, and whether non-(2,2,2,2) and non-(2,2,2) examples can decompose into planar+outerplanar and two outerplanar graphs respectively $(Q_{3} a,\allowbreak b)$. These three are answered affirmatively below.
+
+\section{Proof of the Main Result}
+
+Let $d\in \{2,\allowbreak 3\}$. Define $F_{1}$ to be the star with $d+1$ leaves, and $F_{r+1}$ to be the join of one vertex (the apex) with $d+1$ disjoint copies of $F_{r}$. Then:
+
+\entry{$F_{r}$ has no $(r,\allowbreak d)$-coloring ($r$ colors, each permitted defect $d$).}
+
+\entry{$F_{2}$ decomposes into an outerplanar graph and a linear forest.}
+
+\entry{$F_{3}$ decomposes into two outerplanar graphs.}
+
+\entry{$F_{4}$ decomposes into a planar and an outerplanar graph.}
+
+\entry{$F_{5}$ has thickness exactly 2.}
+
+The first assertion is induction: a star of degree $d+1$ violates the one-color condition. If $F_{r+1}$ had $r+1$ colors with defect $d$, the apex's color could appear on at most $d$ vertices of all the copies combined, since every other vertex is adjacent to it. Thus at least one of the $d+1$ disjoint copies has none of that color. Restricting to that copy would be an $(r,\allowbreak d)$-coloring, contradiction.
+
+For $F_{2}$, let a be the new apex. In each star copy with center $c$ and $d+1$ leaves, put exactly $d-1$ of its center–leaf edges in layer $B$, and put all remaining edges, including every edge from a, in layer A. Layer $B$ is a disjoint collection of $K_{2} (d=2)$ or $P_{3} (d=3)$ and isolated vertices. Layer A consists of diamonds $K_{4}-e$ with vertices $a,\allowbreak c$ and the two retained leaves, plus $d-1$ pendant edges incident to a per copy. Each diamond is outerplanar, as is gluing outerplanar blocks at a single vertex. Hence A is outerplanar.
+
+For $F_{3}$, retain the two layers of each $F_{2}$ copy and put every new apex edge in layer B. The cone over a disjoint union of paths is outerplanar: each path and the apex form a fan with all vertices on the outer boundary, and the fans can be glued at the common apex. Layer A is a disjoint union of outerplanars plus one isolated apex. Thus both layers are outerplanar.
+
+For $F_{4}$, put all new apex edges in layer A. A cone over an outerplanar graph is planar: in an outerplane embedding, draw the additional vertex and its spokes in the outer face, treating all components around that vertex separately. Therefore A is planar, $B$ still outerplanar.
+
+For $F_{5}$, put all new apex edges in layer B. The same cone argument shows that $B$ becomes planar, while A remains planar. This is a two-planar edge partition. A graph that has no $(5,\allowbreak d)$-coloring for $d\ge 2$ cannot be planar, since the four-color theorem gives a proper 4-coloring, also an improper 5-coloring with defect $d$. Hence thickness is exactly 2. (No assumption about all colors being used is required for the standard partition notion; even if required, one can split a class here.)
+
+The same three examples work at defect 2 and 3, and for any unequal defect vector whose entries are individually at most the corresponding uniform defect. Thus $t(2,\allowbreak 2,\allowbreak 2,\allowbreak 2,\allowbreak 2)=t(3,\allowbreak 3,\allowbreak 3,\allowbreak 3,\allowbreak 3)=2$. The respective $F_{3},\allowbreak F_{4},\allowbreak F_{5}$ orders are 40,121,364 for $d=2$, and 85,341,1365 for $d=3$.
+
+More generally, for each $t\ge 2$ and $d\in \{2,\allowbreak 3\},\allowbreak F_{2t+1}$ has thickness at most $t$ and no $(2t+1,\allowbreak d)$-coloring. Starting from the two planar layers of $F_{5}$, each two recursive apex steps use one new layer: the first new apex makes that layer a star, an outerplanar graph, and the second takes its cone over $d+1$ disjoint copies, a planar graph. All older layers remain disjoint planar unions. This is an upper bound on thickness; exact equality for every $t$ is not asserted.
+
+\section{Related Work}
+
+Yancey's question appears in the REGS problem list~\cite{ref2}. Wood's survey \emph{Defective and Clustered Graph Coloring}, Section~9, describes the results of Ossona de Mendez et al. on thickness. Lemma~75 there gives $S(2k,d)$ of thickness at most $k$. For the defects considered here our construction gives $S(2k+1,d)$ when $k\ge2$.
+
+\section{Verification}
+
+The supplementary program checks the partition into layers, the recursive order and size formulas, and the linear forest in $F_2$.
+
+The computation is given in the supplementary material (Listing~1).
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://dwest.web.illinois.edu/regs/impthic.html}.
+\bibitem{ref2} \url{https://www.dwest.web.illinois.edu/regs/12results.html}.
+\end{thebibliography}
+\end{document}

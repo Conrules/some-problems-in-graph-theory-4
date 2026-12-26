@@ -1,0 +1,173 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Rainbow Claws in Maximal Outerplanar Graphs}{Rainbow Claws in Maximal Outerplanar Graphs}
+\paperabstract{Goddard and Xu asked for the maximum number of colors in a coloring of a maximal outerplanar graph of order $n$ containing no rainbow claw. We prove that the maximum is $\lfloor\frac{4n}{7}\rfloor+1$ for every $n\ge4$. Our proof uses the colors in the closed neighborhoods of the ends of a boundary edge and gives a linear-time construction of an extremal graph and coloring.}{rainbow claw, maximal outerplanar graph, vertex coloring}
+
+\section{Introduction}
+
+A claw is a copy of $K_{1,3}$. A subgraph of a vertex-colored graph is \emph{rainbow} if its vertices have pairwise distinct colors. We do not require the coloring to be proper or the subgraph to be induced. Write $\operatorname{NR}_{K_{1,3}}(G)$ for the maximum number of colors in a coloring of $G$ containing no rainbow claw.
+
+Goddard and Xu~\cite[Section~5.2.3]{ref1,ref2} asked for the maximum of $\operatorname{NR}_{K_{1,3}}(G)$ over all maximal outerplanar graphs $G$ of order $n$. They gave the values for $3\le n\le14$ and a construction with $\frac{4n}{7}+1$ colors when $n$ is a multiple of seven. We answer their question for every $n$.
+
+\begin{theorem}\label{main}
+Let $M(n)$ be the maximum of $\operatorname{NR}_{K_{1,3}}(G)$ over all maximal outerplanar graphs $G$ of order $n$. Then $M(3)=3$ and $M(n)=\lfloor\frac{4n}{7}\rfloor+1$ for $n\ge4$.
+\end{theorem}
+
+A coloring contains no rainbow claw if and only if each closed neighborhood contains at most three colors. Indeed, a vertex seeing three colors other than its own is the center of a rainbow claw. We use this observation at the three vertices of a face incident with a boundary edge.
+
+\section{The upper bound}
+
+A maximal outerplanar graph of order $n\ge3$ is a triangulated polygon with $t=n-2$ bounded triangular faces. We also allow a single edge, for which $t=0$. For a coloring with no rainbow claw, let $k$ be the number of colors used and put $w=7k-4t$. Write $p(v)$ for the number of colors in the closed neighborhood of $v$.
+
+\begin{lemma}\label{bound}
+Let $ab$ be a boundary edge, and put $p=p(a)$ and $q=p(b)$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $a,b$ have the same color, then $w\le2p+2q+3$.
+\item If $a,b$ have different colors and $\min\{p,q\}=2$, then $w\le14$. If in addition $p=q=2$ and $t\ge1$, then $w\le12$.
+\item In all cases $w\le17$, and $w\le15$ when $t\ge2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We use induction on $t$. For a single edge we have $w=7$ or $14$ according as the ends have the same color or different colors. Suppose $t\ge1$, and let $abc$ be the bounded face incident with $ab$. The edges $ac$ and $bc$ cut off two smaller triangulated polygons $G_1$ and $G_2$, respectively, either of which may be a single edge. They have only $c$ in common. Let $w_1,w_2$ be the corresponding values of $w$, and let $d$ be the number of colors used in both polygons. Since their total number of bounded faces is $t-1$, we have
+\begin{equation}\label{join}
+ w=w_1+w_2-7d-4.
+\end{equation}
+Let $p_1,u$ count the colors in the closed neighborhoods of $a,c$ in $G_1$, and let $q_2,v$ count those of $b,c$ in $G_2$. We have $p_1\le p$, $q_2\le q$ and $d\ge1$. The two sets of colors seen at $c$ have union of size at most three and intersection of size at most $d$. Hence
+\begin{equation}\label{share}
+ u+v\le3+d.
+\end{equation}
+
+Suppose first that $a,b,c$ have the same color. By induction and~\eqref{share},
+\[
+ w\le 2(p_1+u)+2(q_2+v)+2-7d\le2p+2q+8-5d\le2p+2q+3.
+\]
+Suppose next that $a,b$ have the same color and $c$ has another color. Then $d\ge2$. If $d\ge3$, we have $w\le34-21-4=9$. If $d=2$, then $u+v\le5$, so at least one of $u,v$ is two. Thus one of $w_1,w_2$ is at most $14$ and $w\le14+17-18=13$. When $p=q=2$ both $w_1,w_2$ are at most $14$, giving $w\le10$. In either case $w\le2p+2q+3$, proving \textup{(i)}. As $p,q\le3$, this also proves \textup{(iii)} when $a,b$ have the same color.
+
+Now suppose $a,b$ have different colors and $c$ has the color of $a$. The case when $c$ has the color of $b$ follows by symmetry. By induction,
+\[
+ w_1\le2p_1+2u+3,\qquad
+ w_2\le14\ \text{if }\min\{q_2,v\}=2,\qquad w_2\le17.
+\]
+If $d\ge2$, then $w\le15+17-18=14$. For $p=q=2$ we have $w_1\le13$ and $w_2\le14$, so $w\le9$. Assume that $d=1$. The color of $b$ does not occur in $G_1$, and $ab$ is the only edge incident with $a$ outside $G_1$. Thus $p=p_1+1$. Since $v\ge2$, we have $u\le2$ by~\eqref{share}. If $w_2\le14$, it follows that
+\[
+ w\le2(p-1)+2u+3+14-11\le2p+8.
+\]
+This gives $w\le14$, and $w\le12$ when $p=2$. If $w_2>14$, then $v=q_2=3$ and $u=1$. Hence $q=3$ and $w\le2(p-1)+2+3+17-11=2p+9$. This is at most $15$, and at most $13$ when $p=2$.
+
+Finally suppose that $a,b,c$ have distinct colors. Then $p=q=3$. If $d\ge3$, we again have $w\le9$. If $d=2$, at least one of $u,v$ is two, giving $w\le13$. For $d=1$, both $u$ and $v$ are two by~\eqref{share}. Moreover, the color of $b$ is absent from $G_1$ and the color of $a$ is absent from $G_2$, so $p_1=q_2=2$. Each of $w_1,w_2$ is therefore at most $14$, giving $w\le17$. If $t\ge2$, one of the two polygons has a bounded face. For this polygon the bound improves to $12$ by \textup{(ii)}, and~\eqref{join} gives $w\le15$.
+\end{proof}
+
+When $n\ge4$ we have $t\ge2$. By Lemma~\ref{bound}, $7k\le4(n-2)+15=4n+7$, which gives the desired upper bound.
+
+\section{An extremal construction}
+
+To add a vertex on a boundary edge $xy$ means to draw it outside the polygon and join it to $x$ and $y$. The resulting graph is again maximal outerplanar. We first show how to add seven vertices and four new colors while retaining a monochromatic boundary edge.
+
+\begin{lemma}\label{add}
+Let $G$ be a maximal outerplanar graph with a coloring containing no rainbow claw and with a monochromatic boundary edge. There is a maximal outerplanar graph obtained from $G$ by adding seven vertices whose coloring extends the given coloring, uses four additional colors and has the same two properties.
+\end{lemma}
+
+\begin{proof}
+Let $xy$ have color zero. Add $z$ on $xy$, $w$ on $yz$ and $r$ on $zw$, all with color zero. Add a vertex of color one on $zr$, and a vertex of color two on the edge joining $z$ to the vertex of color one. Similarly, add a vertex of color three on $wr$ and a vertex of color four on the edge joining $w$ to the vertex of color three. The four colors are new.
+
+No old vertex sees an additional color. The sets of colors in the closed neighborhoods of $z,w,r$ are $\{0,1,2\}$, $\{0,3,4\}$ and $\{0,1,3\}$, respectively. Each of the last four vertices sees at most the three colors on its side. The edge $xz$ is still a monochromatic boundary edge.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+A triangle can be given three colors. For $n\ge4$, it remains to attain the upper bound. By Lemma~\ref{add}, it suffices to construct the examples for $4\le n\le10$, each with a monochromatic boundary edge, since the desired number increases by four when $n$ increases by seven.
+
+For $n=4,5$, start with a triangle having colors $0,0,1$. Add a vertex of color two on an edge with ends of colors zero and one. For order five add one more vertex of color zero on the edge with both ends of color zero.
+
+For $n=6,7$, start with a triangle $zwr$ of color zero. Add two vertices of colors one and two on the side $zr$ as in Lemma~\ref{add}. On the side $wr$ add the vertex of color three for $n=6$ and both vertices of colors three and four for $n=7$. This gives four and five colors, respectively, and leaves $zw$ on the boundary. For order eight add a vertex of color zero on $zw$ in the order-seven example.
+
+For order nine, triangulate a quadrilateral $abcd$ whose vertices have color zero. Add a vertex of color one on $ab$, followed by one of color two on the edge joining $a$ to the new vertex. Add a vertex of color three on $bc$. On $cd$ add a vertex of color four, followed by one of color five on the edge joining $d$ to the vertex of color four. The vertices $a,b,c,d$ see, besides zero, the pairs of colors $\{1,2\}$, $\{1,3\}$, $\{3,4\}$ and $\{4,5\}$, respectively. The added vertices each see at most three colors in their closed neighborhoods. For order ten add a vertex of color zero on $da$. Both graphs use six colors and retain a monochromatic boundary edge.
+
+These constructions attain the bound for all seven initial orders. Each application of Lemma~\ref{add} takes constant time if we keep the edge $xz$ for the next application. Thus the construction takes linear time.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} W. Goddard and H. Xu, Vertex colorings without rainbow subgraphs, \emph{Discuss. Math. Graph Theory} \textbf{36} (2016), 989--1005. \url{https://bibliotekanauki.pl/articles/31340560.pdf}.
+\bibitem{ref2} W. Goddard and H. Xu, Vertex colorings without rainbow subgraphs, author manuscript. \url{https://people.computing.clemson.edu/~goddard/papers/noRainbow.pdf}.
+\end{thebibliography}
+\end{document}

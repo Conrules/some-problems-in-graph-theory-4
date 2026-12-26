@@ -1,0 +1,110 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{A Graph with the Three-Extension Property that Admits No One-Vertex Extension}{A Graph with the Three-Extension Property that Admits No One-Vertex Extension}
+\paperabstract{The Paley graph of order twenty-nine has the three-extension property but no graph obtained by adding one vertex retains it.}{extension property, vertex extension}
+
+\section{Introduction}
+
+We show that the Paley graph of order $29$ gives a negative answer to the question on one-vertex extensions.
+
+\section{Related Results}
+
+P. Erdős, S. H. Hechler and P. C. Kainen, \emph{On finite superuniversal graphs}, Discrete Mathematics 24 (1978), 235–249. DOI 10.1016/0012-365X(78)90095-X. {Primary PDF, p.248 \S 4}~\cite{ref1}. They ask whether every $k$-superuniversal graph or chromagraph can be enlarged by exactly one vertex preserving superuniversality. Here graph means simple undirected graph, and $k$-superuniversality is equivalent (their Lemma 2.1) to $(k-1)$-existential closure: for each $k-1$ distinct vertices, every adjacency pattern occurs at a further vertex. We answer the original general assertion negatively for $k=4$ and ordinary graphs. This does not decide extension at $k=3$, nor whether an unrelated graph of order $n+1$ exists.
+
+\section{The Proof}
+
+Let $Q$ be the set of the $14$ nonzero quadratic residues modulo $29$. In the Paley graph on $\mathbb Z_{29}$ two vertices $i,j$ are adjacent if $j-i\in Q$. Since $-1\in Q$, this is symmetric. For each of the $3654$ triples, the supplementary program checks all eight ways to prescribe adjacency to its vertices. The intersection of the prescribed neighborhoods and nonneighborhoods outside the triple is nonempty in every case, proving the $3$-existential closure property.
+
+Suppose a vertex $z$ is added without changing old edges. Write $R$ for its old neighbors and $B$ for all remaining old vertices, so $R,\allowbreak B$ partition V. For each pair $i,\allowbreak j$ of old vertices and each $a,\allowbreak b$ in $\{0,\allowbreak 1\}$, let $C(i,\allowbreak j$;$a,\allowbreak b$) be the set of old vertices other than $i,\allowbreak j$ having adjacency bits $a,\allowbreak b$ to $i,\allowbreak j$. For the triple $z,\allowbreak i,\allowbreak j$ all eight patterns occur if and only if both $R$ and $B$ intersect each of the four sets $C(i,\allowbreak j$;$a,\allowbreak b$). Old triples already have witnesses. Hence one-vertex extension is exactly the problem of coloring every cell with both colors. Direct generation gives 1624 distinct cells (406 of size 6, 1218 of size 7). Global color reversal allows us to impose 0 in $R$ without loss.
+
+The exact verifier in the supplementary material implements the following recurrence. In a partial disjoint red/blue assignment, a cell already meeting both colors is satisfied. An unsatisfied cell with zero unassigned vertices is a contradiction. An unsatisfied cell with exactly one unassigned vertex must have that vertex assigned its missing color. Repeat these logically forced assignments until none remains. If a vertex remains undecided, branch on it in both colors. The branch ordering (integer weighted score of nearby unsatisfied cells, with a deterministic tie break) has no effect on correctness. The recurrence strictly decreases the number of unassigned variables along branches; thus a negative outcome proves no completion exists, by induction on that number. Thus the Paley graph of order $29$ has no one-vertex extension with the required property.
+
+\section{Verification}
+
+The supplementary programs \texttt{verify.py} and \texttt{verify.cpp} independently reconstruct the graph from the quadratic residues modulo $29$ and check all branches of the recurrence.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.renyi.hu/~p_erdos/1978-20.pdf#page=14}.
+\bibitem{ref2} \url{https://combinatorialpress.com/ars-articles/volume-164/existentially-closed-critical-cayley-graphs/}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,127 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Triangle-Free Roots of Exact-Distance Squares}{Triangle-Free Roots of Exact-Distance Squares}
+\paperabstract{We prove that deciding whether a graph is the exact-distance square of a triangle-free graph is NP-complete, answering a question of Bai, Cort\'es, Naserasr and Quiroz. This holds even when the input graph has exactly two nontrivial components, one complete and the other with a universal vertex.}{exact-distance square, triangle-free graph, graph root, NP-completeness}
+
+\section{Introduction}
+
+For a graph $R$, its \emph{exact-distance square} $R^{[\#2]}$ has vertex set $V(R)$, and two vertices are adjacent in $R^{[\#2]}$ if and only if their distance in $R$ is exactly two. If $G=R^{[\#2]}$, we call $R$ a root of $G$. All graphs considered here are finite and simple.
+
+Bai, Cort\'es, Naserasr and Quiroz~\cite{ref1} gave a polynomial-time algorithm for recognizing exact-distance squares. They also proved that deciding whether a graph has a bipartite root is NP-complete and asked for the complexity of the corresponding problem for triangle-free roots. We answer their question.
+
+\begin{theorem}\label{thm:root}
+Deciding whether a graph has a triangle-free root is NP-complete, even for graphs with exactly two nontrivial components, one complete and the other with a universal vertex.
+\end{theorem}
+
+We use the reduction of Bai et al.~\cite[Theorem~1.2]{ref1}. The key observation is that every triangle-free root of a graph produced by this reduction is bipartite, with its two parts prescribed by the input graph.
+
+\section{The components of an exact-distance square}
+
+\begin{lemma}\label{lem:parts}
+Let $G$ have exactly two components with vertex sets $A$ and $B$. If $G[B]$ is complete and $|B|\ge2$, then every triangle-free root $R$ of $G$ is connected and bipartite with parts $A$ and $B$.
+\end{lemma}
+
+\begin{proof}
+For every $v\in V(R)$, any two distinct neighbors of $v$ are nonadjacent in $R$ since $R$ is triangle-free. Hence $N_R(v)$ induces a clique in $G$. Also $B$ is independent in $R$, as distinct vertices of $B$ have distance two in $R$.
+
+Choose two vertices of $B$ and let $a$ be a common neighbor in $R$. Then $a\in A$. Since $N_R(a)$ induces a clique in $G$ meeting $B$, we have $N_R(a)\subseteq B$. Suppose $u\in A$ satisfies $N_R(u)\subseteq B$ and $uv\in E(G[A])$. The vertices $u$ and $v$ have a common neighbor in $R$ belonging to $B$. Thus $N_R(v)$ also induces a clique in $G$ meeting $B$, so $N_R(v)\subseteq B$. By the connectivity of $G[A]$, this holds for every vertex of $A$.
+
+Consequently every edge of $R$ joins $A$ and $B$. Each edge of $G$ corresponds to a path of length two in $R$, so all vertices of $A$ lie in one component of $R$, and the same holds for $B$. The edges at $a$ join these two sets, proving that $R$ is connected.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:root}]
+Given a proposed root, we can test triangle-freeness and compute all pairs at distance two in polynomial time. Thus the problem belongs to NP.
+
+We reduce from the NP-complete problem \emph{Edge Clique Cover} used in~\cite{ref1}. Given a graph $H$ and an integer $k$, the problem asks whether at most $k$ cliques of $H$ cover all its edges. Isolated vertices may be deleted. For the moment suppose $H$ has at least one edge, no isolated vertices and $k\ge2$. Add a new vertex $x$ adjacent to every vertex of $H$, and take the disjoint union of this graph with a clique on $B=\{b_1,\ldots,b_k\}$. Denote the resulting graph by $G$ and put $A=V(H)\cup\{x\}$.
+
+Suppose that cliques $C_1,\ldots,C_k$ cover the edges of $H$, repeating a clique if necessary. Construct a bipartite graph $R$ with parts $A,B$ by taking $N_R(b_i)=C_i\cup\{x\}$ for each $i$. All vertices of $B$ have the common neighbor $x$. Each vertex of $H$ belongs to some $C_i$, since it lies on an edge. It therefore has distance two from $x$. Two distinct vertices of $H$ have a common neighbor in $R$ precisely when they occur together in some $C_i$, which is equivalent to adjacency in $H$. Finally, no pair in opposite parts has distance two. Hence $R^{[\#2]}=G$.
+
+Conversely, suppose $G$ has a triangle-free root $R$. By Lemma~\ref{lem:parts}, $R$ is bipartite with parts $A,B$. For each $i$, the set $N_R(b_i)\setminus\{x\}$ induces a clique in $H$ whenever it is nonempty. Every edge of $H$ joins two vertices at distance two in $R$, so its ends have a common neighbor in $B$. These cliques therefore cover every edge of $H$.
+
+It remains to ensure polynomial output size. When $k\ge |E(H)|$, each edge can be covered separately. The cases $k<2$ and $E(H)=\varnothing$ can also be decided directly. For such instances use fixed outputs obtained by the construction with $k=2$ and $H=K_2$ or $H=C_4$, respectively, according as the answer is positive or negative. Indeed, $K_2$ needs one clique and $C_4$ needs four. In every remaining case $k<|E(H)|$, so the reduction is polynomial.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} Y. Bai, P. P. Cort\'es, R. Naserasr and D. A. Quiroz, \href{https://doi.org/10.1016/j.disc.2023.113493}{Characterizing and recognizing exact-distance squares of graphs}, \emph{Discrete Math.} \textbf{347} (2024), 113493. \href{https://arxiv.org/abs/2211.02699}{arXiv:2211.02699}.
+\end{thebibliography}
+\end{document}

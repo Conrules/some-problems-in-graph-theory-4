@@ -1,0 +1,137 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Induced Four-Vertex Path Partitions in Split Graphs}{Induced Four-Vertex Path Partitions in Split Graphs}
+\paperabstract{We prove NP-completeness of partition into induced paths on four vertices for split graphs. The reduction also applies to directed four-cycle factors in balanced bipartite tournaments.}{split graph, induced path partition}
+
+\section{Introduction}
+
+O. Duginov, D. Malyshev, D. Mokeev, \emph{Partitioning vertices of graphs into paths of the same length}, Discrete Applied Mathematics 373 (2025), 179–195~\cite{ref1}; authors' accessible manuscript~\cite{ref2}. On p. 187 (immediately preceding Theorem 10) the authors explicitly leave the complexity of induced $P_{4}$-partition on split graphs open and conjecture NP-completeness. They show the weaker packing problem NP-complete (Theorem 10, Corollary 1). Here a $P_{4}$ has four vertices, three edges, and is induced; the partition covers every vertex exactly once. Theorem 10 is for vertex-disjoint \emph{directed} 4-cycles in bipartite tournaments, not arc-disjoint cycles.
+
+Related earlier question: D. Chakraborty, $H$. Müller, S. Ordyniak, F. Panolan, M. Rychlicki, \emph{Covering and Partitioning of Split, Chain and Cographs with Isometric Paths}, MFCS 2024, LIPIcs 306, 39:1–39:14~\cite{ref3}. Isometric paths and unrestricted induced paths are different optimization problems. Duginov et al. give an explicit fixed-4 problem; we resolve that one, not the fixed-3 case nor the general minimum-number-of-paths problem.
+
+\begin{theorem}It is NP-complete to decide whether the vertices of a split graph can be partitioned into induced copies of $P_4$.\end{theorem}
+
+\section{Matrix Formulation}
+
+Orient every edge of a complete bipartite graph with row set $R$ and column set C. Write $A_{rc}=1$ for $r\to c$ and 0 for $c\to r$. Two distinct rows and two distinct columns form a directed 4-cycle if and only if their $2\times 2$ submatrix has two ones and two zeroes alternating along the cycle, equivalently (1,0;0,1) or (0,1;1,0). Call this a checkerboard. A packing consists of checkerboards disjoint in rows and in columns; a factor uses all rows and columns.
+
+The 2025 Theorem 10 gives NP-hardness of checking whether such a packing has at least $k$ checkerboards. If the two side sizes differ, add constant-zero rows or columns to the smaller side to make a square matrix A of order $n$; such a row/column cannot occur in any checkerboard, hence the optimum is unchanged. This balancing also works if the source theorem is already stated for equal parts. If $2k>n$ output any fixed no-instance of factor ($a 2\times 2$ all-zero matrix); $k=0$ output a fixed yes-instance. Thus assume $1\le k\le \lfloor \frac{n}{2}\rfloor$, put $x=n-2k\ge 0$.
+
+\section{Packing-to-Factor Many-One Reduction}
+
+Form $B$ as a $2n\times 2n$ matrix with upper-left and lower-right blocks identical to A, the upper-right block all 1, lower-left all 0. In the directed bipartite tournament, every cross-copy arc goes from the first copy to the second. Therefore no directed cycle, in particular no checkerboard, straddles the two copies. This remains true regardless of the entries in A. Consequently the maximum checkerboard packing of $B$ is exactly twice the maximum packing of A.
+
+Append $2x$ new rows and $2x$ new columns to $B$ (the dummy rows/columns); on each new side, $x$ have type 0 and $x$ type 1. Define extended matrix $M$ as follows:
+
+\entry{A dummy row of type a has every entry against an original $B$-column equal to a.}
+
+\entry{A dummy column of type $b$ has every entry against an original $B$-row equal to $b$.}
+
+\entry{A dummy row and dummy column of the same type a have entry $1-a$. Different-type entries may be set to 0.}
+
+The target has square order $2n+2x\le 4n$, even, so a factor would consist of $n+x$ checkerboards.
+
+\textbf{Forward.} If A has at least $k$ disjoint checkerboards, select exactly $k$ in each copy. In each copy precisely $x$ rows and $x$ columns remain uncovered. Pair the $x$ uncovered rows of the first copy with the $x$ uncovered columns of the second copy in any bijection; every resulting cell is 1. Pair the $x$ uncovered rows of the second copy with the $x$ uncovered columns of the first copy in any bijection; every resulting cell is 0. For each uncovered original row-column cell of value $s$, take one unused dummy row and one unused dummy column of type $1-s$. Their resulting $2\times 2$ matrix, in order original followed by dummy, is
+
+\[ \begin{pmatrix}s&1-s\\1-s&s\end{pmatrix}. \]
+
+and is a checkerboard. Exactly $x$ pairs of each type are required, so the dummy supply is exact. This constructs a full factor.
+
+\textbf{Reverse.} Any checkerboard not entirely in $B$ contains at least one dummy row \textbf{and} one dummy column. Indeed, if a checkerboard uses a dummy row but both columns are original, that dummy row has equal entries in those columns, contrary to alternating entries. Symmetrically, if a checkerboard uses a dummy column and both rows are original, its column is constant on them. In a factor there are at most $2x$ non-$B$ checkerboards (each uses a distinct dummy row, also a distinct dummy column). Hence at least $(n+x)-2x=n-x=2k$ checkerboards are entirely in B. By the no-cross-copy observation, they lie in the two A copies; one copy has at least $k$. Thus A is a yes-instance.
+
+There is no reliance on a particular packing optimal solution, a prescribed orientation of leftover cells, or an unpublished source proof. The earlier naive one-copy padding needs guessing the number of residual ones; the two-copy one-way block concatenation removes this issue and yields a single many-one target. Construction is $O(n^{2})$, as is the explicit matrix output.
+
+\section{Translation to Split Graphs and NP-Completeness}
+
+Given $M$, let its rows be an independent set I, its columns a clique $K$, and add cross edge rc precisely when $M_{rc}=1$. This graph is simple and split, with an explicitly provided split partition. Every induced $P_{4}$ contains exactly two vertices of I and two of $K$: three $K$ vertices would form a triangle; three I vertices would form an independent triple but $P_{4}$ has independence number two. The two $K$ vertices are adjacent, and the two I vertices cannot be adjacent. In an induced $P_{4}$ the two $K$ vertices must be its middle vertices: if they were not, some two consecutive vertices on the remaining positions would both lie in I. Thus cross adjacencies of the four vertices form exactly a checkerboard, with a bijection between induced $P_{4}$ vertex sets and checkerboards. An induced $P_{4}$-partition if and only if $M$ has a factor.
+
+Membership in NP: a list of vertex-disjoint four-sets covering the vertex set, with their induced edges forming $P_{4}$, is checked in polynomial time. Thus induced $P_{4}$-partition on split graphs is NP-complete under ordinary polynomial-time many-one reductions. The same proof establishes NP-completeness of vertex-directed-$C_{4}$ factor in balanced bipartite tournaments, and induced $2K_{2}$ factor in balanced bipartite graphs, via elementary equivalences, not three distinct original problem counts.
+
+No claim about regular bipartite tournaments or arc decompositions is made. Finite verification corroborates the all-order proof; it is not a substitute for it.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.1016/j.dam.2025.04.054}{doi:10.1016/j.dam.2025.04.054}.
+\bibitem{ref2} \url{https://publications.hse.ru/pubs/share/direct/1042417946.pdf}.
+\bibitem{ref3} \url{https://drops.dagstuhl.de/storage/00lipics/lipics-vol306-mfcs2024/LIPIcs.MFCS.2024.39/LIPIcs.MFCS.2024.39.pdf}.
+\end{thebibliography}
+\end{document}

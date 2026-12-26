@@ -1,0 +1,166 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Perfect and Strong Orthogonal Colorings}{Perfect and Strong Orthogonal Colorings}
+\paperabstract{We determine the recognition complexity of two perfect variants, characterize the possible pairs of ordinary and strong orthogonal chromatic numbers and obtain degree thresholds for trees.}{orthogonal coloring, graph coloring}
+
+\section{Introduction}
+
+Caro and Yuster~\cite[Section~5]{ref1,ref2} posed the following problems on orthogonal colorings.
+
+\entry{Problem 2 conjectures NP-completeness of POC recognition and separately asks about a polynomial algorithm to determine the orthogonal chromatic number of an arbitrary tree.}
+
+\entry{Problem 4 asks for the relationship of ordinary and strong orthogonal chromatic numbers.}
+
+We give NP-completeness for the main Problem 2 conjecture (not the arbitrary tree algorithm), and exact feasible pairs for Problem 4. For strong perfect orthogonal coloring recognition we give a companion reduction.
+
+MacKeigan~\cite[Theorem~3.3]{ref3} asked whether the maximum degree bound $(\sqrt n-3)/2$ for trees is best possible. We show that the threshold is nearly linear and determine it exactly for all sufficiently large orders of the form $s^2$ or $s^2-1$.
+
+\section{Definitions and a Grid Observation}
+
+Two proper colorings using at most $r$ labels are orthogonal if and only if their ordered pairs give an injection of the vertices into $[r]\times [r]$. Thus an edge must join cells differing in both coordinates. Ordinary orthogonal chromatic number $O(G)$ is the minimum $r$; optimal orthogonal coloring (OOC) means $O(G)=\lceil \sqrt{|V|}\rceil$. For square order $r^{2}$ these pairs are bijective, a perfect orthogonal coloring (POC). In strong orthogonal coloring the two labels at each vertex must also differ; its minimum palette size is $S(G)$. A strong POC for $r(r-1)$ vertices saturates the off-diagonal cells of $[r]^{2}$.
+
+Let $U_r=K_r\times K_r$ (direct/tensor product). In $U_{r}$, every independent set of size at least two lies on one natural row or column: if two points share a row, but differ in columns, any third nonadjacent to both must share their row, and the column case is symmetric. Every graph with $O(G)\le r$ embeds as a not necessarily induced subgraph of $U_{r}$ by the defining injection; hence $S(G)\le S(U_{r})$.
+
+\section{Elementary Swapping Lemma (Auxiliary, Not a Separate Result)}
+
+Fill an $r$-by-$r$ grid by a bijection of $r^{2}$ vertices, allowing some vertices to be fixed. An edge is bad when its two cells share a coordinate. Suppose xy is bad and $x$ is free. Let A be the vertices in a row or column occupied by a neighbor of $x$, and $B$ all vertices having a neighbor in the row or column of the current cell of $x$. Then $x,\allowbreak y$ belong to A. If $z$ is free and outside $A\cup B$, exchange the cells of $x,\allowbreak z$. Every edge incident to either $x$ or $z$ other than xz is now good. Edge xz, if present, has unchanged status. In particular xy becomes good, reducing the number of bad edges. Thus a bad edge in a minimum-bad bijection with free endpoint $x$ requires $A\cup B\cup$ Fixed to cover the grid. We will only apply this lemma to the high-degree tree construction below.
+
+\section{Recognition of POC (1999 Problem 2)}
+
+\begin{theorem}
+POC recognition is NP-complete, even for square orders; SPOC recognition is likewise NP-complete.
+\end{theorem}
+
+Proof for POC. Membership is immediate from a pair-label certificate. Reduce classical 3-COLORING on a simple graph $H$ with $n\ge 1$ vertices $v_{j}$. Set $r=6n+4$. Establish the natural grid $[r]^{2}$, leaving holes in rows 1,2,3 and columns $1,\allowbreak \cdots ,\allowbreak n$. For each cell outside the holes create an anchor vertex, joining two anchors exactly if their natural coordinates both differ. Add $3n$ vertices, $v_{j}$ plus two fillers for each $j$. Each of the three vertices of group $j$ is joined to the anchor in row $r$ and column $j'$ for every $j'\in [n]\setminus \{j\}$. Finally add the original edges of $H$ between its distinguished vertices $v_{j}$; no other edges involving the added points. This is a polynomial construction, of order $r^{2}$.
+
+Any 3-coloring of $H$ places $v_{j}$ in its own column $j$ on the corresponding one of the first three rows, fills the two other holes of that column by its fillers, and leaves anchors fixed. All specified edges have both coordinates different, giving a POC.
+
+Conversely, every POC uses all $r^{2}$ coordinate pairs. Its $2r$ coordinate lines ($r$ per coloring) each contain $r$ vertices, of which at least $r-3n$ are anchors. These anchors form an independent subset of the induced natural grid tensor graph, so lie within a single natural line, uniquely since there are at least two anchors. Associate the coordinate line to this natural line. Two distinct coordinate lines intersect in at most one vertex (zero for the same coloring, at most one by orthogonality for different colorings). If both were associated to the same natural line, they would together have at least $2(r-3n)-1>r$ different anchors on it; contradiction. Thus the $2r$ associations form a bijection with all natural lines. Each anchor belongs to coordinate lines corresponding exactly to its natural row and column. Those two natural lines therefore belong to opposite coordinate systems. The bipartite incidence graph of natural rows and columns with all occupied anchor cells as edges is connected: row $r$ meets all columns and column $r$ meets all rows. Thus the two coordinate systems correspond precisely to all natural rows and all natural columns, up to an exchange of the systems and renaming labels.
+
+Hence only the original $3n$ holes remain available for added vertices. The forbidden-column edges to the row-$r$ anchors rule out every other hole column for each group. The $v_{j}'s$ row numbers therefore give a proper 3-coloring of H. The equivalence establishes NP-completeness.
+
+Strong extension. Use $r=6n+5$. Delete all natural diagonal cells as well as the holes in rows 1,2,3 and $n$ columns $4,\allowbreak \cdots ,\allowbreak n+3$ (disjoint column/row labels). Add the same $3n$ vertices and forbid other hole columns by the same row-$r$ anchors (none diagonal). Target order $r(r-1)$; all actual pair coordinates in any SPOC form the off-diagonal cells. Each coordinate line contains $r-1$ vertices, at least $r-1-3n$ anchors, and the same association proof applies since $2(r-1-3n)-1>r-1$. Anchor incidence is still connected (two rows outside all hole labels can cover all columns together, and each row meets at least one of their shared columns). Thus coordinate systems are determined up to natural-line names. In natural coordinates, the forbidden pairs must now form a perfect matching between all rows and columns, not necessarily the original diagonal. For every row outside the first three, its only missing anchor cell is its diagonal, hence that must be its forbidden pair. The remaining three forbidden pairs must then lie among the first three rows and first three columns, which do not contain any rectangular holes. Consequently the unfilled allowed cells are exactly the given holes. The same reduction gives 3-colorability. Conversely use the literal natural off-diagonal labels for a $3$-coloring. Strong POC membership in NP is obvious.
+
+\section{Exact Relationship of Strong and Ordinary (1999 Problem 4)}
+
+\begin{theorem}
+For every positive integer $r,\allowbreak S(U_{r})=r+\lceil \frac{r}{3}\rceil$. Consequently for every nonempty graph $G$ with $O(G)=r$,
+$r \le  S(G) \le  r+\lceil \frac{r}{3}\rceil$.
+\end{theorem}
+
+For every $r\ge 2$, every integer in this interval occurs as $S(G)$ with $O(G)=r$; for $r=1$, only $S(G)=2$ is possible.
+
+Lower bound on $U_{r}$ for $r\ge 2$. Suppose a strong pair uses at most $q=r+s$ labels where $0\le s<\lceil \frac{r}{3}\rceil$, so $3s<r$. In either coloring associate each nonempty color class to a natural row or column containing it (uniqueness unless singleton, when arbitrary). To cover every cell, either all natural rows must be represented or all natural columns must be represented: otherwise an intersection of missing row and missing column is uncovered. Since $q<2r$, not both. Call this the dominant direction. If the dominant direction is rows, let $r+a$ be the number of row-supported classes and $b$ the number of column-supported classes, where $a,\allowbreak b\ge 0$ and $a+b\le s$. At least $r-a$ rows have exactly one row-supported class, and every row has at most $b$ cells belonging to column-supported classes. Use analogous counts $c,\allowbreak d$ for the second coloring.
+
+If both dominant directions coincide, at least $r-a-c\ge r-2s\ge 2$ natural lines each carry exactly one dominant class from each coloring. In any such line at least $r-b-d\ge r-2s\ge 2$ cells belong to both dominant classes, contradicting orthogonality. Thus dominant directions differ (say rows and columns). The first coloring's at least $r-a$ single-dominant-class rows and the second's at least $r-c$ single-dominant-class columns have mutually distinct labels within each system. At least $(r-a)+(r-c)-q=r-a-c-s$ labels occur in both collections. Their intersecting cells have distinct row indices and distinct column indices. To avoid equal labels in both colorings, each such cell must belong to a subsidiary column-supported class in the first coloring or a subsidiary row-supported class in the second coloring. Each subsidiary class accounts for at most one of these cells (distinct columns or rows, respectively). Therefore $r-a-c-s\le b+d\le 2s-a-c$, implying $r\le 3s$, contradiction.
+
+Upper construction. Put $s=\lceil \frac{r}{3}\rceil$. Take disjoint label sets $A,\allowbreak B$ of size $r-s$, and $C$ of size $3s-r$, totaling $r+s$. In the first coloring give $r-s$ rows one distinct label from A each; give each of the remaining $s$ rows its own pair of distinct labels partitioning $B\cup C$ (size $2s$). In the second coloring give $r-s$ columns one label from $B$ each; give the remaining $s$ columns pairs partitioning $A\cup C$. At each cell choose one label from its row's set and one from its column's set with the two different. This is always possible: if both sets singleton they are A and $B$ labels, and otherwise at least one has two labels. Each coordinate label is confined to a single natural line, so both are proper and their ordered pairs are injective. This also works for $r=1$, where two labels are necessary for the one vertex. Thus exact $S(U_{r})$.
+
+Every graph with $O(G)=r$ embeds into $U_{r}$, giving the universal sharp bound. For realization of all intermediate values when $r\ge 2,\allowbreak K_{r}$ has $O=S=r$ by any cyclic derangement of its $r$ labels. In a sequence deleting the edges of $U_{r}$ one at a time, $O$ remains $r$ because all $r^{2}$ vertices remain and the natural orthogonal coloring is retained. At the final edgeless graph $S=r+1 (r^{2}$ distinct unequal ordered pairs required; $(r+1)r$ suffices). Each edge deletion can reduce $S$ by at most 1: to restore that edge, if it is improper in a coordinate, orthogonality means only one coordinate can conflict, and recoloring that endpoint in the conflicting coordinate by a fresh globally unused label repairs it without breaking any other requirement. Therefore all integer values between $r+1$ and $r+\lceil \frac{r}{3}\rceil$ occur. For $r=1$ only a single vertex among nonempty graphs can have $O=1$, and $S=2$.
+
+This is an exact relation in terms of $O$ alone, both sharp bounds and all feasible integer pairs, not a characterization of which graphs have an individual pair.
+
+\section{Tree Improvement and Exact Near-Square Thresholds (2021 Separate Question)}
+
+\begin{theorem}
+For $r\ge 4096$ put $N=r^{2}$. Every tree $T$ on $n\le N$ vertices, with $\lceil \sqrt{n}\rceil =r$ and $\Delta (T)\le \lfloor (N-4)/2\rfloor$, has $O(T)=r$. For $n\in \{N,\allowbreak N-1\}$ this degree threshold is exact. For all $n\le N-2$ in the same square interval, the much larger sufficient bound $\Delta \le N-32r^{\frac{3}{2}}$ holds (for $r$ sufficiently large; it is nonvacuous when the right-hand side is positive).
+\end{theorem}
+
+Proof of the near-square upper bound. Pad to $N$ vertices by isolated vertices, obtaining a forest F. For any nonempty vertex set $W,\allowbreak \sum _{w\in W} d(w)\le N+|W|-2$ whenever $N\ge 2$, since this sum equals $e(F)+e(F[W])-e(F[V\setminus W])\le (N-1)+(|W|-1)$. Use $D=\lceil \sqrt{r}\rceil$, and call vertices of degree$>D$ high (number $h\le 2N/(D+1)$), and all others low. Call a high vertex huge if degree$>\frac{N}{8}$; fewer than 16 by the total degree bound. Preassign huge vertices to distinct rows and distinct columns. Prohibit any remaining high vertex from those rows or columns. Put the other high vertices one at a time in the grid, in a degeneracy ordering of their induced forest (at most one previous neighbor among those not huge). Already assigned high vertices have total degree weight $\le 2N$, hence at least $\lfloor \frac{r}{2}\rfloor$ rows and columns separately have weight $\le 4r$. Among those discard the at most 16 huge lines and the previous neighbor's line, separately in each direction. The candidate Cartesian rectangle has at least $(\lfloor \frac{r}{2}\rfloor -17)^{2}>h$ cells for $r\ge 4096$, so an unoccupied point exists. The resulting high vertices are properly positioned, and every nonhuge row/column high weight is $\le \frac{N}{8}+4r$, while every huge row/column contains only its one huge high vertex.
+
+At most one unordered pair $u,\allowbreak v$ of huge vertices has degree sum$>0.9$N. Two disjoint such pairs would violate the four-vertex degree sum bound. Two pairs sharing a vertex $w$ would imply a three-vertex degree sum$>1.8N-d(w)\ge 1.3N$, also impossible. We call such a pair dangerous if it exists. Their cross cells (row of $u$, column of $v$, and row of $v$, column of $u$) are unoccupied. We reserve them for two distinct low vertices outside $N[u]\cup N[v]$. Such a set $S$ has cardinality $\ge N-2-d(u)-d(v)\ge 2$. Every $w\in S$ has at most two neighbors outside $S$: at most one in each $N(u)$ and $N(v)$, else a four-cycle is present; neither $u$ nor $v$ is adjacent to $w$. Consequently $d(w)\le |S|+1$ and $\sum _{w\in S}d(w)\le 4|S|-2$. If $|S|\le D-1$ then all $S$ are low; otherwise at least $|S|-4|S|/(D+1)\ge 2$ are low for our D. This proves the reservation exists. Both reserved cross vertices are compatible with all high vertices (only $u$ and $v$ among high share one of their lines, and they are nonneighbors of each); their two cells differ in both coordinates, so are also compatible with one another.
+
+Fix every high and reserved vertex, and fill remaining points by a bijection minimizing bad edges. Any bad edge xy has a free low endpoint $x$. Its cell is not a dangerous cross cell. If its row and column both contain huge high vertices, they are distinct (otherwise $x$ would occupy that high vertex's own cell), and have combined weight $\le 0.9$N. If one contains huge vertex, weight is $\le \frac{N}{2}+\frac{N}{8}+4r$. If neither, it is $\le \frac{N}{4}+8r$. Thus the union of x's two natural lines has total high degree weight $\le 0.9N+8r$. The low degree weight there $is\le 2r$D. In the swap argument of Section $1,$ A has $size\le 2$rD and $B$, the union of neighborhoods of these line vertices, has $size\le 0.9N+8r+2r$D. Also exclude $h$ high vertices and the two reserved points. Total excluded $\le 0.9N+8r+4$rD$+2N/(D+1)+2 \le 0.9N+6r^{\frac{3}{2}}+12r+2<N$ for $r\ge 4096$. Hence a free swap strictly reduces bad edges, contradiction.
+
+Exactness for square and one-less-than-square $n$. For $n=N$ even, use a distance-3 path between two balanced central roots $u,\allowbreak v$, every other vertex is a leaf on one of these roots. The root degrees are $\frac{N}{2}-1$ and the padded grid has no point outside $N[u]\cup N[v]$. For $n=N$ odd, use a distance-4 path, with the remaining leaves balanced; root degrees are $(N-3)/2$, and exactly the middle point is outside their closed neighborhoods. For $n=N-1$ (either parity), use a distance-3 path and the remaining leaves split as evenly as possible; after padding, the single extra isolated point is the only point outside the two closed neighborhoods. In all cases the maximum degree is $\lfloor (N-4)/2\rfloor +1$. If the two roots share a coordinate, all the $r-2$ other cells of their common line must be occupied by vertices not adjacent to either root, impossible since $r-2>1$. If they differ in both coordinates, the two cross cells must contain two such vertices, again impossible. Hence no OOC. The known tree bound of Caro–Yuster and MacKeigan gives $O=r+1$ in these cases; the threshold is sharp.
+
+Orders with at least two dummy vertices. Let $\varepsilon =32/\sqrt{r}$ when $0<\varepsilon <1$, with $r$ sufficiently large. Assume $\Delta \le (1-\varepsilon )$N. Repeat the argument, replacing the huge threshold by $\varepsilon \frac{N}{8}$; there are fewer than $16/\varepsilon$ huge vertices by total degree, which is $O(\sqrt{r})$. The other high vertices can again be placed because $(\lfloor \frac{r}{2}\rfloor -\lceil 16/\varepsilon \rceil -1)^{2}>2N/(D+1)$ for all sufficiently large $r$. Nonhuge line weights are at most $\varepsilon \frac{N}{8}+4r$. A dangerous pair now has degree sum$>(1-\varepsilon /4)$N. Two disjoint pairs violate the four-point bound, and two sharing a vertex would imply a three-point degree sum$>(1+\varepsilon /2)N$, impossible. The dangerous cross cells can always be occupied by the two dummy isolated vertices. Every free low cell has its two line high weight at most $(1-\varepsilon /4)N+8r$: with one huge and one ordinary line use $\Delta +\varepsilon \frac{N}{8}+4r$, with two ordinary lines use $\varepsilon \frac{N}{4}+8r$, and with two distinct huge lines the bound follows from the reserved exceptional pair. Thus the excluded total is $\le (1-\varepsilon /4)N+6r^{\frac{3}{2}}+12r+2<N$ for sufficiently large $r$ since $\varepsilon \frac{N}{4}=8r^{\frac{3}{2}}$. This proves the stated near-$N$ threshold. Fixed $\varepsilon >0$ works as well.
+
+The post-2021 degree question is consequently answered negatively by a much larger bound, with a sharp exact square/one-less range. No polynomial tree recognition algorithm for arbitrary large $\Delta$ is asserted.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.37236/1437}{doi:10.37236/1437}.
+\bibitem{ref2} \url{https://math.haifa.ac.il/raphy/papers/orthcol.pdf}.
+\bibitem{ref3} \href{https://arxiv.org/abs/2008.07904}{arXiv:2008.07904}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,113 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Interpolation of Minimal Dominating Functions}{Interpolation of Minimal Dominating Functions}
+\paperabstract{A continuous retraction proves contractibility and realizes every intermediate weight, with a rational construction at rational targets.}{minimal dominating function, interpolation}
+
+\section{Introduction}
+
+Cockayne, Fricke, Hedetniemi and Mynhardt~\cite[Section~3]{ref1} asked whether every value between the aggregates $t_1<t_2$ of two minimal dominating functions is itself the aggregate of a minimal dominating function. The line segment joining the two functions need not consist of minimal dominating functions.
+
+\section{Proof (All Finite Graphs)}
+
+Let $P=\{h$ in $[0,\allowbreak 1]^{V}$: $\sum _{u in N[v]} h_{u} \ge 1$ for all $v\}$. This is convex. A DF $h$ is minimal in coordinatewise order if and only if every positive coordinate $i$ is contained in at least one tight neighborhood row: if none, it can be decreased slightly, and conversely reducing it would violate a tight row.
+
+Fix an order of coordinates. Given $h$ in $P$, sweep once in that order and replace coordinate $i$ by
+
+$R_{i}(h)_{i} = \max (0,\allowbreak \max _{v in N[i]} (1 - \sum _{j in N[v],\allowbreak j\ne i} h_{j}))$,
+
+leaving other coordinates unchanged. This is the minimum nonnegative value maintaining all constraints. It never increases a coordinate, and is continuous, as a maximum of affine functions. It maps $P$ into P. If a row is tight anywhere during the sweep, later decreases cannot change its sum: it must remain $\ge 1$ and cannot increase. Each positive coordinate after its own update has a tight witness and keeps it. Thus the composition $R=R_{n}\cdots  R_{1}$ maps $P$ into the MDF set M. Every $R_{i}$ fixes every MDF, by minimality, hence $R$ is a continuous retraction $P\to M$.
+
+For any $f,\allowbreak g$ in $M,\allowbreak R((1-\lambda )f+\lambda  g),\allowbreak \lambda$ in [0,1], is a continuous path of MDFs from $f$ to $g$. Its sum is continuous; the intermediate value theorem answers the original question. More strongly $M$ is contractible: fix $f0$ in $M$ and use $H(f,\allowbreak t)=R((1-t)f+t f0)$; this is a contraction preserving $f0$. Since $M$ is closed and bounded (finite union of polyhedra given by support/witness conditions), its aggregate image is the full closed interval from fractional domination number to upper fractional domination number. Strictly positive MDFs need not be preserved by $R$, and no claim is made about their connectedness.
+
+The same construction works for any finite nonnegative covering system $Ax\ge b,\allowbreak x$ in a bounded nonnegative box, when for each coordinate all constraints with positive coefficient are used and divided by that coefficient.
+
+\section{Exact Constructive Interpolation with Rational Input}
+
+For rational $f,\allowbreak g$,target $t (t$ between endpoint sums), choose common integer denominator $M0$ by multiplying all denominators, so its bit length is at most the sum of the input bit lengths. Along the segment, the scaled coordinates $M0 h_{i}$ are continuous piecewise-affine functions of $\lambda$ with integral coefficients, initially bounded by $2M0$ in absolute value. After one update, on each common refinement piece, every coefficient of a candidate affine expression, and so of the winning max expression, is bounded by $M0+n$ times the previous coefficient bound. Thus $B=2M0(n+1)^{n}$ bounds every final coordinate slope/intercept, including all intermediate ones. New breakpoints arise only when two affine functions intersect; their reduced denominator is $\le 2$B. On each final piece the scaled aggregate is affine with integer coefficients bounded by $n$B. Any level set at integer scaled target $M0 t$ is either a root with denominator $\le nB$ or an entire piece, in which case its endpoints are breakpoints or 0,1. Therefore any sign-changing bracket contains a rational solution of denominator $\le Q=2$nB.
+
+Use exact dyadic bisection on the continuous aggregate (monotonicity not assumed): keep endpoints with opposite signs, stop if equality. After $O(\log  Q)$ evaluations the bracket has length $<1/(2Q^{2})$. It contains at most one reduced fraction of denominator $\le Q$ by Farey separation; it contains at least one by the piecewise-affine crossing argument. The midpoint approximates that fraction within $<1/(2Q^{2})$, hence Legendre's continued-fraction criterion recovers it among convergents (or use the standard simplest-fraction-in-interval algorithm). Evaluating $R$ at that rational yields an exact MDF with aggregate $t$. Each sweep polynomial-time using the given graph; all exact rational arithmetic has polynomial bit complexity, since affine coefficients and query denominators have polynomial bit length. Rational endpoints equal to $t$ handled immediately.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://combinatorialpress.com/article/ars/Volume%20041/volume-41-paper-10.pdf}.
+\end{thebibliography}
+\end{document}

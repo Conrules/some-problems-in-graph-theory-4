@@ -1,0 +1,144 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{An Obstruction to Twin Generation in Circle Graphs}{An Obstruction to Twin Generation in Circle Graphs}
+\paperabstract{An eleven-vertex circle graph with twenty-seven edges satisfies the triangle condition and violates the proposed generation rule. We extend it to an infinite family.}{circle graph, twin vertices}
+
+\section{Introduction}
+
+A graph satisfies the \emph{triangle condition} if for every maximal stable set $S$ and every edge $uv$ with $u,v\notin S$, some vertex of $S$ is adjacent to both $u$ and $v$. A clique is \emph{strong} if it meets every maximal stable set. We use the characterization that a graph is a general partition graph if and only if each of its edges belongs to a strong clique~\cite{ref1}.
+
+Two distinct vertices are \emph{twins} if they have the same neighbors outside the pair. They are true twins if adjacent and false twins otherwise. Kloks et al.~\cite[Section~5]{ref1} conjectured that every circle graph satisfying the triangle condition that is not a general partition graph can be obtained from their nine-vertex graph by adding true or false twins. We disprove this conjecture.
+
+\begin{theorem}
+For every integer $t\ge0$, there is a connected twin-free circle graph of order $11+4t$ satisfying the triangle condition that is not a general partition graph.
+\end{theorem}
+
+\section{An Eleven-Vertex Graph}
+
+A word in which each symbol occurs exactly twice encodes the chord graph: two labels adjacent exactly when their occurrences alternate cyclically. The following word gives the graph $H$, on vertices 0 through 10:
+
+\[ \begin{array}{rl}&0\,9\,10\,9\,4\,6\,5\,3\,8\,10\,4\,2\,7\,3\,1\,6\,2\,0\,8\,1\,5\,7\end{array} \]
+
+Adjacency row masks, bit $j$ indicating vertex $j$:
+
+\[ \begin{array}{rl}&418,325,202,1428,1384,1233,1462,365,1243,1024,888\end{array} \]
+
+The graph has $27$ edges. Its vertices $0,\ldots,8$ induce the nine-vertex graph in~\cite{ref1,ref2}. This subgraph is connected, vertex $10$ has neighbors in it and vertex $9$ is adjacent only to $10$. Thus $H$ is connected.
+
+A maximal stable set contains exactly one of $9,10$. In the first case, delete $9$ from the set to obtain a maximal stable set of the nine-vertex graph. In the second case the remaining vertices must form a maximal stable set of the graph induced by $0,1,2,7$, which is a $4$-cycle. The adjacency rows give the following seven sets.
+
+\[
+\begin{gathered}
+\{0,2,4,9\},\quad\{0,3,6,9\},\quad\{1,3,5,9\},\quad\{1,4,7,9\},\\
+\{2,5,8,9\},\quad\{0,2,10\},\quad\{1,7,10\}.
+\end{gathered}
+\]
+
+For each listed set $S$, the adjacency rows show that every edge of $H-S$ has both ends in $N(s)$ for some $s\in S$. Hence $H$ satisfies the triangle condition.
+
+The maximal cliques containing edge 6–7 are exactly
+
+\entry{$\{2,\allowbreak 6,\allowbreak 7\}$, disjoint from MIS $\{1,\allowbreak 3,\allowbreak 5,\allowbreak 9\}$;}
+
+\entry{$\{5,\allowbreak 6,\allowbreak 7\}$, disjoint from MIS $\{0,\allowbreak 2,\allowbreak 4,\allowbreak 9\}$;}
+
+\entry{$\{6,\allowbreak 7,\allowbreak 8\}$, disjoint from MIS $\{0,\allowbreak 2,\allowbreak 4,\allowbreak 9\}$.}
+
+Every clique containing 6–7 is contained in one of the three, so no strong clique covers that edge. By the characterization in \S 1 of Kloks et al., $H$ is not a general partition graph. For each pair of distinct vertices $i,\allowbreak j$, the two mask rows differ outside bits $i,\allowbreak j$, so $H$ has neither true nor false twins. Any graph obtained from a $9$-vertex graph by adding at least one twin necessarily has twins after its last operation. Thus $H$ cannot be obtained by the conjectured twin operations.
+
+\section{Substitution of a Bull Graph}
+
+We use two properties of substitution~\cite{ref3}. Replace a vertex by a nonempty graph, making each of its vertices adjacent to precisely the former neighbors outside the replacement. Regard each unchanged vertex as a singleton part. A maximal stable set projects to a maximal stable set of the original graph and meets each selected part in a maximal stable set of that part. Conversely, every such choice gives a maximal stable set.
+
+If the original graph and the substituted graph satisfy the triangle condition, so does the resulting graph. Indeed, for an edge inside a selected part, apply the triangle condition there. For an edge inside an unselected part, use a vertex from a selected neighboring part. For an edge between two unselected parts, apply the triangle condition to their projections. If exactly one part is selected and the edge misses the stable set, its endpoint in that part has a neighbor in the local maximal stable set. This neighbor is also adjacent to the other endpoint. Moreover, a strong clique projects to a strong clique, since every maximal stable set of the original graph lifts to one in the resulting graph. Thus an edge of the original graph lying in no strong clique still gives such an edge after substitution.
+
+Use the bull graph $B$ with edges 01,02,12,03,14. Its triangle condition follows since every edge belongs to a maximal clique with a simplicial vertex (all these cliques are strong). It has no twins. It has a chord word with two consecutive blocks of endpoints, permutations (0,3,2,4,1) and (4,0,2,1,3), as directly checked. Replacing any chord's first and second endpoints in a circle word by these two block orders with fresh labels therefore produces the substitution, because every other chord meets all new chords if and only if it met the old chord. If base is twin-free, and module is twin-free, the result is twin-free: vertices in different modules have a witness in a third module inherited from the base (the original vertices are not twins); vertices within the same module have a local witness.
+
+Starting with $H$ and repeatedly substituting a bull for a vertex gives connected twin-free counterexamples of orders $11+4t$ for every $t\ge0$. Substitution into the original nine-vertex graph similarly gives counterexamples of orders $13+4t$.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.researchgate.net/publication/220752588_On_the_Recognition_of_General_Partition_Graphs}.
+\bibitem{ref2} \url{https://www.cs.auckland.ac.nz/~mjd/misc/DDMR93.pdf}.
+\bibitem{ref3} \url{https://www.researchgate.net/publication/346046405_Short_proofs_on_the_structure_of_general_partition_equistable_and_triangle_graphs}.
+\end{thebibliography}
+\end{document}

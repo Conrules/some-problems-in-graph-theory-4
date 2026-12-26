@@ -1,0 +1,129 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Domination of Game Coloring Requirements on Hereditary Classes}{Domination of Game Coloring Requirements on Hereditary Classes}
+\paperabstract{We construct two ordered requirements with game chromatic numbers in the opposite order. Their difference is unbounded even when the requirements are supported on cliques.}{game coloring, hereditary class}
+
+\section{Introduction}
+
+Chang and Zhu~\cite{ref1,ref2,ref3} studied the following coloring game. Let $f$ be an isomorphism-invariant integer function on graphs with $0\le f(H)\le |V(H)|$. An $f$-coloring uses at least $f(H)$ colors on every subgraph $H$, which need not be induced. A function $g$ dominates $f$ if every $g$-coloring of every graph is an $f$-coloring.
+
+Alice and Bob alternately color a blank vertex, with Alice moving first. If $c(H)$ denotes the number of distinct colors on colored vertices of $H$ and $b(H)$ the number of blank vertices, then a partial coloring is legal if and only if $c(H)+b(H)\ge f(H)$ for every subgraph $H$.
+
+Alice wins when all vertices are colored, and Bob wins when the game cannot complete legally. The least palette size with which Alice can win is $\chi _{g}(f,\allowbreak G)$. For a class $K,\allowbreak \chi _{g}(f,\allowbreak K)$ is the maximum, or infinity if unbounded.
+
+Chang and Zhu~\cite[Question~1]{ref3} asked whether $\chi_g(f,K)\le\chi_g(g,K)$ whenever $g$ dominates $f$ and the class $K$ is closed under taking subgraphs. We give a negative answer.
+
+\begin{theorem}
+Let $s\ge3$ and $n\ge2s-1$. Define $f_s(K_{2s-1})=s$ and $g(K_3)=2$, setting each function equal to zero on all other graphs. Let $K_{\le n}$ denote the class of all graphs on at most $n$ vertices. Then $g$ dominates $f_s$, but
+\[
+ \chi_g(g,K_{\le n})=\left\lceil\frac n2\right\rceil,\qquad
+ \chi_g(f_s,K_{\le n})=n-s+1.
+\]
+\end{theorem}
+
+Consequently for $n\ge 2s$ the inequality in Question 1 is reversed strictly. In particular $s=3$ and $n=6$ give values 3 and 4, respectively. With $s$ fixed at $3,\allowbreak n\to \infty$ makes the difference unbounded and the ratio tend to 2.
+
+\section{Proof}
+
+Dominance: any $g$-coloring cannot contain a monochromatic triangle. On a $K_{2s-1}$, every color thus occurs at most twice; at least $s$ colors occur. This applies in every graph, so $g$ dominates $f_{s}$.
+
+For $g$, in any graph on $N\le n$ vertices, with a palette of size $\lceil \frac{n}{2}\rceil$ and fewer than $N$ vertices already colored, not every color can have count at least two, since $2\lceil \frac{n}{2}\rceil \ge n\ge N$. Assigning a color of count zero or one to any blank vertex cannot create a monochromatic triangle. This move is legal: for $f(H)=2$ on triangles, partial illegality is exactly a fully colored monochromatic triangle (a partially colored triangle has either at least two blank vertices, or a color and a blank). Thus every valid play finishes. On $K_{n}$, at most two vertices per color are allowed in a full $g$-coloring, proving equality.
+
+For $f_{s}$, write the repetition deficit $d$ of a partial coloring as the number of colored vertices minus the number of distinct colors used. In every subgraph $H$ its own deficit is at most $d$. The legality expression in the definition is exactly $|V(H)|$ minus the deficit on H. Thus $d\le s-1$ suffices for legality in every graph.
+
+Upper bound: use $q=n-s+1$ colors on any graph of order $N\le n$. At any incomplete legal position, if some palette color has not been used, placing that fresh color on any blank vertex keeps every legality expression unchanged or increases it. Otherwise all $q$ colors are used, and $d\le N-1-q\le s-2$. Coloring one further vertex with any used color gives $d\le s-1$, hence is legal. Since at least one legal move always remains until completion, every play finishes and Alice wins.
+
+Lower bound: take $G=K_{n}$ and an arbitrary palette size $q<n-s+1$. Since a completely colored graph would satisfy $n-q\ge s$, the deficit must reach $s-1$ before any completion. Bob uses the following strategy until it does: repeat Alice's first color whenever it is his turn. Such a move is always legal while $d<s-1$, since it increases $d$ by one. If legal play cannot continue earlier, Alice has already failed. Bob's first two moves repeat this same color, unless $d=s-1$ has already been reached. In the latter early case, there are at most three colored vertices and at least $s-1\ge 2$ repetitions, forcing $s=3$ and all three vertices in the same color. Thus on reaching $d=s-1$ there is a color with at least two repetitions. The threshold is reached after at most $s-1$ moves by Bob (and at most $2s-2$ colored vertices), unless the game has already ended unsuccessfully for Alice.
+
+At this instant at most $s-2$ colors have multiplicity at least two. Any subsequent repeat, if it were legal, would increase total deficit to $s$ while leaving at most $s-1$ colors with multiplicity at least two. Take all vertices in the repeated color classes. If their number of classes is $t$, the selected number of vertices is $s+t\le 2s-1$. Extend them arbitrarily to a set of $2s-1$ vertices of $K_{n}$. Its induced clique already has deficit at least $s$, even if additional vertices are blank or use new colors. The required legality expression is at most $(2s-1)-s=s-1$, contradiction. Therefore no repetition is possible after this threshold; adding fresh colors preserves the same obstruction. At most $q+s-1<n$ vertices can ever be colored.
+
+Thus Bob wins on $K_n$ for every $q<n-s+1$. This matches the upper bound and completes the proof.
+
+The example works with a fixed finite family of nonzero constraints involving only connected graphs. It does not require graph labels, artificial disconnected constraint graphs, or any restrictions on players' allowed moves.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.1016/j.disc.2008.09.015}{doi:10.1016/j.disc.2008.09.015}.
+\bibitem{ref2} \url{https://www.sciencedirect.com/science/article/pii/S0012365X08005451}.
+\bibitem{ref3} \url{https://www.mobt3ath.com/uplode/book/book-97706.pdf}.
+\end{thebibliography}
+\end{document}

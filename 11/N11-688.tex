@@ -1,0 +1,135 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Induced Extensions to Super Vertex-Graceful Unicyclic Graphs}{Induced Extensions to Super Vertex-Graceful Unicyclic Graphs}
+\paperabstract{Every unicyclic graph has an induced extension of the same type admitting a super vertex-graceful labeling. We obtain a linear order bound and a further construction preserving cycle rank.}{super vertex-graceful labeling, unicyclic graph}
+
+\section{Introduction}
+
+Sin-Min Lee, Elo Leung and Ho Kuen Ng, \emph{On super vertex-graceful unicyclic graphs}, Czechoslovak Mathematical Journal 59 (2009), 1–22; received June 16, 2005. Original~\cite{ref1} (p.21, end of final section). The conjecture asks whether any unicyclic graph is an induced subgraph of an SVG unicyclic graph. Authors treat finite simple graphs, no loops or multiple edges; their unicyclic graphs are connected with one cycle. The definition (pp.1–2) is: let $S(k)$ be $\{\pm 1,\allowbreak \cdots ,\allowbreak \pm \frac{k}{2}\}$ if $k$ is even, $\{0,\allowbreak \pm 1,\allowbreak \cdots ,\allowbreak \pm (k-1)/2\}$ if odd. A graph with $p$ vertices and $q$ edges has a bijective vertex labeling by $S(p)$ whose ordinary integer edge sums give a bijective labeling by $S(q)$.
+
+Authors report Lee's manuscript had shown every graph is induced in an SVG graph, without requiring the unicyclic host, and themselves prove the induced-extension assertion for ring-worms (cycle with only pendant leaves). Those are credited prior results. The general unicyclic conjecture is explicitly repeated by Gallian's 2026 dynamic survey, \S  super vertex-gracefulness, p.318~\cite{ref2}.
+
+\begin{theorem}
+Every $n$-vertex tree or connected unicyclic graph $G$ is an induced subgraph of a super vertex-graceful graph $H$ of the same type with at most $54n+3$ vertices. All new vertices are at distance at most two from a chosen original root.
+More generally every connected simple $G$ on $n$ vertices and $m$ edges is induced in a connected SVG graph $H$ of the same cyclomatic number $m-n+1$, by attaching only trees of depth at most two to one chosen original root. The order of $H$ is $O(n^{2})$, with deterministic polynomial-time construction.
+\end{theorem}
+
+\section{Four-Leaf Inventory Replacement}
+
+Maintain an injective integer labeling of vertices, with root label 0, and pairwise distinct edge sums. Denote the finite sets of labels and sums by $V$ and E. Suppose $x$ is an already used edge sum but not a vertex label $(x\ne 0)$, and $y$ is an unused edge sum; $y$ may be an already used vertex label or entirely new. Choose an integer $w$ such that $w,\allowbreak a=w-x,\allowbreak b=y-w$ are pairwise distinct, lie outside $V\cup E$, and also differ from $y$. Add two leaves at root 0 with vertex labels a and $b$. Add a leaf of label $x$ to anchor a and a leaf of label $w$ to anchor $b$. Their edge sums, respectively, are $a,\allowbreak b,\allowbreak w,\allowbreak y$. Thus the new vertex/edge sets are
+
+$V'=V\cup \{a,\allowbreak b,\allowbreak x,\allowbreak w\},\allowbreak E'=E\cup \{a,\allowbreak b,\allowbreak w,\allowbreak y\}$.
+
+All entries within each set are distinct, by the freshness assumptions and $x\notin V,\allowbreak y\notin E$. No new edge joins two old vertices. The inventory difference replaces excess edge $\sum  x$ by $y$, while aligning the two anchor labels and $w$. If $y$ was a missing vertex target then both mismatches disappear. If $y$ is new, the excess is relocated from $x$ to $y$. In either case all four new edges are attached as pendant edges, so connectivity and cyclomatic number are unchanged. Root 0 remains available.
+
+\section{Linear Bound for Trees and Unicyclic Graphs}
+
+Let the chosen root have label 0. Order vertices in breadth-first order from it. For a tree every nonroot vertex has one earlier neighbor; for a connected unicyclic graph every vertex has at most two earlier neighbors (rooted tree order away from the sole cycle and its BFS closure). More explicitly, choose a spanning tree formed by deleting one cycle edge and order by its BFS order, so the deleted edge is the only possible extra earlier neighbor. Assign positive labels one at a time from 1..$3n$. At each step fewer than $n$ labels are occupied, and at most two newly formed edge sums need avoid fewer than or equal to $n$ older edge sums (one forbidden candidate per earlier sum and earlier neighbor); these newly formed sums differ automatically, since the earlier neighbors have different labels. An available label exists: at a step assigning a vertex, fewer than $n$ old vertices imply fewer than $n$ old edges, so at most $3(n-1)$ values forbidden. All labels and edge sums lie in $[0,\allowbreak B]$ with $B=6n$, and the edge sums are positive.
+
+For unicyclic $G$ set target $T=V$; for a tree set $T=V\setminus \{0\}$. In both cases $|E|=|T|$. Thus pair the initial sets $E\setminus T$ and $T\setminus E$. Here $E$ contains no 0 initially, and so each $x\in E\setminus T$ is not in $V$ and is nonzero. Use the four-leaf replacement on each pair $(x,\allowbreak y)$, where $x$ and $y$ are initial labels/sums not yet repaired. Fresh anchor labels ensure the previously repaired mismatches are not changed; only $x$ and $y$ are reconciled. No new edge sum 0 appears in the tree case. At most $n$ repairs are needed.
+
+For each repair choose $w$ from the $15n+1$ consecutive integers $[2B+1,\allowbreak 2B+15n+1]$. The set $V\cup E$ initially has size at most $2n$, and each earlier repair adds only the three new values $a,\allowbreak b,\allowbreak w$ (because $x,\allowbreak y$ already belong to the union). Thus before every repair its size is at most $5n$. The equations $w\in V\cup E,\allowbreak w-x\in V\cup E,\allowbreak y-w\in V\cup E$ exclude at most $15n$ values of $w$. Also $a,\allowbreak w$ positive and $b$ negative; $a\ne w$ as $x\ne 0$. All three are outside the original $[0,\allowbreak B]$, so differ from $y$, except $b$ is negative and hence likewise differs. This proves a fresh $w$ exists. All labels created have absolute value at most $M=2B+15n+1=27n+1$.
+
+After the repairs $E=V$ in the unicyclic case and $E=V\setminus \{0\}$ in the tree case, with $V$ containing 0. For every integer $z\in [-M,\allowbreak M]\setminus V$, append a leaf of label $z$ to root 0. The edge sum is $z$, unused before. Now vertex labels are exactly $[-M,\allowbreak M]$, so $p=2M+1$. Edge labels equal $[-M,\allowbreak M]$ if $q=p$ (unicyclic), and $[-M,\allowbreak M]\setminus \{0\}$ if $q=p-1$ (tree). These are precisely $S(p),\allowbreak S(q)$. This proves the main result with $p=54n+3$.
+
+\section{Cycle-Rank Preserving Strengthening}
+
+For arbitrary connected simple $G,\allowbreak n\ge 2$ and $m\ge n-1$, initialize labels with a Sidon set in a polynomial range: choose an odd prime $P$ with $n<P\le 2n$ (Bertrand's theorem) and number vertices 0..$n-1$, root indexed 0. Assign $f(i)=2\Pi +(i^{2}$ mod $P$), using least nonnegative residues. Distinct unordered index pairs give distinct sums: the sum of two residues lies in $[0,\allowbreak 2P-2]$, so equal integer edge sums imply equal index sums and equal sum of residues; reducing modulo $P$ gives equal sums of squares. Since $P$ is odd, equal sums and squared sums imply equal products, and the two unordered pairs are equal as roots of the same quadratic over $F_{P}$. The indices are distinct mod $P$, hence equal as integers. Thus all edge sums are distinct and positive. Let $B$ be any positive bound on their values and the initial labels, e.g. $B=8n^{2}$. The singleton $n=1$ is a tree covered by the previous construction.
+
+Write $t=m-n\ge -1,\allowbreak \varepsilon =0$ if $t$ even and 1 if $t$ odd, and $s=t+\varepsilon$, an even nonnegative integer. Set $T=V$ if $\varepsilon =0$, and $T=V\setminus \{0\}$ otherwise. Then $|E|-|T|=s$. Initially 0 is not in E. Pair every $y\in T\setminus E$ with some distinct $x\in E\setminus T$. There are enough surplus $x$, all nonzero and outside $V$, because $E$ initially has only positive labels. Apply the replacement gadget to those pairs with $w$ chosen from $[2B+1,\allowbreak 2B+3(4n+m)+1]$. Indeed the union size prior to repair is at most $n+m+3n$, and the sign/distinctness argument from the preceding proof applies unchanged. After at most $n$ repairs $E=T\cup X$, where the $s$ elements of $X$ are unpaired initial positive edge sums and are disjoint from V. When $\varepsilon =1$ no repair has introduced edge sum 0. The current labels and sums have absolute value at most $2B+3(4n+m)+1$.
+
+Take $M=120(n+m+B+1)$, divisible by 6, so it strictly exceeds all current magnitudes, $B\le \frac{M}{4}$, and $\frac{s}{2}\le \frac{M}{3}$. Define the desired surplus
+
+$Z=\{\pm (M+1),\allowbreak \cdots ,\allowbreak \pm (M+\frac{s}{2})\}$
+
+(empty if $s=0$).
+
+Pair each $x\in X$ with a distinct $y\in Z$, apply the same replacement, but choose $w$ with sign$(y)$ and $|w|\in [\frac{M}{3},\allowbreak \frac{M}{2}]$, inclusive. Since $|x|\le B$ and $|y|\le M+\frac{s}{2}$, all $w,\allowbreak a=w-x,\allowbreak b=y-w$ lie in $[-M,\allowbreak M]$: $|a|\le \frac{M}{2}+B\le 3M/4$ and $|b|=|y|-|w|\le M+\frac{s}{2}-\frac{M}{3}\le M$. All differ from $y$ outside this interval. The number of old values in $V\cup E$ is at most $n+m+3n+4s\le 5(n+m+1)$; after each surplus replacement the union increases by four fresh entries $a,\allowbreak b,\allowbreak w,\allowbreak y$ (not three). Thus at most $15(n+m+1)$ values of $w$ cause old-label conflicts. The equation $a=w$ is impossible since $x\ne 0$; $a=b$ and $b=w$ each exclude at most one additional value, $2w=x+y$ or $2w=y$ respectively. There are $\frac{M}{6}+1\ge 20(n+m+B+1)+1$ choices, so an allowable $w$ exists. It follows that after processing all surplus $x,\allowbreak E=(V\setminus \{0\}$ if $\varepsilon =1$ else $V)\cup Z$, with $V\subseteq [-M,\allowbreak M]$, and only these edge sums in $Z$ outside the interval.
+
+Complete by adding every missing integer of $[-M,\allowbreak M]$ as a leaf at root 0. We get $p=2M+1,\allowbreak q=p+t$. For $t=2d$ even $(d\ge 0)$, edge labels are exactly $[-M-d,\allowbreak M+d]$. For $t=2d+1$ odd $(d\ge -1)$, edge labels are $\pm 1,\allowbreak \cdots ,\allowbreak \pm (M+d+1)$. In either case this is $S(q)$. Since $n+m+B=O(n^{2})$, the host order is $O(n^{2})$. An alternative initialization gives linear order for every fixed degeneracy bound: take a degeneracy ordering with at most $d$ earlier neighbors per vertex, move the chosen root to the beginning (at most $d+1$ earlier neighbors thereafter), and greedily avoid $n-1$ occupied labels and $(d+1)m$ previous edge-sum conflicts. This gives $B=O(n+(d+1)m)$, and the same proof gives host order $O(n+(d+1)m)$. In particular bounded-degeneracy connected graphs have linear-size extensions preserving cycle rank. All attachments preserve the original connected graph and add one edge per vertex, so the original cyclomatic number is preserved. No edges are added between old vertices.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://dml.cz/bitstream/handle/10338.dmlcz/140458/CzechMathJ_59-2009-1_1.pdf}.
+\bibitem{ref2} \url{https://www.combinatorics.org/files/Surveys/ds6/ds6v29-2026.pdf#page=319}.
+\end{thebibliography}
+\end{document}

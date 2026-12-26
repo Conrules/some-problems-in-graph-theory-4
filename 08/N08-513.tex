@@ -1,0 +1,120 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{The First Hard Order for Structure Recognition}{The First Hard Order for Structure Recognition}
+\paperabstract{For every fixed $k$ at least five, recognizing the hypergraph of induced $k$-vertex subgraphs containing exactly one edge is NP-complete. This places the first hard example just beyond order four.}{structure recognition, computational complexity}
+
+\section{The Recognition Problem}
+
+In Section 8 of {Polynomial Time Recognition of $P_{4}$-structure}~\cite{ref1}, R. B. Hayward, S. Hougardy and B. A. Reed ask if a fixed graph $F$ gives an NP-hard recognition problem beyond the polynomial cases of order at most four. For every fixed \(k\ge5\) take $F$ to have $k$ vertices and exactly one edge. Given a $k$-uniform hypergraph, we seek a graph on the same vertices inducing $F$ on precisely the listed sets.
+
+We reduce from positive one-in-three satisfiability, a case of {Schaefer's dichotomy}~\cite{ref2}. For each occurrence of a variable $x$ introduce a copy $y$ and a private $z$, enforcing \(x+z=z+y=1\). Use the copies in the ternary constraints. In the co-occurrence graph $C$ every pair participates in at most one constraint. All triangles are the pairwise disjoint ternary clauses. Indeed, each auxiliary $z$ has two nonadjacent neighbors, central variables only see auxiliaries, and copies otherwise meet within their own clause. Thus $C$ has no four-clique.
+
+\section{Forcing a Nonedge}
+
+For a pair $u,\allowbreak v$ adjoin $k+1$ private vertices, including $a,\allowbreak b$. In the block $B$ of $k+3$ vertices prescribe every $k$-set containing $a,\allowbreak b$ to have one edge. These positive conditions force the unique edge of $B$ to be ab.
+
+For $k$ at least six, any two edges fit with $a,\allowbreak b$ in one prescribed set. The sole edge must therefore belong to every prescribed set, whose common intersection is the pair $a,\allowbreak b$. For $k$ equal to five suppose ab absent. The other six vertices form R. Write \(w_x\) for the number of neighbors of $x$ in the pair $a,\allowbreak b$. Every triple $T$ of $R$ satisfies
+
+\[   \sum_{x\in T}w_x+|E(T)|=1.  \]
+
+If a weight is positive, triples through that vertex force every other weight and every edge within $R$ to vanish, contradicting a triple avoiding it. With all weights zero every triple has one edge. The maximum degree is then at most one, giving an independent triple, again impossible. Once ab is present every other pair is excluded.
+
+\section{Realization of Constraints}
+
+Use a common vertex $h$ and a vertex for every variable. In each constraint take $h$, its variables and enough private fillers to form a $k$-set. List this set. Guard every pair therein except pairs between $h$ and a variable by the preceding construction, once per distinct pair. Add exactly the prescribed guard sets to the list. Any realization gives an exact-one assignment through adjacency to $h$.
+
+Conversely, with a satisfying assignment put the indicated edges at $h$, leave all guarded pairs absent, use just ab in each guard block, and put an edge between every pair not sharing a block. To see that no unintended set has one edge, let $L$ join pairs sharing a block. A candidate $W$ has at most one missing pair in $L$.
+
+If $W$ meets a guard's private vertices but extends outside that guard, there is exactly one outside vertex. A second private vertex in that guard gives another missing pair. Yet the guard contains at least $k-1$ members of $W$ and only two ordinary vertices. This is impossible.
+
+If $W$ has no guard vertices but contains a filler, an outside vertex relative to that filler’s clause similarly forces a unique filler there. At least $k-2$ other members are inside the clause, including two variables. The outside vertex must meet both in $L$. A different filler would repeat a variable pair. Another variable would make a triangle outside the unique ternary clause containing that pair. Both are impossible.
+
+Finally suppose $W$ consists only of variables and possibly $h$. In $L$ these vertices induce a subgraph of $C$ joined to one universal vertex. Removing an endpoint of a missing pair gives a clique of size at least $k-1$. For $k$ at least six this is impossible. At $k$ equal to five the four-clique contains $h$ and one ternary clause. The fifth vertex must meet two of those variables, giving a second triangle on their edge.
+
+Thus $W$ lies wholly inside a block, where the prescribed sets are exactly right. The construction is polynomial for fixed $k$. Verification enumerates all $k$-sets in polynomial time, proving NP-completeness.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.or.uni-bonn.de/~hougardy/paper/recp4.pdf}.
+\bibitem{ref2} \url{https://www.khoury.northeastern.edu/home/lieber/courses/csg260/f06/materials/papers/max-sat/p216-schaefer.pdf}.
+\end{thebibliography}
+\end{document}

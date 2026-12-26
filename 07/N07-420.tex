@@ -1,0 +1,127 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Unbounded Gaps Between Orbital and Ordinary Chromatic Roots}{Unbounded Gaps Between Orbital and Ordinary Chromatic Roots}
+\paperabstract{By extending two terminals and permuting parallel copies we construct graphs whose largest real orbital chromatic root exceeds the ordinary one by arbitrarily much.}{orbital chromatic polynomial, real root}
+
+\section{The Gap Problem}
+
+D. H. Kim, A. H. Mun and M. Omar, \emph{Chromatic bounds on orbital chromatic roots}~\cite{ref1}, Conjecture 16 (2014), ask whether the greatest real root of the polynomial counting proper coloring orbits can exceed the greatest ordinary real chromatic root by arbitrarily much. We prove this with connected graphs and symmetric groups.
+
+\section{Two-Terminal Seed}
+
+Let \(H_m\) be the complete multipartite graph on \(m\) pairs, and take the two vertices in one part as terminals. Let \(P\) denote its chromatic polynomial and \(P_{=}\) the count when terminal colors agree. Choosing the split pairs gives
+
+\[ P(x)=(x)_m Q_m(x-m),\quad P_{=}(x)=(x)_m Q_{m-1}(x-m),\quad Q_m(y)=\sum_{j=0}^m\binom mj(y)_j. \]
+
+Here subscripts on parentheses denote falling factorials. Differentiating the exponential generating function \(e^z(1+z)^y\) gives
+
+\[ Q_{m+1}=(y+1-m)Q_m+mQ_{m-1}. \]
+
+Consecutive terms cannot have a common zero since \(Q_0=1\). Hence \(P,P_{=}\) have no common real zero above \(m-1\).
+
+Take half-integers \(y=m/2+O(1)\) with integer part of the same parity as \(m\). For large \(m\), \((y)_m<0\), while
+
+\[ \frac{Q_m(y)}{(y)_m}=\sum_{\ell=0}^m\frac{\binom m\ell}{\prod_{h=1}^{\ell}(y-m+h)}\longrightarrow e^{-2}. \]
+
+Indeed the terms through \(L=\lfloor m/4\rfloor\) are bounded by \(6^\ell/\ell!\), and each fixed term tends to \((-2)^\ell/\ell!\). The remaining sum in absolute value is at most \(m4^m(6/m)^L\), since every remaining factor has magnitude at least one half. Thus \(P(X)<0\) at \(X=m+y\).
+
+\section{Moving the Terminals}
+
+Let \(c=P_{=}/x\) and \(d=(P-P_{=})/(x(x-1))\) count colorings for specified equal and specified unequal terminal colors. Extend each terminal by a path of length \(L'\) to a new free end. Write \(A,B\) for the corresponding conditional counts at these ends. The path transfer matrix is the all-ones matrix minus the identity. On constant and zero-sum vectors its eigenvalues are \(x-1\) and minus one. Applying it on both sides of the conditional matrix gives
+
+\[ A-B=c-d,\qquad A+(x-1)B=(x-1)^{2L'}[c+(x-1)d]. \]
+
+The counts are polynomials by color symmetry and the identities extend to real arguments. Above \(m-1\) the two counts have no common zero. At \(X>2\) both, divided by \((X-1)^{2L'}\), approach \(P(X)/X^2<0\). Fix sufficiently long paths. Moving right from \(X\) toward the first zero of \(\max(A,B)\), choose \(X'>X\) with both counts negative and the greater one strictly above minus one.
+
+\section{Permuting Parallel Copies}
+
+Glue \(r\) copies just at corresponding new ends, with \(r\) even. Their ordinary polynomial is \(xA^r+x(x-1)B^r\), positive above \(m-1\). Since an \(m\)-clique remains, the largest ordinary root is exactly \(m-1\). Permuting copies by \(S_r\) gives a multiset count and orbital polynomial
+
+\[ \frac{x A^{\overline r}+x(x-1) B^{\overline r}}{r!},\qquad z^{\overline r}=\prod_{i=0}^{r-1}(z+i). \]
+
+At \(X'\) denote the larger value by \(a\in(-1,0)\) and the smaller by \(b\le a\). The rising factorial of \(a\) is negative. If equal, both terms are negative. If \(b\) is a negative integer its product vanishes eventually. Otherwise for \(b<a\) the absolute product ratio tends to zero, since the logarithms of its eventual factors \(1+(b-a)/(i+a)\) have sum tending to minus infinity. Hence the orbital polynomial is negative at \(X'\) for all sufficiently large even \(r\). It is eventually positive, and therefore has a larger real root. The gap exceeds \(X-(m-1)\), which tends to infinity.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.37236/4412}{doi:10.37236/4412}.
+\end{thebibliography}
+\end{document}

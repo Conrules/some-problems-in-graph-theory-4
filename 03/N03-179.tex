@@ -1,0 +1,107 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Minimum Gossip Graphs of Order Sixteen}{Minimum Gossip Graphs of Order Sixteen}
+\paperabstract{Exhaustive generation gives 683 isomorphism classes. We also certify that every connected triangle-free quartic graph of this order admits a four-edge-coloring.}{gossip graph, edge coloring}
+
+\section{Two Questions at Order Sixteen}
+
+R. Labahn and C. Pietsch, \emph{Characterizing Minimum Gossip Graphs on 16 Vertices}, Sections 7 and 8, ask for an edge-coloring result and an isomorphism census. See~\cite{ref1}. The following finite conclusions use the enumerated instances and certificates in the accompanying archive.
+
+There are 16,828 connected triangle-free simple quartic graphs of order sixteen up to isomorphism. Every one has chromatic index four. Exactly 683 support minimum gossip, of which five are bipartite and three have diameter four.
+
+\section{Candidate Space}
+
+Each vertex initially knows its own item. In synchronous rounds of disjoint calls, partners take the union of their information. Four rounds are necessary since knowledge can at most double. Equality at the end requires equality for every vertex after every round, as any deficit persists. All rounds are perfect matchings and none repeats an edge, since previous partners retain common information. The cube attains this bound of 32 edges. A minimum graph is therefore connected and quartic. A triangle is impossible because after the first two of its calls the endpoints of the last call already share an item.
+
+The census uses nauty's geng with options -cq -$d4 -D_{4} -t 16 32$, specifying exactly these connected triangle-free graphs. Canonical labeling and deduplication give the stated count, also tabulated by Meringer in \emph{Fast Generation of Regular Graphs and Construction of Cages} (1999), Table 2. The file gossip.txt gives each graph in graph6 order and a $32$-digit color certificate. Decode edges by increasing larger endpoint and then increasing smaller endpoint. Each vertex sees each digit zero through three once. This proves the ordinary edge-coloring assertion, since degree four precludes fewer colors.
+
+\section{Exhausting Schedules}
+
+Generate every perfect matching by pairing the first remaining vertex with each available neighbor in turn. Generate three ordered edge-disjoint perfect matchings this way. The remaining edges give the fourth. Starting with singleton sets, update both endpoints of each matching edge to the union of their pre-round sets. Reject if the size after round \(i\) falls below \(2^i\) at any vertex. This exhaustive procedure finds 683 successes and 16,145 failures. The file mgg16.txt provides schedules for the successful graphs.
+
+A second enumeration fixes the colors around vertex zero, backtracks over proper edge-colorings and tries all 24 orders of the colors. This is complete because a global permutation realizes the prescribed order around zero. For each source and target, intersect the vertices reachable in the first two rounds from the source with those reachable backwards in the last two rounds from the target. All intersections must be nonempty, exactly the four-round transfer condition. The two enumeration records agree.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.researchgate.net/publication/2297002_Characterizing_Minimum_Gossip_Graphs_on_16_Vertices}.
+\end{thebibliography}
+\end{document}

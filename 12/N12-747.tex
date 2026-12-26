@@ -1,0 +1,120 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Achromatic Colorings of the Complementary Categorical Product}{Achromatic Colorings of the Complementary Categorical Product}
+\paperabstract{We prove a multiplicative lower bound by grouping pairs of independent color classes and matching their coordinates.}{achromatic number, graph product}
+
+\section{Introduction}
+
+Nowakowski and Rall~\cite[Table~2]{ref1,ref2} asked whether the achromatic number is supermultiplicative under the complementary categorical product. For graphs $G$ and $H$, this product is $G\times^c H=\overline{\bar G\times\bar H}$, where $\times$ denotes the categorical product. We answer their question in the affirmative.
+
+\begin{theorem}
+For all finite simple graphs $G,H$, the achromatic number satisfies $\psi(G\times^c H)\ge\psi(G)\psi(H)$.
+\end{theorem}
+
+\section{Clique Partitions of the Direct Product}
+
+For any graph $X,$ a proper complete coloring is a partition into independent sets such that every two distinct classes have some edge joining them, equivalently the union of any two classes is not independent. Its maximum size is $\psi (X)$. In the complement this is a partition into cliques such that the union of any two is not a clique. Given any clique partition of a graph, repeatedly merge any pair whose union is a clique until no such pair remains; the resulting partition is complete in the complement. The question here is how to control the loss due to these merges.
+
+Let $A=\bar G$ and $B=\bar H$. Choose partitions $C_{1},\allowbreak \cdots ,\allowbreak C_{p}$ of A and $D_{1},\allowbreak \cdots ,\allowbreak D_{q}$ of $B$ into cliques, with no union of two distinct classes a clique, where $p=\psi (G),\allowbreak q=\psi (H)$. The empty-factor case gives $0\ge 0$; hence all classes are nonempty.
+
+In $A\times B$, a clique has injective projections onto both factors, since adjacency in a direct product requires distinct adjacent vertices in both coordinates. For each rectangular set $C_i\times D_j$, with sizes $a=|C_{i}|,\allowbreak b=|D_{j}|$, partition its vertices into exactly $\max (a,\allowbreak b)$ cliques of size $\min (a,\allowbreak b)$. If $a\le b$, number coordinates $0,\allowbreak \cdots ,\allowbreak a-1$ and $0,\allowbreak \cdots ,\allowbreak b-1$ and use $b$ packets
+
+\displaylineitem{$P_{t}=\{(x,(x+t)$ mod $b$): $0\le x<a\},\allowbreak t=0,\allowbreak \cdots ,\allowbreak b-1$.}
+
+The packets form a partition because each cell has unique $t$, and each is a clique because both coordinate projections are injective and the factors are cliques. Each packet projects onto the FULL class $C_{i}$. Mark it first-type. If $a>b$, interchange roles and mark all packets second-type. If $a=b=1$, mark the single packet protected, as it has both full projections; when $a=b>1$ either ordinary type is fine.
+
+Consider two distinct first-type packets anywhere in $A\times B$. If their full first-coordinate classes are the same $C_{i}$, their projections intersect, so their union cannot form a clique in the direct product. Distinct packets are disjoint; thus equal first-coordinate projections give two distinct vertices with identical first coordinate, which are not adjacent. If their full first-coordinate classes differ, the first projection of their union contains $C_{i}\cup C_{i'}$, not a clique by the complete coloring assumption. Again their union cannot be a clique. This obstruction is hereditary under adding further packets. Similarly no clique can contain two second-type packets. A protected packet cannot lie in a clique with any other packet, since its first and second projections are full classes and it obstructs both types (and all other protected packets).
+
+Start with all packets and perform arbitrary clique merges until no more are possible. Every final clique is a union of whole initial packets, so each contains at most two ordinary packets (one per type), and any protected packet remains alone. Let $z$ be the number of rectangles with $a=b=1$, and $M$ the number of ordinary packets. Each remaining rectangle contributes $\max (a,\allowbreak b)\ge 2$ ordinary packets, so $M\ge 2(pq-z)$. Therefore the final number of cliques is at least
+
+\displaylineitem{$z + \lceil \frac{M}{2}\rceil  \ge  z + (pq-z) =$ pq.}
+
+By maximality of merging this is a complete proper coloring of the complement of $A\times B$, namely $G\times^c H$. \hfill\(\square\)
+
+This is a constructive proof for arbitrary complete colorings of the input factors, not just optimal ones. It also handles completely independent graphs, singleton classes, and non-connected graphs. No finite bound or probabilistic assumption is used. It illustrates why naive product of color classes is not itself independent: the cyclic packet refinement and hereditary obstruction are both necessary.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.7151/dmgt.1023}{doi:10.7151/dmgt.1023}.
+\bibitem{ref2} \url{https://bibliotekanauki.pl/articles/972041.pdf#page=13}.
+\end{thebibliography}
+\end{document}

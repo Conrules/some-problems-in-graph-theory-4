@@ -1,0 +1,171 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Orientations without Odd Directed Cycles}{Orientations without Odd Directed Cycles}
+\paperabstract{We prove that minimizing the maximum outdegree over orientations without odd directed cycles is NP-hard and that the threshold problem is NP-complete.}{orientation, directed cycle}
+
+\section{Introduction}
+
+Jensen and Toft~\cite[Section~13.9]{ref1} asked whether the coloring bound $R(G)$ can be computed in polynomial time. The parameter comes from restricting the set of orientations to those without directed odd cycles.
+
+For a finite simple undirected graph, let
+
+\[R(G)=1+\min_D\max_{v\in V(G)}d_D^+(v),\]
+
+where $D$ ranges over all orientations of $G$ having no directed odd cycle. For an empty graph adopt $R=1$; no reduction below depends on this convention. The question addressed is exact computation of this parameter in polynomial time.
+
+\begin{theorem}
+Deciding whether $R(G)\le K$ is NP-complete even if $G=U\vee I_s$, where $U$ is cubic, $I_s$ is an independent set of size $s$, and $\vee$ denotes the join.
+\end{theorem}
+
+We prove a weighted structural equivalence, and then give two reductions, including one directly from unrestricted Independent Set.
+
+\section{Parity in Strong Components}
+
+A digraph has no odd directed simple cycle if and only if the underlying graph of each strongly connected component is bipartite.
+
+The reverse implication follows because every directed cycle lies in a strong component. For the forward implication, all directed closed walks have even length: recursively split any repeated vertex of a closed walk until it is a sum of directed simple cycles. In a strongly connected component, fix root $r$. The parity of the length of any directed walk from $r$ to $v$ is well-defined, since one can append a fixed directed walk from $v$ to $r$ and compare the resulting even closed walks. For each arc $u\to v$ this parity changes, yielding the required bipartition. Singleton components are permitted.
+
+\subsection{A Reduction to Weighted Independent Set}
+
+Let $H$ be any simple graph on $n\ge 2$ vertices, and $s\ge n$ an integer. Put $G=H\vee I_{s}$ and $w(v)=n-1-\operatorname{deg}_{H}(v) (a$ nonnegative integer). Then
+
+\displaylineitem{$R(G) \le  n$  if and only if  there is an independent set $J\subset V(H)$}
+
+\displaylineitem{with $\sum _{v\in J} w(v) \ge  s$.}
+
+\emph{Necessity.} Suppose $D$ is a qualifying orientation of $G$ with maximum outdegree at most $n-1$. Let $S$ be a source strong component of $D$, i.e. no arc enters $S$ from outside. Such a component exists in every finite digraph. It must contain both original and anchor vertices: if it contained only original vertices, every one would direct all $s$ edges towards the anchors and exceed $n-1$; if it contained only anchors, every one would direct all $n$ edges towards the original vertices, again impossible.
+
+Write $J=S\cap V(H),\allowbreak T=S\cap V(I_{s}),\allowbreak i=|J|\ge 1$ and $r=|T|\ge 1$. By Lemma $1,\allowbreak G[S]$ is bipartite. Since every anchor is adjacent to every original vertex, $J$ must be independent (otherwise two adjacent $J$ vertices and an anchor would be a triangle). Consequently $G[S]=K_{i,\allowbreak r}$.
+
+Every anchor has total degree $n$ and needs indegree at least 1. Each original $v$ has degree $s+\operatorname{deg}_{H}(v)$ and hence indegree at least $s-w(v)$. All these required incoming arcs are inside S. Summing them and using the exact number ir of internal edges gives
+
+\displaylineitem{$r + i s - \sum _{v\in J}w(v) \le$ ir,}
+
+or
+
+\displaylineitem{$\sum _{v\in J}w(v) \ge  r+i(s-r)$}
+
+\displaylineitem{$= s+(i-1)(s-r) \ge  s$.}
+
+\emph{Sufficiency.} Suppose $J$ is independent and has total weight at least $s$. Distribute all $s$ anchors among vertices of $J$ so no vertex $v$ receives more than $w(v)$ anchors. Orient the edge joining each anchor to its assigned vertex from that vertex into the anchor; orient all other $J$–anchor edges toward J. In the block $S=J\cup I_{s}$, every anchor has exactly one incoming arc, and every $v\in J$ has at most $w(v)$ outgoing arcs. Orient all edges between $S$ and $H-J$ out of $S$, and orient $H-J$ acyclically by any ordering. Each anchor has total outdegree exactly $n-1$; each $v\in J$ has outdegree at most $w(v)+\operatorname{deg}_{H}(v)=n-1$; each remaining original vertex has outdegree at most $n-1$. Within $S$ every cycle is even (the underlying graph is complete bipartite), and no directed cycle crosses the cut to $H-$J. This proves sufficiency.
+
+\subsection{NP-Completeness}
+
+Membership in NP follows from an orientation certificate: verify edge directions and outdegrees, compute strong components, and check each induced underlying graph for bipartiteness. All these checks are polynomial by Lemma 1.
+
+\textbf{Short cubic reduction.} Independent Set is NP-complete even on 3-regular Hamiltonian planar graphs, by H. Fleischner, G. Sabidussi and V.I. Sarvanov, Discrete Mathematics 310 (2010), 2742–2749~\cite{ref2}; in particular it is NP-complete on simple cubic graphs. Let $U$ be such an input graph of order $n\ge 8$ and threshold $k\ge 2$; the excluded cases can be answered directly. We may assume $k\le n$. Set
+
+\displaylineitem{$s=k(n-4),\allowbreak G=U\vee I_{s},\allowbreak K=n$.}
+
+Then $s\ge n$ because $k\ge 2$ and $n\ge 8$. Each $w(v)=n-4$. Theorem 2 gives
+
+\displaylineitem{$R(G)\le K  \Leftrightarrow   (n-4)\alpha (U)\ge k(n-4)  \Leftrightarrow   \alpha (U)\ge k$.}
+
+The reduction uses $O(n^{2})$ vertices and $O(n^{3})$ edges.
+
+\textbf{Alternative reduction directly from ordinary Independent Set.} Let $H$ be any $h$-vertex input graph with $h\ge 2$ and $1\le k\le h$. Put $M=h^{2}$ and let $H'$ be the disjoint union of $H$ and $M$ isolated vertices, with $n=h+$M. In $H'$ the isolated vertices have weight $n-1$, whereas the original vertices have weights in $[n-h,\allowbreak n-1]$. Let
+
+\displaylineitem{$s=M(n-1)+k(n-h),\allowbreak G=H'\vee I_{s},\allowbreak K=n$.}
+
+Certainly $s\ge n$. If $H$ has an independent $k$-set, its union with all isolated vertices has weight at least $s$. If $\alpha (H)\le k-1$, any independent set of $H'$ has weight at most $M(n-1)+(k-1)(n-1)$, which is strictly less than $s$ because
+
+\displaylineitem{$k(n-h)-(k-1)(n-1)=M-(k-1)(h-1)>0$.}
+
+By Theorem 2 the output therefore has $R(G)\le K$ exactly when the original answer is yes. The construction is polynomial ($O(h^{4})$ vertices, $O(h^{6})$ edges). This proves NP-hardness without relying on the stronger cubic restriction result.
+
+\section{Additional Exact Range}
+
+More generally, let $s\ge n,\allowbreak \Delta (H)\le d<n$, and write $a=n-d>0$ and $w_{d}(v)=d-\operatorname{deg}_{H}(v)$. Then
+
+\[R(H\vee I_s)\le d+1\quad\Longleftrightarrow\quad\text{there is an independent set }J\text{ with }\sum_{v\in J}w_d(v)\ge sa.\]
+
+Indeed the source-component argument gives $i\ge a$ (every anchor requires at least a incoming vertices) and $\sum_{v\in J}w_d(v)\ge ra+i(s-r)\ge sa$. Conversely, since each $w_{d}\le d<s,$ a set satisfying the sum condition has at least a vertices. Choose a simple bipartite graph between all $s$ anchors and $J$ with anchor degree exactly a and original degree at most $w_{d}$. This is a bipartite capacitated matching, feasible by Hall's condition: for $t$ anchors, $\sum _{v\in J}\min (t,\allowbreak w_{d}(v))\ge (t/s)\sum w_{d}\ge ta$, since each $w_{d}\le s$. Orient these edges from $J$ to the anchors and all other cross edges to $J$; finish as above. Each anchor has outdegree $n-a=d$, each $v\in J$ has outdegree at most $d$, and the residual orientation is possible since $\Delta (H)\le d$. When $d\ge n$, orient all anchors toward $H$ and orient $H$ acyclically; hence this threshold always succeeds.
+
+For comparison, Alon and Tarsi~\cite{ref3} obtained list-coloring bounds from a broader family of orientations.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://djvu.online/file/sNID8jjCqAw5z}.
+\bibitem{ref2} \href{https://doi.org/10.1016/j.disc.2010.05.028}{doi:10.1016/j.disc.2010.05.028}.
+\bibitem{ref3} \url{https://web.math.princeton.edu/~nalon/PDFS/chrom3.pdf}.
+\end{thebibliography}
+\end{document}

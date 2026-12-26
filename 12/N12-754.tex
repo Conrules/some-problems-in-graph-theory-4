@@ -1,0 +1,162 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Rainbow-Path Avoidance in Cubic Graphs}{Rainbow-Path Avoidance in Cubic Graphs}
+\paperabstract{We determine the maximum number of colors in a coloring with no rainbow three-vertex path over connected cubic graphs of each order, and separately over the bridgeless class.}{rainbow path, cubic graph}
+
+\section{Introduction}
+
+Goddard and Xu~\cite[Section~3.3.3]{ref1,ref2} asked for the extremal values of $\operatorname{NR}_{P_3}$ on cubic graphs. They proved the upper bound $\frac{2n}{5}$ for the maximum, exhibited a family using $\frac{3n}{8}+O(1)$ colors and asked whether this construction is optimal. We determine the maximum for every order.
+
+Here graph colorings need not be proper. A coloring is valid exactly when each closed neighborhood has at most two distinct colors: if it has at least three colors, the center has neighbors of two colors different from its own, giving a rainbow path on three vertices; conversely such a rainbow path gives a three-color closed neighborhood of its center. Paths need not be induced, as in the original.
+
+\begin{theorem}
+For every even integer $n\ge6$, the maximum of $NR_{P_3}(G)$ over connected simple cubic graphs of order $n$ is $\lfloor\frac{3n+2}{8}\rfloor$. If $G$ is also required to be bridgeless, the maximum is $\lfloor\frac{3n}{8}\rfloor$. Both maxima are two for $n=4$.
+\end{theorem}
+
+\section{A Color-Quotient Discharging Argument}
+
+Let $q$ be the number of colors of a valid coloring of a connected cubic graph G. For $n\ge 6$ the stated general upper bound is at least 2, so assume $q\ge 3$. Form a simple color quotient $Q$, with one vertex for each color and an edge whenever $G$ has an edge between the two color classes. It is connected. Every graph vertex is adjacent to vertices of at most one other color. Thus for each color $i$, its boundary ports $P_{(ij)}$ (the vertices of color $i$ adjacent to at least one vertex of color $j$) for different $j\in N_{Q}(i)$ are nonempty and pairwise disjoint. No connectedness of individual color classes is assumed.
+
+Call a class small if its size is 1 or 2, and large otherwise. The following port lower bounds are immediate from cubicity and simplicity:
+
+\entry{A size-1 class is a leaf in $Q$, and its unique neighbor has a port of size at least 3 toward it.}
+
+\entry{A size-2 class has quotient degree at most 2; each of its vertices has at most one same-color neighbor and hence at least two distinct neighbors of another color. If it is a leaf, the opposite port has at least two vertices. If its quotient degree is 2, its own two ports each have one vertex, and each opposite port has at least two vertices.}
+
+\entry{Small classes cannot be adjacent to one another when $q\ge 3$. The size-1 case follows from the opposite size at least 3. If two size-2 classes are adjacent, each must use a port with at least two vertices toward the other (every vertex of the opposite class in that port needs two distinct cross neighbors). So both are leaves and connectedness confines $Q$ to two vertices, a contradiction.}
+
+Delete from $Q$ the small leaf classes, obtaining $Q'$. This is a nonempty connected graph. Remaining small classes have size 2 and degree 2 in $Q$'; their neighbors are large. To each large class $i$ associate its deleted leaf neighbors. Write $s_{i}\ge 3$ for its size, $a_{i}$ for the number of attached size-1 leaves, $b_{i}$ for attached size-2 leaves, $d_{i}=\operatorname{deg}_{(Q')}(i)$, and $g_{i}$ for the number of its size-2, degree-2 neighbors in $Q'$. The distinct ports give
+
+\displaylineitem{$s_{i} \ge  3a_{i} + 2b_{i} + d_{i} + g_{i}$.        (1)}
+
+Use the additive weight $3n-8q$. Group each large class with its attached small leaves. Its weight is $3s_{i}-8-5a_{i}-2b_{i}$. Every remaining small class has weight $-2$. Transfer one unit from each large class to each of its $g_{i}$ small neighbors. All the latter attain weight zero (each has two distinct large neighbors), and the remaining weight on large class $i$ is
+
+\displaylineitem{$W_{i}=3s_{i}-8-5a_{i}-2b_{i}-g_{i}$.}
+
+If $Q'$ has at least two vertices, $d_{i}\ge 1$. We claim $W_{i}\ge d_{i}-2$:
+
+\entry{If $a_{i}+b_{i}\ge 1, (1)$ gives $W_{i}\ge 4(a_{i}+b_{i})+3d_{i}+2g_{i}-8\ge d_{i}-2$ because $d_{i}\ge 1$.}
+
+\entry{If $a_{i}+b_{i}=0$ and $d_{i}=1$, then $s_{i}\ge 3,\allowbreak g_{i}\le 1$, giving $W_{i}\ge 0>-1$.}
+
+\entry{If $a_{i}+b_{i}=0$ and $d_{i}=2$, then $s_{i}\ge \max (3,\allowbreak 2+g_{i})$. For $g_{i}=0,\allowbreak 1,\allowbreak 2$ the resulting respective lower bounds on $W_{i}$ are 1,0,2, all nonnegative.}
+
+\entry{If $a_{i}+b_{i}=0$ and $d_{i}\ge 3, (1)$ gives $W_{i}\ge 3d_{i}+2g_{i}-8\ge d_{i}-2$.}
+
+Summing over $Q' (a$ remaining small class has both final weight and $d_{i}-2$ equal to zero) yields
+
+\displaylineitem{$3n-8q \ge  \sum _{(i\in Q')}(d_{i}-2) = 2(|E(Q')|-|V(Q')|) \ge  -2$.}
+
+If $Q'$ is a singleton, that vertex is large (a degree-2 small vertex could not be isolated), and it has at least two small leaves because $q\ge 3$. In this case $3n-8q\ge 4(a_{i}+b_{i})-8\ge 0$ directly from (1). This proves the universal upper bound.
+
+\section{Bridgeless Improvement}
+
+Since $n$ is even, the two asserted numerical bounds differ only for $n\equiv 2$ mod8. If the larger value is achieved for such $n$, then $3n-8q=-2$ (and $q\ge 3$, except $n=2$ for which there is no simple cubic graph). By the preceding proof $Q'$ has at least two vertices and is a tree, and every local inequality is equality. Choose a leaf of $Q'$. It is necessarily large (all remaining small classes have degree 2). Therefore $d_{i}=1,\allowbreak W_{i}=-1$. Inspecting the discharging inequalities, necessarily $a_{i}+b_{i}=1,\allowbreak g_{i}=0$, and equality holds in (1). There are two cases.
+
+$(a) a_{i}=1,\allowbreak b_{i}=0,\allowbreak s_{i}=4$. Three vertices in the large class are adjacent to the unique vertex of the attached size-1 class, and each has no other cross-neighbor color. All three have two internal neighbors. The fourth vertex is the sole port toward the rest of $Q'$. Its number $m$ of external edges satisfies $1\le m\le 3$. The sum of internal degrees in the large class is $6+(3-m)$, even, so $m$ is odd. If $m=3$ then that fourth vertex has no internal edge and the other three form a triangle. Those three and the attached singleton form an independent connected component of $G$ (indeed $K_{4}$), impossible since $q\ge 3$ and $G$ connected. Thus $m=1$.
+
+$(b) a_{i}=0,\allowbreak b_{i}=1,\allowbreak s_{i}=3$. Two vertices in the large class are the port to the attached two-vertex class; its third vertex is the unique port toward the rest of $Q'$. Each vertex of the attached small class needs at least two distinct cross neighbors, and the opposite port has size two. Thus the cross graph to the attached class is $K_{2,\allowbreak 2}$, and the two small-class vertices must be joined internally to have degree 3. The two port vertices in the large class each have one internal neighbor. They cannot be adjacent to each other, for then they and the attached two vertices form an independent $K_{4}$ component. Hence both are adjacent to the third vertex of the large class, which therefore has precisely one external edge toward the rest of $Q'$.
+
+In either case the single external edge connecting the whole group of the large class plus its attached leaf to all other color classes is a bridge of G. Thus a bridgeless $G$ cannot attain the larger value. The bound $\lfloor 3n/8\rfloor$ follows.
+
+\section{Constructions: all even orders}
+
+Each "block" below receives one new color, all distinct between blocks. By construction every vertex of a block has external neighbors in at most one other block; all closed neighborhoods therefore contain at most two colors. Every specified edge is simple.
+
+\textbf{Eight-vertex module.} Take an edge xy as one block, and two triangles abc,def as two other blocks. Join $x$ to $a,\allowbreak b$ and $y$ to $d,\allowbreak e$. The third vertices $c,\allowbreak f$ of the triangles are terminals of degree 2, and every other vertex has degree 3. The module has eight vertices and three colors. Joining these modules cyclically, $f_{i}$ to $c_{(i+1)}$, yields for every $m\ge 1$ a connected cubic graph on $8m$ vertices with $3m$ colors; all its edges lie on cycles.
+
+\textbf{End module.} A two-vertex edge xy forms one color block. A path uwv, with middle vertex $w$, forms another block. Join both $x,\allowbreak y$ to both $u,\allowbreak v$. The sole degree-2 terminal is $w$; every other vertex has degree 3. Join the terminals of two disjoint end modules to obtain a connected cubic graph on 10 vertices with four colors. Replacing the single connecting edge by an eight-vertex module (join each of its terminals to an old endpoint) adds eight vertices and three colors, preserves degree and validity, and leaves single edges on which this operation can be repeated.
+
+\textbf{Four-vertex module.} A single-color $K_{4}$ minus one edge with the two missing-edge endpoints as terminals has four vertices and one color. Insert it on any suitable connecting edge in the ten-vertex construction. This produces a $14$-vertex graph with five colors, and the eight-vertex insertion can be iterated on the remaining connecting edges.
+
+\textbf{Triangle inflation.} Replace any cubic vertex by a triangle of three vertices of its color, attaching its three old neighbors bijectively to the three new vertices. This adds two vertices without changing color count or validity. In particular inflating the $10+8m$ construction gives $12+8m$ vertices and $4+3m$ colors.
+
+These furnish the bound in all four congruence classes for $n\ge 8$: $n=8m,\allowbreak 8m+2,\allowbreak 8m+4,\allowbreak 8m+6$, with the latter three $m\ge 1$. For $n=6$ a triangular prism colored by triangles attains 2; for $n=4 K_{4}$ admits precisely two colors at most.
+
+For the bridgeless bound, start with the cyclic eight-vertex module construction on $8m$ vertices $(m\ge 1)$. For $n=8m+2$ use triangle inflation. For $n=8m+4$ insert a four-vertex module on an inter-module edge. For $n=8m+6$ insert two single-color triangles, with two corresponding vertex-pairs connected by matching edges between the triangles, and with their unused vertices as the two degree-2 terminals, attaching them to the old connecting-edge endpoints. This adds six vertices and two colors. Each insertion preserves validity and leaves every edge on a cycle: the old connecting edge lay on a cycle and the new two-terminal module has all edges either internal on a cycle or on a terminal-to-terminal path; the old alternate path completes the latter paths to cycles. The triangle inflation similarly preserves absence of bridges. Small $n=4,\allowbreak 6$ are handled by $K_{4}$ and the triangular prism. The bridgeless maxima are proved.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://bibliotekanauki.pl/articles/31340560.pdf}.
+\bibitem{ref2} \url{https://people.computing.clemson.edu/~goddard/papers/noRainbow.pdf}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,117 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Folded Covers by Sparse Graphs}{Folded Covers by Sparse Graphs}
+\paperabstract{We prove that the density lower bound is attained for every admissible pair of sparsity parameters. The construction splits vertices by a matroid partition argument.}{folded cover, sparse graph}
+
+\section{Sharp Folded Covering Bound}
+
+Peter Stumpf’s {2017 thesis}~\cite{ref1}, Section 8.2, asks after Question 8.3 whether the bound of Lemma 4.27 is attained for folded covers. Here \(a\ge1,\ 0\le b<2a\) are integers. A guest satisfies \(e(U)\le a|U|-b\) on every vertex set of size at least two. A folded cover maps guests homomorphically onto the host edges with at most $k$ preimages per vertex across the family.
+
+For a host $H$ with an edge, the least $k$ is
+
+\[  \max_{|U|\ge2}\left\lceil\frac{e_H(U)+b}{a|U|}\right\rceil.  \]
+
+Indeed for a set containing an edge, its preimages have at most \(k|U|\) vertices and the guest inequalities subtract $b$ at least once. Edgeless sets satisfy the required inequality automatically. We prove sufficiency by splitting vertices.
+
+\section{Unequal Capacities}
+
+Give each vertex $x$ an integer capacity \(c_x\ge a\) and assume \(e(U)\le c(U)-b\) on sets of size at least two, where $c$ is additive. Split $v$ of capacity \(p+q\) into two nonadjacent vertices of capacities \(c_1=p,c_2=q\), both at least a. To distribute its neighbors \(X=N(v)\), write \(W=V\setminus\{v\}\) and \(f(U)=c(U)-b-e(U)\). For $i$ define independence on $X$ by
+
+\[  |I\cap U|\le c_i+f(U)\qquad(\varnothing\ne U\subseteq W).  \]
+
+The bounds are nonnegative and at least one for singletons. For intersecting sets the right side is submodular by supermodularity of induced edge counts. Thus intersecting tight sets for a fixed independent I have tight union and intersection. Maximal tight sets are disjoint. If no element of \(J\setminus I\) can augment I, these sets cover the difference by integrality. An independent $J$ has no more elements than I on each such set or on their exterior. This proves matroid exchange.
+
+\section{Rank Comparison}
+
+For \(L\subseteq X\) take a maximum independent subset in matroid $i$ and retain the maximal tight sets meeting omitted elements of L. None is a singleton. In such a set $U$ put \(t=|L\cap U|\) and let $d$ be its omitted count. Then \(t-d=c_i+f(U)\ge c_i\), and applying original sparsity to $U$ together with $v$ gives \(t\le p+q+f(U)\). Thus \(d\le c_{3-i}\) and \(d/t\le c_{3-i}/(p+q)\). Summing over the disjoint sets gives rank at least \(c_i|L|/(p+q)\). The two ranks sum to at least \(|L|\), so Edmonds’ matroid union theorem partitions $X$ into independent sets for the respective copies.
+
+A set meeting one copy satisfies sparsity by its independence inequality. A set meeting both contracts to the old set with the same capacity and edge count, except that the two copies alone satisfy the inequality directly. Other sets are unchanged. This proves the splitting lemma.
+
+\section{Construction}
+
+Start with capacities ka and split off a at a time until all capacities are a. The resulting simple guest has $k$ clones per vertex and exactly one lift of each edge. The condition for a proposed independent set can be checked by maximizing \(e(U)+|I\cap U|-c(U)\) over nonempty U. Use a maximum-weight closure instance with a unit node per edge requiring both endpoints, vertex weights given by membership minus capacity, and force each possible vertex in turn. This provides polynomial independence oracles for matroid union. One need only try $k$ up to the number of edges, since individual edges give a cover. The known case \(b=0\) is included.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://i11www.iti.kit.edu/_media/teaching/theses/ma-stumpf-17.pdf#page=84}.
+\end{thebibliography}
+\end{document}

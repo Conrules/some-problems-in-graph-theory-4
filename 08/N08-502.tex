@@ -1,0 +1,150 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Ambiguous Graphs without an Induced Triangular Prism}{Ambiguous Graphs without an Induced Triangular Prism}
+\paperabstract{A graph on fifty-two vertices refutes the proposed induced-prism condition for ambiguity. The construction also yields examples of unbounded order.}{ambiguous graph, induced prism}
+
+\section{Introduction}
+
+S. Poljak and D. Turzík, "On amalgamation of graphs and essential sets of generators", Commentationes Mathematicae Universitatis Carolinae 19(2) (1978), pp359–369. Primary~\cite{ref1};~\cite{ref2}. Final remark $p368$ explicitly conjectures every ambiguous graph contains the subgraph in Figure 2; inspect Figure $2 p369$, two triangles joined by a matching, the triangular prism. Definition $p360$ explicitly says subgraph means induced. Authors' Theorem 3 proves every 3-generated graph unambiguous and gives 16-point ambiguous graph. Here solve final conjecture by 52-point induced-prism-free ambiguous graph, and infinite connected family.
+
+\section{Definitions}
+
+For a set $\Lambda$ of nonnegative integers, $L(\Lambda )$ is smallest class containing $K_{j}$ for $j\in \Lambda$ and closed under free amalgam: $G$ formed from proper induced subgraphs $G_{1},\allowbreak G_{2}$ whose vertex union is $V(G)$ and edge union is $E(G)$, with their induced intersection $H$, provided all three $G_{1},\allowbreak H,\allowbreak G_{2}$ already belong to class. Equivalently no edge joins exclusive vertices of $G_{1},\allowbreak G_{2}$. An integer is essential if in every generating $\Lambda$; graph ambiguous if the set of essential generators does not generate it. Every maximal clique size is required in every generating $\Lambda$, because maximal clique lies in one of the two children of any free amalgam (vertices on both exclusive sides would be nonadjacent), and following it recursively must reach exactly its complete graph size. This is also part of their Theorem 1.
+
+\section{Counterexample}
+
+Let $H$ be the incidence graph of the projective plane PG(2,3). Explicitly $P$ consists of nonzero triples of $F_{3}^{3}$ normalized by scaling their first nonzero coordinate to 1. There are 13. Two disjoint copies of $P$ stand for points and lines, adjacent if and only if dot product$=0$ in $F_{3}$. $H$ is bipartite, 26 vertices, every degree 4 (kernel dimension2 has four projective points); any pair of distinct point representatives is linearly independent, hence has exactly one common line (one-dimensional perpendicular space), similarly for two lines. Thus no $C_{4}$, girth $\ge 6$. $H$ has a perfect matching by regular bipartite Hall. Let $G=L(H)$, so $|V(G)|=52$.
+
+\subsection{Prism-Free}
+
+In line graph of triangle-free $H$ each triangle corresponds to three edges incident with common vertex (otherwise those edges form a triangle in $H$). If an induced prism were present, its two disjoint triples of adjacent edges correspond to star centers $u,\allowbreak v$. They must differ (if same center there would be all 9 cross-adjacencies). Neither triple contains uv: such edge would be adjacent to all three in the other triple, contrary to prism's one cross neighbor. For each matched cross pair, original edges have distinct star centers $u,\allowbreak v$, so their other endpoints coincide. The matching gives three distinct common neighbors of $u,\allowbreak v$, impossible in $C_{4}$-free H. Thus no induced prism.
+
+\subsection{Generation Lemma, Notation}
+
+For $F\subseteq E(H)$, use $L(F)=$line graph of subgraph on edges $F$ (isolated underlying vertices ignored). $F_{1},\allowbreak F_{2}$ define free amalgam $L(F_{1}\cup F_{2})$ if and only if no edge of $F_{1}\setminus F_{2}$ shares endpoint with any edge of $F_{2}\setminus F_{1}$. Intersection is $L(F_{1}\cap F_{2})$. Empty edge set gives $K_{0}$. Disjoint unions can be generated if $K_{0}$ allowed.
+
+1. If underlying forest $F$ has all nonzero degrees in $D\cup \{1\},\allowbreak L(F)$ is generated by $\{0,\allowbreak 1\}\cup D$. Its maximal cliques are incident-edge stars of vertices degree $\ge 2$, plus $K_{1}$ for isolated edges. Each tree component is built by gluing these complete graphs along single vertices (shared edges between adjacent centers). To see induction, the induced tree on degree $\ge 2$ vertices has a leaf if at least two; take its whole star clique, remaining edges including only its edge to the next internal vertex; overlap one vertex and no adjacent exclusive edges. For a star single clique; disconnected union handled with $K_{0}$.
+
+2. If $F$ consists of one simple cycle of length $\ge 4$ with only pendant edges at cycle vertices (and possible isolated underlying vertices), and all cycle vertex degrees in $D$, then $L(F)$ generated by $\{0,\allowbreak 1\}\cup D$. Split the cycle vertex sequence into two consecutive paths, each with at least two vertices; take all edges incident to cycle vertices in each path. Both proper edge subsets, no exclusive edges share endpoint (cross path-border edges are overlap), overlap consists exactly of two cycle cut edges, disjoint, so line graph two isolated vertices generated by $K_{0},\allowbreak K_{1}$. Each piece is forest of consecutive full stars, with all additional boundary endpoints degree 1. Apply (1).
+
+3. In a graph of girth $\ge 5$, any outside vertex has at most one neighbor on a shortest simple cycle $C$: if two, shorter arc between them length $\le \lfloor |C|/2\rfloor$, plus two edges gives cycle shorter than $|C|$ (for $|C|\ge 5$). $C$ induced by shortestness. Thus $F_{1}$ of all edges incident with $C$ exactly a cycle with pendant edges; $F_{2}=F\setminus E(C)$; $F_{1}\cap F_{2}$ consists of the outward edges, disjoint stars at cycle vertices, each outside endpoint degree 1. When $F_{1}$ is all edges, use (2) directly. Otherwise both $F_{1},\allowbreak F_{2}$ proper, no exclusive edges share endpoint (cycle exclusives have endpoints on $C,\allowbreak F_{2}$-only edges outside $C$), so free amalgam. Both $F_{2}$ and $F_{1}$ remain within girth bound. Note $F$ may be disconnected; either split into components first or same cycle operation works on all $F$ (outside components independent).
+
+\subsection{\texorpdfstring{$\Lambda 1=\{0,\allowbreak 1,\allowbreak 2,\allowbreak 4\}$ generates $G$}{Lambda 1=0, 1, 2, 4 generates G}}
+
+More generally any finite simple $F$ of girth $\ge 5$ with degrees in $\{0,\allowbreak 2,\allowbreak 4\}$ has $L(F)\in L(\Lambda 1)$. Induct on \#edges. Empty trivial. If cycle absent $F$ empty since finite nontrivial forest has degree 1. Otherwise choose shortest $C$, use (3). $F_{1}$ has degrees 2 or 4 at cycle vertices, hence by (2) generates. $F_{1}\cap F_{2}$ disjoint stars with two edges at each 4-degree cycle vertex, none at 2-degree, generates from $K_{0},\allowbreak K_{2}$ (or empty). $F_{2}$ all degrees 0,2,4 after removing two incident cycle edges, smaller, induction. The $F_{1}=$all case already resolved. $H$ even, yes.
+
+\subsection{\texorpdfstring{$\Lambda 2=\{0,\allowbreak 1,\allowbreak 3,\allowbreak 4\}$ generates $G$}{Lambda 2=0, 1, 3, 4 generates G}}
+
+First any finite graph $F$ of girth $\ge 5$ and degrees $\{0,\allowbreak 1,\allowbreak 3\}$ has $L(F)$ generated by $\{0,\allowbreak 1,\allowbreak 3\}$. Forest via (1). If cyclic, shortest $C$; all cycle vertices degree 3. Apply (3): $F_{1}$ cycle with one pendant at each vertex, (2) applies, $F_{1}\cap F_{2}$ matching giving isolated $K1s,\allowbreak F_{2}$ degrees still 0,1,3, smaller. Thus induction.
+
+Now fix perfect matching $M$ of H. Delete its edges sequentially; immediately before deletion of $uv\in M$, both $u,\allowbreak v$ still degree 4. $F_{1}$ includes all 7 edges incident to $u$ or $v$, forms double star since $H$ triangle-free (other neighbors distinct). $L(F_{1})$ is two $K_{4}$ sharing one vertex, generated $\Lambda 2$. $F_{2}$ current graph minus uv; $F_{1}\cap F_{2}$ consists of two disjoint 3-stars, hence two $K_{3}$ line graphs generated $\Lambda 2$ via $K_{0}$. No exclusive edges share endpoint: $F_{1}\setminus F_{2}=uv,\allowbreak F_{2}\setminus F_{1}$ no edge incident $u/v$. If $F_{1}=$all graph (not in this 26-point regular sequence, but in general) $L(F_{1}$) already generated. Otherwise both proper. After deleting every $M$ edge residual cubic, preceding paragraph handles it. Induct backward through $M$ removals to get $G\in L(\Lambda 2)$.
+
+\subsection{\texorpdfstring{$\Lambda 1\cap \Lambda 2=\{0,\allowbreak 1,\allowbreak 4\}$ does NOT generate $G$}{Lambda 1cap Lambda 2=0, 1, 4 does NOT generate G}}
+
+Suppose it did. $G$ not complete, so has a top proper free-amalgam split corresponding to $F_{1},\allowbreak F_{2}\subset E(H)$, their intersection also generated. Both exclusive $E_{R}=F_{1}\setminus F_{2},\allowbreak E_{B}=F_{2}\setminus F_{1}$ are nonempty, and their active vertex sets in $H$ disjoint by free property. For $v$ incident to red-exclusive edge, no blue-exclusive edge can touch $v$. Its degree in $F_{2}$ therefore equals overlap degree $= 4-d_{R}(v)$. Since $d_{R}(v)>0,\allowbreak F_{2}$ degree $\le 3$. If $F_{2}$ degree 2 or 3, its incident edges form a maximal clique of that size in $L(F_{2})$: any edge outside the star meeting two distinct star edges would create a triangle in H. But no such maximal clique size is allowed for the generated class. Hence $d_{R}(v)\ge 3$, and similarly $d_{B}(v)\ge 3$. Both nonempty exclusive subgraphs thus have minimum degree $\ge 3$ on active vertices, bipartite and $C_{4}$-free. Such a subgraph has at least 7 vertices in each shore: choose any vertex $v$ on that shore, three distinct opposite neighbors each have $\ge 2$ further neighbors, all six distinct by absence of 4-cycles. At least 14 active vertices per color, and the two active sets disjoint, impossible in 26-point H. Contradiction.
+
+The essential set of $G$ must be contained in $\Lambda 1\cap \Lambda 2$, because both are generating sets. If the intersection fails to generate, no subset generates (monotonicity). Therefore $G$ ambiguous and contains no induced prism, directly falsifying final 1978 conjecture.
+
+\section{\texorpdfstring{Connected counterexamples of every order $n\ge 52$}{Connected counterexamples of every order nge 52}}
+
+Take $G\vee K_{t}$ (join universal clique $t\ge 0$). In any free proper amalgam of a graph containing these $t$ universal vertices, all $t$ are necessarily in intersection: each exclusive side nonempty, universal in either exclusive would join some vertex in other exclusive. Hence any recursive decomposition into complete generators keeps all $t$ at every node (universal in each induced subgraph), and deleting these vertices shifts all generator sizes by $-t$. Conversely add them to each node of a generating tree. Thus shifted $\Lambda 1+t$ and $\Lambda 2+t$ generate $G\vee K_{t}$, shifted intersection does not. No induced prism can contain a universal vertex (within its 6 selected vertices it would have degree 5 rather than3); so induced-prism-free persists.
+
+\section{Verification}
+
+The supplementary program constructs $P,\allowbreak E$ itself, checks 4-regularity and codegree $\le 1$, finds explicit perfect matching, generates BOTH actual free-amalgamation trees and independently checks every split's proper subsets/union/intersection and no edge adjacency of exclusive sets; every leaf verified clique of allowed size. It independently enumerates triangle pairs to check no induced prism. Actual $V8$ output:
+
+points [[1,0,0],[0,1,0],[1,1,0],[1,2,0],[0,0,1],[1,0,1],[0,1,1],[1,1,1],[1,2,1],[1,0,2],[0,1,2],[1,1,2],[1,2,2]], edges 52, matching [0,4,8,13,18,21,25,29,33,37,43,47,50], triangles104, disjointTrianglePairs4732, proof1 leaf157 split78 maxdepth12, proof2 leaf173 split86 maxdepth25. The non-generation lower is structural and requires no exhaustive search.
+
+Primary paper 1978 last conjecture directly confirmed including Figure 2 and induced-subgraph definition. Search exact title, author+ambiguous graph+prism, essential generators+graph amalgamation$+2026$, exact later paper (Poljak–Turzík1979 "Some equivalent formulations of the intersection problem of finitely generated classes of graphs") found latter is topological-minor/upward closed classes under subdivision, different problem, not answer. Bounded search cannot categorically prove absence. Root prior-archive dedup confirmed no same topic.
+
+The computation is given in the supplementary material (Listing~1).
+
+\section{General Regular Finite-Geometric Strengthening}
+
+For any $r$-regular bipartite $C_{4}$-free $H,\allowbreak r\ge 4$ and $|V(H)|<4[1+(r-1)(r-2)]$, the same conclusion holds. Set $\Lambda 1=\{0,\allowbreak 1\}\cup \{j$: $1\le j\le r,\allowbreak j\equiv r$ mod$2\},\allowbreak \Lambda 2=\{0,\allowbreak 1,\allowbreak r\}\cup \{j$: $1\le j\le r-1,\allowbreak j\equiv r-1$ mod$2\}$. Their intersection is $\{0,\allowbreak 1,\allowbreak r\}$. The shortest-cycle removal induction generalizes verbatim: degrees in $\{0,\allowbreak 1\}\cup \{$positive integers of one parity up to $d\}$ are preserved when losing two at each cycle vertex (cycle degree $\ge 2$); outward intersection stars have $d_{v}-2$ edges, zero/1 or allowed parity. The forest and cycle-chain lemmas apply. Thus $H$ directly generates with $\Lambda 1$. Sequentially deleting its perfect matching reduces $r\to r-1$, each double star consists of two $K_{r}$ intersecting $K_{1}$ and its overlap two $K_{r-1}$ line cliques. Then residual parity cycles handle $\Lambda 2$. Any proper amalgam generated by intersection must have two exclusive subgraphs min degree $\ge r-1$, since partial degree 2..$r-1$ forbidden. Each bipartite $C_{4}$-free min-degree $d$ graph has each shore $\ge 1+d(d-1)$ by depth2 neighbor disjointness, so order threshold makes them impossible. The prism argument unchanged. In particular take incidence graph of PG$(2,\allowbreak q)$ for every prime power $q\ge 3,\allowbreak r=q+1$, order $2(q^{2}+q+1)=2(r^{2}-r+1)<4(r^{2}-3r+3)$ for $r\ge 4$ (equivalent $r^{2}-5r+5>0$). This yields genuinely regular connected line graphs (degree $2r-2$) of unbounded orders, without adding universal vertices. The main $q=3$ certificate suffices to refute original.
+
+\Needspace{21\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://dml.cz/handle/10338.dmlcz/105859}.
+\bibitem{ref2} \url{https://dml.cz/bitstream/handle/10338.dmlcz/105859/CommentatMathUnivCarol_019-1978-2_12.pdf#page=11}.
+\end{thebibliography}
+\end{document}

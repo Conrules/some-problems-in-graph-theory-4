@@ -1,0 +1,227 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Uniqueness in List Vertex and Edge Coloring}{Uniqueness in List Vertex and Edge Coloring}
+\paperabstract{Let $G$ be a nonempty graph with a unique proper coloring from lists of size $k$, where $k\ge2$. We prove that $|E(G)|>(k-1)|V(G)|$. For every $d\ge2$, we determine the maximum $m$-number of a $d$-regular graph and construct infinitely many connected graphs attaining this maximum. We also prove that a loopless multigraph of maximum degree at least two has either no proper list edge coloring or at least two if each edge $uv$ has a list of size at least $\max\{d(u),d(v)\}$. Our proof is based on a divisibility property of the coefficients of the graph polynomial.}{unique list coloring, regular graph, list edge coloring, graph polynomial}
+
+\section{Introduction}
+
+All graphs considered in this paper are finite and simple unless otherwise stated. Let $L$ be a list assignment of a graph $G$, that is, $L(v)$ is a finite set of colors for each vertex $v$. A proper coloring $\varphi$ of $G$ is an $L$-coloring if $\varphi(v)\in L(v)$ for each $v\in V(G)$. We say that $G$ is \emph{uniquely $k$-list colorable} if there exists a list assignment $L$ with $|L(v)|=k$ for each $v$ such that $G$ has exactly one $L$-coloring. Otherwise, $G$ has \emph{property $M(k)$}. For a nonempty graph $G$, the \emph{$m$-number} $m(G)$ is the least positive integer $k$ for which $G$ has property $M(k)$.
+
+Suppose that $G$ has a unique $L$-coloring $\varphi$. Deleting any colors other than $\varphi(v)$ from $L(v)$ preserves uniqueness. Thus a uniquely $k$-list colorable graph is uniquely $j$-list colorable for every $1\le j\le k$. Also, $m(G)\ge2$, since the colors of any proper coloring give singleton lists with a unique coloring.
+
+Akbari, Mirrokni and Sadjad~\cite{AMS} proved that if $G$ has a unique $L$-coloring, then $|E(G)|\ge\sum_{v\in V(G)}(|L(v)|-1)$. Moreover, if equality holds, then $G$ is colorable from every list assignment with the same list sizes. In particular, a graph of average degree less than $2k-2$ has property $M(k)$. Abdolmaleki et al.~\cite[Conjecture~1]{pre} conjectured that the same holds when the average degree equals $2k-2$. We prove the following stronger result.
+
+\begin{theorem}\label{thm:list}
+Let $G$ be a nonempty graph with a unique $L$-coloring and let $f(v)=|L(v)|$ for each $v\in V(G)$. If $|E(G)|=\sum_{v\in V(G)}(f(v)-1)$ and $|V(G)|\ge2$, then for each $v\in V(G)$,
+\[
+  \gcd\{f(u):u\in V(G)\setminus\{v\}\}\ \mid\ f(v)-1.
+\]
+In particular, if $\gcd\{f(v):v\in V(G)\}>1$, then $|E(G)|>\sum_{v\in V(G)}(f(v)-1)$.
+\end{theorem}
+
+\begin{corollary}\label{cor:strict}
+If a nonempty graph $G$ is uniquely $k$-list colorable for some $k\ge2$, then $|E(G)|>(k-1)|V(G)|$.
+\end{corollary}
+
+Abdolmaleki et al.~\cite{pre,regular} also studied the $m$-number of regular graphs. They asked for the best upper bound on $m(G)$ for $d$-regular graphs and whether the bound can be improved by excluding finitely many graphs. For $d=4$, they asked whether infinitely many graphs have $m$-number four and whether every graph other than $K_5$ and $K_{4,4}$ has $m$-number three. We answer these questions in the following theorem.
+
+\begin{theorem}\label{thm:reg}
+Let $G$ be a nonempty $d$-regular graph, where $d\ge2$. Then $m(G)\le\lceil d/2\rceil+1$. For each $d\ge2$, equality holds for infinitely many pairwise nonisomorphic connected $d$-regular graphs. Moreover, if $d=4$, then $m(G)=2$ if some component of $G$ is isomorphic to $K_5$ or $K_{4,4}$, and $m(G)=3$ otherwise.
+\end{theorem}
+
+Our second application concerns edge coloring. Problem~404(1) in~\cite{BCC} asks whether a graph of maximum degree $\Delta\ge2$ can have a unique proper edge coloring from lists of size $\Delta$. Akbari, Mirrokni and Sadjad~\cite{AMS} proved that uniqueness is impossible for connected nonregular multigraphs even when each edge $uv$ has a list of size $\max\{d(u),d(v)\}$. They conjectured that the same holds for regular graphs of degree at least two. We prove this conjecture.
+
+\begin{theorem}\label{thm:edge}
+Let $G$ be a loopless multigraph with $\Delta(G)\ge2$. If $L$ is an edge list assignment of $G$ with $|L(uv)|\ge\max\{d(u),d(v)\}$ for every edge $uv$, then $G$ has either no proper $L$-edge coloring or at least two.
+\end{theorem}
+
+To prove Theorem~\ref{thm:list}, we consider the coefficient of $\prod_{v\in V(G)}x_v^{f(v)-1}$ in the graph polynomial. When equality holds in the edge bound, uniqueness forces this coefficient to be $1$ or $-1$. On the other hand, translating all variables by the same amount leaves the graph polynomial unchanged. Comparing coefficients gives the desired divisibility. For edge colorings, a count of the edges in the line graph reduces the problem to the case of equal list sizes in Corollary~\ref{cor:strict}.
+
+\section{A Coefficient of the Graph Polynomial}
+
+For a polynomial $P$ and a monomial $M$, denote by $[M]P$ the coefficient of $M$ in $P$. We first recall the following interpolation formula.
+
+\begin{lemma}\label{lem:interpolation}
+Let $A_1,\ldots,A_n$ be finite nonempty subsets of a field, with $|A_i|=t_i+1$ for $1\le i\le n$. If $P$ is a polynomial of total degree at most $\sum_{i=1}^n t_i$, then
+\[
+ [x_1^{t_1}\cdots x_n^{t_n}]P=
+ \sum_{a\in A_1\times\cdots\times A_n}
+ \frac{P(a)}{\displaystyle\prod_{i=1}^n\prod_{b\in A_i\setminus\{a_i\}}(a_i-b)}.
+\]
+\end{lemma}
+
+\begin{proof}
+Comparing the coefficients of $x^{t_i}$ in the Lagrange interpolation formula for $x^j$ on $A_i$, we have
+\[
+ \sum_{a\in A_i}\frac{a^j}{\prod_{b\in A_i\setminus\{a\}}(a-b)}
+ =\begin{cases}0&\text{if }0\le j<t_i,\\1&\text{if }j=t_i.\end{cases}
+\]
+By linearity, it suffices to consider a monomial $\prod_{i=1}^n x_i^{j_i}$. In this case the sum in the lemma is the product of the corresponding univariate sums. If $j_i=t_i$ for each $i$, then the product is one. Otherwise, since $\sum_i j_i\le\sum_i t_i$, we have $j_i<t_i$ for some $i$, and hence the product is zero.
+\end{proof}
+
+Let $V(G)=\{v_1,\ldots,v_n\}$. The graph polynomial of $G$ is
+\[
+ P_G(x_1,\ldots,x_n)=\prod_{\substack{v_iv_j\in E(G)\\i<j}}(x_i-x_j).
+\]
+
+\begin{lemma}\label{lem:unit}
+Suppose that $G$ has a unique $L$-coloring. Put $t_i=|L(v_i)|-1$ for $1\le i\le n$ and $M=\prod_{i=1}^n x_i^{t_i}$. Then $|E(G)|\ge\sum_{i=1}^n t_i$. If equality holds, then $[M]P_G\in\{-1,1\}$.
+\end{lemma}
+
+\begin{proof}
+Suppose that $|E(G)|\le\sum_i t_i$. Assign a distinct indeterminate $z_b$ to each color $b$ and work over the field of rational functions in these indeterminates over $\mathbb Q$. Let $A_i=\{z_b:b\in L(v_i)\}$. Since $P_G(a)\ne0$ precisely when the corresponding coloring is proper, there is exactly one nonzero term in the sum in Lemma~\ref{lem:interpolation}. Consequently, $c=[M]P_G\ne0$. As $\deg P_G=|E(G)|$, we have $|E(G)|=\sum_i t_i$.
+
+Let $\varphi$ be the unique $L$-coloring and $a_i=z_{\varphi(v_i)}$. By Lemma~\ref{lem:interpolation},
+\[
+ P_G(a_1,\ldots,a_n)=c\prod_{i=1}^n\prod_{b\in A_i\setminus\{a_i\}}(a_i-b).
+\]
+Here $c$ is an integer. Fix a monomial order on the indeterminates $z_b$. Each factor in either product is a difference of two distinct indeterminates and hence has leading coefficient $1$ or $-1$. Comparing leading coefficients gives $c\in\{-1,1\}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:list}]
+Suppose that equality holds and use the notation of Lemma~\ref{lem:unit}. Since $P_G(x_1+y,\ldots,x_n+y)=P_G(x_1,\ldots,x_n)$, comparing the coefficients of $y$ gives $\sum_{j=1}^n\partial P_G/\partial x_j=0$. Fix $i$ with $t_i>0$. Comparing the coefficients of $M/x_i$ in this identity, we obtain
+\[
+ 0=t_i[M]P_G+\sum_{j\ne i}(t_j+1)[Mx_j/x_i]P_G.
+\]
+Indeed, the only monomial that can contribute to $M/x_i$ upon differentiation with respect to $x_j$ is $Mx_j/x_i$. Since $[M]P_G=\pm1$, the greatest common divisor of the integers $t_j+1$ with $j\ne i$ divides $t_i$. This also holds when $t_i=0$.
+
+If all list sizes have a common divisor greater than one, then this divisor would divide both $t_i$ and $t_i+1$, a contradiction. For $n=1$, uniqueness forces the only list to be a singleton. The result now follows from Lemma~\ref{lem:unit}.
+\end{proof}
+
+\section{The \texorpdfstring{$m$}{m}-Number of Regular Graphs}
+
+\begin{lemma}\label{lem:construction}
+For every integer $k\ge2$ and each $d\in\{2k-1,2k\}$, there exist infinitely many pairwise nonisomorphic connected $d$-regular graphs that are uniquely $k$-list colorable.
+\end{lemma}
+
+\begin{proof}
+Fix an integer $N\ge2k$. For each $i\in\mathbb Z_{k+1}$, let $G_i$ be a copy of the $(k-1)$st power of the cycle of length $kN$. Thus $V(G_i)=\{(i,s):s\in\mathbb Z_{kN}\}$, and two vertices in $G_i$ are adjacent if their cyclic distance is between $1$ and $k-1$. Each $G_i$ is a connected $(2k-2)$-regular graph. Assign the list $\mathbb Z_{k+1}\setminus\{i\}$ to every vertex of $G_i$.
+
+For $0\le r\le k-1$, let $V_{i,r}=\{(i,s):s\equiv r\pmod k\}$. Any $k$ consecutive vertices of $G_i$ form a clique and hence receive all $k$ available colors. Comparing two such cliques that share $k-1$ consecutive vertices, we see that $(i,s)$ and $(i,s+k)$ have the same color. Thus each $V_{i,r}$ is monochromatic and these $k$ sets receive distinct colors.
+
+For each $i\in\mathbb Z_{k+1}$ and $1\le j\le k-1$, add one edge from $V_{i,j-1}$ to each of $V_{i+j,0},\ldots,V_{i+j,k-1}$, where the first subscript is taken modulo $k+1$. We may choose the added edges to form a matching. Indeed, each $V_{i,r}$ is used at most $k$ times as the first set and exactly $k-1$ times as the second set, once for each $j$ with first subscript $i-j$ at the other end. Since $|V_{i,r}|=N\ge2k$, we can choose distinct vertices for all these incidences and leave at least one vertex unused in each set.
+
+Denote the resulting graph by $H$. The edges corresponding to $j=1$ ensure that $H$ is connected. In any list coloring of $H$, the color of $V_{i,j-1}$ differs from all colors used in $G_{i+j}$ and hence equals $i+j$. This forces the colors of $V_{i,0},\ldots,V_{i,k-2}$, leaving only $i+k$ for $V_{i,k-1}$. Conversely, this assignment is proper, since the ends of each added edge have distinct colors and each $V_{i,r}$ is independent. Hence $H$ has a unique list coloring.
+
+Every vertex of $H$ has degree $2k-2$ or $2k-1$. Take two copies of $H$ with disjoint sets of colors and join each vertex of degree $2k-2$ in the first copy to its counterpart in the second. At least one such edge is added, so the resulting graph is connected and $(2k-1)$-regular. The unique colorings of the two copies together form a proper coloring, since their sets of colors are disjoint. Any coloring must restrict to these colorings and hence is unique. Taking two copies of this graph with disjoint sets of colors and joining every pair of corresponding vertices gives a connected $2k$-regular graph with the same property. The two graphs have orders $2(k+1)kN$ and $4(k+1)kN$, respectively. Varying $N$ completes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:reg}]
+Let $k=\lceil d/2\rceil$. Since $|E(G)|=d|V(G)|/2\le k|V(G)|$, Corollary~\ref{cor:strict} implies that $m(G)\le k+1$. If $d=2$, then $m(G)=2$, and cycles give infinitely many connected examples. If $d\ge3$, then $k\ge2$ and $d\in\{2k-1,2k\}$. Lemma~\ref{lem:construction} gives infinitely many connected $d$-regular graphs with $m(G)\ge k+1$.
+
+It remains to determine when a $4$-regular graph has $m$-number two. By a result of Mahdian and Mahmoodian~\cite{MM}, a connected graph has property $M(2)$ if and only if each of its blocks is a cycle, a complete graph or a complete bipartite graph. Suppose that a connected $4$-regular graph has property $M(2)$ and has a cut vertex. Let $B$ be an end block with cut vertex $x$. Every vertex of $B$ other than $x$ has degree four in $B$. Thus $B$ is neither a cycle nor a single edge. If $B$ is complete, then $B=K_5$. If $B$ is complete bipartite, neither part can consist of $x$ alone, since the vertices of the other part would have degree one. Hence each part contains a vertex other than $x$, forcing both parts to have size four. In either case $d_B(x)=4$, contradicting the fact that $x$ has a neighbor outside $B$.
+
+Thus the graph consists of one block, which must be $K_5$ or $K_{4,4}$. Conversely, both graphs have property $M(2)$. Finally, a graph is uniquely $j$-list colorable if and only if each component is uniquely $j$-list colorable, since the colorings of distinct components can be chosen independently. Therefore $m(G)$ is the minimum of the $m$-numbers of its components. Together with $m(G)\le3$ for $d=4$, this proves the last assertion.
+\end{proof}
+
+\section{List Edge Coloring of Multigraphs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:edge}]
+Suppose to the contrary that $G$ has a unique $L$-edge coloring. Let $C$ be a component of $G$ with maximum degree at least two. The restriction of this coloring to $C$ is unique, since otherwise we could change the coloring of $C$ and leave all other components unchanged.
+
+Let $H$ be the simple line graph of $C$. Its vertices are the individual edges of $C$, and two distinct edges are adjacent in $H$ if they have a common end. Write $\mu_{uv}$ for the number of edges of $C$ joining $u$ and $v$ and put $d(v)=d_C(v)$. Counting pairs of edges at each vertex of $C$ counts every pair of parallel edges twice. Thus
+\[
+\begin{aligned}
+ |E(H)|&=\sum_{v\in V(C)}\binom{d(v)}2-
+ \sum_{\{u,v\}\subseteq V(C)}\binom{\mu_{uv}}2\\
+ &=\sum_{e=uv\in E(C)}\left(\frac{d(u)+d(v)}2-1\right)-
+ \sum_{\{u,v\}\subseteq V(C)}\binom{\mu_{uv}}2.
+\end{aligned}
+\]
+The second equality follows by counting $d(v)-1$ once for each edge incident with $v$ and dividing by two. Since $|L(e)|\ge\max\{d(u),d(v)\}$ for $e=uv$, we have
+\[
+ \sum_{e\in E(C)}(|L(e)|-1)-|E(H)|
+ \ge\frac12\sum_{e=uv\in E(C)}|d(u)-d(v)|
+ +\sum_{\{u,v\}\subseteq V(C)}\binom{\mu_{uv}}2.
+\]
+The unique $L$-edge coloring of $C$ is a unique list coloring of $H$. By Lemma~\ref{lem:unit}, the left-hand side is nonpositive. Hence equality holds throughout. It follows that $C$ is simple and adjacent vertices have the same degree. Since $C$ is connected, it is $d$-regular for some $d\ge2$. Equality also forces $|L(e)|=d$ for every edge $e$. Thus $H$ is uniquely $d$-list colorable and $|E(H)|=(d-1)|V(H)|$, contrary to Corollary~\ref{cor:strict}.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{pre} M. Abdolmaleki, J. P. Hutchinson, S. Gh. Ilchi, E. S. Mahmoodian and M. A. Shabani, On uniquely $k$-list colorable planar graphs, graphs on surfaces, and regular graphs, \href{https://arxiv.org/abs/1705.07434v1}{arXiv:1705.07434v1} (2017).
+\bibitem{regular} M. Abdolmaleki, J. P. Hutchinson, S. Gh. Ilchi, E. S. Mahmoodian, N. Matsumoto and M. A. Shabani, On uniquely $k$-list colorable planar graphs, graphs on surfaces, and regular graphs, \emph{Graphs Combin.} \textbf{34} (2018), 383--394.
+\bibitem{AMS} S. Akbari, V. S. Mirrokni and B. S. Sadjad, A relation between choosability and uniquely list colorability, \emph{J. Combin. Theory Ser. B} \textbf{96} (2006), 577--583.
+\bibitem{BCC} P. J. Cameron, Research problems from the 18th British Combinatorial Conference, \emph{Discrete Math.} \textbf{266} (2003), 441--451.
+\bibitem{MM} M. Mahdian and E. S. Mahmoodian, A characterization of uniquely 2-list colorable graphs, \emph{Ars Combin.} \textbf{51} (1999), 295--305.
+\end{thebibliography}
+\end{document}

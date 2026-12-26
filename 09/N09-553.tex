@@ -1,0 +1,150 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Asymmetry of Highly Irregular Trees}{Asymmetry of Highly Irregular Trees}
+\paperabstract{The fraction of unlabeled highly irregular trees admitting a nonidentity automorphism decreases exponentially with order. The estimate allows unrestricted degrees.}{highly irregular tree, automorphism}
+
+\section{Introduction}
+
+A tree is \emph{highly irregular} (HI) if the neighbors of each vertex have pairwise distinct degrees. McKeon~\cite{ref1,ref2} attributed to Christopher the conjecture that almost all unlabeled highly irregular trees are asymmetric. McKeon proved a version with a fixed maximum degree. We remove this restriction.
+
+\begin{theorem}
+Among the unlabeled highly irregular trees of order $N$, the proportion admitting a nonidentity automorphism is $O(N2^{-N/13})$ as $N\to\infty$.
+\end{theorem}
+
+\section{Symmetric Halves and a Universal Quadratic Bound}
+
+Let $T_{N}$ be the number of unlabeled HI trees on $N$ vertices. Let $S_{N}$ count those with a nonidentity automorphism. Any automorphism fixing one vertex fixes each neighbor (their degrees differ), and by induction along paths fixes the entire graph. The center of a tree is either one vertex or one edge and is invariant under all automorphisms. Consequently a nonidentity automorphism of an HI tree has to interchange the two endpoints of its central edge. Its square fixes either endpoint and is the identity. Thus there is at most one nonidentity automorphism, and a symmetric tree has even order $2n$, with two isomorphic rooted halves of size $n$ when the central edge is cut. This is also McKeon's Theorem 1.
+
+Partition the symmetric trees on $2n$ vertices according to their common central-endpoint degree $d$. Write $S_{d}$ for the number in degree class $d$, so $S=\sum _{d} S_{d}=S_{(2n)}$. Each symmetric tree in a class yields a distinct isomorphism type of rooted half tree, whose root has degree $d-1$ inside the half. All its root's neighbors in the half have pairwise different degrees, none equal to $d$, since in the original tree the other central endpoint is an additional root-neighbor of degree $d$.
+
+Choose two different symmetric trees in the same class and glue a copy of the rooted half of one to a copy of the rooted half of the other by one new edge between their roots. The resulting tree is HI: both roots have their original complete degree $d$, both see one new neighbor of degree $d$ (compatible with all their retained neighbors), and all other vertices have exactly their original degree and neighborhood degree lists. The connecting edge separates two equal-size components, and an edge with this property is unique in a tree. Indeed, if there were two different such edges, deleting both would leave three nonempty components, with the two outer components each of size $n,$ a contradiction. This unique connecting edge is therefore invariant under automorphisms. Any nonidentity automorphism must interchange its endpoints (fixing either endpoint would force identity), which would imply isomorphic rooted halves. They were chosen distinct. Thus this tree is asymmetric, and the construction is injective on unordered pairs of symmetric-tree types, by recovering its unique balanced edge and the two rooted halves. Degree classes do not collide either, since the connecting endpoints retain degree $d$.
+
+There are at most $n$ possible degree classes (the half has $n$ vertices and its root has one extra neighbor). Consequently, by Cauchy–Schwarz,
+
+$T_{(2n)} \ge  \sum _{d} \binom{S_{d}}{2} \ge  S^{2}/(2n) - \frac{S}{2}$.
+
+Solving this quadratic inequality yields
+
+$S \le  (n+\sqrt{n^{2}+8n T_{(2n)}})/2 \le  n+\sqrt{2n T_{(2n)}}$.
+
+In particular, $S/T_{(2n)} \le  n/T_{(2n)}+\sqrt{2n/T_{(2n)}}$.
+
+Unlike a separate limit for each of an increasing number of neighborhood signatures, this inequality controls all degrees simultaneously and does not need individual asymptotics for each planted-tree type.
+
+\section{A Plentiful Family on Every Large Order}
+
+Take a path (spine) of $4m+2$ vertices in order, and prescribe their final degrees to be the repeating sequence 3,3,4,4, ending with 3,3. Attach pendant paths as follows, never sharing vertices:
+
+\entry{At both endpoints (desired degree 3), attach a leaf and a path of length 2.}
+
+\entry{At each of the $2m$ spine vertices of desired degree 4, also attach one leaf and a path of length 2.}
+
+\entry{At each of the $2m$ interior spine vertices of desired degree 3, independently attach either one leaf or one path of length 2.}
+
+The final degrees are as prescribed. Every interior spine vertex has two spine neighbors of distinct degrees 3 and 4, and its additional neighbors have either degrees 1,2 or only one of these. The endpoint spine vertices have their one spine neighbor of degree 3, plus degrees 1 and 2. Every side-branch vertex of degree 2 has a leaf neighbor of degree 1 and a spine neighbor of degree 3 or 4. Leaves trivially satisfy the local condition. Hence every constructed tree is HI.
+
+If $t$ of the $2m$ choices are length-two rather than length-one paths, then the number of vertices is
+
+$N=(4m+2)+6+6m+2m+t=12m+8+t$.
+
+The set of vertices of degree at least 3 is exactly the spine, so this induced path is preserved under isomorphism. At most two choices of the length-two positions give the same unlabeled graph (identity or reversal on the spine). Consequently
+
+$T_{(12m+8+t)} \ge  \frac{1}{2} \binom{2m}{t},\allowbreak 0\le t\le 2m$.
+
+For each sufficiently large $N$, put $m=\lfloor (N-8)/13\rfloor$ and $t=N-12m-8$. Then $t=m+r$ with $0\le r\le 12$. Thus for $m\ge 24$ we have $0\le t\le 2m$ and a uniform bound
+
+$\binom{2m}{m+r} \ge  3^{(-12)} \binom{2m}{m} \ge  3^{(-12)}\cdot 4^{m}/(2m+1)$.
+
+For the first inequality multiply the at most 12 consecutive ratios $(m-j+1)/(m+j)$, each $\ge \frac{1}{3}$ for $m\ge 24$ and $j\le 12$; for the second use the binomial theorem and that the middle term is largest. Hence the total number of HI trees of every sufficiently large order grows at least as fast as a constant multiple of $4^{(\frac{N}{13})}/$N. All graphs used for this lower bound have maximum degree exactly four.
+
+\section{Conclusion}
+
+Odd orders have no symmetric HI trees. For $N=2n$, substitute the preceding lower bound in the universal quadratic bound:
+
+$S_{N}/T_{N} \le  n/T_{N}+\sqrt{2n/T_{N}} = O(N\cdot 2^{-N/13})$.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://combinatorialpress.com/ars-articles/volume-096-ars-articles/enumeration-of-highly-irregular-trees-by-automorphism-group/}.
+\bibitem{ref2} \url{https://combinatorialpress.com/article/ars/Volume%20096/volume-96-paper-19.pdf}.
+\end{thebibliography}
+\end{document}

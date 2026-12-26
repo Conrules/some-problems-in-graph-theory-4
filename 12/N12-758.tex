@@ -1,0 +1,117 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Global and Local Covers by Minor-Closed Graph Classes}{Global and Local Covers by Minor-Closed Graph Classes}
+\paperabstract{For every prescribed ratio we give a minor-closed class closed under disjoint union and a host with local cover number two and global cover number exceeding that ratio times two.}{graph cover, minor-closed class}
+
+\section{Varying Guest Class}
+
+Peter Stumpf’s {2015 Question 8.1}~\cite{ref1} and its {2017 formulation}~\cite{ref2} ask for a prescribed separation between two covering numbers. The guest class may depend on the ratio. The {binding result for a fixed class}~\cite{ref3} has different quantifiers.
+
+\begin{theorem}
+For each $r>0$, there are a minor-closed class closed under disjoint unions and a host graph for which the local covering number is two and the global covering number is greater than $2r$.
+\end{theorem}
+
+Let the guest class consist of graphs with at most $m$ vertices per component. It is closed under minors and disjoint unions. Cover the edges of \(L(K_m)\) by guest subgraphs. The global cost counts subgraphs, and the local cost is the largest number containing a single vertex. The cliques of edges incident with each original vertex give local cost two. For \(m\ge4\), cost one would put the connected host in one component, impossible since \(\binom m2>m\).
+
+\section{Counting Obstruction}
+
+Fix a positive integer $k$ and take
+
+\[  M=2^{2^k},\qquad\delta=(16\cdot 2^kM^2)^{-1},\qquad \epsilon=\delta/(2k).  \]
+
+Choose \(m\ge2M\) with \(m>16kM^2/\epsilon^2\). Suppose $k$ guests suffice. Add missing vertices as isolates. Their component partitions give $k$ partitions of the edges of the complete graph into blocks of at most $m$ edges each. Two incident edges must share a block in some partition.
+
+Call a block heavy at $u$ if it contains at least \(\epsilon m\) edges at $u$. For each incident edge $e$ let \(S_u(e)\) collect indices where its block is heavy at $u$. At most \(k\epsilon m\) other incident edges $f$ have index sets disjoint from this one. Indeed, they must share one of the light blocks of $e$.
+
+Let \(\mathcal F_u\) contain the index sets occurring more than \(\delta m\) times at $u$. At most \(2^k\delta m\) incidences there fall outside this nonempty family. Its members intersect pairwise, since even after discarding $e$ itself a disjoint frequent set would give more than \(k\epsilon m\) exceptions. In particular it excludes the empty set.
+
+At least \(m/M\) vertices have identical families. They span at least \(m^2/(4M^2)\) edges. At most \(m^2/(16M^2)\) have an infrequent incidence, so at least \(3m^2/(16M^2)\) edges belong to a block heavy at both ends.
+
+For a block $B$ heavy at $h$ vertices we have \(h\epsilon m\le2|B|\), hence \(h\le2/\epsilon\). In one partition the sum of $h$ is at most \((m-1)/\epsilon\). Summing \(\binom h2\le h/\epsilon\) over all partitions gives at most \(k(m-1)/\epsilon^2\) such pairs, a contradiction. Choosing $k$ at least twice the desired ratio proves the assertion.
+
+\Needspace{21\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://i11www.iti.kit.edu/_media/teaching/theses/ba-stumpf-15.pdf#page=59}.
+\bibitem{ref2} \url{https://i11www.iti.kit.edu/_media/teaching/theses/ma-stumpf-17.pdf#page=83}.
+\bibitem{ref3} \href{https://arxiv.org/abs/2504.17458}{arXiv:2504.17458}.
+\end{thebibliography}
+\end{document}

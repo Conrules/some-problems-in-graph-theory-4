@@ -1,0 +1,604 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{enumitem}
+\setlist[itemize]{topsep=4pt plus 1pt minus 1pt,parsep=0pt,partopsep=1pt,itemsep=3pt plus 1pt minus 1pt}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{booktabs,array,needspace,xurl,tabularx,multirow}
+\usepackage{xcolor,tikz,lmodern}
+\usepackage[T1]{fontenc}
+\usetikzlibrary{arrows.meta,calc,backgrounds,positioning,fit,decorations.pathreplacing}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\setlength{\tabcolsep}{4pt}
+\AtBeginEnvironment{table}{\small}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\definecolor{ink}{gray}{0}
+\definecolor{navy}{gray}{0.05}
+\definecolor{muted}{gray}{0.28}
+\definecolor{linecolor}{gray}{0.35}
+\definecolor{teal}{RGB}{24,83,100}
+\definecolor{water}{RGB}{235,242,244}
+\definecolor{ember}{RGB}{151,55,38}
+\providecommand{\Doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\providecommand{\capt}[2]{\par\nobreak\smallskip{\centering\small\textbf{#1.} #2\par}\medskip}
+\definecolor{peach}{RGB}{251,235,225}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\sn}[1]{\textbf{#1}}
+\newcommand{\figline}{\par\smallskip}
+\setlist{leftmargin=2em,itemsep=3pt,parsep=1pt,topsep=4pt}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ie}{\textit{i.e.}\ }
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\card}[1]{\lvert#1\rvert}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\Ham}{\operatorname{dist}_{\rm H}}
+\newcommand{\dd}{\mathop{\rm d}\nolimits}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\edge}{\operatorname{e}}
+\newcommand{\bin}{\{0,1\}}
+
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\ind}{\boldsymbol 1}
+\newcommand{\ord}[1]{\lvert V(#1)\rvert}
+\newcommand{\size}[1]{\lvert E(#1)\rvert}
+\newcommand{\JT}[2]{\bibitem{JT} T.~R. Jensen and B. Toft, \emph{Graph Coloring Problems}, Wiley, 1995, \Doi{10.1002/9781118032497.ch#1}{Chapter~#1}, #2.}
+\tikzset{vtx/.style={circle,fill=navy,inner sep=2.05pt},hot/.style={circle,fill=ember,inner sep=2.25pt},cold/.style={circle,fill=teal,inner sep=2.25pt},edge/.style={line width=.85pt,draw=navy},col/.style={line width=1.05pt,draw=teal},imp/.style={line width=1.05pt,draw=ember},lab/.style={font=\small\sffamily,text=navy},group/.style={rounded corners=2.4pt,draw=teal,fill=water,inner sep=4pt},txt/.style={font=\small\sffamily\bfseries,text=teal}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rev}{\operatorname{rev}}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\RR}{R_n}
+\newcommand{\ttt}[1]{\text{\texttt{#1}}}
+\newcommand{\term}[1]{\textcolor{teal}{\bfseries\sffamily #1}}
+
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\begin{document}
+\paperheading{Planar Rotor Flips and the Chromatic Polynomial}{Planar Rotor Flips and the Chromatic Polynomial}
+
+\paperabstract{Read and Tutte asked whether a rotor flip in a plane graph can change its chromatic polynomial. We prove that this is possible for every order $n\ge6$, and for precisely the orders $n\ge8$ if the terminals form a boundary cycle of the rotor. For each $n\ge6$ we construct two $3$-connected planar graphs on $5n$ vertices related by a rotor flip whose chromatic numbers are three and four. We also construct a single pair distinguishing all integer evaluations at least three and prove that $0,1,2$ are the only complex evaluations preserved by every planar rotor flip of a fixed order $n\ge6$.}{chromatic polynomial, rotor, planar graph, chromatic number}
+
+\section{Introduction}
+
+Let $P(G,q)$ denote the chromatic polynomial of a graph $G$. Let $R$ and $S$ be graphs drawn in separate disks, each with $n$ distinguished vertices, called \emph{terminals}, in cyclic order on the boundary. The terminals of $R$ are denoted by $b_i$ and those of $S$ by $s_i$, where $i\in\Z/n\Z$. Suppose that $R$ admits a rotation sending each $b_i$ to $b_{i+1}$. We call $R$ the \emph{rotor} and $S$ the \emph{stator}. Identifying $s_i$ with $b_i$ for every $i$ gives a plane graph $G$ on the sphere. Identifying $s_i$ with $b_{-i}$ instead gives $G'$. We say that $G'$ is obtained from $G$ by a \emph{rotor flip of order $n$}. Both graphs are required to be simple. We say that the rotor has a \emph{boundary cycle} if $b_0b_1\cdots b_{n-1}b_0$ bounds its disk.
+
+Tutte~\cite{T} proved that a rotor flip of order at most five preserves the Tutte polynomial. Foldes~\cite{F} showed that a rotor flip can change even the chromatic polynomial. Read and Tutte~\cite{RT} asked whether this is possible for a planar graph, as recorded by Jensen and Toft~\cite[p.~224]{JT}. For rotors with a boundary cycle, Lee and Foldes established invariance of the chromatic polynomial in orders six and seven, respectively, under the hypotheses discussed in~\cite[Propositions~1.3.72 and~1.7.53]{Thesis}. Dong and Zhang~\cite{DZ} gave further sufficient conditions for equality of the Tutte polynomials. Jin and Rolfsen~\cite{JR} studied the corresponding operation on links.
+
+We answer the question of Read and Tutte for every order. In fact, the chromatic number can change.
+
+\begin{theorem}\label{sharp}
+For every $n\ge6$ there is a planar rotor flip $G_n\mapsto G'_n$ of order $n$ for which both graphs are $3$-connected, with $5n$ vertices and $11n-3$ edges, and
+\[
+   P(G_n,3)=6\cdot2^{\lfloor\frac{n-6}{2}\rfloor},\qquad
+   P(G'_n,3)=0,\qquad
+   \chi(G_n)=3,\qquad \chi(G'_n)=4.
+\]
+\end{theorem}
+
+Our next result determines the complex numbers at which a rotor flip preserves the value of the chromatic polynomial.
+
+\begin{theorem}\label{allvalues}
+Fix $n\ge6$. There is a planar rotor flip $G\mapsto G'$ of order $n$ such that $P(G,q)>P(G',q)$ for every integer $q\ge3$. A complex number $q$ satisfies $P(G,q)=P(G',q)$ for every planar rotor flip of order $n$ if and only if $q\in\{0,1,2\}$.
+\end{theorem}
+
+We further determine the least order for which a planar rotor flip can change the chromatic polynomial when the rotor has a boundary cycle.
+
+\begin{theorem}\label{boundary}
+A planar rotor flip of order $n$ can change the chromatic polynomial if and only if $n\ge6$. If the rotor is required to have a boundary cycle, this holds if and only if $n\ge8$. In both cases there are examples with an induced rotor on $4n$ vertices and a stator consisting of two paths of length two and the remaining isolated terminals, for which $P(G,4)\ne P(G',4)$. The two ranges of orders are unchanged if the stator is required to be connected.
+\end{theorem}
+
+The proofs use the number of extensions of a prescribed coloring of the terminals. In Section~\ref{sec:pair} we construct a rotor for which a coloring extends but its reversal does not. A triangulated polygon forces this coloring up to a permutation of the colors. To prove Theorem~\ref{allvalues}, we first glue two copies of the rotor and express the difference of their chromatic polynomials as a sum of squares. We then replace edges by two-terminal graphs to treat complex evaluations. For Theorem~\ref{boundary} we show that two paths in the stator allow us to count the colorings in which two prescribed pairs of terminals are monochromatic. This gives a common construction for rotors with and without a boundary cycle.
+
+\section{A rotor with two different extension counts}\label{sec:pair}
+
+\subsection{The rotor and its terminal colorings}
+
+For $i\in\Z/n\Z$ take four vertices $b_i,c_i,d_i,e_i$ on the $i$th ray, in that order from the outside. For each $i$, we add the seven edges
+\[
+ b_ic_i,\quad c_id_i,\quad d_ie_i,\quad
+ c_i b_{i+1},\quad d_i b_{i+1},\quad e_i d_{i+1},\quad e_i e_{i+1}.
+\]
+These give a plane rotor $\RR$ of order $n$. Its two disjoint rim cycles are formed by the $b_i,c_i$ in alternation and by the $e_i$. Each $d_i$ sees the outer edge $c_ib_{i+1}$ and the inner edge $e_{i-1}e_i$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.02cm,y=1.02cm]
+\foreach \i in {0,...,5}{
+  \foreach \name/\rr in {b/2.78,c/2.1,d/1.52,e/.88}
+       \coordinate (\name\i) at ({90-60*\i}:\rr);
+}
+\draw[linecolor,dashed] (0,0) circle(2.78);
+\foreach \i in {0,...,5}{
+  \pgfmathtruncatemacro{\j}{mod(\i+1,6)}
+  \draw[edge] (b\i)--(c\i)--(d\i)--(e\i)--(e\j);
+  \draw[col] (c\i)--(b\j)--(d\i);
+  \draw[imp] (e\i)--(d\j);
+  \node[hot] at (b\i){};\node[cold] at (c\i){};
+  \node[vtx] at (d\i){};\node[vtx] at (e\i){};
+  \node[lab] at ({90-60*\i}:3.13){$b_{\i}$};
+}
+\begin{scope}[xshift=7.9cm,yshift=-.30cm]
+\coordinate (dm) at (0,0);
+\coordinate (c) at (-1.38,1.26);
+\coordinate (bm) at (-1.83,2.38);
+\coordinate (bp) at (1.38,1.26);
+\coordinate (em) at (-1.38,-1.38);
+\coordinate (ep) at (1.38,-1.38);
+\fill[water] (c)--(dm)--(bp)--cycle;
+\fill[peach] (em)--(dm)--(ep)--cycle;
+\draw[edge] (bm)--(c)--(dm)--(ep)--(em);
+\draw[col] (c)--(bp)--(dm);
+\draw[imp] (em)--(dm);
+\node[hot,label=left:$b_i$] at (bm){};
+\node[cold,label=left:$c_i$] at (c){};
+\node[vtx,label=right:$d_i$] at (dm){};
+\node[hot,label=right:$b_{i+1}$] at (bp){};
+\node[vtx,label=below:$e_{i-1}$] at (em){};
+\node[vtx,label=below:$e_i$] at (ep){};
+\end{scope}
+\end{tikzpicture}
+\caption{The rotor of order six and the two triangles at $d_i$. Terminal colors restrict the possible colors of the inner edge. }
+\end{figure}
+
+Fix a word $w$ on the terminals with alphabet $\{0,1,2\}$. Suppose the inner edge has colors $x$ at $e_{i-1}$ and $y$ at $e_i$. They must differ, and $d_i$ is forced to take the third color. The upper triangle then forces $c_i$ whenever $d_i$ differs from $w_{i+1}$. Finally $c_i$ must differ from $w_i$.
+
+If $w_i=w_{i+1}=a$, the triangle $c_id_ib_{i+1}$ forces $d_i$ to differ from $a$, so the inner edge must contain $a$. If $w_i=a\ne w_{i+1}$, then $c_i$ must avoid both terminal colors. This forces $d_i$ to have color $a$, so the inner edge must avoid $a$. Each allowable transition has a unique completion. Let $Q_a$ be the adjacency matrix of the two-edge star with center $a$ on the three colors and $P_a$ the adjacency matrix of the single edge missing $a$. For example
+\[
+ Q_0=\begin{pmatrix}0&1&1\\1&0&0\\1&0&0\end{pmatrix},\qquad
+ P_0=\begin{pmatrix}0&0&0\\0&0&1\\0&1&0\end{pmatrix}.
+\]
+The number $N_3(w)$ of extensions is the trace of the ordered product of these matrices, one for each cyclic transition of $w$, beginning at position zero. The trace enforces agreement at the last inner vertex.
+
+\subsection{Two boundary words and their stators}\label{sec:words}
+
+Write $r=2s+1$ with $s\ge1$. Take $r=n-3$ for even $n$ and $r=n-4$ for odd $n$. The following table gives a word and its reversal, with a cyclic shift so that both begin with the same run of zeros.
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+Parity & Word & Product following $Q_0^{2s}$ & Trace of full product\\
+\midrule
+Even & $0^r\ttt{112}$ & $P_0 Q_1 P_1 P_2$ & $2^{s-1}$\\
+ & $0^r\ttt{211}$ & $P_0 P_2 Q_1 P_1$ & $0$\\
+\midrule
+Odd & $0^r\ttt{1211}$ & $P_0 P_1 P_2 Q_1 P_1$ & $2^{s-1}$\\
+ & $0^r\ttt{1121}$ & $P_0 Q_1 P_1 P_2 P_1$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed, $Q_0^{2s}=2^{s-1}Q_0^2$, and $Q_0^2P_0$ has first row zero and two rows $(0,1,1)$. In the four products above, multiplying those two rows by the remaining factors gives respectively $(0,1,0)$, zero, $(1,0,1)$ and zero. This proves the traces.
+
+To force the prescribed words, we use a triangulated $2n$-gon, with its vertices indexed from $0$ in cyclic order and only its even vertices designated as terminals. Start from the following two triangulations. The numbers by the vertices are indices, and the three fills give their colors.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.075cm,y=1.075cm]
+\foreach \N/\dx in {12/0,14/7.96}{
+\begin{scope}[xshift=\dx cm]
+\pgfmathtruncatemacro{\mx}{\N-1}
+\foreach \i in {0,...,\mx}{\coordinate (p\i) at ({90-360*\i/\N}:2.08);}
+\draw[edge] (p0) \foreach \i in {1,...,\mx}{--(p\i)} --cycle;
+\ifnum\N=12
+  \foreach \x/\y in {3/5,2/5,1/5,0/5,11/5,5/7,5/8,5/9,11/9}{\draw[col] (p\x)--(p\y);}
+  \def\pal{{0,1,0,1,0,2,1,0,1,0,2,1}}
+\else
+  \foreach \x/\y in {13/1,13/2,13/3,3/5,5/7,3/7,3/8,3/9,13/9,13/10,13/11}{\draw[col] (p\x)--(p\y);}
+  \def\pal{{0,1,0,1,0,2,1,0,2,0,1,0,1,2}}
+\fi
+\foreach \i in {0,...,\mx}{
+  \pgfmathtruncatemacro{\cl}{\pal[\i]}
+  \ifcase\cl\def\cc{navy}\or\def\cc{teal}\or\def\cc{ember}\fi
+  \ifodd\i\fill[\cc] (p\i) circle(2.6pt);
+  \else\node[fill=\cc,draw=white,line width=.45pt,inner sep=3.25pt] at (p\i){};\fi
+  \node[lab] at ({90-360*\i/\N}:2.50) {\scriptsize$\i$};
+}
+\end{scope}}
+\end{tikzpicture}
+\caption{Squares are terminals. The color strings in order are \texttt{010102101021} and \texttt{01010210201012}, with $0$ in navy, $1$ in teal and $2$ in orange. Their even positions give \texttt{000112} and \texttt{0001211}.}
+\end{figure}
+
+To reach a larger order of the same parity, put $k=n-6$ or $n-7$, respectively. Insert $2k$ new vertices between the old vertices $4$ and $5$ in cyclic order. Keep the old edge $45$ and fan from vertex $5$ to the new path. The inserted colors alternate $1,0$, starting with $1$, since vertices $4,5$ have colors $0,2$. This adds $k$ zeros to the initial terminal run. All vertices are forced by any one triangle, by propagation across the triangulation. Thus the word is prescribed up to a common permutation of the three colors.
+
+\subsection{The two gluings}
+
+\begin{proof}[Proof of Theorem~\ref{sharp}]
+Glue the stator of Figure~2, enlarged as necessary, to $\RR$ in the two indicated ways, taking polygon vertex $2i$ to $b_i$ or $b_{-i}$. The polygon can be drawn with only its terminals on the boundary of its disk by moving the odd vertices slightly inside. No chord joins two terminals, so the rotor is induced, no edges are duplicated and both graphs are simple and planar. The orders are $4n+2n-n=5n$ and the sizes are $7n+(4n-3)=11n-3$.
+
+There are six ways to color a fixed stator triangle. Each extends uniquely over the stator. A cyclic shift of a word has the same extension count by rotation. The trace table now gives the stated two evaluations at three, since $s-1=\lfloor(n-6)/2\rfloor$. Both graphs contain triangles. For four colors we can start with any proper $4$-coloring of the stator and color the inner cycle on the $e_i$ independently. Each $d_i$ must then avoid the colors of $e_{i-1},e_i,b_{i+1}$, and each $c_i$ those of $b_i,b_{i+1},d_i$. At each step there is a color left.
+
+To check $3$-connectivity, first delete at most two vertices in the rotor. If each rim cycle loses at most one vertex, each surviving rim is connected and every surviving $d_i$ has a neighbor on each rim. If one rim loses two vertices, the other rim is intact and all $d_i$ survive. Every vertex left on the damaged rim has a neighbor among the $d_i$. This proves $3$-connectivity of the rotor.
+
+In the stator every ear, meaning a vertex of degree two in the triangulation, is a terminal. This holds in Figure~2 and a nonempty fan introduces only one new ear, its last inserted zero. Deleting two vertices from a triangulated polygon can disconnect it only when the deleted vertices are ends of a diagonal. Indeed, for nonconsecutive vertices that are not joined, maximality of the triangulation gives a crossing diagonal linking the two surviving boundary paths. For a deleted diagonal each side contains a surviving ear of the original polygon, by taking a leaf triangle on that side in the tree of triangles joined across diagonals. Thus every surviving component meets a surviving terminal. Together with the rotor argument this proves the assertion.
+\end{proof}
+
+For $n=6$ take the $24$-vertex rotor in Figure~1 and read the even vertices of the left polygon in Figure~2 clockwise from the top. They have colors $0,0,0,1,1,2$. The unique extension with these prescribed colors is as follows.
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+Vertex family & $i=0$ & $1$ & $2$ & $3$ & $4$ & $5$\\
+\midrule
+$b_i$ & 0&0&0&1&1&2\\
+$c_i$ & 1&2&2&2&0&1\\
+$d_i$ & 2&1&0&0&1&2\\
+$e_i$ & 0&2&1&2&0&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+The reflected identification instead prescribes a cyclic shift of $0,0,0,2,1,1$. Its transition product is the zero matrix. Hence on $30$ vertices one gluing has a unique partition into three independent sets, while the other has none.
+
+\subsection{The orders for which every flip preserves the chromatic polynomial}\label{sec:invariant}
+
+Write $N_q(w)$ for the number of proper $q$-colorings of a rotor extending a word $w$ on its terminals. This number is unchanged by a cyclic shift of $w$ or a permutation of its colors. For $n\le5$, every partition of the $n$ cyclic positions is carried to itself by some reflection. Indeed, if there is only one nonsingleton block, either it or its complement has size at most two. For block sizes $3,2$ we may reflect the pair. For two pairs with a possible singleton, reverse the four positions occupied by the pairs, fixing the singleton if present. This preserves every pairing. Thus $N_q(w)$ equals the extension count of its reversal. Summing over the proper colorings of the stator gives equality of the chromatic polynomials.
+
+We give a direct argument for the two additional orders when the rotor has a boundary cycle. For $A\subseteq E(S)$ let $\pi(A)$ be the partition of the terminals induced by the components of $(V(S),A)$, and let $c_0(A)$ be the number of these components containing no terminal. For a partition $\pi$ write $F_q(\pi)$ for the number of proper $q$-colorings of $R$ constant on each block of $\pi$. Distinct blocks may receive the same color. Inclusion-exclusion on the edges of $S$ gives
+\[
+ P(G,q)=\sum_{A\subseteq E(S)}(-1)^{|A|} q^{c_0(A)} F_q(\pi(A)).
+\]
+Indeed, requiring equality on the ends of all edges of $A$ forces a common color on each component, with $q$ choices on each component missing the terminals. For $G'$ the same formula holds with each partition reflected.
+
+Suppose $n\in\{6,7\}$. The partition $\pi(A)$ is noncrossing, since two disjoint components in the disk cannot join two alternating pairs of terminals. If a block contains consecutive positions, its contribution vanishes by the boundary cycle. Otherwise each block has size at most three. A block of size three has successive cyclic distances $2,2,2$ or $2,2,3$, in some order. Every other block lies in a single gap between its positions and must be a singleton. The partition therefore has a reflection.
+
+It remains to consider pairs and singletons. A noncrossing pairing of at least two pairs has at least two pairs whose ends are consecutive among the paired positions. To see this, draw the disjoint chords. Each leaf of the tree of regions cut out by the chords gives such a pair. Between the two ends of each of these pairs there must be a singleton. Hence three pairs require at least eight positions. For two pairs, label the four paired positions cyclically so that the first two and the last two form the pairs. Their successive distances $g_1,g_2,g_3,g_4$ satisfy $g_1,g_3\ge2$, $g_2,g_4\ge1$ and $\sum_i g_i\le7$. Thus $g_1=g_3$ or $g_2=g_4$, and a reflection interchanges the pairs or preserves both. With at most one pair the conclusion is immediate. In all cases a reflection of $\pi(A)$ is a rotation of it, and $F_q$ is invariant under rotations. This proves equality for every positive integer $q$ and hence equality of the two polynomials.
+
+For any order, the evaluations at zero and one agree, since both graphs have vertices and one has an edge if and only if the other does. For the evaluation at two we may assume that the rotor is bipartite. Its rotation permutes the $h$ components containing terminals transitively, so the component of $b_0$ contains exactly the terminals $b_0,b_h,b_{2h},\ldots$. Rotation by $h$ positions preserves or interchanges its two partite sets. Since rotations commute, the same choice holds in every component containing a terminal. Consequently a binary word extends if and only if $w_{i+h}=w_i+\epsilon\bmod 2$ for all $i$, for a fixed $\epsilon\in\{0,1\}$. This condition is unchanged by reversal. Each such word determines the coloring of every component meeting the terminals, and the other components contribute a common factor. Thus both graphs have the same number of $2$-colorings.
+
+\section{A trace identity for terminal colorings}\label{sec:trace}
+
+\subsection{The transition matrices}
+
+Write $K$ for the $q$ by $q$ matrix with diagonal zero and all other entries one. For a color $a$, let $J_a$ be the adjacency matrix of the spanning star with center $a$. Initially $q$ is an integer at least four. For scalars $x,y,z,d,e$, define
+\[
+ U_a=xK+yJ_a,\qquad V_{ab}=zK+dJ_a+eJ_b\quad(a\ne b).
+\]
+For $m\ge0$ compare the words $0^{m+1}\ttt{112}$ and $0^{m+1}\ttt{211}$ using $U$ at equal letters and $V$ at different letters. Put
+\[
+   D_m=\tr\big[U_0^m(V_{01}U_1V_{12}V_{20}-V_{02}V_{21}U_1V_{10})\big].
+\]
+These are polynomials in $q$ and the five scalars, as is also clear from the following calculation.
+
+\begin{lemma}\label{trace}
+Let $A=x(q-2)$ and $B=(q-1)(x+y)^2$. Then
+\begin{equation}\label{traceformula}
+ \sum_{m\ge0}D_m u^m=\frac{D_2 u^2}{(1+xu)(1-Au-Bu^2)},
+\end{equation}
+where
+\[
+ D_2=(q-2)^2 y(d-e)(2x+y)\big[xz(d+e)+(2x+y)de-yz^2\big].
+\]
+\end{lemma}
+\begin{proof}
+The transition rule is unchanged by relabeling the colors, and a cyclic shift preserves the trace of a product. When $m=0$, the word $\ttt{0112}$ becomes $\ttt{0211}$ by shifting the last letter to the front and interchanging $0$ and $2$. When $m=1$, the word $\ttt{00112}$ becomes $\ttt{00211}$ by interchanging $0$ and $1$ and shifting the first two letters to the end. Hence $D_0=D_1=0$.
+
+Group the colors into $0,1,2,*$, the last class having size $q-3$. On vectors supported on $*$ with coordinate sum zero, each $J_a$ with $a\in\{0,1,2\}$ vanishes and $K$ acts by $-1$. Thus this subspace contributes equally to the two traces. On its complement use functions constant on each of the four classes. Put $s=(1,1,1,q-3)$ and $E_a(i,j)=\boldsymbol 1_{\{a\in\{i,j\}\}}$. The four-row matrices for the calculation are
+\[
+\begin{aligned}
+ \widehat U_a(i,j)&=(s_j-\delta_{ij})\big(x+yE_a(i,j)\big),\\
+ \widehat V_{ab}(i,j)&=(s_j-\delta_{ij})\big(z+dE_a(i,j)+eE_b(i,j)\big).
+\end{aligned}
+\]
+Put $M=z(d+e)+2de$ and $N=de-z^2$. Let $W=\widehat V_{01}\widehat U_1\widehat V_{12}\widehat V_{20}-\widehat V_{02}\widehat V_{21}\widehat U_1\widehat V_{10}$. Substituting these entries into $\sum_{i,j}(\widehat U_0^2)_{ij}W_{ji}$ and collecting the terms in $x,y$ gives
+\[
+ D_2=(q-2)^2 y(d-e)\big[2x^2 M+xy(M+2N)+y^2N\big].
+\]
+Factoring the bracket as $(2x+y)(xM+yN)$ gives the asserted expression.
+
+On the space constant off $0$, the matrix of $U_0$ is
+$\left(\begin{smallmatrix}0&(q-1)(x+y)\\x+y&x(q-2)\end{smallmatrix}\right)$.
+On vectors vanishing at $0$ and summing to zero, $U_0$ acts by $-x$. Consequently $(U_0+xI)(U_0^2-AU_0-BI)=0$. Multiplying by $U_0^m$ and the difference of products defining $D_m$, and taking traces, gives
+\[
+ D_{m+3}=(A-x)D_{m+2}+(B+Ax)D_{m+1}+BxD_m.
+\]
+Together with $D_0=D_1=0$, this gives~\eqref{traceformula}. The identities extend to all complex $q$ by polynomial identity coefficient by coefficient.
+\end{proof}
+
+\subsection{One pair for every integer evaluation at least three}
+
+For the rotor $\RR$ let $N_q(w)$ denote the number of proper $q$-colorings extending the terminal word $w$. In this section $q\ge4$ is integral. Fix distinct colors $i,j$ on consecutive inner vertices $e_{\ell-1},e_\ell$ and terminal colors $a,b$ on $b_\ell,b_{\ell+1}$. Write $E_a$ for the indicator that $a$ is one of $i,j$.
+
+If $a=b$ then $d_\ell$ has $q-3+E_a$ possibilities and $c_\ell$ has $q-2$. If $a\ne b$ then $d_\ell$ has $q-3+E_b$ possibilities, and $c_\ell$ has $q-3$ choices with one extra choice precisely when $d_\ell$ receives $a$. This last possibility contributes $1-E_a$ in total. With $t=q-3$, the two transition weights are
+\[
+ \begin{array}{ll}
+ a=b & (q-2)(t+E_a),\\
+ a\ne b & t^2+1-E_a+tE_b .
+ \end{array}
+\]
+Both vanish on the diagonal by the inner cycle constraint. Therefore for $m=n-4\ge2$,
+\[
+ N_q(0^{m+1}\ttt{112})-N_q(0^{m+1}\ttt{211})
+                 =(q-2)^{m+1}D_m,
+\]
+where $(x,y,z,d,e)=(t,1,t^2+1,-1,t)$. Substituting in Lemma~\ref{trace} gives
+\[
+ D_2=(t+1)^3(2t+1)(t^3+3t^2+2t+1)>0.
+\]
+Since $A-x=t(q-3)>0$, $B+Ax>0$ and $Bx>0$, the recurrence in the proof of Lemma~\ref{trace} gives $D_m>0$ for all $m\ge2$ by induction.
+
+Now take the stator to be another copy of $\RR$. In the direct gluing the two extension counts are equal, while in the reflected gluing the second word is reversed, up to cyclic shift. If $\rho$ denotes reversal, this gives
+\[
+ \begin{aligned}
+ P(G,q)-P(G',q)
+   &=\sum_w N_q(w)^2-\sum_w N_q(w)N_q(\rho w)\\
+   &=\frac{1}{2}\sum_w\big(N_q(w)-N_q(\rho w)\big)^2 .
+ \end{aligned}
+\]
+The sum is over all labeled words on the terminals. The calculation above makes the difference strictly positive for all integers $q\ge4$. For $q=3$ use the two parity cases in Section~\ref{sec:words}. This proves the simultaneous assertion of Theorem~\ref{allvalues}.
+
+Neither copy contains an edge between terminals. Both gluings are simple plane graphs on $7n$ vertices with $14n$ edges. They are also $3$-connected, since deleting at most two vertices leaves each copy connected and at least one identification intact. This construction uses the same two pieces for every integer evaluation at fixed $n$.
+
+\section{Complex evaluations}
+
+\subsection{Interpolation by two-terminal graphs}\label{sec:interp}
+
+Fix a complex $q\notin\{0,1,2\}$. For a graph with a weight $v_e$ on each edge, use
+\[
+       \ZZ(q;\mathbf v)=\sum_{A\subseteq E}q^{c(A)}\prod_{e\in A}v_e,
+\]
+where $c(A)$ counts the components on the full vertex set. For positive integers $q$ this is a sum over all vertex colorings with edge factor $1+v_e$ at equal ends and $1$ at unequal ends, by expanding the product. Taking every weight $-1$ gives the chromatic polynomial. Color-sum identities extend as polynomial identities, including any formulas with fixed boundary colors obtained by grouping the other colors as in Lemma~\ref{trace}.
+
+\begin{lemma}\label{interpolate}
+If all simple planar flips of order $n$ preserve the chromatic polynomial at this $q$, the same flips preserve $\ZZ(q;\mathbf v)$ with arbitrary weights on stator edges and arbitrary weights constant within each rotor edge orbit.
+\end{lemma}
+\begin{proof}
+A simple plane two-terminal network substituted for an edge contributes values $a,b$ for equal and unequal terminal colors. For $b\ne0$, extraction of the common factor $b$ gives a simulated edge factor $a/b$ at equal ends. For paths of length $\ell$ the two values are
+\[
+     a_\ell=\frac{(q-1)^\ell+(q-1)(-1)^\ell}{q},\qquad
+     b_\ell=\frac{(q-1)^\ell-(-1)^\ell}{q},
+\]
+by taking the $\ell$th power of $K$. In parallel the ratios multiply. In series the parameters
+\[
+                 \tau=\frac{a-b}{a+(q-1)b}
+\]
+multiply, by the two eigenvalues of the matrix with diagonal $a$ and other entries $b$. These identities hold wherever the indicated denominators are nonzero.
+
+Let $r=1-q$. If $r$ is not a root of unity, paths of lengths $\ell\ge2$ give infinitely many ratios, since they are a nonconstant fractional linear function of $r^\ell$. Otherwise $r\ne\pm1$. A two-edge path has ratio $r/(1+r)$. Taking arbitrarily many in parallel gives infinitely many ratios unless $|1+r|=1$. In this last case $r$ is a primitive cube root and $r/(1+r)=1+r$. Three parallel two-edge paths have ratio $-1$, with $\tau=2/(1+r)$ of modulus two. Chains of these bundles give infinitely many distinct ratios with $b\ne0$, since no positive power of $\tau$ is one.
+
+All these networks are planar and symmetric in their two terminals. They have no edge joining their two terminals directly. Use disjoint interiors in narrow edge neighborhoods, and the same substitution around each rotor orbit. The resulting graphs are simple and the flip is preserved. The two sides acquire the same nonzero common factor. Their difference as a polynomial in the weights thus vanishes on a product of infinite sets, so it vanishes identically.
+\end{proof}
+
+We now construct a stator which isolates the difference of traces. For $m=n-4$ and the word $0^{m+1}\ttt{112}$ take three vertices forming an ordinary triangle. Join each to the terminals of its respective run with a common variable edge weight. The runs are consecutive, so this stator is planar. Extract the highest degree term in that variable. It forces every terminal to have its run color, with $q(q-1)(q-2)$ ways to label the three colors. The flip reverses the word.
+
+\subsection{The weighted rotor}
+
+Add $b_id_i$ and $b_ib_{i+1}$ to $\RR$ for each $i$. The three vertices $a=b_i$, $b=b_{i+1}$ and $p=d_i$ form a triangle with $c_i$ inside it, adjacent to all three. This drawing is planar. In each sector draw $b_id_i$ just to the other side of $c_i$ from $b_{i+1}$, and put the outer edge close to the boundary. The three edges of each inner triangle retain weight $-1$.
+
+Give the three spokes at $c_i$ weight $u$. On the three edges of the outer triangle prescribe equal-end factors $l_1,l_2,l_3$, respectively for the pairs $ab,ap,bp$. Use the same parameters in all sectors. After summing over the color at $c_i$, write $C$ for the value at three distinct colors, $L_j$ for equality only at pair $j$, and $H$ for all equal. With $p_0=q+3u$ these are
+\[
+   C=p_0,\quad L_j=(p_0+u^2)l_j,\quad
+   H=(p_0+3u^2+u^3)l_1l_2l_3 .
+\]
+Every homogeneous polynomial vanishing on all these tuples vanishes identically. Indeed, normalize by $C$. For generic $u$ the three $L_j/C$ can have arbitrary nonzero values. Holding them fixed still leaves infinitely many values of $H/C$, because
+\[
+ \frac{HC^2}{L_1L_2L_3}
+     =\frac{p_0^2(p_0+3u^2+u^3)}{(p_0+u^2)^3}
+\]
+equals one at zero and tends to zero at infinity. This proves the assertion by polynomial interpolation.
+
+Sum next over the color of $p$, which avoids the two inner colors. We obtain the transition matrices of Section~\ref{sec:trace} with
+\[
+\begin{array}{lll}
+ x=(q-3)L_1+H, & y=L_1-H,\\
+ z=(q-4)C+L_2+L_3, & d=C-L_2, & e=C-L_3 .
+\end{array}
+\]
+This linear change is invertible since $q\ne2$, as $x+y=(q-2)L_1$ and $z+d+e=(q-2)C$.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{allvalues}]
+Suppose all simple planar flips of the specified order agree at $q$. The stator of Section~\ref{sec:interp} and Lemma~\ref{interpolate} force $q(q-1)(q-2)D_m=0$ for $m=n-4$. Since $D_m$ is homogeneous in the sector values, it must vanish for all $x,y,z,d,e$.
+
+Take $(x,y,z,d,e)=(1,t,0,1,-1)$. By Lemma~\ref{trace}, $D_2=-2t(t+2)^2(q-2)^2$ is a nonzero polynomial in $t$. Put $a=q-2$ and $b=(q-1)(1+t)^2$. For $j=m-2$, the coefficient of $u^j$ in
+\[
+                \frac{1}{(1+u)(1-au-bu^2)}
+\]
+is a polynomial in $b$. Indeed, expanding the second factor in powers of $b$ gives the coefficient of $b^h$ as $[u^{j-2h}](1+u)^{-1}(1-au)^{-h-1}$. For $j=2h$ its leading coefficient is one. For $j=2h+1$ the coefficient of $b^h$ is $(h+1)a-1$ by expansion. If this vanishes with $h\ge1$, its constant term $(a^{2h+2}-1)/(a+1)$ is nonzero since $a=1/(h+1)$. The sole remaining case $h=0$, $a=1$ means $q=3$, already handled in Theorem~\ref{sharp}. Otherwise, since $b=(q-1)(1+t)^2$ is nonconstant,~\eqref{traceformula} shows that $D_m$ is a nonzero polynomial in $t$, a contradiction. Invariance at $0,1,2$ was proved in Section~\ref{sec:invariant}.
+\end{proof}
+
+\section{Rotors with and without a boundary cycle}\label{sec:annulus}
+
+For a set $D$ of pairs of terminals of a rotor $R$, let $H_q(D)$ denote the number of proper $q$-colorings of $R$ in which the ends of each pair in $D$ have the same color. Denote by $\rho D$ the image of $D$ under $i\mapsto-i$. We use the following observation.
+
+\begin{lemma}\label{twopaths}
+Let $D$ consist of two pairs of terminals. Suppose the stator consists of two paths of lengths $l_1,l_2$ joining the respective pairs, with distinct new internal vertices, and the remaining isolated terminals. Then
+\[
+ P(G,q)-P(G',q)=(-1)^{l_1+l_2}\big(H_q(D)-H_q(\rho D)\big)
+\]
+for every positive integer $q$.
+\end{lemma}
+
+\begin{proof}
+By the path count in the proof of Lemma~\ref{interpolate}, a path of length $l$ with prescribed end colors contributes $b_l+(-1)^l\delta$, where $\delta$ is one for equal end colors and zero otherwise. Multiply the two factors and sum over the proper colorings of $R$. The constant terms agree for both gluings. Each single pair is carried to its reflection by a rotation, so the two linear terms also agree. The product of the two indicators gives the asserted difference.
+\end{proof}
+
+For $\epsilon\in\{0,1\}$, construct a rotor $R_{n,\epsilon}$ with vertices $a_i,b_i,c_i,d_i$ for $i\in\Z/n\Z$ and terminals $a_i$. For every $i$, add the edges
+\[
+ b_ib_{i+1},\quad c_ic_{i+1},\quad b_ic_i,\quad b_ic_{i+1},
+ \qquad a_ib_i,\quad a_id_i,\quad d_ib_{i+1}.
+\]
+When $\epsilon=1$, also add $a_ia_{i+1}$ for each $i$. The first four sets of edges triangulate the annulus between the cycles on the $b_i$ and the $c_i$. Draw the path $b_i a_i d_i b_{i+1}$ outside the edge $b_i b_{i+1}$, in a separate sector for each $i$. The cycle on the $a_i$, when present, can now be drawn along the boundary. Shifting all indices by one gives the required rotation.
+
+\subsection{Two paths with a common end}
+
+Put $h=1+\epsilon$ and $s=n-2h-1$. Join the pairs
+\[
+ D=\big\{\{0,h\},\{0,2h+1\}\big\}
+\]
+by paths of length two in the exterior disk. They can be drawn without crossing since they share $a_0$. We shall prove that $P(G',4)>P(G,4)$ whenever $s\ge h+2$, that is, for $n\ge6$ if $\epsilon=0$ and for $n\ge9$ if $\epsilon=1$.
+
+Let $\Omega$ be the set of the $36$ triples $(a,b,c)\in\{0,1,2,3\}^3$ with $a\ne b$ and $b\ne c$. A triple records the colors of $a_i,b_i,c_i$. Define a matrix $W=W_\epsilon$ on $\Omega$ by
+\[
+ W_{(a,b,c),(f,x,y)}
+ =\boldsymbol 1_{\{b\ne x,\,c\ne y,\,b\ne y\}}
+ (1-\epsilon\boldsymbol 1_{\{a=f\}})(2+\boldsymbol 1_{\{a=x\}}).
+\]
+The first factor accounts for the edges of the annulus between successive triples. The second accounts for the possible boundary edge, and the last counts the choices for $d_i$ adjacent to $a_i$ and $b_{i+1}$. Thus powers of $W$ count extensions along consecutive sectors.
+
+Let $Y_j$ be the principal submatrix of $W^j$ on the nine triples with first coordinate zero. In $H_4(D)$ the three prescribed terminals have the same color. Fix this color to be zero and multiply by four. Following the terminals in cyclic order, the three distances are $h,h+1,s$, and in the reflected order they are $s,h+1,h$. By Lemma~\ref{twopaths} and cyclic invariance of the trace,
+\begin{equation}\label{commute}
+ P(G',4)-P(G,4)=4x_s,\qquad
+ x_j=\tr\big((Y_{h+1}Y_h-Y_hY_{h+1})Y_j\big).
+\end{equation}
+
+\begin{lemma}\label{annu}
+With the above notation, $x_j>0$ for every $j\ge h+2$.
+\end{lemma}
+
+\begin{proof}
+We first compute the generating function $\sum_{j\ge0}x_j u^j=N_\epsilon(u)/Q_\epsilon(u)$. The polynomials are
+\[
+\begin{aligned}
+ Q_0(u)&=1-14u-343u^2-2744u^3+38416u^4,\\
+ Q_1(u)&=1-16u-191u^2+342u^3+20236u^4-101880u^5\\
+       &\qquad +37504u^6+500864u^7-686080u^8+204800u^9,\\
+ N_0(u)&=568008u^3-4840416u^4,\\
+ N_1(u)&=1440u^4(285833-3557582u+14475384u^2-20924480u^3+5683200u^4).
+\end{aligned}
+\]
+We include the matrix calculation establishing these identities. Write $r=\deg Q_\epsilon$, $q_i=[u^i]Q_\epsilon(u)$ and $K_0=I$. For $1\le i\le r$ put $K_i=WK_{i-1}+q_iI$. For a matrix $K$ let $K[0]$ denote its principal submatrix on the triples with first coordinate zero. Put $D_h=Y_{h+1}Y_h-Y_hY_{h+1}$. Direct multiplication gives
+\begin{equation}\label{resid}
+ (W+2\epsilon I)K_r=0,\qquad
+ \tr(D_hK_i[0])=[u^i]N_\epsilon(u)\quad(0\le i\le r).
+\end{equation}
+For clarity, these small products can be evaluated row by row. For each $\alpha=(a,b,c)\in\Omega$ and $\beta\in\Omega$, use
+\[
+ (WK)_{\alpha\beta}
+ =\sum_{y\notin\{b,c\}}\ \sum_{x\notin\{b,y\}}
+  (2+\boldsymbol 1_{\{a=x\}})\!
+  \sum_{f\ne x}(1-\epsilon\boldsymbol 1_{\{a=f\}})K_{(f,x,y),\beta},
+\]
+where the sums range over the four colors. Starting with $I$ and omitting the diagonal additions gives the powers up to $W^{h+1}$ for $D_h$. With the diagonal additions the same rule gives $K_i$. For the first identity in~\eqref{resid} only rows $010$ and $012$ are needed, since every other row is obtained by permuting the colors. For the second identity the trace equals $3(D_hK_i[0])_{010,010}+6(D_hK_i[0])_{012,012}$, by permutations fixing zero.
+
+For $i>r$ set $K_i=WK_{i-1}$. Then $\sum_{i\ge0}K_i u^i=Q_\epsilon(u)\sum_{i\ge0}W^iu^i$. By~\eqref{resid}, $K_{r+j}=(-2\epsilon)^jK_r$ for $j\ge1$. When $\epsilon=0$ these matrices vanish, and when $\epsilon=1$ the trace at $i=r$ is zero because $\deg N_1<r$. Taking the principal submatrices and applying $\tr(D_h\,\cdot\,)$ gives the claimed generating function.
+
+To see its sign, divide both $N_\epsilon$ and $Q_\epsilon$ by $1-14u$. In $N_\epsilon/(1-14u)$ the coefficients starting at degree $h+2$ and ending at degree $\deg N_\epsilon$ are
+\[
+\begin{array}{c|l}
+ \epsilon & \text{Coefficients}\\ \hline
+ 0 & 568008,\ 3111696\\
+ 1 & 411599520,\ 639475200,\ 29797205760,\ 387029629440,\ 5426598620160 .
+\end{array}
+\]
+Every subsequent coefficient is fourteen times the preceding one. For $Q_\epsilon/(1-14u)$ the constant term is one and the coefficients of degrees $1,\ldots,r$ are
+\[
+\begin{array}{c|l}
+ 0 & 0,\ -343,\ -7546,\ -67228\\
+ 1 & -2,\ -219,\ -2724,\ -17900,\ -352480,\ -4897216,\ -68060160,\\
+   & -953528320,\ -13349191680 .
+\end{array}
+\]
+Again the remaining coefficients are obtained by multiplication by fourteen. Thus $Q_\epsilon/(1-14u)=1-L(u)$, where $L(0)=0$ and the coefficients of $L$ are nonnegative. Multiplying $N_\epsilon/(1-14u)$ by $\sum_{k\ge0}L(u)^k$ proves the assertion.
+\end{proof}
+
+\subsection{The boundary cycle of length eight}
+
+For $R_{8,1}$ take $D=\{\{0,2\},\{3,6\}\}$. The two pairs do not alternate, so both paths can be drawn in the exterior disk. Let $A_i$ be the diagonal matrix on $\Omega$ indicating triples with first coordinate $i$. For $j=1,2$ put
+\[
+ T_j=4\sum_{i=0}^3 \tr(A_0W^2A_0W^j A_iW^3 A_i W^{3-j}).
+\]
+The two pair colors are zero and $i$ after fixing the first color. For the original pairs the successive distances are $2,1,3,2$. For the reflected pairs $\{0,6\},\{2,5\}$ they are $2,2,3,1$ starting at $6$. Thus $H_4(D)=T_1$ and $H_4(\rho D)=T_2$. The row formula in Lemma~\ref{annu} gives $T_1=4516903488$ and $T_2=4513119168$. By Lemma~\ref{twopaths} the difference is $3784320$. In fact, replacing the second $A_0$ and the second $A_i$ by $2I+A_0$ and $2I+A_i$ gives the two coloring counts $335146176432$ and $335142392112$. Using $I-A_0$ and $I-A_i$ instead gives $32605572960$ and $32601788640$ for direct edges.
+
+\begin{proof}[Proof of Theorem~\ref{boundary}]
+The lower bounds follow from Section~\ref{sec:invariant}. The constructions in~\eqref{commute} and the order-eight example give the desired graphs on $4n+2$ vertices. Each stator edge has a new endpoint, so the rotor is induced.
+
+To make the stator connected, add a path of even length $l$ between each consecutive pair of terminals, using distinct new internal vertices. These paths can be drawn close to the boundary on the stator side. For a boundary cycle, every such pair has distinct colors, so choosing $l=2$ multiplies both counts by $2^n$. Without a boundary cycle each added path contributes $b_l=(3^l-1)/4$ or $b_l+1$. After division by $b_l^n$, the new counts therefore tend to the original counts as $l$ tends to infinity through even integers. The strict inequality holds for all sufficiently large $l$.
+\end{proof}
+
+\subsection{A smaller example for three colors}
+
+When $3\mid n$, the rotor $R_{n,0}$ also distinguishes the two gluings at three colors. In the annulus, the triangles on $b_i,c_i,c_{i+1}$ and $b_i,b_{i+1},c_{i+1}$ force $b_{i+1}$ to have the color of $c_i$. Up to a permutation the colors on $b_i,c_i$ are $i,i+1$ modulo three. This gives exactly six colorings of the annulus. The two available colors for $a_i$ are $i+1,i+2$ modulo three, with two choices for $d_i$ in the former case and one in the latter.
+
+Take the two paths on pairs $\{0,1\}$ and $\{0,3\}$ as above. Each path has one extension plus one more when its ends agree. Conditional on the two possible colors $1,2$ of $a_0$, the total weights at $a_1$ are $3,5$ and those at $a_3$ are $5,4$. Reflection changes the first two weights to $4,3$ and preserves the last two. Hence the contributions of the three terminals and their paths are $2\cdot3\cdot5+5\cdot4=50$ and $2\cdot4\cdot5+3\cdot4=52$, respectively. Each other terminal contributes three, so
+\[
+ P(G,3)=6\cdot50\cdot3^{n-3},\qquad
+ P(G',3)=6\cdot52\cdot3^{n-3}.
+\]
+For $n=6$ these are $8100$ and $8424$ on $26$ vertices. Replacing the two paths by direct edges subtracts two from each of the conditional weights above, giving $6\cdot8\cdot3^{n-3}$ and $6\cdot10\cdot3^{n-3}$. In this case the rotor is no longer induced. For a connected stator the limiting argument in the proof of Theorem~\ref{boundary} applies with $b_l=(2^l-1)/3$. At $n=6$, paths of length two already suffice. Indeed, summing over $t_i\in\{1,2\}$ with $w_i=i+t_i\bmod 3$, the two counts are
+\[
+ 6\sum_{t_0,\ldots,t_5}
+ (1+\delta_{w_0,w_{\pm1}})(1+\delta_{w_0,w_{\pm3}})
+ \prod_{i=0}^5 (3-t_i)(1+\delta_{w_i,w_{i+1}}),
+\]
+which are $23244$ and $24036$, respectively.
+
+\Needspace{30\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{9}
+\bibitem{DZ} F. Dong and M. Zhang, \Doi{10.1016/j.aam.2025.102985}{A study on T-equivalent graphs}, \emph{Advances in Applied Mathematics} (2026), 102985.
+\bibitem{F} S. Foldes, The rotor effect can alter the chromatic polynomial, \emph{J. Combin. Theory Ser. B} \textbf{25} (1978), 237--239. 
+\bibitem{Thesis} S. Foldes, \href{https://uwspace.uwaterloo.ca/items/01085bde-d8d4-45d7-bd5d-4d95ef1fe679}{\emph{Symmetries}}, Ph.D. thesis, University of Waterloo, Sections~1.3.7 and~1.7.5.
+\JT{14}{Section~14.4, p.~224}
+\bibitem{JR} G.~T. Jin and D. Rolfsen, \Doi{10.4153/CMB-1991-077-1}{Some remarks on rotors in link theory}, \emph{Canad. Math. Bull.} \textbf{34} (1991), 480--484.
+\bibitem{RT} R.~C. Read and W.~T. Tutte, Chromatic polynomials, in L.~W. Beineke and R.~J. Wilson (eds.), \emph{Selected Topics in Graph Theory}, vol.~3, Academic Press, 1988, 15--42. Question as reported in \cite{JT}.
+\bibitem{T} W.~T. Tutte, \Doi{10.1016/0095-8956(74)90060-4}{Codichromatic graphs}, \emph{J. Combin. Theory Ser. B} \textbf{16} (1974), 168--174.
+\end{thebibliography}
+\end{document}

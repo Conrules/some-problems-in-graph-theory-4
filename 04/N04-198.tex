@@ -1,0 +1,173 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Two Obstructions to Acyclic Improper Partitions of Planar Graphs}{Two Obstructions to Acyclic Improper Partitions of Planar Graphs}
+\paperabstract{Recursive triangulated discs refute two proposed three-part decompositions with no alternating bichromatic cycle.}{planar graph, acyclic coloring}
+
+\section{Introduction}
+
+Complete counterexample to two explicitly posed independent universal statements, with one common witness. Prioritize the fully symmetric 1,203-vertex construction; a pruned 141-vertex witness is optional supplementary and independently reproducible. The computer-aided certificate is a fixed six-vertex structural interface recursion over at most 48 states per depth, not a search through all graphs of a fixed order.
+
+\section{Related Results}
+
+Boiron, Sopena and Vignal~\cite{ref1} asked whether every planar graph has an acyclic $(T_3,D_0,D_0)$-partition and whether every planar graph has an acyclic $(T_3,D_0,D_1)$-partition. Here $T_k$ denotes graphs of treewidth at most $k$, and $D_k$ denotes graphs of maximum degree at most $k$. We require the edges between any two distinct parts to form a forest.
+
+\section{Theorem and Construction}
+
+Use colors $A=0,\allowbreak B=1,\allowbreak C=2$. For $\delta =0$ or 1, call a coloring relaxed if:
+
+1. $B$ independent, and maximum degree of $G[C] \le  \delta$;
+
+2. every graph of edges with distinct specified colors is a forest;
+
+3. no designated octahedron $K_{2,\allowbreak 2,\allowbreak 2}$ of the construction has all six vertices A.
+
+Every original acyclic partition is relaxed: an octahedron has minimum degree 4, so its treewidth is at least 4, because every graph of treewidth $\le 3$ has a vertex of degree at most 3 in every nonempty subgraph. Therefore $G[A]$ cannot contain a designated octahedron.
+
+Define triangular disks $H_{0}$ as an outer triangle with no additional vertices. For $d\ge 1$ use an octahedron $K_{2,\allowbreak 2,\allowbreak 2}$ with opposite pairs (0,3),(1,4),(2,5), outer triangle (0,1,2). It has precisely seven remaining triangular faces; index them by $m=1,\allowbreak \cdots ,\allowbreak 7$ with vertices $f_{m}(i)=i+3*bit_{i}(m),\allowbreak i$ in $\{0,\allowbreak 1,\allowbreak 2\}$. In each face glue a fresh $H_{d-1}$ identifying only its ordered outer triangle with the face. The resulting simple graph is a plane triangulation. Every gluing shares exactly a triangle, so no new parallel edges arise. $H_{d}$ has $(7^{d}-1)/6$ octahedron units and $3+3(7^{d}-1)/6$ vertices. $H_{4}$ has 400 units, 1203 vertices, 3603 edges. Show below that it has no relaxed coloring even for $\delta =1$. Thus both original universal questions receive negative answers. No minimum order claim.
+
+\section{Structural Interface Exact Recurrence}
+
+For a disk with boundary triangle $u0,\allowbreak u1,\allowbreak u2$, remove only the three \emph{boundary edges} when computing its signature (not when testing validity). For each legal boundary color triple $c$, let $S(c)$ be all signatures of relaxed colorings on the whole disk consistent with $c$. A signature consists of:
+
+\entry{three partitions $\Pi _{AB},\allowbreak \Pi _{AC},\allowbreak \Pi _{BC}$ of the three boundary vertices: two boundary vertices are in the same block precisely if connected by a path in the disk's corresponding cross-color graph after removing the three boundary edges;}
+
+\entry{three integers $d_{i}$, for $C$ vertices giving the number of incident $C-C$ internal edges other than the removed boundary edges, and 0 otherwise.}
+
+Include every boundary vertex in each partition; inactive ones are singleton. Boundary $B-B$ forbidden; if two boundary C's adjacent then each already has one $C$-neighbor, so the internal $C$-degree cap is $\delta -1$ (and reject if negative). There are no hidden constraints depending on the A interior: condition (3) is independently local to each unit. The recurrence may be viewed merely as a complete overapproximation to admissible original colorings, which suffices for refutation; it is exact for relaxed colorings.
+
+Base $H_{0}$: legal boundary colorings have three discrete partitions and all $d_{i}=0$. For a parent octahedron:
+
+1. Enumerate its $3^{6}$ color vectors, reject all-A or $B-B$ edges.
+
+2. Begin from its nine edges outside the outer triangle. Count $C-C$ degree, test cap for all six vertices (including outer-triangle charges). For cross-color edges, join the singleton connectivity blocks in the appropriate pair; if endpoints already connected, reject cycle.
+
+3. For each child face, run through its computed signatures with the required child boundary color vector. Add the three internal $C$-degree values to current counts at the glued vertices; reject any excess. For each child color-pair partition block on two or three vertices, connect those boundary vertices by an abstract spanning tree (e.g. star centered at the least boundary index). Perform union in the parent's appropriate cross-color connectivity state; reject on any attempt to join an already joined pair. This is exact: the child cross-color graph is a forest; its interior vertices meet the rest of the parent only at the three boundary points. Adding an internal tree meeting the partial graph at $k$ boundary vertices increases cycle rank precisely when two attachment vertices already belong to the same connected component. Its effect on connectivity is exactly the partition, so any spanning tree on attachment points gives the same result. Components meeting $\le 1$ boundary point never affect cycles. Child outer edges are not added; those edges occur once in the parent unit or will occur in its outer triangle. Different child interiors are disjoint. State merging by equality is safe, because all future checks involve the six unit vertices only.
+
+4. Save the three partitions induced on the outer three vertices and their internal $C$-degrees. Before accepting, add the three outer edges to a \emph{copy} of the connectivity state and reject any cross-color cycle. Outer $C-C$ degrees already charged in cap. This ensures the entire disk is valid while exported signature still omits the three outer edges.
+
+By induction over units, this tests all and exactly relaxed colorings, no probabilistic or solver assumption.
+
+\section{Complete Finite Table}
+
+Columns representative boundary vectors 000,001,002,012,022,122; permutations of outer vertices have equal counts for the symmetric full disks. All other boundary triples are illegal ($B$ appears $\ge 2$, or $C$ appears 3, or $C$ appears 2 when $\delta =0$). Entries are number of distinct signatures. Totals include all vertex permutations.
+
+$\delta =0$:
+
+\entry{$d=1$: 12,2,2,1,0,0; total30.}
+
+\entry{$d=2$: 18,2,2,1,0,0; total36.}
+
+\entry{$d=3$: 1,1,1,0,0,0; total7.}
+
+\entry{$d=4$: 0,0,0,0,0,0; total0.}
+
+$\delta =1$:
+
+\entry{$d=1$: 15,2,3,2,1,1; total48.}
+
+\entry{$d=2$: 18,2,4,2,0,0; total48.}
+
+\entry{$d=3$: 1,1,2,0,0,0; total10.}
+
+\entry{$d=4$: 0,0,0,0,0,0; total0.}
+
+The two supplementary programs compute these tables independently, one using labels for the components on the six boundary vertices and the other using bit masks. Requiring $B$ to be independent and $C$ to have maximum degree at most one includes the case in which both are independent.
+
+\section{A smaller counterexample}
+
+Starting with $H_{4}$, greedily delete leaf units where root signatures remain empty, then repeat. A $46$-unit ordered 7-ary tree was found, with 141 vertices and 417 edges. The tree shape in the verifier gives a full explicit graph construction: 0 means $H_{0}$, list of seven subshapes means one octahedron with corresponding child face fillings. This is not a proven minimum. The exact original full symmetric witness is enough regardless of pruning.
+
+\section{Verification}
+
+The first program computes the intermediate tables and checks the reduced example.
+
+The computation is given in the supplementary material (Listing~1).
+
+The second program records the connected components by canonical labels and checks the boundary assignments for $\delta=1$.
+
+The computation is given in the supplementary material (Listing~2).
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.labri.fr/perso/sopena/pmwiki/uploads/Publications/bsv99.pdf}.
+\end{thebibliography}
+\end{document}

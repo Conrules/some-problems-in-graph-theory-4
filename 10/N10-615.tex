@@ -1,0 +1,263 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Interval Inclusion Numbers of Boolean Layers and Bipartite Posets}{Interval Inclusion Numbers of Boolean Layers and Bipartite Posets}
+\paperabstract{Let $B_n(k)$ be the inclusion poset of the singletons and the $k$-subsets of an $n$-element set. We determine exactly when the interval number of $B_n(n-r)$ is $r+1$. For $k/n\to p\in(0,1)$ we prove that the interval number is asymptotic to $H_2(p)n/\log_2 n$, where $H_2$ is the binary entropy function. We also prove that recognizing posets of interval number at most $d$ is NP-complete for every fixed $d\ge2$, even for posets of height two.}{interval number, Boolean lattice, entropy, bipartite poset}
+
+\section{Introduction}
+
+Madej and West~\cite[Section~4]{ref1,ref2} asked two questions about the interval number of Boolean layers and the recognition of posets with bounded interval number. We consider their Questions~2 and~7.
+
+The \emph{interval number} $i(P)$ of a finite poset $P$ is the least positive integer $t$ for which one can assign to each $x\in P$ a nonempty union $I(x)$ of at most $t$ closed intervals on the real line such that $x<y$ if and only if $I(x)\subsetneq I(y)$. We call this a $t$-representation. By the endpoint perturbation lemma of Madej and West we may assume that all endpoints are distinct. For $2\le k<n$, let $B_n(k)$ be the inclusion poset of the singletons and all $k$-subsets of $[n]$. We measure height by the maximum number of elements of a chain.
+
+We prove the following.
+
+\begin{theorem}\label{exact}
+For integers $r\ge1$ and $n-r\ge2$, we have $i(B_n(n-r))=r+1$ if and only if $n\ge2r(r-1)+3$.
+\end{theorem}
+
+Consequently, the largest $r$ giving equality is $\left\lfloor\frac{1+\sqrt{2n-5}}{2}\right\rfloor$, for $n\ge 3$. Madej and West obtained a lower range of order $n^{\frac13}$ and upper threshold of order $\sqrt{\frac{n}{2}}$.
+
+\begin{theorem}\label{dense}
+For $0<p<1$, let $H_2(p)=-p\log_2 p-(1-p)\log_2(1-p)$. If $k/n\to p$, then $i(B_n(k))=(H_2(p)+o(1))n/\log_2 n$. Moreover, $\max_{2\le k<n}i(B_n(k))\sim n/\log_2 n$, and every maximizing sequence satisfies $k/n\to\frac12$.
+\end{theorem}
+
+\begin{theorem}\label{np}
+For every fixed integer $d\ge2$, deciding whether $i(P)\le d$ is NP-complete even when $P$ has height two.
+\end{theorem}
+
+For any fixed $h\ge3$, adjoining a disjoint chain of height $h$ on a separate part of the line preserves the interval number and gives the same hardness result for height exactly $h$. For $d=1$ the condition is equivalent to ordinary dimension at most two, which is decidable in polynomial time. Our reduction uses the recognition theorem of Sun, Xu and Yang for interval intersection graphs.
+
+\section{A sparse graph on the labels}
+
+Represent each of a finite set of labels by a nonempty union of at most $a$ disjoint nondegenerate closed intervals with all endpoints distinct. A \emph{gap} is an open interval. We say that it meets a label if it meets one of the intervals representing the label.
+
+\begin{lemma}\label{gap}
+There is a $(2a-1)$-degenerate simple graph $E$ on the labels such that every gap meeting at least two labels meets both ends of some edge of $E$. Moreover, $|E|<aN$, where $N$ is the number of labels.
+\end{lemma}
+
+\begin{proof} Sweep the interval endpoints in increasing order. In any elementary cell having at least two active labels, maintain a chosen pair of active \emph{component intervals} of different labels. On first entering such a cell, choose any pair. Retain it while both intervals are active, regardless of further starts or ends of other intervals. When either chosen interval ends, enter its pair in $E$ and choose a replacement if the next cell still has at least two labels.
+
+Charge the edge to the earlier of the two right endpoints. Each right endpoint receives at most one charge, since only one pair is maintained immediately before it. If a gap meets a cell in which at least two labels are active, then it meets both labels of the pair chosen for that cell.
+
+For each bounded uncovered cell between two consecutive components of the union of all intervals, choose the labels of the last-ending interval to its left and the first-starting interval to its right. Add their edge if different, and charge its generation to that last-ending endpoint. This endpoint is not charged by an active pair: immediately before it only one component interval remains active. All charge events are thus distinct. Any gap meeting two or more labels either meets a cell of simultaneous activity, or, within that gap, the labels encountered from left to right change from one to another across a bounded uncovered cell. In the latter case the corresponding chosen edge has both labels meeting the gap. Endpoints cause no difficulty because they are distinct, the gap is open, and the intervals are nondegenerate.
+
+If an edge is generated more than once, retain just one of its charges. For any nonempty subset $U$ of labels the edges of $E[U]$ are charged to distinct ends of intervals of $U$. The latest ending endpoint of an interval of $U$ is not charged by an edge of $E[U]$: in the first charging rule it must be the earlier end of the pair; in the second the interval on the right begins later and also ends later. Hence
+
+\[ e(E[U])\le a|U|-1. \]
+
+Every nonempty induced subgraph therefore has average degree strictly less than $2a$, and a vertex of degree at most $2a-1$. Deletion ordering gives the asserted degeneracy, a proper $2a$-coloring, and an independent set of size at least $\lceil |U|/(2a)\rceil$ in each $E[U]$. \end{proof}
+
+\section{The exact threshold}
+
+Put $r=n-k,\allowbreak 1\le r\le n-2$. The standard upper bound $i(B_{n}(n-r))\le r+1$ follows by arranging singleton intervals consecutively and representing a large set by the full span minus its $r$ omitted slots (Madej–West 1995, Theorem 1 construction).
+
+\subsection{\texorpdfstring{Necessary Condition for an $r$-Representation}{Necessary Condition for an r-Representation}}
+
+Suppose that an $r$-representation exists. Remove the labels containing the leftmost and rightmost endpoints among all singleton intervals. They may coincide. Apply Lemma~\ref{gap} with $a=r$ to the remaining $N\ge n-2$ labels.
+
+For any $r$-subset $T$ of the remaining labels, the image of $[n]\setminus T$ contains the two extreme points. Between them its complement has at most $r-1$ gaps. Each label of $T$ must meet at least one such gap, and every label meeting a gap belongs to $T$. For $r\ge2$, some gap therefore meets at least two labels. By Lemma~\ref{gap}, $T$ contains an edge of $E$. Thus $\alpha(E)\le r-1$.
+
+By $2r$-colorability, $N\le 2r(r-1)$. Hence an $r$-representation requires $n\le 2r(r-1)+2$. This also covers $r=1$: if $n\ge 3$, at least one remaining label exists, and a maximal set omitting it but containing the extremes cannot be represented by a single interval.
+
+\subsection{\texorpdfstring{Sufficiency at all $n\le 2r(r-1)+2$}{Sufficiency at all nle 2r(r-1)+2}}
+
+We adapt the construction of Madej and West~\cite[Theorem~3]{ref1} by reserving two labels for the ends of the representation. Here $r\ge2$, since $r=1$ and $n\ge3$ would give $n>2r(r-1)+2$.
+
+Reserve two different labels, each appearing exactly once, one at the far left and one at the far right. Distribute the other $n-2$ labels into at most $r-1$ groups, each of size at most $2r$. In each group of size $q$, construct a finite word in which every pair of labels appears consecutively somewhere and each label occurs at most $r$ times:
+
+\entry{$q=1$: a one-letter word.}
+
+\entry{$q$ odd, $3\le q\le 2r-1$: take the vertex word of an Euler circuit of $K_{q}$, retaining the repeated start as the last letter. Each letter occurs $(q-1)/2$ times except the start, which occurs $(q-1)/2+1\le r$.}
+
+\entry{$q$ even, $2\le q\le 2r$: take an Euler circuit of $K_{q+1}$ starting at a dummy vertex, then delete all occurrences of the dummy. Each real vertex occurs $\frac{q}{2}\le r$ times. Each edge between real vertices was traversed in the original word and remains a pair of consecutive real letters after deletion (neither endpoint of that occurrence is deleted).}
+
+Concatenate all group words between the two reserved labels. Give each letter occurrence a tiny, separate closed interval in its own slot, with positive separation between slots. A singleton is represented by all occurrences of its label (at most $r$ intervals). Different singleton sets are disjoint.
+
+For an $r$-subset $T$ of omitted labels, take the full span, with suitable tiny margins:
+
+\entry{If $T$ contains an end label, truncate that end of the span, or both ends if both are omitted. This costs no interior gap. Remove one occurrence slot for each remaining omitted label, requiring at most $r-1$ interior gaps.}
+
+\entry{If $T$ contains neither end label, some two labels of $T$ lie in the same group. Choose their consecutive occurrence pair, delete a single interior open gap covering both slots and the space between them, and delete one occurrence slot for each of the other $r-2$ omitted labels. This again costs at most $r-1$ interior gaps.}
+
+The span minus these gaps has at most $r$ intervals. It contains all occurrence intervals of every label outside $T$, and misses at least one interval of every label in $T$, with no other intervals lost. We may choose open gaps with endpoints strictly between slots. Two different maximal-set images are not contained in one another because their contained singleton sets differ. No maximal-set image is contained in a singleton: each contains at least two mutually disjoint singleton images. Thus this is an $r$-representation of the inclusion poset.
+
+Combining necessity and sufficiency with the standard $r+1$ upper bound proves Theorem~\ref{exact}. Its equality threshold rearranges to $r\le (1+\sqrt{2n-5})/2$. For $n\ge 3$ this bound automatically restricts $r\le n-2$ in the relevant range.
+
+\section{The interval number at fixed density}
+
+\subsection{Encoding the gaps}
+
+Let $r=n-k$ and $t=i(B_n(k))$. Fix the images of the $n$ singletons in a $t$-representation. Their at most $nt$ intervals have at most $2nt$ endpoints. These determine at most $M=4nt+3$ possible positions of the left end of a gap, counting the endpoints themselves, the intervening open cells and the two infinities. As the left end varies within a cell, the labels met in that cell remain the same.
+
+A maximal set represented by at most $t$ closed intervals has a complement comprising $q\le t+1$ open gaps, including exterior gaps. The omitted labels $Y$ are exactly the union of their hit-label sets. Encode this union by the nondecreasing list of the $q$ left-end positions and, for each gap in order, the count $s_{j}$ of omitted labels newly hit (not hit by preceding gaps). For a fixed left position and fixed previously hit subset, as the right position moves right the newly hit subsets are nested, so the cardinality $s_{j}$ uniquely determines the newly hit subset, when one exists. Therefore the list plus counts determines the omitted set. It is enough to count all lists and all nonnegative compositions of $|Y|=r$ into $q$ parts; permitting unrealizable data only increases the bound.
+
+All $\binom nr$ omitted sets must occur. Counting the nondecreasing lists and the weak compositions of $r$ gives
+\[
+ \binom nr\le\sum_{q=1}^{t+1}\binom{M+q-1}{q}\binom{r+q-1}{q-1}
+ \le (t+1)\binom{M+t}{t+1}\binom{r+t}{t}.
+\]
+Since $t\le r+1\le n$, taking logarithms and using $\binom AB\le(eA/B)^B$ gives
+\[
+ \log_2\binom nr\le(t+1)(\log_2 n+O(1))
+     +t\log_2\frac{e(n+t)}{t}+O(\log n).
+\]
+We may restrict attention to $t\le n/\log_2 n$, as the desired lower bound holds otherwise. The second term is then $O(n\log\log n/\log n)=o(n)$ since $t\log(e(n+t)/t)$ increases with $t$. As $r/n\to1-p$, Stirling's formula gives $\log_2\binom nr=(H_2(p)+o(1))n$. Consequently $\liminf_{n\to\infty} t\log_2 n/n\ge H_2(p)$.
+
+\subsection{Constructing a family of partitions}
+
+We strengthen the universal grouping construction of Madej and West~\cite[Theorem~4 and Corollary~5]{ref1}, which used all subsets of each block. Fix $p\in (0,\allowbreak 1)$ and write $u=r/n\to 1-p,\allowbreak h=H_{2}(p)>0$. Let $\varepsilon \in (0,\allowbreak \frac{1}{4})$ be arbitrary. Choose a fixed $\delta >0$ so small that, for all sufficiently large $n$, whenever $|v-u|\le \delta$,
+
+\displaylineitem{$H_{2}(v) \le  h(1-\varepsilon /2)/(1-\varepsilon )$.}
+
+Set $b=\lfloor (1-\varepsilon ) \log _{2} n/h\rfloor$, which grows as $\Theta (\log  n)$. Partition the $n$ labels into $\lfloor n/b\rfloor$ full $b$-blocks and at most one remainder block. Put $M_0=\lfloor n/b\rfloor$. For each full block, create one separate \textbf{cell} for each subset $S$ of that block with $\bigl||S|/b-u\bigr|\le\delta$. In that cell place one tiny, mutually disjoint closed interval for each label in $S$, and place no interval of any other label there. Also give each label one dedicated singleton cell in its block, used for exceptional subsets. The remainder block needs just these singleton cells. All cells and blocks are separated by positive spaces.
+
+For each such partition, every label occurs in at most
+
+\displaylineitem{$1 + (b+1) 2^{b h(1-\varepsilon /2)/(1-\varepsilon )} \le  1+(b+1)n^{1-\varepsilon /2}$}
+
+cells, by the usual binomial entropy bound. We will use $L=O(b)$ partitions on disjoint tracks (disjoint portions of one line); each label's total number of occurrences is therefore $o(n/\log  n)$.
+
+Fix an omitted set $Y$ of size $r$. Call a full block $B$ bad if $\bigl||Y\cap B|/b-u\bigr|>\delta$. Put $s=\lceil\varepsilon M_0/b\rceil$. Choose a uniformly random permutation of the labels and divide it into blocks. Expose any $s$ specified full blocks one at a time. At each stage the next block is a uniform $b$-subset of the remaining labels. The proportion of remaining labels in $Y$ differs from $u$ by at most $sb/(n-sb)<\delta/2$ for large $n$, since $sb=O(n/b)$. By Hoeffding's inequality for sampling without replacement the conditional probability that the next block is bad is at most $2\exp(-cb)$ with $c=\delta^2/2$.
+
+Multiplying the conditional bounds and taking the union over the choices of $s$ blocks shows that the probability of at least $s$ bad full blocks is at most
+\[
+ \binom{M_0}{s}(2e^{-cb})^s\le
+ \left(\frac{2eM_0}{s}e^{-cb}\right)^s
+ \le \exp(-cbs/2)\le\exp(-c_1n/b)
+\]
+for some $c_1>0$. Here $M_0/s\le b/\varepsilon$, $b\to\infty$ and $bs\ge\varepsilon M_0$.
+
+Take $L=\lceil Cb\rceil$ independent partitions, where $Cc_1>\ln 2$. For fixed $Y$ the probability that every partition has at least $s$ bad full blocks is at most $\exp(-Cc_1n)$. Since $2^n\exp(-Cc_1n)<1$, there is a family in which every $Y$ admits a partition with fewer than $s$ bad full blocks. Fix such a family.
+
+\textbf{Containment representation.} Place all the tracks consecutively, with separation. Represent each singleton by the union of its occurrence intervals in every track. For maximal set $[n]$ minus $Y$, select one partition track having fewer than $s$ bad full blocks. In that track, whenever a full block $B$ is good, remove the associated cell for $S=Y\cap B$ by one open gap (if $S$ is empty no gap required). For a bad block, remove the dedicated singleton slots of its omitted labels, $\le b$ gaps. Do the same for the remainder block. Outside this chosen track delete nothing: start from one interval covering all tracks, and puncture only those selected cells. This retains every occurrence interval of every included singleton and loses at least one occurrence of each omitted singleton; no other occurrences are lost. The number of holes is at most
+
+\displaylineitem{$M_0 + s b + b \le  (1+\varepsilon ) M_0+2b$.}
+
+Thus every maximal image has at most $(1+\varepsilon ) n/b+2b+1$ intervals. All singleton images are pairwise disjoint, all distinct maximal images incomparable, and each maximal image contains at least two singleton images (for fixed $p$ and $n$ large), so no extra comparison is introduced.
+
+As $\varepsilon$ can be arbitrarily small and the singleton interval count is $o(n/\log n)$, we obtain $\limsup_{n\to\infty}i(B_n(k))\log_2 n/n\le h$. This proves the first assertion of Theorem~\ref{dense}.
+
+\subsection{Maximizing Density}
+
+The upper bound of Madej and West~\cite[Corollary~5]{ref1} is uniform in $k$: $i(B_{n}(k))\le \lceil n/(\log _{2} n-\log _{2} \log _{2} n)\rceil +1$. The lower bound above at $k=\lfloor \frac{n}{2}\rfloor$ gives maximum asymptotic $n/\log _{2} n$.
+
+To prove the location of \emph{every} sequence of maximizing $k$, fix $\eta >0$. For all omitted ratios $u\le \frac{1}{2}-\eta$ use the random construction uniformly with only cells of sizes at most $(\frac{1}{2}-\eta /2)b$ allowed. Hypergeometric conditioning still gives a uniform $\exp (-cb)$ bad-block probability, because $sb/n=o(1)$. Let $h^*=H_{2}(\frac{1}{2}-\eta /2)<1$ and choose $b=\lfloor (1-\varepsilon ) \log _{2} n/h^*\rfloor$; the same argument yields uniform upper coefficient at most $(1+\varepsilon )h^*/(1-\varepsilon )$, less than one for $\varepsilon$ sufficiently small. The symmetric rule of allowing sizes at least $(\frac{1}{2}+\eta /2)b$ treats $u\ge \frac{1}{2}+\eta$. (At least two included singleton labels are required, as in the definition.) Hence no maximizing $k_{n}$ can remain a fixed positive distance in density from $\frac12$, proving the claimed convergence.
+
+\section{Bipartite posets}
+
+\begin{lemma}\label{contacts} Given nondegenerate real intervals with distinct endpoints, at most $d$ per label, disjoint for each individual label, and a simple graph $H$ on the labels, suppose for every edge $uv$ of $H$ there is some open gap whose hit labels are \emph{exactly} $\{u,\allowbreak v\}$. Then $H$ has an exact intersection representation by at most $d$ intervals per vertex, of depth at most two. No hypothesis on gaps for nonedges is needed.\end{lemma}
+
+\begin{proof} For each required edge $uv$ choose its gap. If some point within it is covered by both original labels, choose a contact point in a cell with that overlap. It is covered by exactly two labels and lies in unique component intervals of those labels.
+
+Otherwise the chosen open gap contains only cells of at most one active label, but both $u$ and $v$ occur. Therefore a change from one label to the other happens across an uncovered bounded cell between consecutive components of the full union. The last-ending interval of the left component and first-starting interval of the right component have those labels; the uncovered cell is wholly within the chosen gap. Choose a contact point in the cell and extend these two component intervals toward that point to meet there. A bounded uncovered cell has a unique such pair of nearest endpoint intervals and can thus serve only that same unordered edge. Different uncovered cells are disjoint and these extensions do not pass any other occupied cell. (One component interval may extend at both ends, without increasing the interval count.)
+
+Perform all chosen extensions. Each designated contact point still belongs to exactly the two intended component intervals: in originally occupied overlap cells nothing was extended; in formerly empty cells only their chosen two nearest components were extended. For each extended component, replace it by the closed interval from its leftmost to its rightmost designated contact point (if none, discard this component). If a label has no incident edge, give it a private isolated interval in a fresh part of the line. Every required edge is realized.
+
+All surviving interval endpoints are designated contact points, except for the private isolated labels. Shrinking cannot add a third label at a contact point. If distinct-label intervals intersect, a left endpoint of one lies in the other; this point is a contact for exactly two labels, which must therefore be a required pair. Hence no nonedge is realized. If three labels met at one point, the largest left endpoint of their three intersecting component intervals would be a contact with at least three labels, impossible. This proves depth at most two. A point interval is permitted in an intersection representation; if nondegenerate intervals are desired, a sufficiently small simultaneous enlargement preserves all nonedge separations and all edge intersections. The interval count did not increase. \end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{np}]
+Sun, Xu and Yang~\cite[Theorem~4.2(i)]{ref3} proved that for every fixed $d\ge2$, it is NP-complete to decide whether a bipartite graph admits an intersection representation by unions of at most $d$ intervals per vertex. We use the fact that the graphs in their reduction have minimum degree at least two. Indeed, in the construction of~\cite[Lemmas~4.1--4.4]{ref3}, every vertex in the part $B$, including its two leaves, receives $d-1\ge1$ additional attachments. Each vertex of the other part already has degree at least two, and every new vertex in a copy of $T_d$ has degree at least $2d-1$.
+
+Let $H$ have $h$ vertices, be bipartite with minimum degree at least two, and take $M_1=20d+3$ disjoint labeled copies of its vertex set. Add a disjoint set $D$ of $D_{0}=10M_1 h+16d^{2}$ dummy labels. All $N=M_1 h+D_{0}$ labels are the minimal elements of a new height-two poset $P$.
+
+For each copied edge $uv$ of $H$ in one copy, and each $(d-2)$-subset $S$ of $D$, include a maximal element representing the subset of all $N$ labels \textbf{except} $T=\{u,v\}\cup S$. Its predecessors are exactly those $N-d$ labels. Elements in the same part are incomparable. Distinct choices give distinct omitted sets. This specifies a finite poset with $O(M_1 h+D_{0}+M_1|E(H)| \binom{D_{0}}{d-2})$ elements and polynomial size for fixed $d$; one may explicitly list all comparisons. At $d=2$ the dummy subset is empty.
+
+If $H$ has a $d$-interval intersection representation, use disjoint copies on separated portions of the line and assign dummies separate private small intervals. Every copied edge $uv$ has a contact point covered by exactly $u,\allowbreak v$ in its copy (bipartite $H$), and no other copied or dummy labels. As all intervals are closed and the family is finite, this point admits a tiny open gap avoiding all other labels. Its deletion rejects $u$ and $v$ from any maximal-set image intended for $T$. For each dummy label in $S$ remove a small gap covering its private interval. Starting from the full span (with margins), the $d-1$ gaps give at most $d$ closed interval pieces. It contains all labels outside $T$ and fails to contain every label of T. This is done independently for each maximum, all using the same minimal images.
+
+It remains essential to check the antichain property of the minimal images, as arbitrary intersection models need not satisfy it. Since $H$ is triangle-free and has minimum degree at least two, every intersection representation of $H$ has pairwise incomparable images. If $f(u)$ were contained in $f(v)$ for different $u,\allowbreak v$, their nonempty sets would intersect and $uv$ would be an edge. Choose another neighbor $w$ of $u$ by the degree hypothesis. Then $f(w)$ intersects $f(u)$ and hence $f(v)$, so $uw,vw,uv$ form a triangle, impossible. Different copies and dummy labels occupy separate parts of the line, so their images are disjoint as well. Thus all minimal images of our poset are mutually incomparable. Maximal elements contain distinct prescribed sets of minima of equal cardinality $N-d\ge 2$ and are mutually incomparable. None is contained in a minimal image, since it contains at least two mutually incomparable minimal images. This verifies the entire strict inclusion representation.
+
+Suppose $P$ has a $d$-representation. Its singleton-label sets can be assumed to have distinct endpoints and at most $d$ components. Apply Lemma~\ref{gap} jointly to all $N$ labels, forming $E$. Its edge count is $<dN<2dD_0$. A real (copied $H$) label is bad when it has $>D_{0}/4$ neighbors in $D$. The number of bad real labels is $<8d$, since each contributes its distinct real–dummy incident edges. At most two copied real labels are global extreme labels (similarly up to two dummies could be extreme). Since $M_1>8d+2$, there is a copy of $H$ containing neither any bad label nor an extreme one.
+
+Fix an edge $uv$ in that copy. Among dummies, remove the (at most two) global extreme labels and $N_{E}(u)\cup N_{E}(v)$. At least $D_{0}/2-2$ dummies remain. The induced $E$ on them is $2d$-colorable by Lemma~\ref{gap}, so has an independent set $S$ of size $d-2 (D_{0}\ge 16d^{2}$ is more than sufficient). The omitted set $T=\{u,\allowbreak v\}\cup S$ is present as a maximal set in $P$. Among vertices of $T$ the only possible $E$-edge is $uv$.
+
+Its maximal image contains the global extreme singleton intervals, so inside their span there are at most $d-1$ gaps, all hit labels belonging to $T$. Every label in $T$ must hit at least one of those gaps. Thus one gap hits at least two labels; Lemma~\ref{gap} supplies an $E$-edge on its hit-label set, necessarily $uv$. In particular that actual gap meets both $u$ and $v$, and when restricted to the chosen copy of $H$ it meets exactly those two labels. Repeat for every edge; discard all other labels, retaining the chosen copy's original $\le d$ intervals and these witness gaps. Lemma~\ref{contacts} gives an exact depth-two intersection representation of $H$ with at most $d$ intervals per vertex.
+
+Conversely, membership in NP follows by guessing at most $d$ intervals for each element using the ranks of their endpoints and checking all pairwise inclusions. This proves the theorem.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.1016/0012-365X(94)00287-S}{doi:10.1016/0012-365X(94)00287-S}.
+\bibitem{ref2} \url{https://dwest.web.illinois.edu/pubs/posint2.pdf}.
+\bibitem{ref3} \href{https://arxiv.org/html/2612.25918v1}{arXiv:2612.25918v1}.
+\end{thebibliography}
+\end{document}

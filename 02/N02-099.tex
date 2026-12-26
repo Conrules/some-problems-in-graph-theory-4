@@ -1,0 +1,129 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Sharp Thresholds for Unsplittable Degree Sequences}{Sharp Thresholds for Unsplittable Degree Sequences}
+\paperabstract{We determine the smallest possible maximum degree of an unsplittable graph, distinguishing connected graphs from unrestricted graphs.}{degree sequence, split graph}
+
+\section{Introduction}
+
+A graph is splittable if its edges partition into two spanning graphs with equal degree multisets, leaving exactly one unused edge for odd total size, none for even size. For $k\ge 1$ let $s_{conn}(k),\allowbreak s_{any}(k)$ be least maximum degree of a nonsplittable finite simple graph with minimum degree exactly $k$, connected and arbitrary respectively. Then
+
+\textbf{$s_{conn}(k)=k+2$ for odd $k,\allowbreak k+3$ for even $k$; $s_{any}(k)=k+1$ for $k\equiv 1,\allowbreak 2$ mod$4,\allowbreak k+2$ for $k\equiv 0,\allowbreak 3$ mod4.}
+
+The source extremal question omits explicit connectivity; both interpretations are settled. General recognition complexity is a separate open question, not settled here.
+
+\section{Tools}
+
+For even-size splitting write $r,\allowbreak b$ for red/blue degrees, $d=r+b,\allowbreak x=r-b$. Equality of degree multisets implies $\Sigma x=\Sigma dx=0$ by first and second moments. With only two original degree values this forces $\sum  x$ in either class zero. In a bipartite graph, equality of red and blue edge counts forces $\sum  x$ zero separately on each shore.
+
+Euler lemma: pair odd-degree vertices of equal degree using virtual matching edges, assuming the resulting even-degree multigraph is connected and has even number of real edges. Traverse Euler circuit, skipping virtual edges and alternately color real edges. Each ordinary transition has one red and one blue incidence, and each virtual edge has opposite unmatched real colors at its two ends (virtual edges form a matching, thus are not consecutive). Even-degree vertices split equally and equal-degree odd pairs give identical histogram contributions. This is the source Theorem 2.2 argument for even size; we give self-contained odd-size treatment below.
+
+\section{Connected Lower Bounds}
+
+Odd $k$ with $\Delta \le k+1$ or even $k$ with $\Delta \le k+2$ has only one possible odd degree, of even multiplicity. Even real size handled by Euler lemma. If odd size, for odd $k\ge 3$ choose a nonbridge edge (min degree $\ge 3$ ensures a cycle). Deleting it preserves parity of all odd-degree multiplicities: equal degree endpoints change together, unlike degrees $k,\allowbreak k+1$ change the $k$ count by $-1,+1$. Remaining graph connected and even size. For $k1$ odd path or cycle delete an end edge or any cycle edge, respectively, and alternate on remaining even path.
+
+For even $k$ call an edge good if endpoints have equal degree or degrees $k+1,\allowbreak k+2$; deleting it preserves global even multiplicity at each odd degree. If no such edge, every edge joins an original degree-$k$ point to a higher point, giving $m=k|V_{k}|$ even, impossible. A nonbridge good edge can be deleted and Euler lemma used. Otherwise all good edges are bridges. Delete one and obtain $H_{1},\allowbreak H_{2}$ with even total real size. If it had equal even degree $d$ endpoints, both components have $\ge 1$ odd vertex of new degree $d-1$. Their counts of this type have the same parity, since global count even. Choose one pair across if counts odd, two pairs across if even; complete remaining same-degree pairs (other types may also be paired across). Augmented graph connected, Euler lemma works.
+
+If deleted edge had equal odd degree $k+1$ or degrees $k+1,\allowbreak k+2$, all remaining odd vertices have degree $k+1$, each component has even count. If both contain odd vertices choose two pairs across. Otherwise one component is Eulerian and no edge inside it is a bridge, hence all its edges were bad in original graph (all good edges original bridges); they join original degree-$k$ vertices to higher vertices, and deletion did not change any original degree-$k$ vertex. Its size is therefore $k$ times its number of original degree-$k$ points, even. Other component also even size, apply Euler lemma independently. This closes the claimed connected lower ranges including odd sizes.
+
+\section{Connected Sharpness}
+
+Odd $k\ge 3$: choose $n=4k+6\equiv 2$ mod4, start with connected $k$-regular circulant on $Z_{n}$, jumps $\pm 1,\allowbreak \cdots ,\allowbreak \pm ((k-1)/2)$ and $\frac{n}{2}$. Let $w=0,\allowbreak u=(k+1)/2,\allowbreak v=u+1$. Delete uv and add wu,wv ($u,\allowbreak v$ not originally adjacent to $w$). Spanning cycle minus one edge remains connected. One vertex has degree $k+2,\allowbreak n-1$ degree $k$, size kn$/2+1$ even. Both classes have odd cardinality and odd original degree, so each class's $\sum  x$ odd, contradicting two moments. For $k1$ source Example1.1 is the claw with every edge subdivided (7 vertices,6 edges): if all central edges one color only it has degree 3; otherwise center splits $2+1$. Name the former color A. Exactly one of three outer edges must be A (red-blue counts 3 each), two B. If A outer edge lies on one of the A-central arms, A has center plus arm-intermediate degree 2 vertices, $B$ can have at most one degree 2. If A outer edge lies on $B$-central arm, A has center degree $2,\allowbreak B$ none. No splitting.
+
+Even $k\ge 2$: shores A and $B$ of sizes $3k+1$ and $3k-2,$ A all degree $k,\allowbreak B$ one degree $k+3$ and all others $k+1$. Degree sums equal ka. Assign each $B$ vertex consecutive cyclic A labels for its required degree, using ka slots total; no $B$ vertex repeats A neighbor. To ensure connectivity, while $>1$ components select one cycle edge in each of two components (min degree $\ge 2$), delete both and switch endpoints across shores. The edges removed were nonbridges, inserted edges absent, degree preserved and components merge. Size ka even. For splitting, shore sums $X_{A}=X_{B}=0$; second moment gives $kX_{A}+(k+1)X_{B}+2X_{B,\allowbreak k+3}=0$, hence $X_{B,\allowbreak k+3}=0$, impossible for its unique odd-degree vertex.
+
+\section{Arbitrary Graph Lower Bounds}
+
+A connected component with a single odd-degree type $d$ and odd size has a useful near-splitting: add equal-degree virtual matching, traverse Euler circuit starting immediately after a virtual edge, alternate real colors skipping virtual edges. The first and last real edges (separated cyclically by that virtual edge) have the same color; its two endpoints both have that majority. All other odd pairs opposite majorities, all even points split equally. Difference red minus blue histograms is $\pm 2(e_{(d+1)/2}-e_{(d-1)/2})$, where $e_{j}$ is the unit degree-$j$ histogram. Thus pair odd-size components of this kind and reverse one color assignment to cancel. Even-size components split separately. For an even $d$-regular component, direct alternating Euler traversal gives odd-size difference $\pm (e_{\frac{d}{2}+1}-e_{\frac{d}{2}-1})$, so pair those as well. Consequently all regular graphs split (if total odd, leave one last unpaired odd component and use connected construction allowing one leftover). For $k\equiv 0,\allowbreak 3$ mod4 and $\Delta \le k+1$, sole possible even degree $e$ divisible by four. Components containing no odd-degree vertices are $e$-regular and have even size; all others use same odd degree $d$, and pair as above. If one remains odd, connected lower proof handles it, with exactly one globally unused edge. This proves the arbitrary lower bounds.
+
+\section{Arbitrary Graph Sharpness}
+
+Even $d\equiv 2$ mod4 admits odd-size connected simple $d$-regular $K_{d+1}$; odd $d$ admits an odd-size connected $d$-regular circulant at sufficiently large $n\equiv 2$ mod$4 (d1$ take $K_{2}$). For $k\equiv 1,\allowbreak 2$ mod4 take disjoint components of degrees $k$ and $k+1$ each odd size. Total even. Two moments force imbalance sum zero within each degree class, but each odd-size component gives $\sum  x=2(m_{R}-m_{B})\equiv 2$ mod4, impossible. For $k\equiv 0$ mod4 take disjoint $K_{k+1},\allowbreak K_{k+2},\allowbreak K_{k+3}$, regular components of degrees $k,\allowbreak k+1,\allowbreak k+2$ and size parity 0,1,1. Put $X_{i}=\sum  x$ over degree $k+i$. Two moments give $X_{0}+X_{1}+X_{2}=0,\allowbreak X_{1}+2X_{2}=0$. Thus $X_{1}$ divisible by four ($X_{2}$ even), contradicting middle component odd size. For $k\equiv 3$ mod4 connected example suffices. This closes every $k$ under either interpretation.
+
+Note original source's assertion that all maximum-degree-two graphs split is not true with the literal global leftover convention: $K_{2}$ disjoint union $C_{3}$ has even size 4; any $2+2$ split has $P_{3}$ in one color and two disjoint edges in the other. The connected statement is correct, and our thresholds distinguish them.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://combinatorialpress.com/cn/vol202/}.
+\bibitem{ref2} \url{https://web.cs.hacettepe.edu.tr/~ozkahya/pub/temp.pdf}.
+\bibitem{ref3} \url{https://dwest.web.illinois.edu/regs/degsplit.html}.
+\end{thebibliography}
+\end{document}

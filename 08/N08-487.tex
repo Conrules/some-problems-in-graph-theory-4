@@ -1,0 +1,135 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{A Single Dependent Arc in a Generalized Mycielskian}{A Single Dependent Arc in a Generalized Mycielskian}
+\paperabstract{The minimum number of dependent arcs is one exactly when the base is triangle-free, is nonbipartite and can be made bipartite by deleting one vertex.}{acyclic orientation, Mycielski graph}
+
+\section{Introduction}
+
+Hsin-Hao Lai and Ko-Wei Lih, \emph{The Minimum Number of Dependent Arcs and a Related Parameter of Generalized Mycielski Graphs}, arXiv:$1202.6461v1 (2012)$~\cite{ref1}, p.7 immediately after Theorem 8; Utilitas Mathematica 91 (2013)~\cite{ref2}. The authors ask for a characterization of $G$ satisfying $d_{\min }(M_{m}(G))=1,\allowbreak m>0$. Their Theorem 8 is a sufficient condition requiring a triangle-free nonbipartite $G$ with a special vertex $v,\allowbreak G-v$ bipartite, and exactly one neighbor of $v$ in one part. We drop the last restriction and give a necessary and sufficient condition. This is a distinct explicit question, not the Aigner query game (which led us here).
+
+All graphs finite simple, not necessarily connected. $M_{m}(G)$ has copies $v_{i}$ of every $v$ at layers $i=0,\allowbreak \cdots ,\allowbreak m$, base edges at layer0, edges $u_{i} v_{(i+1)},\allowbreak v_{i} u_{(i+1)}$ per base edge uv and $i=0,\allowbreak \cdots ,\allowbreak m-1$, and apex a joined to all $v_{m}$. This is the same convention as the original paper, with $m=1$ ordinary Mycielski. Let $d_{\min }(H)$ be the minimum number of dependent arcs in an acyclic orientation of $H$, and $c_{del}(H)$ the smallest number of edges whose deletion leaves a cover graph (graph admitting an acyclic orientation with no dependent arc).
+
+\section{Theorem}
+
+\begin{theorem}
+For every integer $m\ge1$, we have $d_{\min}(M_m(G))=1$ if and only if $G$ is triangle-free and nonbipartite and $G-v$ is bipartite for some vertex $v$.
+\end{theorem}
+
+\subsection{Necessity}
+
+Choose an acyclic orientation with exactly one dependent edge $e$. Deleting $e$ cannot create dependent edges; hence $M_{m}(G)-e$ is cover.
+
+If $G$ contains a triangle xyz, then $M_{m}(G)$ contains the base triangle $x0 y0 z0$ and the three triangles $x0 y0 z1,\allowbreak x0 z0 y1,\allowbreak y0 z0 x1$. No edge is common to all four, so deleting one edge leaves a triangle. A triangle cannot be a cover graph (in any acyclic three-vertex orientation one arc is dependent). Cover graphs are closed under taking arbitrary subgraphs, as restriction of an independent acyclic orientation stays independent. Contradiction. Therefore $G$ is triangle-free.
+
+By known result Lih–Lin–Tong 2008 (~\cite{ref3}), restated in Lai–Lih 2012 Theorem $5,\allowbreak M_{m}(C_{n})$ is noncover for all odd $n\ge 5$. For every odd cycle $C$ of $G$ the lifted $M_{m}(C)$ is a subgraph of $M_{m}(G)$; $e$ must belong to every such lifted graph, otherwise $M_{m}(G)-e$ still contains a noncover subgraph.
+
+If $e$ is a base edge or an interlayer edge, let xy be its underlying base edge. Then every odd cycle contains xy, in particular $x$. If $e$ is an apex edge a $v_{m}$, then every odd cycle contains $v$. Thus if odd cycles exist they share a vertex $v$, and $G-v$ is bipartite.
+
+Finally if $G$ is bipartite, color all copies by the two bipartition colors, and apex by a third. $M_{m}(G)$ is triangle-free for triangle-free base $G$ (the only possible triangles use three vertices of a base triangle in layer0/1). A proper three-coloring of a triangle-free graph gives a cover orientation by ascending color: any alternate directed path could only have length 2, which together with its endpoint edge would be a triangle. Thus $d_{\min }=0$ when $G$ is bipartite. This proves necessity including disconnected cases.
+
+\subsection{Sufficiency}
+
+Suppose $G$ is triangle-free, nonbipartite and $G-v$ bipartite with independent parts $X$,Y. In $M_{m}(G)$ delete the single apex edge a $v_{m}$. Color every copy of $X$ color1, every copy of $Y$ color2, all copies of $v$ and the apex color3. This is a proper three-coloring: no two copies of a fixed base vertex are adjacent, and the only apex edge to a copy of $v$ was deleted. The graph remains triangle-free, so ascending colors give a cover orientation. Thus $c_{del}(M_{m}(G))\le 1$.
+
+$G$ has an odd cycle of length $\ge 5$, so $M_{m}(G)$ is noncover by the cited 2008 theorem. Hence $c_{del}=1$. Lai–Lih 2012 Theorem 3 proves $c_{del}(H)=1$ if and only if $d_{\min }(H)=1$ for arbitrary H. Applying it completes the proof. Alternatively use the unique-source construction in the companion query-game supplement: in the cover orientation of $H-e$ prescribe one endpoint as source and add $e$ as a redundant arc; no other arc becomes dependent.
+
+The necessary and sufficient criterion uses only triangle detection, bipartiteness, and $n$ vertex deletion bipartiteness tests, so a direct algorithm $O(n(n+|E|)+n^{3})$ is polynomial and independent of $m$.
+
+\section{General Lower Bound and a Sharp Band}
+
+For triangle-free $G$ let $\tau _{odd}(G)$ be the minimum size of a vertex set meeting all odd cycles. Every edge deletion set $F$ turning $M_{m}(G)$ into a cover graph must hit each lifted $M_{m}(C)$ for odd cycle C. Project each deleted base/interlayer edge to either endpoint of the corresponding base edge, and each apex edge to its base vertex. The resulting vertex set meets every odd cycle and has size at most $|F|$. Therefore
+
+$\tau _{odd}(G) \le  c_{del}(M_{m}(G)) \le  d_{\min }(M_{m}(G))$.
+
+If $G$ admits an independent minimum odd-cycle transversal $S$, delete all apex edges a $s_{m}$ with $s\in S$, three-color by bipartition of $G-S$ and color3 on all copies of $S$ and apex. This proves $c_{del}(M_{m}(G))=\tau _{odd}(G)$ for this band. It does not claim equality $d_{\min }=c_{del}$ for larger values, which is a distinct issue.
+
+\section{Verification}
+
+verify.py checks all labeled base graphs through $n=6$ and random larger triangle-free graphs. It explicitly constructs the layered graph, verifies the proper 3-coloring after one apex deletion when the criterion holds, checks triangle obstructions and all common vertices of odd cycles on negatives, and checks the independent OCT bound on examples. The arbitrary-order theorem needs no finite enumeration.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://arxiv.org/pdf/1202.6461}{arXiv:1202.6461}.
+\bibitem{ref2} \url{https://utilitasmathematica.com/index.php/Index/article/view/953}.
+\bibitem{ref3} \href{https://doi.org/10.1016/j.disc.2007.08.082}{doi:10.1016/j.disc.2007.08.082}.
+\end{thebibliography}
+\end{document}

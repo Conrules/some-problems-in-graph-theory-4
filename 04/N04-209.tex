@@ -1,0 +1,161 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{A Host-Class Criterion for Bounded Lower Chromatic Number}{A Host-Class Criterion for Bounded Lower Chromatic Number}
+\paperabstract{Bounded treewidth at each bounded maximum degree characterizes the host classes admitting the stated chromatic bounds.}{host graph, lower chromatic number}
+
+\section{Introduction}
+
+Complete classification of allowable host classes, including affirmative solution for all trees and negative cases already for rank-three mixed hypergraphs. Result for rank-two also described. The proof uses the classical Robertson–Seymour planar excluded-minor theorem solely to pass from unbounded treewidth to an explicitly constructed subcubic planar network.
+
+\section{Related Work}
+
+Cs. Bujtás, Zs. Tuza and V. Voloshin, Color-bounded Hypergraphs, $V$: Host Graphs and Bounds on the Chromatic Number, Discussiones Mathematicae Graph Theory 31 (2011), 223–238, DOI 10.7151/dmgt.1541, \S 5 Problem $3,\allowbreak p235$.~\cite{ref1}; mirror~\cite{ref2}. Original asks for which classes of $G_{0}$ a common upper bound $f(\Delta (G_{0}),\allowbreak r)$ depending only on maximum degree and rank exists, and specifically whether all trees belong. Theorem 1 concerns fixed $G_{0}$, rank $r$ and lower number-of-colors bound $s$; Problem 3 varies $G_{0}$ in a class and drops dependence on size and $s (s\le r$ automatically). Host graph $G$ is any subdivision of $G_{0}$; each hyperedge induces a connected subgraph of G. Color-bounded here means only $S,\allowbreak T$ bounds (at least $s(E)$, at most $t(E)$ distinct colors); mixed is the special case $C$-edges with $t(E)=|E|-1$ and $D$-edges with $s(E)=2$. The theorem below actually preserves the entire color partition in every edge on the positive side, so strengthens also to stably bounded SA/TAB etc for this rank-dependent question; the negative side uses only mixed constraints.
+
+\section{The Theorem}
+
+For a class $C$ of finite host base graphs, the following are equivalent:
+
+(1) There is a function $f_{C}(D,\allowbreak r)$ bounding the lower chromatic number of all colorable rank-at-most-$r (S,\allowbreak T)$-hypergraphs whose host is a subdivision $G$ of a graph $G_{0}\in C$ with maximum degree $\Delta (G_{0})\le D$.
+
+(2) For each fixed $D$, the treewidth of graphs $G_{0}\in C$ of maximum degree at most $D$ is bounded (equivalently there is a function $w_{C}(D)$ bounding that treewidth).
+
+(3) Condition (1) even just for mixed hypergraphs of rank at most 3.
+
+No heredity/minor-closure assumption on $C$ is required. If original wording uses degree exactly $D$, same equivalence: take maximum over finitely many degrees $\le D$. Treewidth for multigraph bases is of the underlying simple graph; loops/parallel edges can be subdivided and do not affect reasoning. Let $B(D,\allowbreak R)=1+D \sum _{i=0}^{R-1}(D-1)^{i}$ for $D\ge 1$ with usual empty-sum convention; for $D=0$ put $B=1$. This bounds the vertex count in a radius-$R$ ball in graph maxdegree $\le D$.
+
+More precisely for a fixed host graph $G$ of degree $d$ and treewidth $w$, every feasible coloring can be changed to one on at most $(w+1)B(d,\allowbreak r-1)$ colors preserving the partition of the vertices of every hyperedge exactly. For a tree/forest host this improves to $B(d,\allowbreak r-1)$. For subdivisions of $G_{0},\allowbreak d\le \max (D,\allowbreak 2)$, and $w\le \max (w_{C}(D),\allowbreak 2)$; hence a valid $f_{C}$ is $[\max (w_{C}(D),\allowbreak 2)+1]B(\max (D,\allowbreak 2),\allowbreak r-1)$. All trees satisfy directly $f(D,\allowbreak r)=B(\max (D,\allowbreak 2),\allowbreak r-1)$.
+
+\section{Sufficiency: color-component support subtrees}
+
+Fix any proper coloring of the hypergraph. Connect two vertices if and only if they have the same original color AND cooccur in some hyperedge. Let $C$ be a connected component of this equivalence graph (same original color). The components partition the original vertex set, including isolated vertices. By definition each hyperedge $E$ has at most one such component of each color represented in $E$.
+
+For each $C$ let $J_{C}$ be the union of vertex sets of \textbf{all hyperedges meeting $C$}, plus $C$ itself. This is connected within the host graph: any link of the component arose in a connected hyperedge joining the linked vertices, and every other hyperedge in the union meets that connected union (a singleton component without edges is just one vertex). If $v\in J_{C}$, there exists an original vertex $u\in C$ in the radius-$(r-1)$ ball about $v$, because they cooccur in a connected hyperedge of $size\le r$, or $v$ itself belongs to C. Distinct components are disjoint sets of original vertices, so at most $B(d,\allowbreak r-1)$ distinct supports contain a host vertex $v$. \textbf{Important}: entire hyperedges are included in the support; merely using paths linking equal vertices would not guarantee cooccurring different colors have intersecting supports.
+
+Fix a tree decomposition of $G$ of width $w$. For each $C$ take the set $U_{C}$ of decomposition-tree nodes whose bags meet $J_{C}$. This is a nonempty connected subtree: original vertices' occurrence bags are connected, and adjacent vertices in connected $J_{C}$ have a common bag, so the union is connected. At any bag, at most $(w+1)B(d,\allowbreak r-1)$ supports can meet it (sum the bound over vertices of the bag). If the host $G$ is itself a tree, simply use the supports $J_{C}$ as subtrees of $G$, achieving the sharper $B$ bound.
+
+Color the subtree-intersection graph greedily in nondecreasing depth of each subtree's highest node after rooting the host/decomposition tree. If an earlier subtree $U_{D}$ intersects $U_{C}$, its highest node is an ancestor of or equal to $U_{C}'s$ highest node (since both are ancestors of their common point, and D's depth is no larger). The path in $U_{D}$ to their common point therefore contains C's highest node. All earlier neighbors of $U_{C}$ contain that node, so fewer than the depth bound many colors are forbidden. This proves correct coloring within the stated bound without relying on an additional chordal-graph theorem.
+
+Give each original vertex the new color of its component. In any hyperedge $E$, originally equal-colored vertices are in one component. Originally different-colored vertices belong to components whose supports both contain $E$ itself, hence whose subtrees intersect, hence receive distinct new colors. Entire edge partitions are preserved. All original $S,\allowbreak T$ (and even $A,\allowbreak B$) conditions are therefore satisfied. Subdivision treewidth bound $\le \max (w_{C}(D),\allowbreak 2)$ follows by attaching bags of size at most three along each subdivided edge to an original bag containing both ends (loop case reuse the endpoint; underlying simple graph convention). Thus $(2)\Rightarrow (1)$, and $(1)\Rightarrow (3)$ is immediate.
+
+\section{Necessity: planar subcubic pair-interaction network, forced with rank 3}
+
+For $n\ge 2$ build a finite simple planar subcubic graph $H_{n}$. Begin with $n$ parallel horizontal track positions in a rectangular strip. At each stage transpose two adjacent track labels. Use the adjacent-transposition sequence: for $k=1,\allowbreak \cdots ,\allowbreak n-1$, in that round transpose positions $i,\allowbreak i+1$ for $i=1,\allowbreak \cdots ,\allowbreak n-k$. This is the familiar bubble reversal of labels $1,\allowbreak \cdots ,\allowbreak n$; each unordered pair of labels transposes exactly once (label $k$ is moved past all labels larger than $k$ in round $k$, inductively). Put one vertex at each track position at each stage boundary. Nonparticipating tracks connect straight across the stage by a single edge. For the participating two positions, connect both left boundary vertices to a fresh merge vertex $c$, connect $c$ to a fresh split vertex $d$, and connect $d$ to both corresponding right boundary vertices. Each $c,\allowbreak d$ has degree 3, each boundary vertex degree $\le 2$, graph simple. This graph is planar: each merge-split gadget lies within the strip of its two adjacent lanes with a common central corridor; other lanes lie disjointly outside it. In the geometric drawing it is not two curves crossing but a planar merge/split edge; the logical color tracks will carry different colors through the corridor.
+
+\begin{claim}
+on ANY subdivision of $H_{n}$, there is a colorable mixed hypergraph of $\operatorname{rank}\le 3$ with lower chromatic number exactly $n$. It is enough to show the following constraints on arbitrary subdivided edges. Use $T_{1}$ on a pair of consecutive host vertices to force equality (mixed $C$-edge). Use $S_{2}$ on a pair to force inequality (mixed $D$-edge). If consecutive host path $a,\allowbreak b,\allowbreak c$ has $S_{2}$ on both pairs ab,bc and $T_{2}$ on the triple abc (mixed $C$-edge), then necessarily color$(a)=$color$(c)\ne$ color$(b)$; conversely this pattern satisfies all three constraints. All edges of the hypergraph are connected in the host, of size 2 or 3.
+\end{claim}
+
+For each crossing stage:
+
+\entry{Let the central subdivided path from $c$ to $d$ be $p_{0}=c,\allowbreak p_{1},\allowbreak \cdots ,\allowbreak p_{L}=d,\allowbreak L\ge 1$. Put inequality on each consecutive pair and $T_{2}$ on each consecutive triple. It alternates between two distinct colors $P=$color$(c),\allowbreak Q=$color$(p_{1})$, with color$(p_{j})=P$ if $j$ even, $Q$ if odd.}
+
+\entry{Incoming branch paths from the two left boundary vertices to $c$ may themselves be subdivided arbitrarily. Let $a,\allowbreak b$ be their final vertices adjacent to $c$. Make every vertex on each branch apart from $c$ equal-colored via consecutive pair $T_{1}$ constraints (empty propagation path allowed). On $a,\allowbreak c$ put equality. On path $b,\allowbreak c,\allowbreak p_{1}$ put the $T_{2}$ triple with both consecutive inequalities. Thus the two incoming signal colors are $P,\allowbreak Q$ respectively.}
+
+\entry{Outgoing branch paths from $d$ to the two right boundary vertices have first neighbors $x,\allowbreak y$ of $d$. Make every branch vertex beyond $d$ equal-colored via pair $T_{1}$. The two colors at $d,\allowbreak p_{L-1}$ differ. Choose right-port constraints so the upper/right track receives $Q$ (the previous lower label), and the lower/right track receives $P$ (the previous upper label). If target signal color is the same parity color as $p_{L}=d$, use a $T_{1}$ pair with $d$. If target signal is the other one, impose the $T_{2}$ triple through its branch neighbor,$d,\allowbreak p_{L-1}$ with both pair inequalities. This imposes the swap for either parity of $L$, including an unsubdivided center edge $L=1$.}
+
+\entry{Every nonparticipating track's entire subdivided edge has pair $T_{1}$ constraints to propagate its color.}
+
+The first and last vertices of different gadgets may meet precisely at stage boundary vertices; the propagation constraints on intervening paths transmit the same logical label. All constraints are consistent: assign $n$ distinct colors to the initial signal labels, propagate along every track, alternate the two colors $P,\allowbreak Q$ along each central corridor, and assign branch colors accordingly. Conversely in any feasible coloring, label colors are preserved along the logical transposition network, because the local constraints force the advertised equalities. Whenever two labels transpose, the central first edge forces their colors to differ. Every pair transposes exactly once, so initial label colors are all distinct; at least $n$ colors are necessary. The displayed coloring with $n$ colors proves exactness.
+
+If this subdivision is just a subgraph of a larger host, all the same hyperedges remain connected in the induced host subgraph on their vertices (extra edges do not hurt connectedness). Leave all outside vertices in no restrictive edge; assign them arbitrarily any one of the $n$ colors. If isolated hypergraph vertices are disallowed in a convention, harmless singleton constraints or nonrestrictive size-two connected host edges can be used where possible; the primary definition allows them. Thus $\operatorname{rank}\le 3$ and lower number exactly $n$ remain true.
+
+By the established excluded-planar-minor theorem (N. Robertson \& P.D. Seymour, Graph minors V. Excluding a planar graph, JCTB 1986, DOI10.1016/0095-8956(86)90030-4~\cite{ref3}), for every fixed planar $H_{n}$ all graphs excluding $H_{n}$ as a minor have bounded treewidth. Since $H_{n}$ has maximum degree $\le 3$, any graph containing $H_{n}$ as a minor contains a subdivision of $H_{n}$ as an ordinary subgraph. To see this elementary implication, take disjoint connected minor branch sets with witness edges for each $H_{n}$ edge. In each branch set choose a tree connecting its at most three witness attachment vertices and take their unique median as representative (taking a path endpoint if needed and allowing zero-length arms for repeated attachments); the paths from the representative to the attachments can be chosen pairwise internally disjoint. Witness edges now connect the representatives via internally disjoint paths for all $H_{n}$ edges.
+
+Suppose (2) fails at some fixed $D$: there exist $G_{0}\in C$ of degree $\le D$ and arbitrarily large treewidth. For each $n$ choose one containing $H_{n}$ as a minor, hence a subdivision as a subgraph. Take host $G=G_{0}$ itself, allowed as the subdivision with no edges changed, and construct its $\operatorname{rank}\le 3$ mixed instance as above. The lower chromatic number equals $n$ with $D$ and rank fixed. No bound $f_{C}(D,\allowbreak 3)$ can hold. This proves $(3)\Rightarrow (2)$ and completes if and only if classification, not merely the original special question about all trees.
+
+\section{Sharp Structural Transition at Rank 2}
+
+For $\operatorname{rank}\le 2$, the maximum lower chromatic number over colorable ST instances on a fixed host $G$ equals the maximum ordinary chromatic number of a minor of $G$ (isolated empty case treated trivially). Indeed all restrictive size-two constraints are equality or inequality along host edges. Contract connected equality components, retain the inequality constraints, and note feasible instances never have an inequality loop; quotient is a subgraph of a minor. Conversely a minor branch-set model can enforce equality along spanning trees of branch sets and pair inequality along each witness edge, realizing exactly the ordinary coloring problem of that minor. Outside vertices are free. In particular planar hosts are bounded at rank2 by the classical four-color theorem, but are unbounded at rank3 if their class has unbounded treewidth and bounded degree (e.g. large subcubic walls). This does not assert any new Hadwiger-conjecture implication.
+
+\section{Verification}
+
+The supplementary program tests the greedy recoloring on tree hosts.
+
+The computation is given in the supplementary material (Listing~1).
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.dmgt.uz.zgora.pl/publish/pdf.php?doi=1541}.
+\bibitem{ref2} \url{https://pldml.icm.edu.pl/pldml/element/bwmeta1.element.bwnjournal-article-doi-10_7151_dmgt_1541/c/dmgt.1541.pdf}.
+\bibitem{ref3} \url{https://www.sciencedirect.com/science/article/pii/0095895686900304}.
+\end{thebibliography}
+\end{document}

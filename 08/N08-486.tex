@@ -1,0 +1,129 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Nine Common Neighbors and Critical List Colorings}{Nine Common Neighbors and Critical List Colorings}
+\paperabstract{A construction with nine common neighbors gives a negative answer to the sufficiency question of Kaul and Mudrock.}{list coloring, critical graph}
+
+\section{Introduction}
+
+H. Kaul and J. A. Mudrock, \emph{Criticality, The List Color Function, and List Coloring the Cartesian Product of Graphs}, arXiv:$1805.02147v2,\allowbreak 7$ Aug 2018, p.13; Journal of Combinatorics 12 (2021), 479–514, DOI 10.4310/JOC.2021.v12.n3.a4, p.495.
+
+Primary preprint:~\cite{ref1}
+For the original statement, see~\cite{ref2}.
+A graph is strong $k$-chromatic-choosable if $\chi =k$ and every nonconstant assignment of $(k-1)$-element lists is colorable. Their Lemma 12 proves that the graph obtained from an odd cycle $Q$ by adding independent vertices $u,\allowbreak s$ with cycle neighborhoods $A,\allowbreak B$ satisfying $A\cup B=V(Q),\allowbreak 0<|A\cap B|\le 8, |A|,|B|>|A\cap B|$, is strong 4-chromatic-choosable whenever it is 4-chromatic. Right after the lemma the authors explicitly ask whether the bound 8 can be replaced by 9, and suspect yes. They note examples at 10 or more. We settle the exact threshold negatively at nine.
+
+\section{Construction and Proof}
+
+Use disjoint sets $X=\{a1,\allowbreak a2,\allowbreak a3\},\allowbreak Y=\{x,\allowbreak y,\allowbreak z\}$ of colors. Take three disjoint ordered paths $P_{i} (i=1,\allowbreak 2,\allowbreak 3)$, each with five vertices in order $C_{i}1,\allowbreak D_{i}1,\allowbreak C_{i}2,\allowbreak D_{i}2,\allowbreak C_{i}3$. Join their consecutive endpoints into a ring, inserting one extra vertex into each of the first two inter-path connecting edges, and no extra vertex into the third. The result $Q$ is an odd cycle of length 17. Add independent hubs $u,\allowbreak s$. Every $C_{ij}$ is adjacent to both hubs. Each of the six $D_{ij}$ is adjacent only to $s$. The two additional inter-path vertices are adjacent only to $u$. Thus $|A\cap B|=9, |A|=11, |B|=15,\allowbreak A\cup B=V(Q)$. The graph has 19 vertices and 43 edges.
+
+The graph is 4-chromatic. In an ordinary 3-coloring, if $u,\allowbreak s$ have the same color then all cycle vertices must avoid that color, impossible on the odd cycle. If they have different colors, all $C_{ij}$ must receive the third color, but $C_{33}$ and $C_{11}$ are adjacent because the third inter-path edge was not subdivided. Again impossible. Conversely choose any ordinary 3-coloring of the cycle and give both hubs the fourth color.
+
+Assign $L(u)=X$ and $L(s)=$Y. On $P_{i}$, assign the five lists in order
+
+$\{a_{i},\allowbreak x,\allowbreak y\},\allowbreak Y,\allowbreak \{a_{i},\allowbreak x,\allowbreak z\},\allowbreak Y,\allowbreak \{a_{i},\allowbreak y,\allowbreak z\}$.
+
+On the two extra $u$-only cycle vertices use X. Every list has size three; the assignment is nonconstant.
+
+Suppose a proper list coloring exists. Its hub colors are necessarily some $a_{i}$ and $b\in Y$. Consider $P_{i}$. Every residual list on that path lies in the two-element set $Y\setminus \{b\}$: this holds for the two $s$-only $D$ vertices by deletion of $b$, and for shared $C$ vertices by deletion of $a_{i}$ and $b$. Among the three $C$ vertices, exactly two of the lists originally contain $b$; their residual lists are distinct singleton colors in $Y\setminus \{b\}$. Their distance in $P_{i}$ is two or four, hence even. Any proper coloring of their connecting subpath with only the two colors $Y\setminus \{b\}$ assigns equal colors to endpoints at even distance. Contradiction. This reasoning covers all nine hub pairs and is independent of the colors on the other vertices.
+
+Consequently this 4-chromatic graph is not strong 4-chromatic-choosable. It meets every hypothesis of the proposed nine-neighbor extension. In particular the established universal upper limit of eight common neighbors in Lemma 12 is exact. Arbitrarily large odd cycle orders follow by inserting any even number of additional $u$-only vertices on either already subdivided inter-path connection, leaving the third connection and all $P_{i}$ unaltered. This remains an arbitrary-order family of counterexamples at exactly nine common neighbors.
+
+\section{Related Work}
+
+Primary statements verified directly in both preprint and published paper. The authors' current publication page~\cite{ref3} was checked; newer strongly/robustly critical graph papers exist but no nine-neighbor result was found by targeted search.
+
+\entry{"Lemma 12" "chromatic-choosable" — no results.}
+
+Neither is a logical mother of the odd-cycle-two-hub threshold; neither asserts anything about its family. We do not undertake any of those formalized problems.
+
+\section{Verification}
+
+The supplementary program fully defines the 19-vertex graph and lists, counts every cycle list coloring separately for all nine hub choices using an exact transfer DP, and counts ordinary 3- and 4-colorings to check chromatic number independently. All nine list counts 0; ordinary 3-count 0; ordinary 4-count 603000. The mathematical proof above holds for every permitted extension.
+
+The computation is given in the supplementary material (Listing~1).
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://arxiv.org/pdf/1805.02147\#page=13}{arXiv:1805.02147}.
+\bibitem{ref2} \url{https://intlpress.com/api/bgcloud-front/resource/pdf/volume/1805864015869980674-1805864015869980674-389086e52638ea4b165dd00046cf111e.pdf}.
+\bibitem{ref3} \url{https://www.math.iit.edu/~kaul/papers.html}.
+\end{thebibliography}
+\end{document}

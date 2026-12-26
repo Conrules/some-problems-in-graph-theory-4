@@ -1,0 +1,204 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Super Edge-Magic Deficiency of Disjoint Complete Bipartite Graphs}{Super Edge-Magic Deficiency of Disjoint Complete Bipartite Graphs}
+\paperabstract{Two copies of the complete bipartite graph with parts of sizes two and four have deficiency two. This disproves the proposed formula. We also give further exact values.}{super edge-magic labeling, bipartite graph}
+
+\section{Introduction}
+
+R. Ichishima and A. Oshima, \emph{On the Super Edge-Magic Deficiency and $\alpha$-Valuations of Graphs}, J. Indones. Math. Soc., Special Edition (2011), 59–69~\cite{ref1}. On p.67 Conjecture 1 asserts $\mu _{s}(mK_{s,\allowbreak t})=m(st-s-t)+1$ for all $m\ge 1,\allowbreak s,\allowbreak t\ge 2$, motivated by suspected universal nonsequentialness. Problem 2 asks whether each $mK_{s,\allowbreak t}$ is sequential. Gallian's November 6 2026 survey~\cite{ref2} $p125$ still lists Problem 2.
+
+A graph with $q$ edges is sequential if vertices receive distinct labels in $[0,\allowbreak q-1]$ and edge sums are $q$ consecutive integers. The original deficiency $\mu _{s}(G)$ is the fewest isolated vertices added to make a super edge-magic total graph. If $n$ distinct vertex labels lie in $[0,\allowbreak N-1]$ and $q$ sums are consecutive, complete the missing labels by $N-n$ isolated vertices, add 1 to all vertex labels, and assign the edge labels $N+1,\allowbreak \cdots ,\allowbreak N+q$ in reverse order of their endpoint sums. This gives a super edge-magic total labeling, hence $\mu _{s}\le N-n$. Conversely any super edge-magic total labeling forces consecutive endpoint sums on the original graph, so minimizing $N$ realizes exactly $\mu _{s}$.
+
+\section{Results and Remaining Scope}
+
+Conjecture 1 is false: $2K_{2,\allowbreak 4}$, with 12 vertices and 16 edges, has $\mu _{s}=2$, not conjectured 5. The edge-sum witness is component shores $\{0,\allowbreak 2\}$;$\{3,\allowbreak 4,\allowbreak 7,\allowbreak 8\}$ and $\{1,\allowbreak 5\}$;$\{10,\allowbreak 11,\allowbreak 12,\allowbreak 13\}$. All twelve labels are distinct, missing labels 6,9 in [0,13], and sums are exactly 3,...,18. Add the two isolates, shift by 1; edges 15..30 assigned in decreasing order of sum give magic constant 35. A finite exact search below proves $\mu _{s}\ge 2$ (no $\operatorname{span}\le 12$), thus equality. This one instance alone fully refutes the original universal conjecture.
+
+Stronger Problem 2 classification:
+
+\entry{$m=1$: never sequential for any $s,\allowbreak t\ge 2$.}
+
+\entry{$s=t=2$: never sequential (known 1991 Gnanajothi mC4 theorem, cited in original).}
+
+\entry{Unequal shores, arranged $s<t$: every $m\ge 2$ is sequential except $(m,\allowbreak s,\allowbreak t)=(2,\allowbreak 2,\allowbreak 3)$, which is not sequential. This includes all $m\ge 3,\allowbreak t=3,\allowbreak s=2$.}
+
+\entry{Equal composite $s=t\ge 4$: every $m\ge 2$ is sequential by the shore expansion construction below.}
+
+\entry{Equal $s=t\ge 3$ (including prime): every $m\ge 4$ is sequential by explicit constructions.}
+
+\entry{$2K_{3,\allowbreak 3}$ is not sequential, exact finite verification below.}
+
+\entry{Remaining unclosed: only odd-prime equal shores for $m=2,\allowbreak 3$ (including $m=3,\allowbreak s=3$); $2K_{3,\allowbreak 3}$ itself already excluded. No claim about those remaining parameters. Thus the conjecture is disproved and a very broad part of the independent Problem 2 is completely determined; the entire Problem 2 is not yet closed.}
+
+\section{General Contiguous Component-Block Operation}
+
+A component $K_{s,\allowbreak t}$ assigned edge-sum interval [$c+$st $i,\allowbreak c+$st$(i+1)-1]$ can be realized by either $A=[a,\allowbreak a+s-1],\allowbreak B=c+$st $i-a+s\cdot [0,\allowbreak t-1]$, or $A=a+t\cdot [0,\allowbreak s-1],\allowbreak B=[c+$st $i-a,\allowbreak c+$st $i-a+t-1]$. Every sum occurs once by mixed radix. We use this throughout. For $s=2,\allowbreak t=3$ either choice corresponds to gap $d=1$ or $d=3$ between the two A labels.
+
+\section{\texorpdfstring{$M=1$ Obstruction}{M=1 Obstruction}}
+
+If $K_{s,\allowbreak t}$ were sequential, the two disjoint label sets $A,\allowbreak B$ in $Z_{q} (q=st)$ would have $A+B$ covering each residue exactly once. In the finite cyclic character group, convolution $1_{A}*1_{B}=1$ implies the product of the two Fourier coefficients is zero at every nontrivial character. Replacing $B$ by $-B$ conjugates its Fourier coefficients and leaves their zeros unchanged. Therefore $1_{A}*1_{(-B)}=1$ as well (trivial coefficient $st=q$), giving one representation of zero as $a-b$, contradicting disjointness. This is independent of all searches.
+
+\subsection{\texorpdfstring{$M=2$}{M=2}}
+
+Let $b=2s$ if $\gcd (s,\allowbreak t)=1$ and $b=s+1$ otherwise, $c=b+1$. Take $A_{0}=[1,\allowbreak s],\allowbreak B_{0}=b+s\cdot [0,\allowbreak t-1],\allowbreak A_{1}=t\cdot [0,\allowbreak s-1],\allowbreak B_{1}=[c+st,\allowbreak c+st+t-1]$. Edge sums are exactly [$c,\allowbreak c+2$st$-1]$. Distinct A sets since $t>s (A_{1}=0 or\ge t)$. $B_{0}$ starts above $A_{0}$; if $\gcd =1$, the sole $A_{1}$ point congruent 0 mod $s$ is 0 and $B_{0}$ starts at $2s$; if gcd$>1,\allowbreak B_{0}\equiv 1$ mod gcd and $A_{1}\equiv 0$. $B_{1}$ starts beyond $B_{0}$ end, beyond all A. Its $\max  b+st+t\le 2$st$-1$ because $b\le (s-1)t-1$, valid $s\ge 3,\allowbreak t\ge s+1$ and $s=2,\allowbreak t\ge 4$ (even $t$ uses $b=3$, odd $t$ uses $b=4$). Thus sequential.
+
+\subsection{\texorpdfstring{$M\ge 3$}{Mge 3}}
+
+Set $R=(s+1)(m-2),\allowbreak a=R-1$. Let $c=a+2s$ when $\gcd (s,\allowbreak t)=1$, and $c=R+s$ otherwise. For $i=0,\allowbreak \cdots ,\allowbreak m-2$, use $A_{i}=(s+1)i+[0,\allowbreak s-1],\allowbreak B_{i}=c+(st-s-1)i+s\cdot [0,\allowbreak t-1]$. For last component use $A_{(m-1)}=a+t\cdot [0,\allowbreak s-1],\allowbreak B_{(m-1)}=[c+$st$(m-1)-a,\allowbreak c+$st$(m-1)-a+t-1]$.
+
+The block rule shows all edge sums are [$c,\allowbreak c+$mst$-1]$.
+
+The early A intervals are disjoint; a is their last intervening hole. Since $t>s$, remaining last-A points exceed the early A maximum $R+s-1$. All early $B$ begin at $c>R+s-1$. Last A avoids $B_{0}$: when $\gcd =1$, its sole member congruent $c=a$ mod $s$ is $a<c$; otherwise $c-a=s+1$ is not divisible by gcd. All remaining last-A points precede $B_{1}$ since $a+(s-1)t < c+st-s-1$. Early $B$ successive starting points differ by st$-s-1$ and hence by $-1$ mod $s$; their intervals may only meet within a last/first one-unit gap, but the different residues prevent collision. Nonconsecutive $B$ ranges are disjoint since $2(st-s-1)>$st$-s$ (true $t\ge 3,\allowbreak s\ge 2$). Last $B$ starts strictly after previous B's largest label (difference $s+1$), and all A points are less than that start: last A lies before $B_{1}$. The largest $B$ label is at most $q-1$ exactly when $c-a\le (s-1)t$, true here since $c-a\le 2s$ and $(s-1)t\ge 2s$ in all these parameters. Every label nonnegative. This proves the broad unequal branch.
+
+\section{\texorpdfstring{$T=3,\allowbreak s=2$}{T=3, s=2}}
+
+$m2$ is excluded by complete finite verification below (2558 candidate patterns at $N=q=12$).
+
+For $m=3$, labels explicitly (A;$B$):
+
+$\{0,\allowbreak 1\}$;$\{5,\allowbreak 7,\allowbreak 16\},\allowbreak \{3,\allowbreak 4\}$;$\{6,\allowbreak 8,\allowbreak 15\},\allowbreak \{2,\allowbreak 9\}$;$\{11,\allowbreak 12,\allowbreak 13\}$.
+
+For $m4,\allowbreak 5,\allowbreak 6$ use block rule with $t3,\allowbreak c=8,\allowbreak 8,\allowbreak 10$ respectively and successive $(a,\allowbreak d)$ pairs ($B$ determined as in the block operation):
+
+$m4$: (2,3),(0,3),(1,3),(17,1).
+
+$m5$: (0,3),(1,1),(6,1),(4,1),(11,1).
+
+$m6$: (1,1),(0,3),(14,1),(6,1),(4,1),(19,1).
+
+All these are explicitly verified below.
+
+For $m\ge 7$ set $c=3m-5$ and use $(a_{i},\allowbreak d_{i})=(2,\allowbreak 3),(3,\allowbreak 1)$ for $i=0,\allowbreak 1$; $(3i,\allowbreak 1)$ for $i=2,\allowbreak \cdots ,\allowbreak m-3$; $(3m-13,\allowbreak 3),(3m-4,\allowbreak 3)$ at $i=m-2,\allowbreak m-1$. The first two A sets $\{2,\allowbreak 5\},\allowbreak \{3,\allowbreak 4\}$, middle $\{3i,\allowbreak 3i+1\}$, last low pair $\{3m-13,\allowbreak 3m-10\}$ (holes at $i=m-5,\allowbreak m-4$) and last high pair $\{3m-4,\allowbreak 3m-1\}$ are disjoint. First $B=[3m-7,\allowbreak 3m-5]$, second $B=\{3m-2,\allowbreak 3m,\allowbreak 3m+2\}$, middle $B=3m-5+3i+2\cdot [0,\allowbreak 2]$. The initial two $B$ sets do not touch any A; later middle $B$ starts $\ge 3m+1$. Adjacent second/middle or middle/middle $B$ ranges alternate parity and nonadjacent ranges disjoint. Last $B$ sets $[6m-4,\allowbreak 6m-2]$ and $[6m-7,\allowbreak 6m-5]$ disjoint, beyond previous $B$ max$6m-10$, all A below them. Maximum label $6m-2<q$. The block rule gives all $6m$ consecutive sums. Thus this branch is complete.
+
+\section{Equal Composite Shores}
+
+If $mK_{u,\allowbreak v}$ has sequential labels $f$ in $[0,\allowbreak q-1]$, replacing every vertex in its $u$-shore by $h$ distinct twins (new label $h f(x)+j,\allowbreak j=0,\allowbreak \cdots ,\allowbreak h-1$), and each $v$-shore vertex by label $h f(y)$, yields injective labels in $[0,\allowbreak hq-1]$ for $mK_{hu,\allowbreak v}$; every old edge sum becomes $h$ consecutive sums. The same argument works swapping shores. Any composite $s=t\ge 4$ has a proper divisor $2\le u<s$, so start from $mK_{u,\allowbreak s}$ (unequal branch, never exceptional) and multiply the first shore by $h=s/u$. This settles $m\ge 2$.
+
+\section{\texorpdfstring{Equal shores $s\ge 4,\allowbreak m\ge 4$}{Equal shores sge 4, mge 4}}
+
+We give a universal four-component gadget and prefix extension. Base gadget $q0=4s^{2}$, sum start $c0=3s+2$:
+
+first three components have A intervals of starts $0,\allowbreak 2s+1,\allowbreak s$ respectively, last A progression $s^{2}+2s+s\cdot [0,\allowbreak s-1]$. Use the block rule. Thus $B$ starts are $3s+2,\allowbreak s^{2}+s+1,\allowbreak 2s^{2}+2s+2$ (AP step $s$), and $2s^{2}+s+2$ (ordinary interval), respectively.
+
+Let $k=m-4,\allowbreak X=(s+1)k,\allowbreak Y=s^{2} k$. Shift all gadget A by $X$, all gadget $B$ by $Y+1$. Prepend $k$ ordinary components $A_{i}=(s+1)i+[0,\allowbreak s-1],\allowbreak B_{i}=c+(s^{2}-s-1)i+s\cdot [0,\allowbreak s-1]$, where $c=X+3s+3$. Sum ranges are consecutive $[c,\allowbreak c+ms^{2}-1]$, by shifts $X+Y+1$ from base $c0$ and the initial $k$ edge blocks.
+
+Disjointness: initial A all below $X$, gadget low A intervals disjoint between $X$ and $X+3s$, gadget high A progression from $X+s^{2}+2s$ to $X+2s^{2}+s$ in residue $X$ mod $s$. Initial $B$ all start $\ge X+3s+3$. Initial $B_{0}$ and $B_{1}$ have relative residues 3 and 2 mod $s$ and hence avoid this high A; $B_{i}$ for $i\ge 2$ start $\ge X+2s^{2}+s+1$. Initial $B$ adjacent intervals overlap by at most one unit but residues differ, nonadjacent separated. Gadget $B_{0}$ relative to $X$ has residue $3-k$, nonzero for $k=0,\allowbreak 1,\allowbreak 2 (s\ge 4)$, and for $k\ge 3$ begins above high A max. Gadget $B_{1}$ relative residue $2-k$, nonzero for $k=0,\allowbreak 1$, and for $k\ge 2$ begins above high A max. Gadget $B_{2}/B_{3}$ always above high A, and all gadget $B$ above gadget low A. Initial last $B$ max equals $Y+3s+4$, one above gadget $B_{0}$ start $Y+3s+3$, in different residue; earlier $B$ ranges entirely before gadget $B_{0}$. Gadget $B_{0}/B_{1}$ residues differ, $B_{2}$ above $B_{1}$ max, ordinary $B_{3}$ immediately before $B_{2}$ and after $B_{1}$. Largest label is $Y+3s^{2}+s+3\le ms^{2}-1$ because $s^{2}\ge s+4$. This proves sequentialness for every $m\ge 4,\allowbreak s\ge 4$.
+
+\section{\texorpdfstring{Equal shores $s=3,\allowbreak m\ge 4$}{Equal shores s=3, mge 4}}
+
+For $m=4,\allowbreak 5,\allowbreak 6$ use the same block operation with $s=t=3,\allowbreak c=11,\allowbreak 11,\allowbreak 13$ respectively:
+
+$m4 (a,\allowbreak d)=(0,\allowbreak 1),(7,\allowbreak 1),(3,\allowbreak 1),(15,\allowbreak 3)$.
+
+$m5 (2,\allowbreak 3),(0,\allowbreak 3),(1,\allowbreak 3),(13,\allowbreak 3),(12,\allowbreak 3)$.
+
+$m6 (0,\allowbreak 1),(7,\allowbreak 1),(3,\allowbreak 1),(10,\allowbreak 1),(23,\allowbreak 1),(14,\allowbreak 3)$.
+
+Here A is $a+d\cdot [0,\allowbreak 2],\allowbreak B$ AP step 3 if $d=1$ or ordinary consecutive if $d=3$. All finite arrays verified below.
+
+For $m\ge 7,\allowbreak k=m-4\ge 3,\allowbreak X=4k,\allowbreak Y=9k$. Prepend $k$ components $A_{i}=4i+[0,\allowbreak 2],\allowbreak B_{i}=X+10+5i+3\cdot [0,\allowbreak 2]$. Four gadget A offsets from $X$: $\{3,\allowbreak 4,\allowbreak 5\}$;$\{-1,\allowbreak 0,\allowbreak 1\}$;$\{11,\allowbreak 14,\allowbreak 17\}$;$\{6,\allowbreak 9,\allowbreak 12\}$. Corresponding $B$ offsets from $Y$: $\{7,\allowbreak 10,\allowbreak 13\}$;$\{20,\allowbreak 23,\allowbreak 26\}$;$\{17,\allowbreak 18,\allowbreak 19\}$;$\{31,\allowbreak 32,\allowbreak 33\}$. They yield four consecutive edge blocks after the initial $k$, all sums beginning $c=X+10$. The initial A labels finish at $X-2$, so all gadget A disjoint from them. Initial $B$ offsets from $X$ are $10+5i+3j,\allowbreak 0\le i<k,\allowbreak 0\le j\le 2$; none hits a gadget A (first two $i$ sets $\{10,\allowbreak 13,\allowbreak 16\},\allowbreak \{15,\allowbreak 18,\allowbreak 21\}$, later start $\ge 20$). Initial $B$ offsets from $Y$ are $10-5r+3j,\allowbreak r\ge 1$, maximum11; gadget $B$ offsets $\le 11$ are7,10, neither present ($r1$ gives5,8,11; $r2$ gives0,3,6; later max1). Gadget A and $B$ disjoint since $Y+7>X+17$ when $k\ge 3$. In each group all labels distinct, initial $B$ pairwise disjoint by unequal adjacent residues and nonadjacent separated. Gadget $B \max  Y+33<9m$. Hence all $m\ge 4,\allowbreak s=t=3$.
+
+The three computations are given in Listing~1, Listing~2 and Listing~3 of the supplementary material.
+
+The computation is given in the supplementary material (Listing~4).
+
+The exhaustive search gives the following outcomes.
+
+$(2,\allowbreak 3,\allowbreak N12)$ no, 2558 patterns.
+
+$(3,\allowbreak 3,\allowbreak N18)$ no, 41512 patterns.
+
+$(2,\allowbreak 4,\allowbreak N13)$ no, 7241 patterns.
+
+$(2,\allowbreak 4,\allowbreak N14)$ yes, 11550 patterns, witness stated.
+
+$(2,\allowbreak 5,\allowbreak N15)$ no, 26847 patterns.
+
+$(2,\allowbreak 5,\allowbreak N16)$ yes, 45080 patterns, witness $A0=\{2,\allowbreak 8\},\allowbreak B_{0}=\{6,\allowbreak 9,\allowbreak 11,\allowbreak 13,\allowbreak 14\},\allowbreak A1=\{3,\allowbreak 5\},\allowbreak B_{1}=\{0,\allowbreak 1,\allowbreak 4,\allowbreak 7,\allowbreak 15\}$, sums3..22.
+
+The finite computation iterates each possible disjoint labeling of one $K_{s,\allowbreak t}$ within $[0,\allowbreak N-1]$ with distinct sums and range difference$<q$. For each consecutive $q$-sum target $[c,\allowbreak c+q-1]$, check every candidate pattern contained in the target and use a hash of the exact complementary sum mask for the second component; accept if and only if vertex sets disjoint. The possible $c$ range is $1\le c\le 2N-q-2$ because sums of two distinct labels lie in $[1,\allowbreak 2N-3]$. This establishes genuine exhaustive finite nonexistence, including all smaller label spans by inclusion. Consequently $\mu _{s}(2K_{2},\allowbreak 3)=3,\allowbreak \mu _{s}(2K_{3},\allowbreak 3)=7$ by original upper bound, and $\mu _{s}(2K_{2},\allowbreak 4)=\mu _{s}(2K_{2},\allowbreak 5)=2$ by exact finite span.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://jims-a.org/index.php/jimsa/article/download/19/pdf_1}.
+\bibitem{ref2} \url{https://www.combinatorics.org/files/Surveys/ds6/ds6v29-2026.pdf}.
+\end{thebibliography}
+\end{document}

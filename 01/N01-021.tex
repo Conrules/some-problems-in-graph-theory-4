@@ -1,0 +1,153 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{Density of Orbital Flow Roots}{Density of Orbital Flow Roots}
+\paperabstract{We prove density of orbital flow roots throughout the closed interval from zero to two.}{orbital flow polynomial, flow root}
+
+\section{Introduction}
+
+P. J. Cameron and K. K. Kayibi, \emph{Orbital chromatic and flow roots}, Combinatorics, Probability and Computing 16 (2007), 401–407, DOI {10.1017/S0963548306008200}~\cite{ref1}, \S 3.2 (preprint p.8–9~\cite{ref2}). Their Theorem 3.1 proves density of univariate orbital flow roots on the negative real line. Their positive-root construction yields reciprocal-integer limit points, not density on the whole unit interval.
+
+Cameron~\cite[Problem~72(2)]{ref3} asked whether the real orbital flow roots are dense in $[0,1]$. We prove density in $[0,2]$, even for simple connected planar bridgeless graphs with an automorphism group of order two.
+
+\section{Polynomial Realization}
+
+For each $r\ge 1$ construct a planar triangulation $T_{r}$ from a triangle by inserting $r$ vertices, successively subdividing a triangular face into three triangles. A new vertex is adjacent to all three corners. A proper $k$-coloring has exactly $k-3$ choices for the inserted vertex. Hence its ordinary chromatic polynomial is
+
+$P(T_{r},\allowbreak x)=x(x-1)(x-2)(x-3)^{r}$.
+
+The planar dual $H_{r}$ is connected and simple: $T_{1}=K_{4}$ has dual $K_{4}$. Each insertion replaces one dual degree-three vertex by a triangle, one new vertex adjacent to each of the three original neighbors; simplicity and cubic regularity persist. There are no bridges since $T_{r}$ is loopless. By ordinary planar flow/chromatic duality (Tutte 1950), its ordinary flow polynomial is
+
+$q_{r}(x)=(x-1)(x-2)(x-3)^{r}$.
+
+This identity can also be obtained from face-colorings: a face potential with one fixed base-face value determines a flow by differences across oriented dual edges; a nowhere-zero flow gives distinct potentials on adjacent primal faces, equivalently proper vertex-potentials on $T_{r}$. Existence follows by integrating around faces, with conservation at dual vertices making each face-circuit sum zero.
+
+Wedge $s$ cycles $C_{3}$ onto $H_{r}$ by identifying a chosen vertex of each cycle with a fixed vertex of $H_{r}$. Denote the resulting graph $B_{r,\allowbreak s}$. Its polynomial is
+
+$Q_{r,\allowbreak s}(x)=(x-1)^{s+1}(x-2)(x-3)^{r}$.
+
+Indeed, Kirchhoff conservation holds separately on each attached block: summing the divergence over all vertices of one block forces that block's divergence at the shared vertex to vanish if all others vanish. Thus choices of nowhere-zero flows are independent across blocks. A cycle has $x-1$ choices.
+
+Take two identical copies of $B_{r,\allowbreak s}$, identify their distinguished vertices and use the involution $\sigma$ interchanging the copies via the canonical isomorphism (and fixing the common vertex). The graph $G_{r,\allowbreak s}$ remains finite simple, connected, planar, bridgeless. For any finite abelian group A of odd order $k$, the number of orbits of $C_{2}=<\sigma >$ on nowhere-zero A-flows is
+
+$\frac{1}{2} (Q_{r,\allowbreak s}(k)^{2} + Q_{r,\allowbreak s}(k))$.
+
+This follows because a flow on $G_{r,\allowbreak s}$ consists of two independent flows on the base and $\sigma$ interchanges them (choose matching orientations). The fixed flows are exactly equal pairs. By the defining interpolation property of the univariate orbital flow polynomial $OF^{1}$ (agreement at all positive integers $k$ coprime to the acting group order), it is exactly
+
+$OF^{1}(G_{r,\allowbreak s},\allowbreak C_{2}$;$x)=Q_{r,\allowbreak s}(x)(Q_{r,\allowbreak s}(x)+1)/2$.
+
+In particular every real solution $Q_{r,\allowbreak s}(x)=-1$ is an orbital flow root, using only a group of order two.
+
+\section{Density in (0,1)}
+
+Fix $0<a<b<1$. Choose $r$ odd and $s$ even. For $0<x<1$,
+
+$Q_{r,\allowbreak s}(x)=-(1-x)^{s+1}(2-x)(3-x)^{r}$.
+
+Write $L(x)=-\log (1-x)>0,\allowbreak R(x)=\log (3-x)/L(x)$, and $D(x)=\log (2-x)/L(x)-1$. Then $\log (-Q)=L(x)[r R(x)+D(x)-s]$.
+
+$R$ strictly decreases because its positive numerator decreases and positive denominator increases. Consequently for arbitrarily large odd $r$, there exists a nonnegative even integer $s$ strictly between $rR(b)+D(b)$ and $rR(a)+D(a)$: the interval length tends to infinity. We obtain $Q(a)<-1<Q(b)$. Continuity gives a root of $Q+1$ in $(a,\allowbreak b)$.
+
+Every nonempty relatively open subinterval of [0,1] contains an interval of that form, so orbital flow roots are dense throughout [0,1]. This closes the precise old question.
+
+\section{Density in (1,2)}
+
+Fix $1<a<b<2$. Now choose $r$ even; $s$ need only be a nonnegative integer. Here $Q_{r,\allowbreak s}(x)=-(x-1)^{s+1}(2-x)(3-x)^{r}$. Set $L(x)=-\log (x-1),\allowbreak R(x)=\log (3-x)/L(x),\allowbreak D(x)=\log (2-x)/L(x)-1$. Then $\log(-Q)=L(x)[rR(x)+D(x)-s]$.
+
+$R$ is strictly increasing on (1,2). With $y=x-1$, the ratio equals
+
+\[ R(x)=\frac{\int_y^1 \frac{1}{2-t}\,dt}{\int_y^1 \frac{1}{t}\,dt}. \]
+
+This is the weighted average of the strictly increasing function $t/(2-t)$ on $[y,\allowbreak 1]$, with positive weight $1/t$. Increasing $y$ strictly increases the average. Thus $rR(a)+D(a)<rR(b)+D(b)$ with a gap tending to infinity. Choose integer $s$ between them. Then $Q(a)>-1>Q(b)$ and a root of $Q+1$ lies in $(a,\allowbreak b)$.
+
+Hence the stronger density on [0,2], without requiring any permutation group of increasing order.
+
+\section{A Clarification of the Independent Upper-Bound Question}
+
+The orbital upper-bound problem is equivalent to a uniform ordinary flow-root upper bound (with the usual restriction to nonzero polynomials). To see this, apply the orbit-counting lemma at group orders $k$ coprime to $|G|$. For an element $g$ of the automorphism group, a reversed edge orbit forces the invariant value equal to its negative, hence zero ($g$ then has even order and $k$ is odd). Such a term vanishes. Otherwise the edge orbits admit consistent orientations. At each quotient vertex-orbit $V$ of size $n_{V}$, sum the Kirchhoff equations over its representatives. For each incident edge-orbit $E$ of size $m_{E}$, contributions are plus/minus $m_{E} f_{E}$, and internal orbits give zero. Equivalently multiply edge values by $m_{E}$, which is invertible in A because $m_{E}$ divides $\operatorname{ord}(g)$, and divide the summed balance by $n_{V}$ (also invertible). Thus invariant nowhere-zero flows correspond bijectively to ordinary nowhere-zero flows on the quotient graph (loops and parallel edges allowed). The quotient flow polynomial or zero is the corresponding fixed-point term, and the orbital polynomial is their average by interpolation. Ordinary nonzero flow polynomials have positive leading coefficient. If ordinary real roots had a uniform finite upper bound, all nonzero summands would be positive beyond it; the identity term is nonzero for a bridgeless input. Conversely the trivial action recovers ordinary flow polynomials. If restricting to simple graphs, subdivision removes parallel edges and loops without changing the ordinary polynomial. This equivalence is only a clarification, not a proof of existence of an upper bound.
+
+\Needspace{21\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.1017/S0963548306008200}{doi:10.1017/S0963548306008200}.
+\bibitem{ref2} \url{https://webspace.maths.qmul.ac.uk/p.j.cameron/preprints/orbitalroots.pdf}.
+\bibitem{ref3} \url{https://webspace.maths.qmul.ac.uk/p.j.cameron/oldprob.html}.
+\end{thebibliography}
+\end{document}

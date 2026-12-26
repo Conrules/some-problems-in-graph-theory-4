@@ -1,0 +1,188 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{The 2-Domination Game on Paths and Cycles}{The 2-Domination Game on Paths and Cycles}
+\paperabstract{We determine both starting-player values on all paths and cycles. We also give exact values for specified families of complete and complete bipartite graphs.}{domination game, path, cycle}
+
+\section{Introduction}
+
+Khoeilar, Chellali, Karami and Sheikholeslami~\cite[Problem~1]{ref1,ref2} asked for the game $k$-domination numbers of paths, cycles, complete graphs and complete bipartite graphs. For $k=2$ we determine the values for paths, cycles and stars, and obtain exact values in several ranges for complete and complete bipartite graphs.
+
+Dominator $D$ and Avoider $A$ alternately choose an unoriented edge and orient it in either direction until every edge is oriented. A set $S$ of vertices in the resulting digraph is $2$-dominating if every vertex outside $S$ has at least two in-neighbors in $S$. Dominator minimizes the cardinality of a smallest $2$-dominating set, and Avoider maximizes it. Write $g_D(G)$ and $g_A(G)$ for the values under optimal play when Dominator and Avoider start, respectively.
+
+For every $n\ge 1$,
+
+\[ g_D(P_n)=n-\lfloor n/4\rfloor,\qquad g_A(P_n)=n-\lfloor (n-1)/4\rfloor. \]
+
+For every $n\ge 3$,
+
+\[ g_D(C_n)=n-\lfloor(n+1)/4\rfloor,\qquad g_A(C_n)=n-\lfloor(n+2)/4\rfloor. \]
+
+For $1\le a\le b$, the $D$-first complete-bipartite results are
+
+\entry{$a=1$: $b+1$ for $b=1,\allowbreak 2$; $b$ for $b\ge 3$.}
+
+\entry{$a=2$: 3 for $b=2$; 4 for $b=3$; $b$ for $b\ge 4$ by~\cite[Theorem~5.1]{ref1}.}
+
+\entry{$a=3$: 4 for $b=3,\allowbreak 4$; $\lfloor \frac{b}{2}\rfloor +3$ for $b\ge 5$ by~\cite[Theorem~5.2]{ref1}.}
+
+\entry{$a=4$: 4, for every $b\ge 4$ by~\cite[Theorem~5.3]{ref1}.}
+
+\entry{$a=5,\allowbreak b\ge 6$: 5; $a=6,\allowbreak b\ge 8$: 6.}
+
+\entry{$a,\allowbreak b\ge 118$: 8. In general $a,\allowbreak b\ge 4,\allowbreak 4\le g_{D}(K_{a,\allowbreak b})\le \min (a,\allowbreak b,\allowbreak 8)$; remaining parameter pairs not closed.}
+
+We make no new claim for the original $a=2,\allowbreak 3$ entries. The star and indicated new tails are additionally closed.
+
+For complete graphs: $g_{D}(K_{n})=g_{A}(K_{n})=4$ for all $n\ge 38$; both have exact values 1,2,2,3,3,3 at $n=1,\allowbreak \cdots ,\allowbreak 6$ respectively. Intermediate $7\le n\le 37$ not resolved in this report.
+
+\section{Paths and cycles: reduce to sinks}
+
+In any orientation of a graph of maximum degree $2,$ a vertex can be omitted from a $2$-dominating set if and only if it has indegree$2 (a$ degree 2 sink). Distinct sinks cannot be adjacent. Hence all sinks may simultaneously be omitted and all other vertices must remain: optimum final value is $n$ minus the number of sinks. $D$ thus maximizes sinks and A minimizes.
+
+Index consecutive edges of $P_{n}$ as a linear binary word of length $m=n-1$, of $C_{n}$ as a circular word of length $m=n$. A bit 1 is the orientation in the chosen order, 0 is the reverse. A sink is exactly an adjacent pattern 10. For $m=0$ there are no moves ($P_{1}$ case). The game consists of filling one empty position by either bit on each turn.
+
+\section{Avoider's Upper Bound on the Number of Sinks}
+
+After the very first move of the entire game, whenever A has a move, at least one position is filled and at least one empty position remains. On a connected path or cycle of positions there is a filled–empty adjacent pair. A fills its empty endpoint with the SAME bit. This creates a new equality boundary, distinct from all earlier equality boundaries because the new endpoint was then unfilled. Equality persists.
+
+If $D$ starts and $m$ positions exist, A has $\lfloor \frac{m}{2}\rfloor$ turns. For a linear word with $m-1$ boundaries, at most $m-1-\lfloor \frac{m}{2}\rfloor$ remain unequal. Descents 10 and ascents 01 alternate in the reduced word, so the number of descents is at most $\operatorname{ceil}((m-1-\lfloor \frac{m}{2}\rfloor )/2)=\lfloor (m+1)/4\rfloor$. For a circular word, at most $m-\lfloor \frac{m}{2}\rfloor$ boundaries are unequal; ascents and descents occur equally often, so descents $\le  \operatorname{floor}((m-\lfloor \frac{m}{2}\rfloor )/2)=\lfloor (m+1)/4\rfloor$.
+
+If A starts, choose the first position bit 0 on a linear word. On later A turns produce distinct equality boundaries as above. There are $\lceil \frac{m}{2}\rceil -1$ such turns. Unequal boundaries $\le m-\lceil \frac{m}{2}\rceil =\lfloor \frac{m}{2}\rfloor$; because the first bit is 0, every descent is preceded by an ascent, so descents $\le \lfloor \frac{m}{4}\rfloor$. On a cycle the initial position/bit arbitrary, unequal boundaries $\le m-\lceil \frac{m}{2}\rceil +1=\lfloor \frac{m}{2}\rfloor +1$, and descents $\le \lfloor (m+2)/4\rfloor$. These match the claimed upper sink counts. The strategy is valid for arbitrary interleaving of D's moves.
+
+\section{Dominator's Lower Bound}
+
+Two local forcing devices suffice.
+
+\entry{In three consecutive empty positions, if $D$ plays first, fill the first with bit 1. If A fills the middle bit 0, already a sink; if A fills the middle bit $1,\allowbreak D$ fills the last bit 0; if A fills the last, $D$ fills middle bit 0. A sink is forced by D's next local move. If $D$ gets an extra move before A plays again in this block, simply fill the middle 0 immediately.}
+
+\entry{In four consecutive empty positions, either player may start. If $D$ starts, use the preceding device in the first three positions. If A starts and its bit is 1 with a position to its right, or 0 with a position to its left, $D$ immediately creates a sink with the adjacent unused position. The only exceptions are A putting 0 first or 1 last. The other three consecutive positions remain empty; $D$ uses the three-position device. This again forces a sink by D's next local move. The already played end position does not obstruct the three-position device.}
+
+The devices combine in disjoint blocks despite global free edge choice. Maintain each not-yet-successful block either untouched or in a pending state after $D$ began the three-position device (first bit fixed 1, both following positions originally unfilled). If A plays inside an untouched four-block, apply the local A-first case. If A plays in a pending block, $D$ immediately completes a sink unless A just made one, even when A plays the unused fourth position of a four-block (then $D$ fills the middle of the pending three). If A plays outside unsatisfied blocks or has just made their sink, $D$ starts an untouched block or directly finishes a pending block. In particular A's turn cannot exhaust an unsatisfied block before $D$ has the necessary response: after a pending start there are at least two unfilled positions in the length-three forcing device; the untouched-block local initialization also always leaves the required moves. When all blocks successful, fill remaining positions arbitrarily. This is a strategy, not an assumption of independent consecutive play.
+
+For a linear word:
+
+\entry{A starts: use $\lfloor \frac{m}{4}\rfloor$ disjoint length-four blocks. $D$ forces one descent in each, ignoring leftover positions.}
+
+\entry{$D$ starts: if $m\equiv 3$ mod4, first initiate the leftover length-three device, and use $\lfloor \frac{m}{4}\rfloor$ length-four blocks for the rest. If not, just use the four-block strategy. Gives $\lfloor (m+1)/4\rfloor$ sinks.}
+
+On a cycle with $D$ starts, cut anywhere and apply that linear-word strategy, giving the same $\lfloor (m+1)/4\rfloor$ lower bound. If A starts, its first bit is either 1 or 0. Place a $0$ just after a $1$ or a $1$ just before a $0$ on the cycle to secure one descent immediately. The remaining $m-2$ positions are a path, with A starting next if there are any. Partition them into $\lfloor (m-2)/4\rfloor$ four-blocks. This forces $1+\lfloor (m-2)/4\rfloor =\lfloor (m+2)/4\rfloor$ total descents. Together with \S 2 this proves all four formulas.
+
+\section{Complete Bipartite (Star Exact and General Baseline)}
+
+If the small side has one vertex (star), every leaf has degree 1 and belongs to any 2-dominating set. If $b\ge 3,\allowbreak D$ has at least two orientations and can orient into the center twice, so the $b$ leaves suffice. If $b\le 2,$ A can prevent indegree2 of the center (automatic $b=1$), forcing all $b+1$ vertices. This gives the first line.
+
+For $a,\allowbreak b\ge 4$, the ordinary 2-domination lower bound is 4: any set of at most three vertices leaves some outsiders on both shores, so it cannot contain two predecessors on each opposite shore. For the upper bound a, take the ENTIRE smaller shore $X$ and four incident $X$-edges at each $y$ on $Y$, paired two-by-two; $D$ can ensure at least one arrow $X\to y$ in each pair as described in \S 5. This gives exactly a when $a=4$, already the original theorem; the next two arguments close additional ranges. One cannot replace $X$ by four selected vertices for $a>4$ because the other $X$ vertices are not dominated through the same shore. Thus the full family remains open here. The star result is a complete additional branch.
+
+\subsection{Two Additional Fixed-Small-Shore Tails}
+
+For $a=5,\allowbreak b\ge 6$ or $a=6,\allowbreak b\ge 8,$ A can ensure $g\ge a$. Partition the larger shore $Y$ into $\lfloor \frac{b}{2}\rfloor$ disjoint pairs, with possibly one singleton. For each pair $Y_{i}$ and each vertex $x$ in $X$, pair the two edges from $x$ to $Y_{i}$. A uses the blocking counterpart of D's pairing strategy: ensure each such edge pair includes at least one edge pointing back from $Y_{i}$ to $x$. This is achieved by responding on the unplayed mate of A's opponent whenever available, and orienting back on any free protected move. Thus from each $x$ at most one arc enters a given pair $Y_{i}$.
+
+If a $2$-dominating set $S$ had $|S|\le a-1$, both shores have outside vertices, so $x=|S\cap X|$ and $y=|S\cap Y|$ are at least 2. Necessarily $x\le 3$ (since $a\le 6$ and $y\ge 2$), and $y\le a-3$. But there are at least $a-2$ pairs of $Y$, so at least one pair is untouched by S. The $x$ selected $X$ vertices send at most $x\le 3$ arcs in total into this pair; both vertices would need two incoming arcs, impossible. Hence $g\ge a$, while D's fixed-whole-smaller-shore strategy gives upper a. Both starting-player versions have the same value on these tails.
+
+\subsection{Uniform Two-Large-Shore Result}
+
+For all $a,\allowbreak b\ge 4,\allowbreak D$ has upper 8: choose 4 vertices in each shore, or the whole smaller shore if that uses fewer. In the eight-set construction every outsider has four potential predecessors on the opposite selected shore; pair its four incident edges two-by-two and ensure one arrow into the outsider per pair. All such pairs are disjoint (each relevant edge joins a selected and an unselected vertex). Thus $g\le \min (a,\allowbreak b,\allowbreak 8)$.
+
+We prove $g\ge 8$ for $a,\allowbreak b\ge 118$ by a fixed finite pairing design. In each shore choose 59 disjoint core pairs with indices in $\mathbb Z_{59}$, pair extras arbitrarily leaving at most a singleton per shore. The Paley orientation on 59 indices directs $i\to j$ if and only if $j-i$ is a nonzero square. Its exact finite properties are: any two distinct indices have at least 14 common out-neighbors, and any three distinct indices at least 5. The same counts hold for common in-neighbors by negating indices. To compute these minima, let $R$ be the set of nonzero squares modulo $59$. By translation it suffices to minimize $|R\cap(i+R)|$ and $|R\cap(i+R)\cap(j+R)|$ over $0<i<j<59$, allowing $i=58$ in the first minimum.
+
+For core pair $X_{i}$ and core pair $Y_{j}$, if $i\to j$, protect edges from $X_{i}$ as source into $Y_{j}$ as target (group each individual source vertex's two edges to $Y_{j}$; A forces at least one arrow back from $Y_{j}$). Otherwise protect $Y_{j}$ as source into $X_{i}$ as target, including diagonal $i=j$ arbitrarily in this latter choice. For extra pair or singleton in one shore interacting with a core pair in the other, protect the core target against the extra source. All remaining edges can be grouped arbitrarily or treated as irrelevant. Protected groups are disjoint, and A can block every group as before.
+
+Suppose $S$ is a $2$-dominating set with $|S|\le 7$. Both shores have outsiders, so at least two selected vertices in each; one shore has $x\le 3$ selected and opposite shore $y\le 7-x$. If $x=2$, choose common protected target core indices for the at most two distinct core source-pair indices containing these sources (extend to two indices if fewer). There are at least 14, while $y\le 5$. If $x=3$, extend to three indices, with at least 5 common target indices, while $y\le 4$. In either case a protected target core pair in the opposite shore is untouched by S. Each selected source sends at most one arc to this pair, hence total $\le 3$, whereas two outside vertices must each have at least two predecessors from this source shore. Contradiction. Therefore $g\ge 8$. This proves exact $g_{D}=g_{A}=8$ on all $K_{a,\allowbreak b}$ with $a,\allowbreak b\ge 118$, not a claim for smaller unresolved parameter pairs.
+
+\section{Complete Graphs Above Order 38}
+
+In $K_{n}$ with $n\ge 4$ choose any fixed set $S$ of four vertices. Every outsider has four edges to $S$, so partition those edges into two pairs per outsider. D's preceding pairing strategy ensures each outsider gets at least two in-neighbors from $S$, and all other vertices are $S$ itself. Hence $g_{D},\allowbreak g_{A}\le 4$.
+
+For $n\ge 38$ pair 38 vertices into 19 core pairs; pair all other vertices, leaving at most one singleton. Index core pairs by $\mathbb Z_{19}$. Define a tournament on the 19 indices with arc $i\to j$ when $j-i$ modulo 19 is a nonzero square. Its residue set is $\{1,\allowbreak 4,\allowbreak 5,\allowbreak 6,\allowbreak 7,\allowbreak 9,\allowbreak 11,\allowbreak 16,\allowbreak 17\}$; negatives are exactly the other nonzero residues. Every set of three distinct indices has a common out-neighbor. Indeed, for the displayed set $R$ we have $\min_{0<i<j<19}|R\cap(i+R)\cap(j+R)|=1$. Translation gives the assertion for every triple, and any smaller set extends to a triple. All arcs involving an extra pair and a core pair point from extra to core; arcs between extra pairs arbitrary.
+
+For an arc $X\to Y$ of pair blocks, group their four cross edges as two protected pairs, one for each fixed source vertex $x\in X$: the pair consists of its edges to the two vertices of Y. Likewise group the edges from a possible singleton source to each pair as a protected pair. All inter-block edges are covered by disjoint 2-element groups. A ensures for every protected pair at least one of its edges points BACK from $Y$ toward its source. If $D$ has oriented an edge whose mate is unfilled, A orients its mate back. If no response is required, A chooses any unfilled edge and points back if protected. This invariant also handles the unpaired internal edges, and A-first play. No protected pair can be filled entirely by $D$, and at least one arrow of each is against the source.
+
+Take any proposed 2-dominating set $S'$ of at most three vertices. Choose a core pair $Y$ not meeting $S'$ which is an out-neighbor of every core pair intersecting $S$'; if fewer than three indices occur extend to a triple first. All extra pairs and the possible singleton are also protected as sources toward Y. Each $s\in S$' therefore has at most one arrow into Y. Total arrows from $S'$ into these two outside vertices $\le 3$; they would require at least four to be both 2-dominated. Contradiction. A's pairing strategy guarantees no $S'$ of size at most three. This proves $g_{D}=g_{A}=4$ for $n\ge 38$.
+
+The exact values $n\le 6$ reported above come from exhaustive ternary-state minimax on all edge orientations, evaluating terminal digraphs by exhaustive 2-dominating subsets. No extrapolation to $n7$..37.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \href{https://doi.org/10.5556/j.tkjm.52.2021.3254}{doi:10.5556/j.tkjm.52.2021.3254}.
+\bibitem{ref2} \url{https://journals.math.tku.edu.tw/index.php/TKJM/article/download/3254/1239/9478#page=13}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,137 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{An Unbounded Gap for Maximal-Clique Edge Partitions}{An Unbounded Gap for Maximal-Clique Edge Partitions}
+\paperabstract{We construct graphs whose minimum clique cover and clique partition sizes coincide while partition into maximal cliques requires arbitrarily many additional parts.}{maximal clique, edge partition}
+
+\section{Introduction}
+
+Primary: Sylvia D. Monson, Kevin N. Vander Meulen, Rolf S. Rees, Clique Coverings and Maximal-Clique Partitions: An Example, JCMCC 16 (1994), 61–$63,\allowbreak p61$ final paragraph before their example: graph $G$ with cc$(G)=$cp$(G)<$mcp$(G)$ remains an open question.~\cite{ref1}. All terms mean EDGE cover/partition, not partitions of vertex set. mcp is only defined when an edge partition into graph-maximal cliques exists. Earlier source N.J. Pullman, H. Shank and W.D. Wallis, Clique coverings of graphs $V$: maximal-clique partitions, Bull. Austr. Math. Soc. 25 (1982), 337–356, doi:10.1017/S0004972700005414, Example4.2 gives $L(K_{5})$ with two maximal partitions of distinct sizes; Lemma 4.5 and Example4.3 expand a triangle of $L(K_{5})$, yielding cc$6<$cp$8<$mcp10, not the target. Our proof expands a particular family of crossing triangles and retains a whole residual line-graph core, solving the exact independent 1994 question.
+
+\section{A Structural Infinite Family}
+
+Let $s\ge 5$ and start with the line graph $L(K_{s+1})$ of the complete graph on $\{x\}\cup W$ with $|W|=s$. Denote its vertices by the unordered edges of $K_{s+1}$. For each distinct $i,\allowbreak j\in W$, add one new private vertex $z_{ij}$, adjacent to precisely the three old line vertices $\xi ,\allowbreak xj$,ij. No two new vertices adjacent. Denote the resulting graph $H_{s}$, with $\binom{s+1}{2}+\binom{s}{2}=s^{2}$ vertices.
+
+The maximal cliques of $H_{s}$ are exactly:
+
+\entry{the $s+1$ original full stars $B_{v} = \{$all old line vertices incident with $v\}$, each size $s$;}
+
+\entry{the $\binom{s}{3}$ triangles $T_{ijk}$ formed by old line vertices ij,$ik$,jk for $i,\allowbreak j,\allowbreak k\in W$;}
+
+\entry{the $\binom{s}{2}$ augmented cliques $A_{ij}=\{\xi ,\allowbreak xj,\allowbreak ij,\allowbreak z_{ij}\}$, size 4.}
+
+Explanation: in a line graph of a complete graph, any clique corresponds to mutually intersecting 2-element sets. Any family of at least three pairwise intersecting 2-sets either has a common element, or consists of the three 2-sets from one triangle; in the latter case no fourth 2-set can be added. This classifies maximal cliques of the original graph as its stars and triangles. A private vertex has exactly the three neighbors listed, forming its unique maximal clique. No other old maximal clique can extend to include a private vertex (a full star has size $s\ge 5$; a triangle entirely within $W$ does not lie in the private neighbor set). The old triangles involving $x$ are exactly those extended to $A_{ij}$. Distinct $A_{ij}$ share at most one vertex: different pairs of indices have at most one common line vertex incident with $x$; their entirely $W$ edge-vertices and private vertices differ. In particular all $A_{ij}$ are edge-disjoint.
+
+Each $A_{ij}$ is forced in any maximal-clique partition, since any edge incident to $z_{ij}$ lies in no other maximal clique. Each full star $B_{v}$ shares at least one edge with a forced $A_{ij}$: $B_{x}$ shares $\xi$,xj for any pair; $B_{i}$ shares $\xi$,ij for any $j\ne i$. Thus no $B_{v}$ can occur in a maximal-clique partition. The remaining edges are exactly those of the induced residual line graph $L(K_{W})$: old adjacent line vertices which both represent $K_{W}$ edges. They are partitioned by the internal triangle cliques $T_{ijk}$ (each pair of adjacent $K_{W}$ edges determines a unique $K_{W}$ triangle on their three endpoints). Consequently this is the unique maximal-clique partition, and
+
+mcp$(H_{s})=\binom{s}{2}+\binom{s}{3}$.
+
+On the other hand partition remaining residual edges by the $s$ smaller stars $R_{i}$ of $L(K_{W})$, each on $s-1$ vertices; together with all $A_{ij}$ this gives a clique partition of size $\binom{s}{2}+s$. They are legitimate cliques though $R_{i}$ are proper subcliques of $B_{i}$.
+
+Any clique cover of $H_{s}$ needs at least $\binom{s}{2}$ cliques containing private vertices (private vertices independent, each has an incident edge); each such clique contains at most one old line vertex wholly in $W$, so covers no residual edge. The residual line graph $L(K_{s})$ has $s \binom{s-1}{2}$ edges, and clique number $s-1$ (star or triangle). Any other clique of $H_{s}$ intersects the residual in a clique of size at most $s-1$, covering at most $\binom{s-1}{2}$ residual edges. At least $s$ additional cliques are necessary. This proves
+
+cc$(H_{s})=$cp$(H_{s})=\binom{s}{2}+s <$ mcp$(H_{s})=\binom{s}{2}+\binom{s}{3}$ for all $s\ge 5$.
+
+At $s=5$: 25 vertices, $cc=cp=15<mcp=20$. The gap $\binom{s}{3}-s$ and ratio mcp/cc$\sim \frac{s}{3}$ grow unbounded. This is a complete positive structural answer, independent of computation.
+
+\section{Additional Compact 11-Vertex Witness (Not a Minimality Claim)}
+
+Graph order 11, vertices 0..10, edges as in the verification below. Independent maximal-clique-block generator produced it, then exact cover/partition recursion. To independently certify, enumerate all 19 maximal cliques via Bron–Kerbosch, inspect all $2^{19}-1$ nonempty subfamilies, find minimum cover9 and minimum disjoint cover10. Cover restriction to maximal cliques valid because each clique can extend. A directly listed 9-clique edge partition supplies $cp\le 9$, so $cc=cp=9<mcp=10$. Witness maximal partition:
+
+$\{5,\allowbreak 7,\allowbreak 8\},\allowbreak \{3,\allowbreak 5,\allowbreak 10\},\allowbreak \{1,\allowbreak 4,\allowbreak 6\},\allowbreak \{0,\allowbreak 1,\allowbreak 8\},\allowbreak \{0,\allowbreak 6,\allowbreak 10\},\allowbreak \{1,\allowbreak 2,\allowbreak 5\},\allowbreak \{4,\allowbreak 8,\allowbreak 10\},\allowbreak \{2,\allowbreak 3,\allowbreak 6\},\allowbreak \{3,\allowbreak 4,\allowbreak 7\},\allowbreak \{0,\allowbreak 2,\allowbreak 7\}$.
+
+No assertion that $n=11$ is smallest.
+
+\section{Related Work}
+
+Exact article and its 1982 predecessor read. Hits for Erdős81 clique-partition upper bounds concern a different extremal question not implying relative invariants with graph-maximal EDGE partitions. LeanAide unparsed.txt hit is unrelated keyword fragments.
+
+\section{Verification}
+
+The supplementary program verifies the 11-vertex exact witness by enumerating all maximal subfamilies and verifies exact maximal clique list and both partitions of structural family for $s=5,\allowbreak \cdots ,\allowbreak 14$. Actual output $cc=9,\allowbreak mcp=10$, smallOrder11, family $s5$..14 PASS. No finite check substitutes for infinite proof.
+
+The computation is given in the supplementary material (Listing~1).
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://combinatorialpress.com/article/jcmcc/Volume%2016/vol-16-paper%206.pdf}.
+\end{thebibliography}
+\end{document}

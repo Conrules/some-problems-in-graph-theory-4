@@ -1,0 +1,186 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\begin{document}
+
+\paperheading{IC-Colorings After Deleting a Path from a Complete Graph}{IC-Colorings After Deleting a Path from a Complete Graph}
+\paperabstract{We refute a proposed path-deletion formula for all fixed lengths in the indicated range and determine the first exceptional case. An algorithm handles arbitrary fixed deleted graphs eventually.}{IC-coloring, complete graph}
+
+\section{Introduction}
+
+An \emph{IC-coloring} of a connected graph $G$ assigns positive integers to the vertices of $G$ so that every integer between one and the total weight occurs as the weight of some connected subgraph. Write $M(G)$ for the maximum total weight of such a coloring. Let $K_n-P_r$ denote the graph obtained by deleting the $r-1$ edges of a path on $r$ vertices from $K_n$. Sun~\cite[Section~4(3)]{ref1} conjectured that $M(K_n-P_r)=2^n-2^{r-1}-1$ and singled out the case $r>4$. See also~\cite{ref2}.
+
+\begin{theorem}
+For every $n\ge6$ we have $M(K_n-P_5)\ge2^n-13$. More generally, for each fixed $r\ge5$, the conjectured formula fails for all sufficiently large $n$.
+\end{theorem}
+
+For the deletion of a matching of size two, Lin~\cite{ref3} obtained the bounds $2^n-8\le M(K_n-2K_2)\le2^n-3$. We determine the values $13$ and $27$ for $n=4$ and $5$, respectively, and $2^n-7$ for $n\ge6$. Our argument gives an exact algorithm for the deletion of any fixed graph $F$ when the remaining graph is connected. The difference $2^n-M(K_n-F)$ is constant for $n\ge3|\operatorname{supp}(F)|$.
+
+Penrice~\cite{ref4} introduced stamp covering and packing. In stamp covering the interval need not end at the total weight. We use the convention of Salehi, Lee and Khatirinejad~\cite{ref5} for IC-colorings. Shiue and Fu~\cite[Lemmas~2.1--2.3]{ref6} gave the recurrence for sorted subset sums and the formula for complete bipartite graphs. For related results on spiders see Xu~\cite{ref7}. For path deletion the earlier report gives the value for $r=3$ and $n\ge5$ and bounds for larger $r$. For $r=3$ and $n=4$ the value is $12$, as shown below.
+
+\section{\texorpdfstring{Direct $r=5$ Counterexample, Every $n\ge 6$}{Direct r=5 Counterexample, Every nge 6}}
+
+Let $N=2^{n-3}\ge 8$. Assign $n-3$ vertices distinct weights $1,\allowbreak 2,\allowbreak 4,\allowbreak \cdots ,\allowbreak \frac{N}{2}$, and three others $x=N-2,\allowbreak y=2N-2,\allowbreak z=4N-8$. Delete precisely the path with vertex weights $(2,\allowbreak z,\allowbreak 1,\allowbreak x,\allowbreak y)$. Their sum over all $n$ vertices is $(N-1)+(N-2)+(2N-2)+(4N-8)=8N-13=2^{n}-13$, more than conjectured $2^{n}-17$.
+
+All ordinary subset sums cover the interval 0..$S$: in sorted order the next weight does not exceed one plus the previous total. The only nonempty disconnected vertex subsets in $K_{n}-P_{5}$ are the four pairs of consecutive deleted-path vertices and three triples of consecutive deleted-path vertices. Indeed a disconnected subset splits into shores with all cross pairs missing; $P_{5}$ has maximum degree two and no 4-cycle, hence such a subset has size $\le 3$, and a triple has exactly the two deleted path edges. For any such disconnected subset its sum has a connected alternative, given below. For $0\le a<N,\allowbreak B(a)$ denotes the unique binary subset of the $n-3$ prefix vertices of $\sum$ a.
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}{>{\raggedright\arraybackslash}p{0.4274\linewidth}>{\raggedright\arraybackslash}p{0.4526\linewidth}}\toprule
+forbidden set & alternative\\\midrule\endhead
+$\{2,\allowbreak z\}$ & $\{x,\allowbreak y\} \cup  B(N-2)$\\
+$\{z,\allowbreak 1\}$ & $\{x,\allowbreak y\} \cup  B(N-3)$\\
+$\{1,\allowbreak x\}$ & $B(N-1)$\\
+$\{x,\allowbreak y\}$ & $\{y\} \cup  B(N-2)$\\
+$\{2,\allowbreak z,\allowbreak 1\}$ & $\{x,\allowbreak y\} \cup  B(N-1)$\\
+$\{z,\allowbreak 1,\allowbreak x\}$ & $\{z\} \cup  B(N-1)$\\
+$\{1,\allowbreak x,\allowbreak y\}$ & $\{y\} \cup  B(N-1)$\\
+\bottomrule\end{longtable}}
+
+The sums are respectively $4N-6,\allowbreak 4N-7,\allowbreak N-1,\allowbreak 3N-4,\allowbreak 4N-5,\allowbreak 5N-9,\allowbreak 3N-3$. Since $N\ge 8$, alternatives are either connected sets in the prefix clique, sets on at least four vertices, or (for $\{y\} \cup  B(N-2)$ at $N=8$) the connected triple $\{y,\allowbreak 2,\allowbreak 4\}$. Thus every integer up to the total has a connected representation. This is an arbitrary-order counterexample, not finite evidence.
+
+\section{Exact Arbitrary Fixed-Deletion Deficit Theorem}
+
+Let $F$ be a simple graph with $f$ nonisolated vertices (discard isolated vertices). For $n\ge f$ let $G_{n}$ be $K_{n}$ with a fixed copy of $E(F)$ deleted. The $f$ vertices of $F$ form its support; all other vertices of $G_{n}$ are universal. Let $T$ denote the collection of nonempty subsets of $V(F)$ that induce disconnected graphs in complement$(F)$. This family is finite, each member having between 2 and $f$ vertices. Every disconnected nonempty subset of $G_{n}$ is in $T$.
+
+For any total-cover IC labeling sorted $w_{1}\le \cdots \le w_{n}$, positivity and ordinary subset coverage imply $w_{1}=1$ and $w_{j}\le 1+\sum _{i<j}w_{i}$. Conversely these inequalities imply ordinary subset coverage by induction: adjoining $w_{j}$ joins/overlaps the two intervals. Set $d_{j}=1+\sum _{i<j}w_{i}-w_{j}\ge 0$ and $D=2^{n}-1-$S. Then
+
+$D=\sum _{j=1}^{n} 2^{n-j}d_{j}$.
+
+This follows by the recurrence of partial totals. In particular, if $D\le D_{0}$, every positive $d_{j}$ is among the final bitlength$(D_{0})$ positions.
+
+For $f\ge 2$ set $D_{0}=2^{f}-2$, and assume $n\ge 3f$. Put $k=f,\allowbreak h=n-f,\allowbreak N=2^{h}$. Then $N>2^{f}D0$. For $D\le D_{0}$ all first $h$ weights are exact binary powers 1..$\frac{N}{2}$. Write the final $f$ weights as $w_{i}^{t}ail=2^{i-1}N-a_{i}$ where $a_{i}=d_{i}^{t}$ail$+\sum _{j<i}a_{j}\ge 0$. We have $\sum _{i} a_{i}=$D. Conversely any nonnegative integral trailing $d$ vector with $D\le D_{0}$ yields positive strictly increasing weights, because $a_{i}\le D_{0}<\frac{N}{2}$ and the ideal consecutive gaps are $\ge N$. The first tail weight exceeds $\frac{N}{2}$. Its whole list covers all ordinary sums by the recurrence.
+
+\subsection{Tail Decrement Lemma}
+
+For a set $S$ of support vertices, let $P$ be the sum of its prefix weights, $J$ the set of its tail positions, $b=\sum _{i\in J}2^{i-1}$, and $A(J)=\sum _{i\in J}a_{i}$. Its weight equals bN$+P-A(J)$. A different vertex subset with the same weight must have a different binary tail mask $b$': if $b'=b$, then the binary prefix representation is unique. Since both prefix sums are in $[0,\allowbreak N-1]$ and both tail corrections in $[0,\allowbreak D_{0}]$, only $b'=b\pm 1$ can occur. For $b'=b+1$, if increment is possible, flipping the lowest zero bit $i$ and all lower one bits gives $A(J')-A(J)=d_{i}$. The needed prefix weight is $P-N+d_{i}<0$, because $P\le N-\frac{N}{2^{f}}$ and $d_{i}\le D_{0}<\frac{N}{2^{f}}$. Hence increment cannot occur. For $b'=b-1$, if $b>0$, flipping its lowest one bit $i$ and lower zero bits gives $A(J)-A(J')=d_{i}$, and needed new prefix weight $P'=P+N-d_{i}$. This is in $[0,\allowbreak N-1]$ if and only if $P<d_{i}$. When this holds, $P'\ge N-D_{0}>N-\frac{N}{2^{f}}$, so its binary representation uses more than $f$ prefix vertices (the sum of the $f$ largest powers is $N-\frac{N}{2^{f}}$). At least one is universal in $G_{n}$; the alternative subset is thus connected.
+
+Consequently, for a label list in this regime its bad subset $S\in T$ has a connected alternative exactly when $S$ has a tail vertex, and $d_{i}>$sum of the prefix weights in $S$, where $i$ is S's earliest tail position. If $b=0$ there is no decrement and the set cannot be repaired. This statement uses all vertex subsets, not merely complement symmetry. Multiple disconnected subsets do not cause an extra constraint because the alternative has a universal vertex.
+
+\subsection{Finite Minimization}
+
+Choose any independent set $P$ of $F$ to put in the prefix; this guarantees the remaining tail contains at least one vertex of every $S\in T$, because $T$ contains every deleted pair, and a disconnected subset must contain a nonedge in $G_{n}$. Give the chosen $p$ prefix vertices the weights $1,\allowbreak 2,\allowbreak \cdots ,\allowbreak 2^{p-1}$ in any order. Order the remaining $t=f-p$ support vertices as $v_{1},\allowbreak \cdots ,\allowbreak v_{t}$. For each $i$ define
+
+$e_{i} = \max ( \{ 1+\sum _{u\in S\cap P}w(u)$ : $S\in T,\allowbreak i$ is minimum tail position of $S \} \cup  \{0\}$).
+
+Let
+
+$D_{F} = \min _{P,\allowbreak assignment,\allowbreak tail order} \sum _{i=1}^{t} e_{i} 2^{t-i}$.
+
+Then for every $n\ge 3f$,
+
+$M(G_{n})=2^{n}-1-D_{F}$.
+
+Proof of attainability: the choice $P=$empty, $e_{i}\le 1$ for each $i<t$ and $e_{t}=0$ yields $D_{F}\le D_{0}$ (all disconnected subsets have $\ge 2$ vertices). For minimizing choice, let first $f-t$ tail positions be unused universal vertices with $d=0$; last $t$ positions have $d=e_{i}$. Put the other universal vertices at unused prefix positions. Tail decrement lemma proves IC, and total deficiency is $D_{F}$. Lower bound: any candidate better than this has $D\le D_{0}$. Among its actual prefix vertices belonging to $F$, compress the weights to the $p$ smallest powers by preserving their relative order; all sums in constraints only decrease. Its actual tail positions belonging to $F$, retain order and remove every unused universal tail position. For each retained support vertex the required $e_{i}$ is at most its actual $d_{i}$ by the lemma. Removing zero or positive unused positions only decreases the weighted sum (exponents of earlier positions weakly decrease). Thus $D_{F}\le D$. This proves exactness. $f=0$ gives complete graph $M=2^{n}-1$; $f=1$ cannot be the nonisolated support of a simple deleted graph.
+
+The algorithm enumerates at most $2^{f}$ prefix sets, their at most $f$! orders, and permutations of the remaining support tail. For fixed prefix assignment one may replace permutations by subset DP: for a remaining-tail set $R$ choose earliest $v\in R$, compute $e(v,\allowbreak R)$ as the maximum over $S\in T$ with $v\in S$ and all its tail vertices in $R$, and add $e(v,\allowbreak R)2^{|R|-1}$ to DP$(R-\{v\})$, with empty cost zero. Every $S$ is enforced exactly once, at its first tail. Complexity depends on $f$ only aside from reading input and output integer bitlength. For $n<3f$ one has a finite $f$-dependent fallback: enumerate all sorted positive $w$ satisfying the no-gap recurrence, all assignments of $f$ support positions (others universal), and count all subset weight representations; subtract representations of $S\in T$ and require positive counts for each 1..$S_{total}$. This is exact for every connected $G_{n}$, with a finite runtime depending only on $f$. Thus arbitrary fixed $F$ has an effective full answer without enumerating large $n$ graphs. This is not a general polynomial algorithm when $f$ varies.
+
+\section{General Path Specialization}
+
+For $F=P_{r},\allowbreak T$ is exactly the $r-1$ consecutive pairs and $r-2$ consecutive triples, by the argument of section1. Formula and DP apply. Independently exact computed $D_{r}$ for $r=2,\allowbreak \cdots ,\allowbreak 11$ are
+
+2,4,8,12,20,28,47,63,107,139.
+
+These values are exact for $n\ge 3r$ by the theorem; finite small $n$ may differ. In particular exhaustive sorted-deficiency plus path-assignment verification for all connected $n<3r,\allowbreak r=2$..5, proves these full formulas: for $r=2 D=1$ when $n=3$ and $D=2$ for $n\ge 4$ (historical); for $r=3 D=3$ when $n=4$ and $D=4$ for $n\ge 5$ (historical tail, $n=4$ correction); for $r=4 D=6$ when $n=4$ and $D=8$ for $n\ge 5$; for $r=5 D=8$ when $n=5$ and $D=12$ for every $n\ge 6$. Thus $r5$ counterexample family is also sharp in IC-index. The small enumerator tests actual connected representations by counting all subset sums and subtracting each candidate path's disconnected pairs/triples; DFS prunes only when a value loses all its representations, which no later deleted edge can repair. The nonexistence checks use the exact connected-subset count bound $D\ge 2r-3$ as a start.
+
+Every $r\ge 5$ is a counterexample for sufficiently large $n$. Base $r5$: take prefix weights 1 and 2 and tail positions $x,\allowbreak y,\allowbreak z$ ordered increasingly with $d=(2,\allowbreak 0,\allowbreak 4)$, path order $(2,\allowbreak z,\allowbreak 1,\allowbreak x,\allowbreak y)$. Base $r6$: prefix 1 and 2; tail positions $x,\allowbreak y,\allowbreak w,\allowbreak z$ with $d=(1,\allowbreak 2,\allowbreak 0,\allowbreak 4)$; path order $(2,\allowbreak z,\allowbreak 1,\allowbreak y,\allowbreak w,\allowbreak x)$. All constraints in section2 check directly: the first three-point segment uses $z$ and prefix$1+2$, requiring $d_{z}\ge 4$; segments including $y/$other first neighbor of prefix1 need $d\ge 2$; all-tail pairs/triples require one. Last two vertices in each displayed path are tail vertices. Extending the path at its right end by two new tail vertices $u,\allowbreak v$ and placing those at the beginning of the tail order with $d_{u}=1,\allowbreak d_{v}=0$ preserves every old condition, and each new consecutive pair/triple includes $u$ as earliest tail and no prefix vertices. The cost increases by $2^{t+1}$ (first new index with $d=1$), with $t=r-2$, because exactly two support vertices are prefix. Hence the displayed construction costs $D'_{r+2}=D'_{r}+2^{r-1}$. Initially $D'_{5}=12<16,\allowbreak D'_{6}=20<32$; induction gives $D'_{r}<2^{r-1}$ for all $r\ge 5$. By the lemma for $n\ge 3r$ these are valid IC labels exceeding the conjectured total. The direct base $r5$ proof covers even smaller $n\ge 6$.
+
+\section{Matching Specialization}
+
+$F=rK_{2}$, support $f=2r$. $T$ consists of the $r$ deleted pairs only. Let $s$ be the number assigned one prefix and one tail endpoint; remaining $r-s$ pairs are entirely tail. Prefix endpoints of deleted pairs have distinct powers. Every tail-tail pair enforces $d\ge 1$ at its earlier endpoint and no condition at the later endpoint. Every cross pair with prefix weight $2^{j}$ enforces $d\ge 2^{j}+1$ at its tail endpoint. For given $s$, minimize by selecting the $s$ smallest prefix powers, assigning them in any order as allowed by tail rank. Since each pair uses disjoint vertices, put exactly $d=1$ on each earlier tail-tail endpoint and 0 on its later endpoint; put no other positive entries except cross-pair tail endpoints, whose minimum $d$ is $2^{j}+1$. In any tail order, move the zero endpoint of each tail-tail pair immediately after its own positive endpoint: a zero moved earlier across a positive shifts the latter later (decreasing its power-of-two coefficient), never raises cost, and cannot violate other pair precedence. Repeating for the first such positive and then recursively for the suffix gives adjacent blocks (1,0). A block before cross coefficient $c\ge 2$ costs $4+c$ rather than $4c+2$ (up to a common power of two), so put all blocks before the cross entries. Sort the cross entries in increasing order, by the same rearrangement principle. This tail order attains the global minimum. Thus
+
+$D_{r}^{m}$atching $= \min _{0\le s\le r} [(2^{s+1}(4^{r-s}-1))/3 + s\cdot 2^{s-1} + 2^{s}-1]$,
+
+where $s\cdot 2^{s-1}=0$ for $s=0$,
+
+and $M(K_{n}-rK_{2})=2^{n}-1-D_{r}^{m}$atching for $n\ge 6r$ (section2). The first values $r=1$..4 are 2,6,15,35.
+
+Equivalently take $q=r-s$ to minimize $2^{r}[(\frac{2}{3})2^{q} +(r-q+\frac{2}{3})/2^{q+1}]-1$. Consecutive differences are nonnegative exactly when $8\cdot 4^{q}\ge 3r-3q+5$. Take the smallest such $q$ in $[0,\allowbreak r]$; if equality there may also be a tie with the following $q$. In particular $D_{r}^{m}$atching$=\Theta (2^{r} \sqrt{r})$ as $r$ grows: select $q$ near (log$2 r)/2$ for the upper bound; for $q\le \frac{r}{2}$ use AM–GM on $(\frac{2}{3})2^{q}$ and $r/(4\cdot 2^{q})$, while $q>\frac{r}{2}$ is even larger.
+
+For $r=2$ the exact all-order values are $M(C_{4})=13,\allowbreak M(K_{5}-2K_{2})=27$, and $M(K_{n}-2K_{2})=2^{n}-7$ for $n\ge 6$. The eventual theorem gives $n\ge 12$. For $r\ge 3$ the exact formula is only the stable $n\ge 6r$ branch unless one uses the general finite fallback; no universal smaller threshold is claimed.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} \url{https://www.math.ntu.edu.tw/~shing_tung/PDF/9th/3.pdf}.
+\bibitem{ref2} \url{https://www.mxeduc.org.tw/news/PublishingImages/pages/%E7%AC%AC%E5%8D%81%E5%85%AD%E5%B1%86%E6%97%BA%E5%AE%8F%E7%A7%91%E5%AD%B8%E7%8D%8E%E5%88%9D%E8%B3%BD%E7%B5%90%E6%9E%9C%E5%85%AC%E5%91%8A/%E7%AC%AC%E5%8D%81%E5%85%AD%E5%B1%86%E6%97%BA%E5%AE%8F%E7%A7%91%E5%AD%B8%E7%8D%8E%20%E4%BD%B3%E4%BD%9C%E5%90%8D%E5%96%AE.pdf}.
+\bibitem{ref3} \url{https://www.slideserve.com/danae/a-study-of-ic-coloring-of-graphs}.
+\bibitem{ref4} \url{https://archive.dimacs.rutgers.edu/TechnicalReports/abstracts/1995/95-29.html}.
+\bibitem{ref5} \url{https://salehi.faculty.unlv.edu/IC-ColoringI.pdf}.
+\bibitem{ref6} \url{https://www.combinatorics.org/ojs/index.php/eljc/article/download/v15i1r43/pdf}.
+\bibitem{ref7} \url{https://journal.ecjtu.edu.cn/hdjtdxen/article/pdf/20060136#page=3}.
+\end{thebibliography}
+\end{document}
